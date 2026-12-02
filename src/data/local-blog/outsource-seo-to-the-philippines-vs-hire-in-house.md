@@ -60,7 +60,7 @@ Outsource when you are a US company that wants production during overlapping or 
 
 Our [Philippine SEO services](/seo-services-philippines/) are built as that kind of delivery: strategy that can be inspected, production that has editors, and reporting tied to Search Console and enquiry events rather than vanity traffic.
 
-For US firms specifically, the same choice shows up as a market-entry question. Delivery from the Philippines is not "offshore SEO" as a slogan. It is English-language production with a time zone that can cover a US workday if you design the overlap. We wrote about that operating model for [US businesses outsourcing SEO to the Philippines](/seo-services-usa/) because the access, language, and ownership problems are usually larger than the hourly rate.
+For US firms specifically, the same choice shows up as a market-entry question. Delivery from the Philippines is not "offshore SEO" as a slogan. It is English-language production with a time zone that can cover a US workday if you design the overlap. We set out that operating model in our [international SEO services](/international-seo-services/) because the access, language, and ownership problems are usually larger than the hourly rate.
 
 ## The Hidden Costs Both Sides Skip
 
