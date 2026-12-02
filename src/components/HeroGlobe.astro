@@ -4,23 +4,33 @@
  * Kept: burnt-orange shaded sphere, wireframe and latitude rings, ringed city points, arcs, tilt, spin and drift.
  * For white: light orange lines, glowing dots and arcs, an edge that fades out instead of darkening, soft glow.
  *
- * 769px and up: live WebGL, started straight after page load. Phones and reduced motion: a still render of it.
+ * Very large (about the hero's height), close to the copy and drifting in a wide figure-8 around the right half.
+ *
+ * Performance: Three.js loads async only after the load event and an idle callback (never on the critical path); the
+ * canvas is absolutely positioned (no layout shift) and never the LCP element; pixel ratio is capped; rendering is
+ * limited to about 30fps and stops when the hero is off screen or the tab is hidden. Phones (768px and below) get a
+ * lazy, responsive still image. On larger screens without a hardware GPU (software WebGL, which would hog the main
+ * thread), with reduced motion or Save-Data, the same still is drawn into the canvas instead (a canvas is never an LCP
+ * candidate, so the fallback cannot change LCP) and Three.js is not downloaded at all.
  */
 ---
 
 <div class="hero-globe" aria-hidden="true">
-  <img class="hero-globe-still" src="/images/hero-globe-orange.webp" alt="" width="900" height="900" loading="lazy" decoding="async" />
+  <img class="hero-globe-still" src="/images/hero-globe-orange.webp" srcset="/images/hero-globe-orange-480.webp 480w, /images/hero-globe-orange.webp 720w" sizes="118vw" alt="" width="720" height="720" loading="lazy" decoding="async" fetchpriority="low" />
   <canvas class="hero-globe-canvas"></canvas>
 </div>
 
 <style>
-  /* Desktop and tablet: large, beside the copy, allowed to bleed off the right edge (the hero clips it). */
+  /* Desktop and tablet: the canvas is 122% of the hero height, so the globe is about 90% of the hero height. It sits
+     close to the copy and bleeds off the right edge; the stage clips it and fades it under the text. */
   .hero-globe {
     position: absolute;
-    top: 40px;
-    left: 47%;
-    width: min(56vw, 800px);
+    top: 49%;
+    left: 68%;
+    height: 122%;
+    width: auto;
     aspect-ratio: 1 / 1;
+    transform: translate(-50%, -50%);
     pointer-events: none;
   }
 
@@ -34,23 +44,17 @@
   }
 
   .hero-globe-still { display: none; }
-  .hero-globe--still .hero-globe-canvas { display: none; }
-  .hero-globe--still .hero-globe-still { display: block; }
 
   @media (min-width: 769px) and (max-width: 1200px) {
-    .hero-globe { left: 55%; top: 40px; width: min(60vw, 620px); }
+    .hero-globe { left: 82%; height: 110%; }
   }
 
   @media (max-width: 768px) {
-    .hero-globe { position: relative; top: auto; left: auto; width: 118%; }
+    .hero-globe { position: relative; top: auto; left: auto; height: auto; width: 118%; transform: none; }
     .hero-globe-canvas { display: none; }
     .hero-globe-still { display: block; }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .hero-globe-canvas { display: none; }
-    .hero-globe-still { display: block; }
-  }
 </style>
 
 <script is:inline>
@@ -82,10 +86,11 @@
       renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
     } catch (e) {
       console.error('[HeroGlobe] WebGL failed:', e);
-      box.classList.add('hero-globe--still');
+      drawStill(canvas);
       return;
     }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    // Cap the pixel ratio (1.5, and lower on very large canvases) to keep GPU fill cost down.
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5, 1800 / Math.max(width, 1)));
     renderer.setSize(width, height, false);
 
     var scene = new THREE.Scene();
@@ -154,7 +159,7 @@
           '  vec3 col = mix(deep, burnt, smoothstep(-0.35, 0.6, light));',
           '  col = mix(col, bright, smoothstep(0.7, 1.0, light) * 0.6);',
           '  col = mix(col, vec3(0.96, 0.52, 0.30), pow(1.0 - k, 2.2) * 0.6);',
-          '  float a = smoothstep(0.0, 0.8, k) * 0.8;',
+          '  float a = smoothstep(0.0, 0.85, k) * 0.74;',
           '  gl_FragColor = vec4(col * a, a);',
           '}'
         ].join('\n'),
@@ -226,29 +231,49 @@
     var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var animId = 0;
     var time = 0;
-    var visible = true;
+    var spin = globe.rotation.y;
+    var last = 0;
+    var inView = true;
+    var FRAME_MS = 1000 / 30; // about 30fps is plenty for a slow globe
 
-    function animate() {
-      if (!visible) { animId = 0; return; }
+    function place() {
+      // The old figure-8 drift, wide enough to read as movement around the right half of the hero.
+      globe.position.x = Math.sin(time * 0.35) * 0.24;
+      globe.position.y = Math.sin(time * 0.7) * 0.1;
+      globe.position.z = Math.cos(time * 0.25) * 0.08 - 0.06;
+      globe.rotation.y = spin;
+    }
+
+    function animate(now) {
+      if (!inView || document.hidden) { animId = 0; return; }
       animId = requestAnimationFrame(animate);
-      // The old figure-8 drift and spin, with the drift scaled down to stay inside the hero visual.
-      time += 0.004;
-      globe.position.x = Math.sin(time * 0.7) * 0.08;
-      globe.position.y = Math.sin(time * 1.4) * 0.04;
-      globe.position.z = Math.cos(time * 0.5) * 0.08 - 0.08;
-      globe.rotation.y += 0.0015;
+      if (!last) last = now;
+      var dt = now - last;
+      if (dt < FRAME_MS) return;
+      last = now;
+      dt = Math.min(dt, 100) / 1000; // seconds, clamped after a stall
+      time += dt;
+      spin += dt * 0.16;
+      place();
       frame();
     }
 
-    if (still) { frame(); return; }
+    function resume() {
+      if (!animId && inView && !document.hidden) { last = 0; animId = requestAnimationFrame(animate); }
+    }
+
+    place();
+    if (still) { frame(); return; } // (reduced motion is normally handled by drawStill before WebGL starts)
 
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function(entries) {
-        visible = !!(entries[0] && entries[0].isIntersecting);
-        if (visible && !animId) animate();
+        inView = !!(entries[0] && entries[0].isIntersecting);
+        resume();
       }, { rootMargin: '80px' }).observe(canvas);
     }
-    animate();
+    document.addEventListener('visibilitychange', resume);
+    frame();
+    resume();
 
     window.addEventListener('resize', function() {
       width = box.clientWidth;
@@ -256,15 +281,54 @@
       if (!width || !height) return;
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5, 1800 / Math.max(width, 1)));
       renderer.setSize(width, height, false);
+      frame();
     });
+  }
+
+  // Static fallback drawn into the canvas (not an <img>, so it can never become the LCP element).
+  function drawStill(canvas) {
+    var img = new Image();
+    img.decoding = 'async';
+    img.onload = function() {
+      var w = canvas.clientWidth, h = canvas.clientHeight;
+      if (!w || !h) return;
+      var r = Math.min(window.devicePixelRatio || 1, 1.5);
+      canvas.width = Math.round(w * r);
+      canvas.height = Math.round(h * r);
+      var ctx = canvas.getContext('2d');
+      if (ctx) ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    };
+    img.src = '/images/hero-globe-orange-1200.webp';
+  }
+
+  // True only for a hardware GPU. Software WebGL (SwiftShader, llvmpipe) would render on the CPU and block the page.
+  function hasHardwareWebGL() {
+    try {
+      var c = document.createElement('canvas');
+      var gl = c.getContext('webgl') || c.getContext('experimental-webgl');
+      if (!gl) return false;
+      var info = gl.getExtension('WEBGL_debug_renderer_info');
+      var name = String(info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER));
+      var lose = gl.getExtension('WEBGL_lose_context');
+      if (lose) lose.loseContext();
+      return !/swiftshader|llvmpipe|softpipe|software|basic render/i.test(name);
+    } catch (e) {
+      return false;
+    }
   }
 
   function init() {
     if (!window.matchMedia('(min-width: 769px)').matches) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var canvases = document.querySelectorAll('.hero-globe-canvas');
+    var saveData = navigator.connection && navigator.connection.saveData;
+    if (saveData || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !hasHardwareWebGL()) {
+      canvases.forEach(drawStill);
+      return;
+    }
     ensureThree(function() {
-      document.querySelectorAll('.hero-globe-canvas').forEach(function(canvas) {
+      canvases.forEach(function(canvas) {
         if (canvas.getAttribute('data-init')) return;
         canvas.setAttribute('data-init', '1');
         try { initGlobe(canvas); } catch (e) { console.error('[HeroGlobe] Error:', e); }
