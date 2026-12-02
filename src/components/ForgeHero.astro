@@ -95,16 +95,27 @@ const longTitle = title.replace(/<[^>]*>/g,'').length > 65 || Astro.url.pathname
 @media(max-width:768px) { .forge-scene--evidence h1,.forge-scene--type h1,.forge-scene--long h1 { font-size:clamp(2.25rem,8.4vw,3.4rem); line-height:1.05; }.forge-evidence { position:relative; left:auto; top:auto; width:100%; max-width:560px; transform:none; margin:30px 0 26px; align-self:center; }.forge-evidence-plate { inset:16px -8px -10px 16px; }.forge-scene--type .forge-intro { width:100%; padding-bottom:24px; }.forge-note-copy :global(p) { font-size:15.5px; } }
 @media(prefers-reduced-motion:reduce) { .forge-sculpture { transform:rotate(0deg); transition:none; } }
 
-/* Home: a large moving 3D globe is the hero visual (the forge artwork is retired on the home page). It fills most of
-   the hero height and bleeds off the right edge; the section clips it so the page never scrolls sideways. */
+/* Home: a very large moving 3D globe is the hero visual (the forge artwork is retired on the home page). It is about
+   as tall as the hero and bleeds off the right edge; the section clips it so the page never scrolls sideways. */
 .forge-hero-section--globe { overflow-x:clip; }
-.forge-globe-stage { position:absolute; z-index:1; inset:0; pointer-events:none; }
+/* The stage reaches the right edge of the window (past the 1380px scene) and clips the globe top and bottom. White
+   fades sit over the globe where it passes behind the copy and at the hero's top and bottom edges. */
+.forge-globe-stage { position:absolute; z-index:1; top:0; bottom:0; left:0; right:min(0px, calc((1380px - 100vw) / 2)); overflow:clip; pointer-events:none; }
+.forge-globe-stage::after { content:''; position:absolute; inset:0; pointer-events:none;
+  background:
+    linear-gradient(90deg, #fff 0, rgba(255,255,255,.92) 30%, rgba(255,255,255,.55) 40%, rgba(255,255,255,0) 50%),
+    linear-gradient(180deg, #fff 0, rgba(255,255,255,0) 7%, rgba(255,255,255,0) 93%, #fff 100%); }
+@media(min-width:769px) and (max-width:1200px) { .forge-globe-stage::after { background:
+    linear-gradient(90deg, #fff 0, rgba(255,255,255,.92) 42%, rgba(255,255,255,.55) 52%, rgba(255,255,255,0) 62%),
+    linear-gradient(180deg, #fff 0, rgba(255,255,255,0) 7%, rgba(255,255,255,0) 93%, #fff 100%); } }
+.forge-scene--forge .forge-eyebrow,.forge-scene--forge h1,.forge-scene--forge .forge-note-copy :global(p) { text-shadow:0 0 2px #fff, 0 0 14px rgba(255,255,255,.95), 0 0 28px rgba(255,255,255,.85); }
 .forge-scene--forge .forge-atmosphere { display:none; }
 .forge-scene--forge .forge-market,.forge-scene--forge .forge-outro { padding:12px 14px; margin-right:-14px; border-radius:14px; background:rgba(255,255,255,.82); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
 .forge-scene--forge .forge-market { top:64px; }
 .forge-scene--forge .forge-outro { bottom:34px; }
 @media(max-width:768px) {
-  .forge-globe-stage { position:relative; inset:auto; order:1; margin:6px -24px -10px 0; }
+  .forge-globe-stage { position:relative; inset:auto; right:auto; overflow:visible; order:1; margin:6px -24px -10px 0; }
+  .forge-globe-stage::after { display:none; }
   .forge-scene--forge .forge-outro { order:2; padding:0; margin:0; background:none; -webkit-backdrop-filter:none; backdrop-filter:none; }
 }
 </style>
