@@ -1,20 +1,347 @@
 ---
-/** Contained local globe illustration. No WebGL runtime or text-column overlay. */
+/**
+ * Home hero globe: the original Bright Forge 3D globe (809c8b4b) restyled for the white hero.
+ * Kept: burnt-orange shaded sphere, wireframe and latitude rings, ringed city points, arcs, tilt, spin and drift.
+ * For white: light orange lines, glowing dots and arcs, an edge that fades out instead of darkening, soft glow.
+ *
+ * Very large (about the hero's height), close to the copy and drifting in a wide figure-8 around the right half.
+ *
+ * Performance: Three.js loads async only after the load event and an idle callback (never on the critical path); the
+ * canvas is absolutely positioned (no layout shift) and never the LCP element; pixel ratio is capped; rendering is
+ * limited to about 30fps and stops when the hero is off screen or the tab is hidden. Phones (768px and below) get a
+ * lazy, responsive still image. On larger screens without a hardware GPU (software WebGL, which would hog the main
+ * thread), with reduced motion or Save-Data, the same still is drawn into the canvas instead (a canvas is never an LCP
+ * candidate, so the fallback cannot change LCP) and Three.js is not downloaded at all.
+ */
 ---
-<div class="brand-globe" aria-hidden="true">
-  <img src="/images/brand-globe.svg" alt="" width="600" height="600" decoding="async" />
+
+<div class="hero-globe" aria-hidden="true">
+  <img class="hero-globe-still" src="/images/hero-globe-orange.webp" srcset="/images/hero-globe-orange-480.webp 480w, /images/hero-globe-orange.webp 720w" sizes="118vw" alt="" width="720" height="720" loading="lazy" decoding="async" fetchpriority="low" />
+  <canvas class="hero-globe-canvas"></canvas>
 </div>
 
 <style>
-  .brand-globe {
+  /* Desktop and tablet: the canvas is 122% of the hero height, so the globe is about 90% of the hero height. It sits
+     close to the copy and bleeds off the right edge; the stage clips it and fades it under the text. */
+  .hero-globe {
     position: absolute;
-    width: min(42vw, 550px);
-    aspect-ratio: 1;
-    right: max(24px, calc((100vw - 1280px) / 2));
-    top: 50%;
-    transform: translateY(-50%);
+    top: 49%;
+    left: 68%;
+    height: 122%;
+    width: auto;
+    aspect-ratio: 1 / 1;
+    transform: translate(-50%, -50%);
     pointer-events: none;
   }
-  .brand-globe img { display: block; width: 100%; height: auto; }
-  @media (max-width: 1100px) { .brand-globe { display: none; } }
+
+  .hero-globe-canvas,
+  .hero-globe-still {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .hero-globe-still { display: none; }
+
+  @media (min-width: 769px) and (max-width: 1200px) {
+    .hero-globe { left: 82%; height: 110%; }
+  }
+
+  @media (max-width: 768px) {
+    .hero-globe { position: relative; top: auto; left: auto; height: auto; width: 118%; transform: none; }
+    .hero-globe-canvas { display: none; }
+    .hero-globe-still { display: block; }
+  }
+
 </style>
+
+<script is:inline>
+(function() {
+  var THREE_SRC = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js';
+
+  function ensureThree(callback) {
+    if (window.THREE) { callback(); return; }
+    var script = document.createElement('script');
+    script.src = THREE_SRC;
+    script.async = true;
+    script.crossOrigin = 'anonymous';
+    script.onload = callback;
+    script.onerror = function(e) { console.error('[HeroGlobe] Three.js failed to load:', e); };
+    document.head.appendChild(script);
+  }
+
+  function initGlobe(canvas) {
+    var box = canvas.parentElement;
+    var width = box.clientWidth;
+    var height = box.clientHeight;
+    if (!width || !height) {
+      setTimeout(function() { initGlobe(canvas); }, 100);
+      return;
+    }
+
+    var renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
+    } catch (e) {
+      console.error('[HeroGlobe] WebGL failed:', e);
+      drawStill(canvas);
+      return;
+    }
+    // Cap the pixel ratio (1.5, and lower on very large canvases) to keep GPU fill cost down.
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5, 1800 / Math.max(width, 1)));
+    renderer.setSize(width, height, false);
+
+    var scene = new THREE.Scene();
+    var camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
+    camera.position.z = 3.2;
+
+    // ---- The original globe (809c8b4b) restyled for the white hero ----
+    // Kept from the original: the burnt-orange shaded sphere, 36x18 wireframe, five latitude rings, twelve ringed city
+    // points (Manila first), ten arcs, tilt, spin and drift. Restyled for white: light orange lines and glowing dots,
+    // a sphere that fades to transparent at its edge instead of darkening, and a soft orange glow.
+    var globe = new THREE.Group();
+    scene.add(globe);
+
+    var cities = [
+      { lat: 14.5, lng: 121 }, { lat: 35.7, lng: 139.7 }, { lat: 37.8, lng: -122.4 }, { lat: 51.5, lng: -0.1 },
+      { lat: -33.9, lng: 151.2 }, { lat: 1.35, lng: 103.8 }, { lat: 55.75, lng: 37.6 }, { lat: 22.3, lng: 114.2 },
+      { lat: 48.9, lng: 2.35 }, { lat: -23.5, lng: -46.6 }, { lat: 25.2, lng: 55.3 }, { lat: 40.7, lng: -74 }
+    ];
+    var links = [[0,1],[0,5],[0,7],[2,11],[2,1],[3,8],[3,6],[4,5],[10,6],[9,11]];
+
+    function toVec3(lat, lng, r) {
+      var p = (90 - lat) * (Math.PI / 180);
+      var t = (lng + 180) * (Math.PI / 180);
+      return new THREE.Vector3(-r * Math.sin(p) * Math.cos(t), r * Math.cos(p), r * Math.sin(p) * Math.sin(t));
+    }
+
+    var VERT = 'varying vec3 vNormal; void main() { vNormal = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }';
+
+    // Soft outer glow, fading to transparent on white.
+    var glow = new THREE.Mesh(
+      new THREE.SphereGeometry(1.2, 64, 64),
+      new THREE.ShaderMaterial({
+        vertexShader: VERT,
+        fragmentShader: 'varying vec3 vNormal; void main() { float k = clamp(-vNormal.z, 0.0, 1.0); float a = pow(1.0 - k, 1.5) * smoothstep(0.0, 0.4, k) * 0.38; gl_FragColor = vec4(vec3(0.96, 0.45, 0.20) * a, a); }',
+        side: THREE.BackSide, transparent: true, premultipliedAlpha: true, depthWrite: false
+      })
+    );
+    glow.renderOrder = 0;
+    globe.add(glow);
+
+    var LINE = new THREE.Color(0xffb88c);
+    var wireGeo = new THREE.WireframeGeometry(new THREE.SphereGeometry(1.003, 36, 18));
+    // Far side of the wireframe, drawn first so the translucent sphere softens it (gives depth, keeps it airy).
+    var wireBack = new THREE.LineSegments(wireGeo, new THREE.LineBasicMaterial({ color: 0xe8743f, transparent: true, opacity: 0.45, depthTest: false, depthWrite: false }));
+    wireBack.renderOrder = 1;
+    globe.add(wireBack);
+
+    // Depth-only core, a little inside the surface: hides the far side of the front pass without clipping lines.
+    var occluder = new THREE.Mesh(new THREE.SphereGeometry(0.965, 64, 64), new THREE.MeshBasicMaterial({ colorWrite: false }));
+    occluder.renderOrder = 2;
+    globe.add(occluder);
+
+    // Burnt-orange sphere with a soft top-left light; the edge fades out rather than going dark.
+    var body = new THREE.Mesh(
+      new THREE.SphereGeometry(1, 96, 96),
+      new THREE.ShaderMaterial({
+        vertexShader: VERT,
+        fragmentShader: [
+          'varying vec3 vNormal;',
+          'void main() {',
+          '  float k = clamp(vNormal.z, 0.0, 1.0);',
+          '  float light = dot(vNormal, normalize(vec3(-0.42, 0.52, 0.74)));',
+          '  vec3 deep = vec3(0.62, 0.21, 0.08);',
+          '  vec3 burnt = vec3(0.79, 0.30, 0.11);',
+          '  vec3 bright = vec3(0.99, 0.56, 0.30);',
+          '  vec3 col = mix(deep, burnt, smoothstep(-0.35, 0.6, light));',
+          '  col = mix(col, bright, smoothstep(0.7, 1.0, light) * 0.6);',
+          '  col = mix(col, vec3(0.96, 0.52, 0.30), pow(1.0 - k, 2.2) * 0.6);',
+          '  float a = smoothstep(0.0, 0.85, k) * 0.74;',
+          '  gl_FragColor = vec4(col * a, a);',
+          '}'
+        ].join('\n'),
+        transparent: true, premultipliedAlpha: true, depthWrite: false
+      })
+    );
+    body.renderOrder = 3;
+    globe.add(body);
+
+    var wire = new THREE.LineSegments(wireGeo, new THREE.LineBasicMaterial({ color: LINE, transparent: true, opacity: 0.6, depthWrite: false }));
+    wire.renderOrder = 4;
+    globe.add(wire);
+
+    for (var i = 1; i < 6; i++) {
+      var phi = (i / 6) * Math.PI;
+      var rr = Math.sin(phi) * 1.004;
+      var ring = new THREE.Mesh(
+        new THREE.RingGeometry(rr - 0.0035, rr + 0.0035, 128),
+        new THREE.MeshBasicMaterial({ color: 0xffd2b8, transparent: true, opacity: 0.7, side: THREE.DoubleSide, depthWrite: false })
+      );
+      ring.position.y = Math.cos(phi) * 1.004;
+      ring.rotation.x = Math.PI / 2;
+      ring.renderOrder = 4;
+      globe.add(ring);
+    }
+
+    // Ringed city points: glowing cream core, burnt-orange ring and a soft halo, all facing out from the globe.
+    var coreMat = new THREE.MeshBasicMaterial({ color: 0xfff3ea });
+    var ringMat = new THREE.MeshBasicMaterial({ color: 0x9c3410, side: THREE.DoubleSide });
+    var haloMat = new THREE.MeshBasicMaterial({ color: 0xffd9c2, transparent: true, opacity: 0.45, side: THREE.DoubleSide, depthWrite: false });
+    var coreGeo = new THREE.CircleGeometry(0.011, 24);
+    var ringGeo = new THREE.RingGeometry(0.017, 0.026, 32);
+    var haloGeo = new THREE.CircleGeometry(0.048, 32);
+    cities.forEach(function(c) {
+      var pos = toVec3(c.lat, c.lng, 1.012);
+      var out = pos.clone().multiplyScalar(2);
+      [[haloGeo, haloMat, 5], [ringGeo, ringMat, 6], [coreGeo, coreMat, 7]].forEach(function(part, n) {
+        var m = new THREE.Mesh(part[0], part[1]);
+        m.position.copy(pos).multiplyScalar(1 + n * 0.002);
+        m.lookAt(out);
+        m.renderOrder = part[2];
+        globe.add(m);
+      });
+    });
+
+    // Arcs between cities, light and glowing.
+    var arcMat = new THREE.LineBasicMaterial({ color: 0xfff0e6, transparent: true, opacity: 0.9, depthWrite: false });
+    var arcGlowMat = new THREE.LineBasicMaterial({ color: 0xffc3a0, transparent: true, opacity: 0.35, depthWrite: false });
+    links.forEach(function(pair) {
+      var vA = toVec3(cities[pair[0]].lat, cities[pair[0]].lng, 1.012);
+      var vB = toVec3(cities[pair[1]].lat, cities[pair[1]].lng, 1.012);
+      var mid = new THREE.Vector3().addVectors(vA, vB).multiplyScalar(0.5);
+      mid.normalize().multiplyScalar(1 + vA.distanceTo(vB) * 0.2);
+      var pts = new THREE.QuadraticBezierCurve3(vA, mid, vB).getPoints(64);
+      var arc = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), arcMat);
+      arc.renderOrder = 5;
+      globe.add(arc);
+      var arc2 = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts.map(function(p) { return p.clone().multiplyScalar(1.004); })), arcGlowMat);
+      arc2.renderOrder = 5;
+      globe.add(arc2);
+    });
+
+    globe.rotation.x = 0.3;
+    globe.rotation.y = 2.1; // start with Manila and Asia facing the visitor
+    globe.rotation.z = -0.1;
+
+    function frame() { renderer.render(scene, camera); }
+
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var animId = 0;
+    var time = 0;
+    var spin = globe.rotation.y;
+    var last = 0;
+    var inView = true;
+    var FRAME_MS = 1000 / 30; // about 30fps is plenty for a slow globe
+
+    function place() {
+      // The old figure-8 drift, wide enough to read as movement around the right half of the hero.
+      globe.position.x = Math.sin(time * 0.35) * 0.24;
+      globe.position.y = Math.sin(time * 0.7) * 0.1;
+      globe.position.z = Math.cos(time * 0.25) * 0.08 - 0.06;
+      globe.rotation.y = spin;
+    }
+
+    function animate(now) {
+      if (!inView || document.hidden) { animId = 0; return; }
+      animId = requestAnimationFrame(animate);
+      if (!last) last = now;
+      var dt = now - last;
+      if (dt < FRAME_MS) return;
+      last = now;
+      dt = Math.min(dt, 100) / 1000; // seconds, clamped after a stall
+      time += dt;
+      spin += dt * 0.16;
+      place();
+      frame();
+    }
+
+    function resume() {
+      if (!animId && inView && !document.hidden) { last = 0; animId = requestAnimationFrame(animate); }
+    }
+
+    place();
+    if (still) { frame(); return; } // (reduced motion is normally handled by drawStill before WebGL starts)
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function(entries) {
+        inView = !!(entries[0] && entries[0].isIntersecting);
+        resume();
+      }, { rootMargin: '80px' }).observe(canvas);
+    }
+    document.addEventListener('visibilitychange', resume);
+    frame();
+    resume();
+
+    window.addEventListener('resize', function() {
+      width = box.clientWidth;
+      height = box.clientHeight;
+      if (!width || !height) return;
+      camera.aspect = width / height;
+      camera.updateProjectionMatrix();
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5, 1800 / Math.max(width, 1)));
+      renderer.setSize(width, height, false);
+      frame();
+    });
+  }
+
+  // Static fallback drawn into the canvas (not an <img>, so it can never become the LCP element).
+  function drawStill(canvas) {
+    var img = new Image();
+    img.decoding = 'async';
+    img.onload = function() {
+      var w = canvas.clientWidth, h = canvas.clientHeight;
+      if (!w || !h) return;
+      var r = Math.min(window.devicePixelRatio || 1, 1.5);
+      canvas.width = Math.round(w * r);
+      canvas.height = Math.round(h * r);
+      var ctx = canvas.getContext('2d');
+      if (ctx) ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    };
+    img.src = '/images/hero-globe-orange-1200.webp';
+  }
+
+  // True only for a hardware GPU. Software WebGL (SwiftShader, llvmpipe) would render on the CPU and block the page.
+  function hasHardwareWebGL() {
+    try {
+      var c = document.createElement('canvas');
+      var gl = c.getContext('webgl') || c.getContext('experimental-webgl');
+      if (!gl) return false;
+      var info = gl.getExtension('WEBGL_debug_renderer_info');
+      var name = String(info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER));
+      var lose = gl.getExtension('WEBGL_lose_context');
+      if (lose) lose.loseContext();
+      return !/swiftshader|llvmpipe|softpipe|software|basic render/i.test(name);
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function init() {
+    if (!window.matchMedia('(min-width: 769px)').matches) return;
+    var canvases = document.querySelectorAll('.hero-globe-canvas');
+    var saveData = navigator.connection && navigator.connection.saveData;
+    if (saveData || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !hasHardwareWebGL()) {
+      canvases.forEach(drawStill);
+      return;
+    }
+    ensureThree(function() {
+      canvases.forEach(function(canvas) {
+        if (canvas.getAttribute('data-init')) return;
+        canvas.setAttribute('data-init', '1');
+        try { initGlobe(canvas); } catch (e) { console.error('[HeroGlobe] Error:', e); }
+      });
+    });
+  }
+
+  // Start as soon as the page has loaded, without waiting for a click, scroll or mouse move.
+  function start() {
+    if ('requestIdleCallback' in window) window.requestIdleCallback(init, { timeout: 600 });
+    else setTimeout(init, 50);
+  }
+  if (document.readyState === 'complete') start();
+  else window.addEventListener('load', start, { once: true });
+})();
+</script>
