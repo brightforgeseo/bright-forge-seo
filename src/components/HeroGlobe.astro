@@ -1,27 +1,26 @@
 ---
 /**
- * The old live site's 3D hero globe (809c8b4b), shown on the white hero.
- *
- * The scene (wireframe, latitude rings, city dots and halos, arcs, additive orange atmosphere, tilt, spin) is the
- * 809c8b4b code unchanged. That look depends on the dark navy backdrop it was designed for, so the scene is first
- * rendered off screen exactly as it was on the old site (navy backdrop, canvas at 60% opacity), and a final pass
- * cuts the globe out of that navy: the sphere keeps its burnt-orange core darkening to the edge, and the space
- * around it becomes a soft orange glow that fades to transparent, so no panel or disc shows on the white page.
+ * Home hero globe: the original Bright Forge 3D globe (809c8b4b) restyled for the white hero.
+ * Kept: burnt-orange shaded sphere, wireframe and latitude rings, ringed city points, arcs, tilt, spin and drift.
+ * For white: light orange lines, glowing dots and arcs, an edge that fades out instead of darkening, soft glow.
  *
  * 769px and up: live WebGL, started straight after page load. Phones and reduced motion: a still render of it.
  */
 ---
 
 <div class="hero-globe" aria-hidden="true">
-  <img class="hero-globe-still" src="/images/hero-globe-orange.webp" alt="" width="720" height="720" loading="lazy" decoding="async" />
+  <img class="hero-globe-still" src="/images/hero-globe-orange.webp" alt="" width="900" height="900" loading="lazy" decoding="async" />
   <canvas class="hero-globe-canvas"></canvas>
 </div>
 
 <style>
+  /* Desktop and tablet: large, beside the copy, allowed to bleed off the right edge (the hero clips it). */
   .hero-globe {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 1;
+    position: absolute;
+    top: 40px;
+    left: 47%;
+    width: min(56vw, 800px);
+    aspect-ratio: 1 / 1;
     pointer-events: none;
   }
 
@@ -38,7 +37,12 @@
   .hero-globe--still .hero-globe-canvas { display: none; }
   .hero-globe--still .hero-globe-still { display: block; }
 
+  @media (min-width: 769px) and (max-width: 1200px) {
+    .hero-globe { left: 55%; top: 40px; width: min(60vw, 620px); }
+  }
+
   @media (max-width: 768px) {
+    .hero-globe { position: relative; top: auto; left: auto; width: 118%; }
     .hero-globe-canvas { display: none; }
     .hero-globe-still { display: block; }
   }
@@ -86,39 +90,21 @@
 
     var scene = new THREE.Scene();
     var camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
-    camera.position.z = 4.0;
+    camera.position.z = 3.2;
 
-    // ---- Scene: 809c8b4b unchanged ----
-    var orange = new THREE.Color(0xf0622a);
-    var dimWhite = new THREE.Color(0x3a3f5c);
-
+    // ---- The original globe (809c8b4b) restyled for the white hero ----
+    // Kept from the original: the burnt-orange shaded sphere, 36x18 wireframe, five latitude rings, twelve ringed city
+    // points (Manila first), ten arcs, tilt, spin and drift. Restyled for white: light orange lines and glowing dots,
+    // a sphere that fades to transparent at its edge instead of darkening, and a soft orange glow.
     var globe = new THREE.Group();
     scene.add(globe);
-
-    var sphereGeo = new THREE.SphereGeometry(1, 36, 18);
-    var wireframe = new THREE.LineSegments(
-      new THREE.WireframeGeometry(sphereGeo),
-      new THREE.LineBasicMaterial({ color: dimWhite, transparent: true, opacity: 0.25 })
-    );
-    globe.add(wireframe);
-
-    for (var i = 1; i < 6; i++) {
-      var phi = (i / 6) * Math.PI;
-      var ringRadius = Math.sin(phi);
-      var ring = new THREE.Mesh(
-        new THREE.RingGeometry(ringRadius - 0.002, ringRadius + 0.002, 64),
-        new THREE.MeshBasicMaterial({ color: dimWhite, transparent: true, opacity: 0.15, side: THREE.DoubleSide })
-      );
-      ring.position.y = Math.cos(phi);
-      ring.rotation.x = Math.PI / 2;
-      globe.add(ring);
-    }
 
     var cities = [
       { lat: 14.5, lng: 121 }, { lat: 35.7, lng: 139.7 }, { lat: 37.8, lng: -122.4 }, { lat: 51.5, lng: -0.1 },
       { lat: -33.9, lng: 151.2 }, { lat: 1.35, lng: 103.8 }, { lat: 55.75, lng: 37.6 }, { lat: 22.3, lng: 114.2 },
       { lat: 48.9, lng: 2.35 }, { lat: -23.5, lng: -46.6 }, { lat: 25.2, lng: 55.3 }, { lat: 40.7, lng: -74 }
     ];
+    var links = [[0,1],[0,5],[0,7],[2,11],[2,1],[3,8],[3,6],[4,5],[10,6],[9,11]];
 
     function toVec3(lat, lng, r) {
       var p = (90 - lat) * (Math.PI / 180);
@@ -126,108 +112,116 @@
       return new THREE.Vector3(-r * Math.sin(p) * Math.cos(t), r * Math.cos(p), r * Math.sin(p) * Math.sin(t));
     }
 
-    var dotGeo = new THREE.SphereGeometry(0.025, 8, 8);
-    var haloGeo = new THREE.SphereGeometry(0.05, 8, 8);
-    cities.forEach(function(c) {
-      var pos = toVec3(c.lat, c.lng, 1.01);
-      var dot = new THREE.Mesh(dotGeo, new THREE.MeshBasicMaterial({ color: orange }));
-      dot.position.copy(pos);
-      globe.add(dot);
-      var halo = new THREE.Mesh(haloGeo, new THREE.MeshBasicMaterial({ color: orange, transparent: true, opacity: 0.3 }));
-      halo.position.copy(pos);
-      globe.add(halo);
-    });
+    var VERT = 'varying vec3 vNormal; void main() { vNormal = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }';
 
-    var links = [[0,1],[0,5],[0,7],[2,11],[2,1],[3,8],[3,6],[4,5],[10,6],[9,11]];
-    links.forEach(function(pair) {
-      var vA = toVec3(cities[pair[0]].lat, cities[pair[0]].lng, 1.01);
-      var vB = toVec3(cities[pair[1]].lat, cities[pair[1]].lng, 1.01);
-      var mid = new THREE.Vector3().addVectors(vA, vB).multiplyScalar(0.5);
-      mid.normalize().multiplyScalar(1 + vA.distanceTo(vB) * 0.2);
-      var curve = new THREE.QuadraticBezierCurve3(vA, mid, vB);
-      globe.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(curve.getPoints(32)),
-        new THREE.LineBasicMaterial({ color: orange, transparent: true, opacity: 0.2 })));
-    });
-
-    var ATMOS_R = 1.08;
-    var atmosphere = new THREE.Mesh(
-      new THREE.SphereGeometry(ATMOS_R, 32, 32),
+    // Soft outer glow, fading to transparent on white.
+    var glow = new THREE.Mesh(
+      new THREE.SphereGeometry(1.2, 64, 64),
       new THREE.ShaderMaterial({
-        vertexShader: 'varying vec3 vNormal; void main() { vNormal = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-        fragmentShader: 'varying vec3 vNormal; void main() { float intensity = pow(0.65 - dot(vNormal, vec3(0.0, 0.0, 1.0)), 3.0); gl_FragColor = vec4(0.94, 0.384, 0.165, intensity * 0.4); }',
-        side: THREE.BackSide,
-        transparent: true,
-        blending: THREE.AdditiveBlending
+        vertexShader: VERT,
+        fragmentShader: 'varying vec3 vNormal; void main() { float k = clamp(-vNormal.z, 0.0, 1.0); float a = pow(1.0 - k, 1.5) * smoothstep(0.0, 0.4, k) * 0.38; gl_FragColor = vec4(vec3(0.96, 0.45, 0.20) * a, a); }',
+        side: THREE.BackSide, transparent: true, premultipliedAlpha: true, depthWrite: false
       })
     );
-    globe.add(atmosphere);
+    glow.renderOrder = 0;
+    globe.add(glow);
+
+    var LINE = new THREE.Color(0xffb88c);
+    var wireGeo = new THREE.WireframeGeometry(new THREE.SphereGeometry(1.003, 36, 18));
+    // Far side of the wireframe, drawn first so the translucent sphere softens it (gives depth, keeps it airy).
+    var wireBack = new THREE.LineSegments(wireGeo, new THREE.LineBasicMaterial({ color: 0xe8743f, transparent: true, opacity: 0.45, depthTest: false, depthWrite: false }));
+    wireBack.renderOrder = 1;
+    globe.add(wireBack);
+
+    // Depth-only core, a little inside the surface: hides the far side of the front pass without clipping lines.
+    var occluder = new THREE.Mesh(new THREE.SphereGeometry(0.965, 64, 64), new THREE.MeshBasicMaterial({ colorWrite: false }));
+    occluder.renderOrder = 2;
+    globe.add(occluder);
+
+    // Burnt-orange sphere with a soft top-left light; the edge fades out rather than going dark.
+    var body = new THREE.Mesh(
+      new THREE.SphereGeometry(1, 96, 96),
+      new THREE.ShaderMaterial({
+        vertexShader: VERT,
+        fragmentShader: [
+          'varying vec3 vNormal;',
+          'void main() {',
+          '  float k = clamp(vNormal.z, 0.0, 1.0);',
+          '  float light = dot(vNormal, normalize(vec3(-0.42, 0.52, 0.74)));',
+          '  vec3 deep = vec3(0.62, 0.21, 0.08);',
+          '  vec3 burnt = vec3(0.79, 0.30, 0.11);',
+          '  vec3 bright = vec3(0.99, 0.56, 0.30);',
+          '  vec3 col = mix(deep, burnt, smoothstep(-0.35, 0.6, light));',
+          '  col = mix(col, bright, smoothstep(0.7, 1.0, light) * 0.6);',
+          '  col = mix(col, vec3(0.96, 0.52, 0.30), pow(1.0 - k, 2.2) * 0.6);',
+          '  float a = smoothstep(0.0, 0.8, k) * 0.8;',
+          '  gl_FragColor = vec4(col * a, a);',
+          '}'
+        ].join('\n'),
+        transparent: true, premultipliedAlpha: true, depthWrite: false
+      })
+    );
+    body.renderOrder = 3;
+    globe.add(body);
+
+    var wire = new THREE.LineSegments(wireGeo, new THREE.LineBasicMaterial({ color: LINE, transparent: true, opacity: 0.6, depthWrite: false }));
+    wire.renderOrder = 4;
+    globe.add(wire);
+
+    for (var i = 1; i < 6; i++) {
+      var phi = (i / 6) * Math.PI;
+      var rr = Math.sin(phi) * 1.004;
+      var ring = new THREE.Mesh(
+        new THREE.RingGeometry(rr - 0.0035, rr + 0.0035, 128),
+        new THREE.MeshBasicMaterial({ color: 0xffd2b8, transparent: true, opacity: 0.7, side: THREE.DoubleSide, depthWrite: false })
+      );
+      ring.position.y = Math.cos(phi) * 1.004;
+      ring.rotation.x = Math.PI / 2;
+      ring.renderOrder = 4;
+      globe.add(ring);
+    }
+
+    // Ringed city points: glowing cream core, burnt-orange ring and a soft halo, all facing out from the globe.
+    var coreMat = new THREE.MeshBasicMaterial({ color: 0xfff3ea });
+    var ringMat = new THREE.MeshBasicMaterial({ color: 0x9c3410, side: THREE.DoubleSide });
+    var haloMat = new THREE.MeshBasicMaterial({ color: 0xffd9c2, transparent: true, opacity: 0.45, side: THREE.DoubleSide, depthWrite: false });
+    var coreGeo = new THREE.CircleGeometry(0.011, 24);
+    var ringGeo = new THREE.RingGeometry(0.017, 0.026, 32);
+    var haloGeo = new THREE.CircleGeometry(0.048, 32);
+    cities.forEach(function(c) {
+      var pos = toVec3(c.lat, c.lng, 1.012);
+      var out = pos.clone().multiplyScalar(2);
+      [[haloGeo, haloMat, 5], [ringGeo, ringMat, 6], [coreGeo, coreMat, 7]].forEach(function(part, n) {
+        var m = new THREE.Mesh(part[0], part[1]);
+        m.position.copy(pos).multiplyScalar(1 + n * 0.002);
+        m.lookAt(out);
+        m.renderOrder = part[2];
+        globe.add(m);
+      });
+    });
+
+    // Arcs between cities, light and glowing.
+    var arcMat = new THREE.LineBasicMaterial({ color: 0xfff0e6, transparent: true, opacity: 0.9, depthWrite: false });
+    var arcGlowMat = new THREE.LineBasicMaterial({ color: 0xffc3a0, transparent: true, opacity: 0.35, depthWrite: false });
+    links.forEach(function(pair) {
+      var vA = toVec3(cities[pair[0]].lat, cities[pair[0]].lng, 1.012);
+      var vB = toVec3(cities[pair[1]].lat, cities[pair[1]].lng, 1.012);
+      var mid = new THREE.Vector3().addVectors(vA, vB).multiplyScalar(0.5);
+      mid.normalize().multiplyScalar(1 + vA.distanceTo(vB) * 0.2);
+      var pts = new THREE.QuadraticBezierCurve3(vA, mid, vB).getPoints(64);
+      var arc = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), arcMat);
+      arc.renderOrder = 5;
+      globe.add(arc);
+      var arc2 = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts.map(function(p) { return p.clone().multiplyScalar(1.004); })), arcGlowMat);
+      arc2.renderOrder = 5;
+      globe.add(arc2);
+    });
 
     globe.rotation.x = 0.3;
+    globe.rotation.y = 2.1; // start with Manila and Asia facing the visitor
     globe.rotation.z = -0.1;
-    // ---- end of 809c8b4b scene ----
 
-    // Off-screen render on the old navy backdrop, then cut the globe out for the white page.
-    var NAVY = new THREE.Color(0x0d0f1a);
-    var size = new THREE.Vector2();
-    renderer.getDrawingBufferSize(size);
-    var RT = (renderer.capabilities.isWebGL2 && THREE.WebGLMultisampleRenderTarget) ? THREE.WebGLMultisampleRenderTarget : THREE.WebGLRenderTarget;
-    var target = new RT(size.x, size.y);
-    if (target.samples !== undefined) target.samples = 4;
-
-    var cutUniforms = {
-      tScene: { value: target.texture },
-      uNavy: { value: new THREE.Vector3(NAVY.r, NAVY.g, NAVY.b) },
-      uCentre: { value: new THREE.Vector2(0.5, 0.5) },
-      uRadius: { value: 0.3 },
-      uAspect: { value: width / height }
-    };
-    var cutScene = new THREE.Scene();
-    var cutCamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-    cutScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
-      uniforms: cutUniforms,
-      vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
-      fragmentShader: [
-        'uniform sampler2D tScene; uniform vec3 uNavy; uniform vec2 uCentre; uniform float uRadius; uniform float uAspect;',
-        'varying vec2 vUv;',
-        'void main() {',
-        // The old canvas sat at 60% opacity over the navy hero.
-        '  vec3 col = mix(uNavy, texture2D(tScene, vUv).rgb, 0.6);',
-        '  vec2 d = vUv - uCentre; d.x *= uAspect;',
-        '  float r = length(d) / uRadius;',
-        // Sphere body: opaque to just past the wireframe edge, keeping the old shading.
-        // The navy showing through towards the rim is shifted to a deep red (lines and dots keep their colours).
-        '  col += vec3(0.24, 0.06, 0.02) * smoothstep(0.45, 0.95, r);',
-        '  float body = 1.0 - smoothstep(0.87, 0.95, r);',
-        // Soft orange glow outside the sphere, fading to nothing.
-        '  float glow = (1.0 - smoothstep(0.88, 1.3, r)) * 0.34;',
-        '  vec3 glowCol = vec3(0.94, 0.384, 0.165);',
-        '  float a = body + (1.0 - body) * glow;',
-        '  vec3 premul = col * body + glowCol * glow * (1.0 - body);',
-        '  gl_FragColor = vec4(premul, a);',
-        '}'
-      ].join('\n'),
-      depthTest: false,
-      depthWrite: false,
-      blending: THREE.NoBlending
-    })));
-
-    var tanHalf = Math.tan((camera.fov * Math.PI / 180) / 2);
-    var projected = new THREE.Vector3();
-    function frame() {
-      // Screen-space centre and radius of the atmosphere sphere for the cut-out pass.
-      projected.copy(globe.position).project(camera);
-      cutUniforms.uCentre.value.set(projected.x * 0.5 + 0.5, projected.y * 0.5 + 0.5);
-      var dist = camera.position.z - globe.position.z;
-      cutUniforms.uRadius.value = Math.tan(Math.asin(ATMOS_R / dist)) / tanHalf * 0.5;
-      renderer.setRenderTarget(target);
-      renderer.setClearColor(NAVY, 1);
-      renderer.clear();
-      renderer.render(scene, camera);
-      renderer.setRenderTarget(null);
-      renderer.setClearColor(0x000000, 0);
-      renderer.clear();
-      renderer.render(cutScene, cutCamera);
-    }
+    function frame() { renderer.render(scene, camera); }
 
     var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var animId = 0;
@@ -239,9 +233,9 @@
       animId = requestAnimationFrame(animate);
       // The old figure-8 drift and spin, with the drift scaled down to stay inside the hero visual.
       time += 0.004;
-      globe.position.x = Math.sin(time * 0.7) * 0.12;
-      globe.position.y = Math.sin(time * 1.4) * 0.06;
-      globe.position.z = Math.cos(time * 0.5) * 0.1;
+      globe.position.x = Math.sin(time * 0.7) * 0.08;
+      globe.position.y = Math.sin(time * 1.4) * 0.04;
+      globe.position.z = Math.cos(time * 0.5) * 0.08 - 0.08;
       globe.rotation.y += 0.0015;
       frame();
     }
@@ -262,10 +256,7 @@
       if (!width || !height) return;
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
-      cutUniforms.uAspect.value = width / height;
       renderer.setSize(width, height, false);
-      renderer.getDrawingBufferSize(size);
-      target.setSize(size.x, size.y);
     });
   }
 

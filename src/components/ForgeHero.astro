@@ -5,7 +5,7 @@ import { heroArt } from '../lib/heroArt';
 interface Props { title: string; eyebrow?: string; breadcrumb?: string; compact?: boolean; context?: string; }
 const {title, eyebrow = 'Bright Forge SEO', breadcrumb, compact = false, context = ''} = Astro.props;
 const highlighted = title.includes('<span') ? title : title.replace(/(\S+(?:\s+\S+)?)$/, '<span>$1</span>');
-// The home page shows the orange 3D globe as its hero visual (the forge artwork is retired there). Inner pages show page-specific evidence (a real Search Console
+// The home page shows a large moving 3D globe as its hero visual (the forge artwork is retired there). Inner pages show page-specific evidence (a real Search Console
 // comparison from a published case study) or, where no case fits the page, a typographic hero.
 const pathname = Astro.url.pathname;
 const isHome = pathname === '/' || pathname === '';
@@ -13,9 +13,10 @@ const evidence = isHome ? null : heroArt(pathname);
 const artMode = isHome ? 'forge' : evidence ? 'evidence' : 'type';
 const longTitle = title.replace(/<[^>]*>/g,'').length > 65 || Astro.url.pathname.startsWith('/development');
 ---
-<section class="forge-hero-section" data-hero-design="sculptural">
+<section class:list={['forge-hero-section', {'forge-hero-section--globe': isHome}]} data-hero-design="sculptural">
  <forge-hero class:list={['forge-scene', `forge-scene--${artMode}`, {'forge-scene--long':longTitle, 'forge-scene--compact':compact}]} aria-labelledby="forge-hero-title">
   <div class="forge-atmosphere" aria-hidden="true"></div>
+  {isHome && <div class="forge-globe-stage" aria-hidden="true"><HeroGlobe /></div>}
   <div class="forge-intro">
    {breadcrumb && <nav class="forge-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">{breadcrumb}</span></nav>}
    <p class="forge-eyebrow">{eyebrow}</p>
@@ -23,7 +24,6 @@ const longTitle = title.replace(/<[^>]*>/g,'').length > 65 || Astro.url.pathname
    <div class="forge-note"><span class="forge-spark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 17 10 12l4 3 5-8M14 7h5v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg></span><div class="forge-note-copy"><slot /></div></div>
    {Astro.slots.has('actions') && <div class="forge-actions"><slot name="actions" /></div>}
   </div>
-  {artMode === 'forge' && <div class="forge-art forge-art--globe" aria-hidden="true"><HeroGlobe /></div>}
   {evidence && <figure class="forge-art forge-evidence">
    <div class="forge-evidence-plate" aria-hidden="true"></div>
    <div class="forge-evidence-card">
@@ -60,8 +60,6 @@ const longTitle = title.replace(/<[^>]*>/g,'').length > 65 || Astro.url.pathname
 .forge-spark { display:grid; place-items:center; flex-shrink:0; width:36px; height:36px; border-radius:10px; background:#fff0e6; color:#bb4110; }
 .forge-actions { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:22px; pointer-events:auto; }.forge-actions :global(a),.forge-actions :global(button) { max-width:100%; min-height:44px; font-size:13px; padding:12px 18px; border-radius:12px; }.forge-actions :global(svg) { flex-shrink:0; }
 .forge-art { position:absolute; z-index:2; left:70%; top:50%; width:48%; max-width:680px; aspect-ratio:1; transform:translate(-50%,-50%); pointer-events:none; }
-/* Home: the orange 3D globe is the hero visual (the forge artwork is retired on the home page). */
-.forge-art--globe { left:65%; width:48%; max-width:700px; }
 .forge-art-position { height:100%; perspective:1100px; }.forge-sculpture { display:block; width:100%; height:100%; object-fit:contain; transform:translate3d(var(--art-x,0px),var(--art-y,0px),0) rotateX(var(--art-rx,0deg)) rotateY(var(--art-ry,0deg)) rotate(0deg); transition:transform 700ms cubic-bezier(.18,.7,.2,1); filter:drop-shadow(0 28px 30px #40200d18); }
 .forge-market { position:absolute; top:76px; right:36px; z-index:4; width:160px; font-size:11px; line-height:1.7; color:#59616a; }.forge-market>span { display:block; }.forge-market p { margin:18px 0 0; font-family:var(--font-display); font-size:21px; font-weight:600; letter-spacing:-.03em; color:#18202b; }.forge-market p span { padding:0 6px; color:#b37c60; }
 .forge-outro { position:absolute; z-index:4; right:36px; bottom:46px; width:160px; }.forge-outro>p { margin:0 0 20px; font-size:12px; line-height:1.6; color:#59616a; }.forge-work-link { display:inline-flex; align-items:center; gap:14px; min-height:44px; padding:8px 13px; border:1px solid #d9dce0; border-radius:12px; color:#18202b; background:white; font-size:12px; font-weight:500; text-decoration:none; }.forge-work-link:hover { border-color:#f56327; }.forge-work-link span { font-size:18px; }
@@ -96,6 +94,19 @@ const longTitle = title.replace(/<[^>]*>/g,'').length > 65 || Astro.url.pathname
 @media(min-width:1201px) and (max-width:1340px) { .forge-evidence { width:33%; } }
 @media(max-width:768px) { .forge-scene--evidence h1,.forge-scene--type h1,.forge-scene--long h1 { font-size:clamp(2.25rem,8.4vw,3.4rem); line-height:1.05; }.forge-evidence { position:relative; left:auto; top:auto; width:100%; max-width:560px; transform:none; margin:30px 0 26px; align-self:center; }.forge-evidence-plate { inset:16px -8px -10px 16px; }.forge-scene--type .forge-intro { width:100%; padding-bottom:24px; }.forge-note-copy :global(p) { font-size:15.5px; } }
 @media(prefers-reduced-motion:reduce) { .forge-sculpture { transform:rotate(0deg); transition:none; } }
+
+/* Home: a large moving 3D globe is the hero visual (the forge artwork is retired on the home page). It fills most of
+   the hero height and bleeds off the right edge; the section clips it so the page never scrolls sideways. */
+.forge-hero-section--globe { overflow-x:clip; }
+.forge-globe-stage { position:absolute; z-index:1; inset:0; pointer-events:none; }
+.forge-scene--forge .forge-atmosphere { display:none; }
+.forge-scene--forge .forge-market,.forge-scene--forge .forge-outro { padding:12px 14px; margin-right:-14px; border-radius:14px; background:rgba(255,255,255,.82); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
+.forge-scene--forge .forge-market { top:64px; }
+.forge-scene--forge .forge-outro { bottom:34px; }
+@media(max-width:768px) {
+  .forge-globe-stage { position:relative; inset:auto; order:1; margin:6px -24px -10px 0; }
+  .forge-scene--forge .forge-outro { order:2; padding:0; margin:0; background:none; -webkit-backdrop-filter:none; backdrop-filter:none; }
+}
 </style>
 <script>
 class ForgeHero extends HTMLElement {
