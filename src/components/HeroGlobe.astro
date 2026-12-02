@@ -1,71 +1,75 @@
 ---
 /**
- * 3D wireframe globe background for hero sections.
- * Loads Three.js from CDN to avoid bundler/module issues.
+ * The original Bright Forge 3D hero globe (commit fc9ea1b7, restored in 80380a80): an orange atmosphere sphere
+ * under a navy wireframe, with city points and arcs, rotating and drifting slowly.
+ *
+ * The original was drawn on the old navy hero with additive blending, which is what made it read as a solid orange
+ * globe. On the current white hero additive blending washes out to white, so the same geometry is drawn here with
+ * normal blending and the original orange, which keeps the look Ben remembers on a light background.
+ *
+ * Desktop and tablet (769px and up): live WebGL, started straight after page load, no interaction needed.
+ * Phones (768px and below) and reduced-motion visitors: a still image rendered from this same scene.
  */
 ---
 
-<canvas class="hero-globe-canvas" aria-hidden="true"></canvas>
+<div class="hero-globe" aria-hidden="true">
+  <img class="hero-globe-still" src="/images/hero-globe-orange.webp" alt="" width="640" height="640" loading="lazy" decoding="async" />
+  <canvas class="hero-globe-canvas"></canvas>
+</div>
 
 <style>
-  .hero-globe-canvas {
+  .hero-globe {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    pointer-events: none;
+  }
+
+  .hero-globe-canvas,
+  .hero-globe-still {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
-    pointer-events: none;
-    opacity: 0.6;
-    z-index: 1;
+    display: block;
   }
 
-  @media (max-width: 1200px), (hover: none) and (pointer: coarse) {
-    .hero-globe-canvas {
-      display: none;
-    }
+  .hero-globe-still { display: none; }
+  .hero-globe--still .hero-globe-canvas { display: none; }
+  .hero-globe--still .hero-globe-still { display: block; }
+
+  @media (max-width: 768px) {
+    .hero-globe-canvas { display: none; }
+    .hero-globe-still { display: block; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-globe-canvas { display: none; }
+    .hero-globe-still { display: block; }
   }
 </style>
 
 <script is:inline>
 (function() {
-  var threeLoading = false;
+  var THREE_SRC = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js';
 
   function ensureThree(callback) {
-    if (window.THREE) {
-      callback();
-      return;
-    }
-
-    document.addEventListener('hero-globe-three-ready', callback, { once: true });
-
-    if (threeLoading) return;
-    threeLoading = true;
-
+    if (window.THREE) { callback(); return; }
     var script = document.createElement('script');
-    script.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js';
+    script.src = THREE_SRC;
     script.async = true;
-    script.onload = function() {
-      document.dispatchEvent(new Event('hero-globe-three-ready'));
-    };
-    script.onerror = function(e) {
-      console.error('[HeroGlobe] Three.js failed to load:', e);
-    };
+    script.crossOrigin = 'anonymous';
+    script.onload = callback;
+    script.onerror = function(e) { console.error('[HeroGlobe] Three.js failed to load:', e); };
     document.head.appendChild(script);
   }
+
   function initGlobe(canvas) {
-    var section = canvas.parentElement;
-    while (section && section.tagName !== 'SECTION') {
-      section = section.parentElement;
-    }
-    if (!section) return;
-
-    var width = section.clientWidth;
-    var height = section.clientHeight;
-
+    var box = canvas.parentElement;
+    var width = box.clientWidth;
+    var height = box.clientHeight;
     if (!width || !height) {
-      setTimeout(function() {
-        canvas.removeAttribute('data-init');
-        initGlobe(canvas);
-      }, 100);
+      setTimeout(function() { initGlobe(canvas); }, 100);
       return;
     }
 
@@ -74,11 +78,11 @@
       renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
     } catch (e) {
       console.error('[HeroGlobe] WebGL failed:', e);
+      box.classList.add('hero-globe--still');
       return;
     }
-
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-    renderer.setSize(width, height);
+    renderer.setSize(width, height, false);
 
     var scene = new THREE.Scene();
     var camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
@@ -94,175 +98,145 @@
     var sphereGeo = new THREE.SphereGeometry(1, 36, 18);
     var wireframe = new THREE.LineSegments(
       new THREE.WireframeGeometry(sphereGeo),
-      new THREE.LineBasicMaterial({ color: dimWhite, transparent: true, opacity: 0.25 })
+      new THREE.LineBasicMaterial({ color: dimWhite, transparent: true, opacity: 0.32 })
     );
+    wireframe.renderOrder = 2;
     globe.add(wireframe);
 
     // Latitude rings
     for (var i = 1; i < 6; i++) {
       var phi = (i / 6) * Math.PI;
       var ringRadius = Math.sin(phi);
-      var ringY = Math.cos(phi);
-      var ringGeo = new THREE.RingGeometry(ringRadius - 0.002, ringRadius + 0.002, 64);
       var ring = new THREE.Mesh(
-        ringGeo,
-        new THREE.MeshBasicMaterial({ color: dimWhite, transparent: true, opacity: 0.15, side: THREE.DoubleSide })
+        new THREE.RingGeometry(ringRadius - 0.002, ringRadius + 0.002, 64),
+        new THREE.MeshBasicMaterial({ color: dimWhite, transparent: true, opacity: 0.2, side: THREE.DoubleSide })
       );
-      ring.position.y = ringY;
+      ring.position.y = Math.cos(phi);
       ring.rotation.x = Math.PI / 2;
+      ring.renderOrder = 2;
       globe.add(ring);
     }
 
-    // City connection points
+    // City connection points (Manila first)
     var cities = [
-      { lat: 14.5, lng: 121 },
-      { lat: 35.7, lng: 139.7 },
-      { lat: 37.8, lng: -122.4 },
-      { lat: 51.5, lng: -0.1 },
-      { lat: -33.9, lng: 151.2 },
-      { lat: 1.35, lng: 103.8 },
-      { lat: 55.75, lng: 37.6 },
-      { lat: 22.3, lng: 114.2 },
-      { lat: 48.9, lng: 2.35 },
-      { lat: -23.5, lng: -46.6 },
-      { lat: 25.2, lng: 55.3 },
-      { lat: 40.7, lng: -74 },
+      { lat: 14.5, lng: 121 }, { lat: 35.7, lng: 139.7 }, { lat: 37.8, lng: -122.4 }, { lat: 51.5, lng: -0.1 },
+      { lat: -33.9, lng: 151.2 }, { lat: 1.35, lng: 103.8 }, { lat: 55.75, lng: 37.6 }, { lat: 22.3, lng: 114.2 },
+      { lat: 48.9, lng: 2.35 }, { lat: -23.5, lng: -46.6 }, { lat: 25.2, lng: 55.3 }, { lat: 40.7, lng: -74 }
     ];
 
     function toVec3(lat, lng, r) {
       var p = (90 - lat) * (Math.PI / 180);
       var t = (lng + 180) * (Math.PI / 180);
-      return new THREE.Vector3(
-        -r * Math.sin(p) * Math.cos(t),
-        r * Math.cos(p),
-        r * Math.sin(p) * Math.sin(t)
-      );
+      return new THREE.Vector3(-r * Math.sin(p) * Math.cos(t), r * Math.cos(p), r * Math.sin(p) * Math.sin(t));
     }
 
     var dotGeo = new THREE.SphereGeometry(0.025, 8, 8);
     var haloGeo = new THREE.SphereGeometry(0.05, 8, 8);
-
+    var dotMat = new THREE.MeshBasicMaterial({ color: 0xffd2b8 });
+    var haloMat = new THREE.MeshBasicMaterial({ color: 0xfff1e8, transparent: true, opacity: 0.45 });
     cities.forEach(function(c) {
       var pos = toVec3(c.lat, c.lng, 1.01);
-      var dot = new THREE.Mesh(dotGeo, new THREE.MeshBasicMaterial({ color: orange }));
+      var dot = new THREE.Mesh(dotGeo, dotMat);
       dot.position.copy(pos);
+      dot.renderOrder = 3;
       globe.add(dot);
-      var halo = new THREE.Mesh(haloGeo, new THREE.MeshBasicMaterial({ color: orange, transparent: true, opacity: 0.3 }));
+      var halo = new THREE.Mesh(haloGeo, haloMat);
       halo.position.copy(pos);
+      halo.renderOrder = 3;
       globe.add(halo);
     });
 
     // Connection arcs
     var links = [[0,1],[0,5],[0,7],[2,11],[2,1],[3,8],[3,6],[4,5],[10,6],[9,11]];
+    var arcMat = new THREE.LineBasicMaterial({ color: 0xfff1e8, transparent: true, opacity: 0.55 });
     links.forEach(function(pair) {
-      var a = pair[0], b = pair[1];
-      var vA = toVec3(cities[a].lat, cities[a].lng, 1.01);
-      var vB = toVec3(cities[b].lat, cities[b].lng, 1.01);
+      var vA = toVec3(cities[pair[0]].lat, cities[pair[0]].lng, 1.01);
+      var vB = toVec3(cities[pair[1]].lat, cities[pair[1]].lng, 1.01);
       var mid = new THREE.Vector3().addVectors(vA, vB).multiplyScalar(0.5);
-      var dist = vA.distanceTo(vB);
-      mid.normalize().multiplyScalar(1 + dist * 0.2);
+      mid.normalize().multiplyScalar(1 + vA.distanceTo(vB) * 0.2);
       var curve = new THREE.QuadraticBezierCurve3(vA, mid, vB);
-      var geo = new THREE.BufferGeometry().setFromPoints(curve.getPoints(32));
-      globe.add(new THREE.Line(geo, new THREE.LineBasicMaterial({ color: orange, transparent: true, opacity: 0.2 })));
+      var arc = new THREE.Line(new THREE.BufferGeometry().setFromPoints(curve.getPoints(32)), arcMat);
+      arc.renderOrder = 3;
+      globe.add(arc);
     });
 
-    // Atmosphere glow
-    var atmosGeo = new THREE.SphereGeometry(1.08, 32, 32);
+    // Orange atmosphere: the original shader, drawn with normal blending so it stays orange on white.
     var atmosphere = new THREE.Mesh(
-      atmosGeo,
+      new THREE.SphereGeometry(1.08, 48, 48),
       new THREE.ShaderMaterial({
         vertexShader: 'varying vec3 vNormal; void main() { vNormal = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-        fragmentShader: 'varying vec3 vNormal; void main() { float intensity = pow(0.65 - dot(vNormal, vec3(0.0, 0.0, 1.0)), 3.0); gl_FragColor = vec4(0.94, 0.384, 0.165, intensity * 0.4); }',
+        fragmentShader: 'varying vec3 vNormal; void main() { float intensity = pow(0.65 - dot(vNormal, vec3(0.0, 0.0, 1.0)), 3.0); float a = smoothstep(0.05, 0.5, intensity * 0.4) * 0.92; vec3 deep = vec3(0.80, 0.29, 0.10); vec3 bright = vec3(0.96, 0.42, 0.18); gl_FragColor = vec4(mix(bright, deep, smoothstep(0.4, 1.8, intensity * 0.4)) * a, a); }',
         side: THREE.BackSide,
         transparent: true,
-        blending: THREE.AdditiveBlending,
+        premultipliedAlpha: true,
+        depthWrite: false
       })
     );
+    atmosphere.renderOrder = 1;
     globe.add(atmosphere);
 
-    // Tilt
     globe.rotation.x = 0.3;
     globe.rotation.z = -0.1;
 
-    // Animation
-    var animId;
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var animId = 0;
     var time = 0;
-
     var visible = true;
-    function animate() {
-      if (!visible) {
-        animId = 0;
-        return;
-      }
-      animId = requestAnimationFrame(animate);
-      time += 0.001;
-      globe.position.x = Math.sin(time * 0.7) * 1.2;
-      globe.position.y = Math.sin(time * 1.4) * 0.4;
-      globe.position.z = Math.cos(time * 0.5) * 0.3;
-      globe.rotation.y += 0.0015;
+
+    function frame() {
+      // Gentle drift (the original figure-8, scaled down so the globe stays fully inside its frame).
+      globe.position.x = Math.sin(time * 0.7) * 0.1;
+      globe.position.y = Math.sin(time * 1.4) * 0.06;
+      globe.position.z = Math.cos(time * 0.5) * 0.1 - 0.1;
       renderer.render(scene, camera);
     }
 
+    function animate() {
+      if (!visible) { animId = 0; return; }
+      animId = requestAnimationFrame(animate);
+      time += 0.004;
+      globe.rotation.y += 0.0025;
+      frame();
+    }
+
+    if (still) { frame(); return; }
+
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (entries) {
+      new IntersectionObserver(function(entries) {
         visible = !!(entries[0] && entries[0].isIntersecting);
         if (visible && !animId) animate();
       }, { rootMargin: '80px' }).observe(canvas);
     }
     animate();
 
-    function onResize() {
-      width = section.clientWidth;
-      height = section.clientHeight;
+    window.addEventListener('resize', function() {
+      width = box.clientWidth;
+      height = box.clientHeight;
+      if (!width || !height) return;
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
-      renderer.setSize(width, height);
-    }
-    window.addEventListener('resize', onResize);
+      renderer.setSize(width, height, false);
+    });
   }
 
   function init() {
-    if (!window.matchMedia('(min-width: 1201px) and (hover: hover) and (pointer: fine)').matches) return;
+    if (!window.matchMedia('(min-width: 769px)').matches) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     ensureThree(function() {
-      var canvases = document.querySelectorAll('.hero-globe-canvas');
-      canvases.forEach(function(canvas) {
-        if (!canvas.getAttribute('data-init')) {
-          canvas.setAttribute('data-init', '1');
-          try { initGlobe(canvas); } catch(e) { console.error('[HeroGlobe] Error:', e); }
-        }
+      document.querySelectorAll('.hero-globe-canvas').forEach(function(canvas) {
+        if (canvas.getAttribute('data-init')) return;
+        canvas.setAttribute('data-init', '1');
+        try { initGlobe(canvas); } catch (e) { console.error('[HeroGlobe] Error:', e); }
       });
     });
   }
 
-  function scheduleInit() {
-    // The globe is decorative, so keep the 630KB Three.js download off the
-    // loading critical path: fetch it on the visitor's first interaction.
-    // A late fallback timer guarantees the globe still appears for visitors
-    // who never move the mouse or scroll.
-    var started = false;
-    var events = ['pointermove', 'pointerdown', 'touchstart', 'scroll', 'keydown'];
-    var fallbackTimer;
-
-    var start = function() {
-      if (started) return;
-      started = true;
-      clearTimeout(fallbackTimer);
-      events.forEach(function(evt) {
-        window.removeEventListener(evt, start);
-      });
-      if ('requestIdleCallback' in window) {
-        window.requestIdleCallback(init, { timeout: 1500 });
-      } else {
-        setTimeout(init, 200);
-      }
-    };
-
-    events.forEach(function(evt) {
-      window.addEventListener(evt, start, { once: true, passive: true });
-    });
-    fallbackTimer = setTimeout(start, 12000);
+  // Start as soon as the page has loaded (after the hero image), without waiting for a click, scroll or mouse move.
+  function start() {
+    if ('requestIdleCallback' in window) window.requestIdleCallback(init, { timeout: 600 });
+    else setTimeout(init, 50);
   }
-
-  scheduleInit();
+  if (document.readyState === 'complete') start();
+  else window.addEventListener('load', start, { once: true });
 })();
 </script>
