@@ -1,6 +1,7 @@
 ---
 import ForgeProofCards from './ForgeProofCards.astro';
 import HeroGlobe from './HeroGlobe.astro';
+import HeroProofStrip from './HeroProofStrip.astro';
 import { heroArt } from '../lib/heroArt';
 interface Props { title: string; eyebrow?: string; breadcrumb?: string; compact?: boolean; context?: string; }
 const {title, eyebrow = 'Bright Forge SEO', breadcrumb, compact = false, context = ''} = Astro.props;
@@ -10,6 +11,7 @@ const highlighted = title.includes('<span') ? title : title.replace(/(\S+(?:\s+\
 const pathname = Astro.url.pathname;
 const isHome = pathname === '/' || pathname === '';
 const evidence = isHome ? null : heroArt(pathname);
+const showProofStrip = isHome || /^\/seo-services-philippines\/?$/.test(pathname);
 const artMode = isHome ? 'forge' : evidence ? 'evidence' : 'type';
 const longTitle = title.replace(/<[^>]*>/g,'').length > 65 || Astro.url.pathname.startsWith('/development');
 ---
@@ -21,6 +23,7 @@ const longTitle = title.replace(/<[^>]*>/g,'').length > 65 || Astro.url.pathname
    {breadcrumb && <nav class="forge-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">{breadcrumb}</span></nav>}
    <p class="forge-eyebrow">{eyebrow}</p>
    <h1 id="forge-hero-title" set:html={highlighted} />
+   {showProofStrip && <HeroProofStrip />}
    <div class="forge-note"><span class="forge-spark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 17 10 12l4 3 5-8M14 7h5v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg></span><div class="forge-note-copy"><slot /></div></div>
    {Astro.slots.has('actions') && <div class="forge-actions"><slot name="actions" /></div>}
   </div>
@@ -31,7 +34,7 @@ const longTitle = title.replace(/<[^>]*>/g,'').length > 65 || Astro.url.pathname
     <img class="forge-evidence-img" src={evidence.art.image} width={evidence.art.width} height={evidence.art.height} alt={evidence.art.alt} fetchpriority="high" decoding="async" />
     <figcaption>
      {evidence.art.figure && <strong>{evidence.art.figure}</strong>}
-     <span>{evidence.art.period}. {evidence.own ? 'The evidence behind this case study.' : `${evidence.art.name} (${evidence.art.sector}): one of our published case studies.`}</span>
+     <span>{evidence.art.period}. {evidence.own ? 'The evidence behind this case study.' : `${evidence.art.name} (${evidence.art.sector}${evidence.art.country ? `, ${evidence.art.country}` : ''}): one of our published case studies.`}</span>
      {!evidence.own && <a href={evidence.art.href}>Read the case study <span aria-hidden="true">↗</span></a>}
     </figcaption>
    </div>
