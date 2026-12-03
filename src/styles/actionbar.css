@@ -1,0 +1,26 @@
+/* ---------- action bar: call or request a review from anywhere on the page (every screen size) ----------
+   One fixed bar for phones, tablets and desktops, so the CTAs never double up. It slides in once the visitor has
+   scrolled past the hero, uses transform only (no layout shift) and the footer gets matching bottom padding. */
+.pf-actionbar { position: fixed; z-index: 900; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: auto 1fr; gap: 10px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: rgb(255 255 255 / 94%); -webkit-backdrop-filter: saturate(1.4) blur(10px); backdrop-filter: saturate(1.4) blur(10px); border-top: 1px solid #e3e6ea; box-shadow: 0 -10px 30px -18px rgb(24 32 43 / 35%); transform: translateY(110%); visibility: hidden; transition: transform .3s cubic-bezier(.2, .7, .2, 1), visibility 0s linear .3s; }
+.pf-actionbar.is-on { transform: none; visibility: visible; transition: transform .3s cubic-bezier(.2, .7, .2, 1), visibility 0s; }
+.pf-actionbar a { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 16px; border-radius: 12px; font: 600 15px/1 'Inter', sans-serif; text-decoration: none; white-space: nowrap; }
+.pf-actionbar-call { border: 1px solid #d9dce0; background: #fff; color: #18202b; }
+.pf-actionbar-call:hover { border-color: #f56327; }
+.pf-actionbar-review { background: #f0622a; color: #18202b; box-shadow: 0 10px 22px -12px rgb(240 98 42 / 65%); }
+.pf-actionbar-review:hover { background: #f56327; }
+.pf-actionbar-note, .pf-actionbar-number { display: none; }
+body:has(.pf-actionbar) footer { padding-bottom: 76px; }
+/* Netlify deploy previews inject a review toolbar at the bottom of the window. The site's CSP blocks its iframe, so it
+   only ever shows as a grey broken box that looks like a dead CTA bar and sits over the real one. Hide it (previews
+   only; the live site never has it). */
+body > div:has(> iframe[src*="app.netlify.com"]) { display: none !important; }
+@media (min-width: 769px) {
+  .pf-actionbar { grid-template-columns: 1fr auto auto; align-items: center; gap: 12px; padding: 12px max(24px, calc((100vw - 1332px) / 2)) calc(12px + env(safe-area-inset-bottom)); }
+  .pf-actionbar-note { display: block; margin: 0; font: 500 15px/1.4 'Inter', sans-serif; color: #3f4a59; }
+  .pf-actionbar-note strong { color: #18202b; font-weight: 600; }
+  .pf-actionbar-number { display: inline; }
+  .pf-actionbar a { min-height: 46px; padding: 0 20px; }
+  body:has(.pf-actionbar) footer { padding-bottom: 84px; }
+}
+@media (min-width: 769px) and (max-width: 1024px) { .pf-actionbar-note { font-size: 14px; } .pf-actionbar-number { display: none; } }
+@media (prefers-reduced-motion: reduce) { .pf-actionbar, .pf-actionbar.is-on { transition: none; } }

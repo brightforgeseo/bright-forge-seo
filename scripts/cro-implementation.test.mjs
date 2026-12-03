@@ -28,7 +28,7 @@ for (const [route,[service,market]] of Object.entries(routeContexts)) {
 test('CRO contact exposes optional editable market, privacy link and accessible actual form target', () => {
  const s = source('pages/contact');
  assert.match(s, /<select id="market" name="market">/);
- for (const code of ['PH','AU','UK','US','other','not-sure']) assert.ok(s.includes(`value="${code}"`));
+ for (const code of ['PH','APAC','EU','NA','ME','several','other','not-sure']) assert.ok(s.includes(`value="${code}"`));
  assert.match(s, /id="contactForm" tabindex="-1"/);
  assert.ok(s.includes('href="/privacy-policy/"'));
  assert.ok(fs.existsSync('dist/privacy-policy/index.html'));
@@ -38,15 +38,15 @@ test('CRO contact applies only known options and exact service prompt without ov
  const html = fs.readFileSync('dist/contact/index.html','utf8');
  const s = source('pages/contact');
  const script = s.match(/<script is:inline data-contact-context>([\s\S]*?)<\/script>/)?.[1] || '';
- const dom = new JSDOM(html, {url:'https://brightforge.com.ph/contact/?service=white-label-seo&market=AU#contactForm',runScripts:'outside-only'});
+ const dom = new JSDOM(html, {url:'https://brightforge.com.ph/contact/?service=white-label-seo&market=EU#contactForm',runScripts:'outside-only'});
  const d=dom.window.document;
  // Use candidate form markup where practical; runtime selection is exercised independently.
- if (!d.querySelector('#market')) d.querySelector('#contactForm').insertAdjacentHTML('afterbegin','<p id="enquiry-context"></p><span id="enquiry-market"></span><select id="market"><option value=""></option><option value="AU">Australia</option><option value="UK">UK</option></select>');
+ if (!d.querySelector('#market')) d.querySelector('#contactForm').insertAdjacentHTML('afterbegin','<p id="enquiry-context"></p><span id="enquiry-market"></span><select id="market"><option value=""></option><option value="EU">Europe</option><option value="NA">North America</option></select>');
  dom.window.HTMLElement.prototype.scrollIntoView = () => {};
  d.querySelector('#message').value='My own brief';
  dom.window.eval(script);
  assert.equal(d.querySelector('#service').value,'white-label-seo');
- assert.equal(d.querySelector('#market').value,'AU');
+ assert.equal(d.querySelector('#market').value,'EU');
  assert.equal(d.querySelector('#enquiry-context').textContent,'Tell us which SEO work your agency needs help delivering, your target markets and whether this is a one-off project or ongoing support.');
  assert.equal(d.querySelector('#message').value,'My own brief');
  d.querySelector('#service').value='technical-seo'; d.querySelector('#service').dispatchEvent(new dom.window.Event('change'));
