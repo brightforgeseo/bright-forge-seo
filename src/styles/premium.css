@@ -80,6 +80,10 @@ html:not(#_) .navbar-professional .nav-link-professional { white-space: nowrap; 
 .pf-actionbar-review:hover { background: #f56327; }
 .pf-actionbar-note, .pf-actionbar-number { display: none; }
 body:has(.pf-actionbar) footer { padding-bottom: 76px; }
+/* Netlify deploy previews inject a review toolbar at the bottom of the window. The site's CSP blocks its iframe, so it
+   only ever shows as a grey broken box that looks like a dead CTA bar and sits over the real one. Hide it (previews
+   only; the live site never has it). */
+body > div:has(> iframe[src*="app.netlify.com"]) { display: none !important; }
 @media (min-width: 769px) {
   .pf-actionbar { grid-template-columns: 1fr auto auto; align-items: center; gap: 12px; padding: 12px max(24px, calc((100vw - 1332px) / 2)) calc(12px + env(safe-area-inset-bottom)); }
   .pf-actionbar-note { display: block; margin: 0; font: 500 15px/1.4 'Inter', sans-serif; color: #3f4a59; }
