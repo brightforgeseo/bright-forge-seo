@@ -8,8 +8,9 @@
  *
  * Performance: Three.js loads async only after the load event and an idle callback (never on the critical path); the
  * canvas is absolutely positioned (no layout shift) and never the LCP element; pixel ratio is capped; rendering is
- * limited to about 30fps and stops when the hero is off screen or the tab is hidden. Phones (768px and below) get a
- * lazy, responsive still image. On larger screens without a hardware GPU (software WebGL, which would hog the main
+ * limited to about 30fps (24 on phones, with pixel ratio 1.25 and fewer segments) and stops when the hero is off
+ * screen or the tab is hidden. Phones (768px and below) keep a lazy, responsive still image as the first paint and
+ * fallback. On larger screens without a hardware GPU (software WebGL, which would hog the main
  * thread), with reduced motion or Save-Data, the same still is drawn into the canvas instead (a canvas is never an LCP
  * candidate, so the fallback cannot change LCP) and Three.js is not downloaded at all.
  */
@@ -49,10 +50,14 @@
     .hero-globe { left: 82%; height: 110%; }
   }
 
+  /* Phones: the still image is the first paint (lazy, never the LCP). If the live globe starts, its canvas fades in
+     over the still in the same box, so nothing moves or resizes. */
   @media (max-width: 768px) {
     .hero-globe { position: relative; top: auto; left: auto; height: auto; width: 118%; transform: none; }
-    .hero-globe-canvas { display: none; }
-    .hero-globe-still { display: block; }
+    .hero-globe-still { display: block; transition: opacity .6s ease; }
+    .hero-globe-canvas { opacity: 0; transition: opacity .6s ease; }
+    .hero-globe--live .hero-globe-canvas { opacity: 1; }
+    .hero-globe--live .hero-globe-still { opacity: 0; }
   }
 
 </style>
@@ -89,8 +94,11 @@
       drawStill(canvas);
       return;
     }
-    // Cap the pixel ratio (1.5, and lower on very large canvases) to keep GPU fill cost down.
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5, 1800 / Math.max(width, 1)));
+    // Phones get a lighter budget: pixel ratio 1.25, about 24fps and fewer segments.
+    var small = window.matchMedia('(max-width: 768px)').matches;
+    var maxRatio = small ? 1.25 : 1.5;
+    // Cap the pixel ratio (and lower it on very large canvases) to keep GPU fill cost down.
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxRatio, 1800 / Math.max(width, 1)));
     renderer.setSize(width, height, false);
 
     var scene = new THREE.Scene();
@@ -121,7 +129,7 @@
 
     // Soft outer glow, fading to transparent on white.
     var glow = new THREE.Mesh(
-      new THREE.SphereGeometry(1.2, 64, 64),
+      new THREE.SphereGeometry(1.2, small ? 32 : 64, small ? 32 : 64),
       new THREE.ShaderMaterial({
         vertexShader: VERT,
         fragmentShader: 'varying vec3 vNormal; void main() { float k = clamp(-vNormal.z, 0.0, 1.0); float a = pow(1.0 - k, 1.5) * smoothstep(0.0, 0.4, k) * 0.38; gl_FragColor = vec4(vec3(0.96, 0.45, 0.20) * a, a); }',
@@ -139,13 +147,13 @@
     globe.add(wireBack);
 
     // Depth-only core, a little inside the surface: hides the far side of the front pass without clipping lines.
-    var occluder = new THREE.Mesh(new THREE.SphereGeometry(0.965, 64, 64), new THREE.MeshBasicMaterial({ colorWrite: false }));
+    var occluder = new THREE.Mesh(new THREE.SphereGeometry(0.965, small ? 32 : 64, small ? 32 : 64), new THREE.MeshBasicMaterial({ colorWrite: false }));
     occluder.renderOrder = 2;
     globe.add(occluder);
 
     // Burnt-orange sphere with a soft top-left light; the edge fades out rather than going dark.
     var body = new THREE.Mesh(
-      new THREE.SphereGeometry(1, 96, 96),
+      new THREE.SphereGeometry(1, small ? 48 : 96, small ? 48 : 96),
       new THREE.ShaderMaterial({
         vertexShader: VERT,
         fragmentShader: [
@@ -177,7 +185,7 @@
       var phi = (i / 6) * Math.PI;
       var rr = Math.sin(phi) * 1.004;
       var ring = new THREE.Mesh(
-        new THREE.RingGeometry(rr - 0.0035, rr + 0.0035, 128),
+        new THREE.RingGeometry(rr - 0.0035, rr + 0.0035, small ? 64 : 128),
         new THREE.MeshBasicMaterial({ color: 0xffd2b8, transparent: true, opacity: 0.7, side: THREE.DoubleSide, depthWrite: false })
       );
       ring.position.y = Math.cos(phi) * 1.004;
@@ -213,10 +221,11 @@
       var vB = toVec3(cities[pair[1]].lat, cities[pair[1]].lng, 1.012);
       var mid = new THREE.Vector3().addVectors(vA, vB).multiplyScalar(0.5);
       mid.normalize().multiplyScalar(1 + vA.distanceTo(vB) * 0.2);
-      var pts = new THREE.QuadraticBezierCurve3(vA, mid, vB).getPoints(64);
+      var pts = new THREE.QuadraticBezierCurve3(vA, mid, vB).getPoints(small ? 32 : 64);
       var arc = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), arcMat);
       arc.renderOrder = 5;
       globe.add(arc);
+      if (small) return; // phones skip the second, softer arc line
       var arc2 = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts.map(function(p) { return p.clone().multiplyScalar(1.004); })), arcGlowMat);
       arc2.renderOrder = 5;
       globe.add(arc2);
@@ -234,7 +243,7 @@
     var spin = globe.rotation.y;
     var last = 0;
     var inView = true;
-    var FRAME_MS = 1000 / 30; // about 30fps is plenty for a slow globe
+    var FRAME_MS = 1000 / (small ? 24 : 30); // about 30fps (24 on phones) is plenty for a slow globe
 
     function place() {
       // The old figure-8 drift, wide enough to read as movement around the right half of the hero.
@@ -273,6 +282,7 @@
     }
     document.addEventListener('visibilitychange', resume);
     frame();
+    box.classList.add('hero-globe--live'); // phones: crossfade from the still image to the live canvas
     resume();
 
     window.addEventListener('resize', function() {
@@ -281,7 +291,7 @@
       if (!width || !height) return;
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5, 1800 / Math.max(width, 1)));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxRatio, 1800 / Math.max(width, 1)));
       renderer.setSize(width, height, false);
       frame();
     });
@@ -320,13 +330,28 @@
   }
 
   function init() {
-    if (!window.matchMedia('(min-width: 769px)').matches) return;
+    var phone = window.matchMedia('(max-width: 768px)').matches;
     var canvases = document.querySelectorAll('.hero-globe-canvas');
     var saveData = navigator.connection && navigator.connection.saveData;
     if (saveData || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !hasHardwareWebGL()) {
-      canvases.forEach(drawStill);
+      // Phones already show the still <img>; larger screens draw the still into the canvas.
+      if (!phone) canvases.forEach(drawStill);
       return;
     }
+    // Phones: the globe sits below the first screen, so Three.js is only fetched once it is about to scroll into view.
+    if (phone && 'IntersectionObserver' in window && canvases.length) {
+      var io = new IntersectionObserver(function(entries) {
+        if (!entries.some(function(e) { return e.isIntersecting; })) return;
+        io.disconnect();
+        startLive(canvases);
+      }, { rootMargin: '400px 0px' });
+      canvases.forEach(function(c) { io.observe(c); });
+      return;
+    }
+    startLive(canvases);
+  }
+
+  function startLive(canvases) {
     ensureThree(function() {
       canvases.forEach(function(canvas) {
         if (canvas.getAttribute('data-init')) return;
