@@ -74,7 +74,8 @@ const {
   faqs,
   includeReviews = false,
   includeServiceSchema = true,
-  serviceArea = ['Philippines', 'United States', 'Australia', 'United Kingdom']
+  // International by default: the Philippines as the home market, plus worldwide delivery.
+  serviceArea = ['Philippines', 'Worldwide']
 } = Astro.props;
 
 // Determine final page type (allow inference from URL when not explicitly set)
@@ -381,7 +382,7 @@ if (resolvedType === 'article' || resolvedType === 'blog') {
     },
     "serviceType": title,
     "url": canonical,
-    "areaServed": serviceArea.map(name => ({ "@type": "Country", name })),
+    "areaServed": serviceArea.map(name => ({ "@type": name === 'Worldwide' ? "Place" : "Country", name })),
     "category": "SEO Services",
 
   };
@@ -477,16 +478,8 @@ const localBusinessSchema = {
       "name": "Philippines"
     },
     {
-      "@type": "Country",
-      "name": "United States"
-    },
-    {
-      "@type": "Country",
-      "name": "Australia"
-    },
-    {
-      "@type": "Country",
-      "name": "United Kingdom"
+      "@type": "Place",
+      "name": "Worldwide"
     }
   ],
   "knowsAbout": [

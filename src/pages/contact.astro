@@ -136,10 +136,12 @@ const serviceOptions = [
               <select id="market" name="market">
                 <option value="">Select a market</option>
                 <option value="PH">Philippines</option>
-                <option value="AU">Australia</option>
-                <option value="UK">United Kingdom</option>
-                <option value="US">United States</option>
-                <option value="other">Other markets</option>
+                <option value="APAC">Asia-Pacific</option>
+                <option value="EU">Europe</option>
+                <option value="NA">North America</option>
+                <option value="ME">Middle East</option>
+                <option value="several">Several markets</option>
+                <option value="other">Other</option>
                 <option value="not-sure">Not sure yet</option>
               </select>
             </div>
@@ -308,7 +310,7 @@ const serviceOptions = [
     const update = () => {
       prompt.textContent = Object.hasOwn(prompts, service.value) ? prompts[service.value] : 'Tell us the site URL, target market and what you need help with.';
       if (submitLabel) submitLabel.textContent = service.value === 'white-label-seo' ? 'Discuss White Label Delivery' : 'Send SEO Review Request';
-      marketNote.textContent = ['PH', 'AU', 'UK', 'US'].includes(market.value)
+      marketNote.textContent = ['PH', 'APAC', 'EU', 'NA', 'ME', 'several'].includes(market.value)
         ? `Target market: ${market.selectedOptions[0].textContent}. Delivery is from our Philippines-based team.` : '';
     };
     service.addEventListener('change', update);
