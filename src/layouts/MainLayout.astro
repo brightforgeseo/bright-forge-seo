@@ -276,22 +276,18 @@ const isHome = Astro.url.pathname === '/';
           if (!bar) return;
           var on = false;
           var ctasInView = false;
-          // Same rule as the original phone bar (past 520px), on every screen size, but it stays hidden while the
-          // hero's own call-to-action buttons are on screen so the two never overlap.
           var ctas = document.querySelector('.forge-actions');
           if (ctas && 'IntersectionObserver' in window) {
             new IntersectionObserver(function (entries) { ctasInView = entries[0].isIntersecting; check(); }).observe(ctas);
           }
-          // Netlify deploy previews pin their review toolbar to the bottom of the window, on top of everything; there
-          // (and only there) the bar sits just above it so its buttons stay visible and clickable. No effect live.
-          function clearDrawer() {
-            var f = document.querySelector('iframe[src*="app.netlify.com"]');
-            var top = f ? f.getBoundingClientRect().top : 0;
-            bar.style.bottom = f && top > 0 && top < window.innerHeight ? Math.ceil(window.innerHeight - top + 6) + 'px' : '';
-          }
-          function check() { var want = window.scrollY > 520 && !ctasInView; if (want && /\.netlify\.app$/.test(location.hostname)) clearDrawer(); if (want !== on) { on = want; bar.classList.toggle('is-on', on); } }
+          // Phones: on from the start (the bar is the main way to call from a phone). Larger screens: after 520px.
+          // Either way it stays hidden while the hero's own call-to-action buttons are on screen.
+          var phone = window.matchMedia('(max-width: 768px)');
+          function check() { var want = (phone.matches || window.scrollY > 520) && !ctasInView; if (want !== on) { on = want; bar.classList.toggle('is-on', on); } }
           window.addEventListener('scroll', check, { passive: true });
-          check();
+          if (phone.addEventListener) phone.addEventListener('change', check);
+          // Slide in just after first paint rather than during it.
+          requestAnimationFrame(function () { requestAnimationFrame(check); });
         })();
       </script>
     )}
