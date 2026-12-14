@@ -1,0 +1,50 @@
+---
+// "What this case means for a similar business" (content recovery, December 2026): plain guidance
+// tied to the case, links to the service and industry pages that cite it, related published cases
+// and, where Search Console shows real queries for the URL, short FAQs (with FAQPage data only
+// when the page has no FAQ markup of its own).
+import Section from './Section.astro';
+import SectionHeading from './SectionHeading.astro';
+import Faq from './Faq.astro';
+import { autoGrid } from './classes';
+interface Link { label: string; href: string }
+interface Related { label: string; href: string; text: string }
+interface Props {
+  title: string;
+  paragraphs: string[];
+  links: Link[];
+  related?: Related[];
+  faqs?: { q: string; a: string }[];
+  faqTitle?: string;
+}
+const { title, paragraphs, links, related = [], faqs = [], faqTitle = 'Questions people search for <span>about this case</span>' } = Astro.props;
+---
+<Section tone="white" id="what-this-means">
+  <SectionHeading eyebrow="What this case means for you" title={title} wide>
+    {paragraphs.map((p) => <p set:html={p} />)}
+  </SectionHeading>
+  <div class="flex flex-wrap gap-3">
+    {links.map((l) => (
+      <a href={l.href} class="inline-flex min-h-11 items-center rounded-full border border-line-strong bg-white px-4 text-[15px] font-semibold text-ink no-underline hover:border-forge hover:text-ember">{l.label}</a>
+    ))}
+  </div>
+  {related.length > 0 && (
+    <div class="flex flex-col gap-4">
+      <h3 class="m-0 font-display text-xl font-bold text-ink">Related published cases</h3>
+      <div class="grid gap-4" style={autoGrid(280)}>
+        {related.map((r) => (
+          <a href={r.href} class="flex flex-col gap-2 rounded-[14px] border border-line bg-white p-[22px] text-ink no-underline transition duration-200 hover:-translate-y-[3px] hover:border-forge">
+            <strong class="font-display text-lg font-bold">{r.label}</strong>
+            <span class="text-[15px] leading-[1.55] text-ink-soft">{r.text}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  )}
+</Section>
+{faqs.length > 0 && (
+  <Section tone="tint" id="case-faqs">
+    <SectionHeading eyebrow="FAQ" title={faqTitle} />
+    <Faq items={faqs} schema />
+  </Section>
+)}

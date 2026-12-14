@@ -11,6 +11,7 @@ import Button from '../components/bf/Button.astro';
 import Section from '../components/bf/Section.astro';
 import SectionHeading from '../components/bf/SectionHeading.astro';
 import Faq from '../components/bf/Faq.astro';
+import AnswerFirst from '../components/bf/AnswerFirst.astro';
 import { autoGrid, container, eyebrow, h2 } from '../components/bf/classes';
 
 const features = [
@@ -46,6 +47,23 @@ const benFaqs = [
   { q: 'What motivates Ben in his work?', a: '<p>Ben is driven by seeing SEO become commercially useful: cleaner sites, stronger service pages, better rankings, more inquiries and reporting that actually explains what changed.</p>' },
 ];
 const heroTitle = 'About <span>Bright Forge SEO Agency</span>';
+// Content recovery, December 2026: company facts already published on this site, answered directly.
+const companyFaqs = [
+  { question: 'Who owns Bright Forge SEO?', answer: 'Sassin Lowe is the owner and founder of Bright Forge SEO and runs operations: scope, delivery rhythm and reporting. Ben Lowe is our SEO Director and leads strategy on client work. Jani A. Cañonero (Head of Team) and Jewe O. Manalo (SEO Expert) run campaign delivery.' },
+  { question: 'Where is Bright Forge SEO located?', answer: 'Our office is at Kathleen Place 4, Block 16, Lot 37, Armani Street, 75 S Francisco, Novaliches, Quezon City, 1116 Metro Manila, Philippines. We work Monday to Friday, 9:00 AM to 6:00 PM (Asia/Manila), and can be reached on (+63) 969 620 6182 or seo@brightforgeseo.com.' },
+  { question: 'Is brightforgeseo.com the same company as brightforge.com.ph?', answer: 'Yes. Our earlier domain, brightforgeseo.com, now redirects to brightforge.com.ph, and our email address is still seo@brightforgeseo.com.' },
+  { question: 'How do I start working with Bright Forge?', answer: 'Send your website, your market and what a good inquiry looks like through the contact page. We review the main search and conversion signals first, then recommend a next step in writing: an audit, specific fixes or ongoing SEO, or we tell you if SEO is not the right next step. We usually reply within one business day.' },
+];
+const serviceLinks = [
+  ['SEO services and packages', '/seo-services-philippines/'],
+  ['Local SEO', '/local-seo-for-google-maps-and-gbp/'],
+  ['Ecommerce SEO', '/ecommerce-seo-services/'],
+  ['Technical SEO', '/technical-seo-services-philippines/'],
+  ['Content SEO', '/content-seo-services-philippines/'],
+  ['AI search optimization', '/ai-search-optimization-services-philippines/'],
+  ['White label SEO', '/white-label-seo-services-philippines/'],
+  ['Web design and development', '/development/'],
+];
 ---
 
 <MainLayout
@@ -64,7 +82,8 @@ const heroTitle = 'About <span>Bright Forge SEO Agency</span>';
     {
       question: "What motivates Ben in his work?",
       answer: "Ben is driven by seeing SEO become commercially useful: cleaner sites, stronger service pages, better rankings, more inquiries and reporting that actually explains what changed."
-    }
+    },
+    ...companyFaqs
   ]}
 >
   <LegacyHeader slot="header" />
@@ -88,6 +107,27 @@ const heroTitle = 'About <span>Bright Forge SEO Agency</span>';
       <a href="/case-studies/" class="relative inline-flex min-h-11 items-center gap-2 self-start font-semibold text-white underline underline-offset-4 hover:text-glow">Explore our work <span aria-hidden="true">↗</span></a>
     </div>
   </PageHero>
+
+  <AnswerFirst
+    title="Who we are, <span>in short</span>"
+    answer="Bright Forge SEO is an SEO agency in Novaliches, Quezon City, Metro Manila, owned and founded by Sassin Lowe. Ben Lowe, our SEO Director, has more than 15 years in SEO and leads strategy on client work. A named team of four delivers technical SEO, content, local search and AI search work for Philippine and international businesses."
+    facts={[
+      { label: 'Owner and founder', value: 'Sassin Lowe: operations, scope, delivery rhythm and reporting.' },
+      { label: 'SEO Director', value: 'Ben Lowe: 15+ years in SEO, marketing degree from London Metropolitan University. <a href="/authors/ben-lowe/">Profile</a>.' },
+      { label: 'Delivery team', value: 'Jani A. Cañonero, Head of Team, and Jewe O. Manalo, SEO Expert.' },
+      { label: 'Office', value: 'Novaliches, Quezon City, 1116 Metro Manila. Monday to Friday, 9:00 AM to 6:00 PM.' },
+      { label: 'Recognition', value: 'Clutch Top SEO Company, Philippines and Manila 2025. 5.0 on Google. <a href="/case-studies/">25 published case studies</a>.' },
+      { label: 'Website and contact', value: 'brightforge.com.ph (brightforgeseo.com redirects here). seo@brightforgeseo.com, (+63) 969 620 6182.' },
+    ]}
+    related={[
+      { label: 'Case studies', href: '/case-studies/' },
+      { label: 'Editorial standards', href: '/editorial-standards/' },
+      { label: 'SEO services', href: '/seo-services-philippines/' },
+      { label: 'Contact', href: '/contact/' },
+    ]}
+    relatedLabel="Check our work"
+    reviewer="sassin-lowe"
+  />
 
   <!-- Our story: no slot in the example, so it sits as a tint band in the same design -->
   <Section id="our-story" tone="tint" pad="py-16">
@@ -156,13 +196,19 @@ const heroTitle = 'About <span>Bright Forge SEO Agency</span>';
     <div class="grid gap-4" style={autoGrid(200)}>
       {services.map(([, title, text]) => <Tile tone="dark" title={title} text={text} />)}
     </div>
+    <p class="m-0 text-[15px] leading-[1.7] text-mist"><strong class="text-white">Service pages:</strong> {serviceLinks.map(([t, h], i) => <Fragment><a href={h} class="font-semibold text-white underline underline-offset-4 hover:text-glow">{t}</a>{i < serviceLinks.length - 1 ? ' · ' : ''}</Fragment>)}</p>
     <div class="flex flex-wrap gap-x-12 gap-y-3 border-t border-white/15 pt-3 text-[15px] leading-[1.55] text-mist">
       <p class="m-0 flex-[1_1_320px]"><strong class="text-white">Office.</strong> Kathleen Place 4, Block 16, Lot 37, Armani Street, 75 S Francisco, Novaliches, Quezon City, 1116 Metro Manila</p>
       <p class="m-0 flex-[0_1_260px]"><strong class="text-white">Hours.</strong> Mon - Fri: 9AM - 6PM</p>
     </div>
   </Section>
 
+  <Section pad="py-16">
+    <SectionHeading eyebrow="About the company" title="Questions about <span>Bright Forge SEO</span>" text="Ownership, location, our domain and how to start." />
+    <Faq items={companyFaqs.map((f) => ({ q: f.question, a: `<p>${f.answer}</p>` }))} />
+  </Section>
+
   <div class="h-12 bg-white"></div>
-  <ContactBand />
+  <ContactBand title="Want to talk to the team?" highlight="Send us your site." text="Tell us your website, your market and what a good inquiry looks like. We usually reply within one business day." />
   <Footer slot="footer" />
 </MainLayout>

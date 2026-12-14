@@ -13,6 +13,8 @@ import Button from '../components/bf/Button.astro';
 import HeroTrust from '../components/bf/HeroTrust.astro';
 import ProofResults from '../components/bf/ProofResults.astro';
 import ContactBand from '../components/bf/ContactBand.astro';
+import AnswerFirst from '../components/bf/AnswerFirst.astro';
+import PricingGuide from '../components/bf/PricingGuide.astro';
 import { escapeHtml } from '../lib/escapeHtml';
 import type { ProofItem } from '../components/bf/scripts/proof';
 import Tile from '../components/bf/Tile.astro';
@@ -125,7 +127,9 @@ const faqs = [
   { question: 'Will this put us in Google Maps?', answer: 'Eligibility and verification come first. An eligible, verified profile can appear in Maps, but placement varies with relevance, distance and prominence. Distance from the searcher counts for a great deal and cannot be changed. We check the profile and supporting pages; we cannot guarantee a top-three result.' },
   { question: 'Do reviews matter?', answer: 'Yes, for trust, calls and map visibility. We do not buy reviews or script customers. The work is a request process someone on the floor will actually use, plus replies that sound like the business.' },
   { question: 'Do we need a page per city?', answer: 'Only for places you truly serve or a branch that exists. A page that only swaps the city name gives customers no useful local information. Multi-location work starts with a branch inventory and profile eligibility. A suburb template is never the starting point.' },
-  { question: 'How do you measure it?', answer: 'We separate map visibility and profile actions from customer outcomes. The GBP Calls metric counts call-button clicks, not answered calls. Where the business supplies call or booking records, we compare those outcomes directly, and we never count every direction request or website click as a lead.' }
+  { question: 'How do you measure it?', answer: 'We separate map visibility and profile actions from customer outcomes. The GBP Calls metric counts call-button clicks, not answered calls. Where the business supplies call or booking records, we compare those outcomes directly, and we never count every direction request or website click as a lead.' },
+  { question: "Do you offer GBP services in the Philippines?", answer: "Yes. We review and update Google Business Profiles for Philippine businesses and overseas clients: name, categories, address or service area, hours, photos and website link, plus the review process and citations. Verification runs through Google's own process, completed by the business owner or an authorized manager; our GBP verification guide explains the steps." },
+  { question: "How much does local SEO cost in the Philippines?", answer: "We quote after reviewing your profile, the number of locations or service areas and how competitive the local results are. The pricing guide on this page shows the three usual shapes of the work." }
 ];
 // Hero proof: the published ThermoPest case (Search Console, six months against the previous six). Curve stylised.
 const heroProof: ProofItem[] = [
@@ -196,6 +200,13 @@ const heroProof: ProofItem[] = [
     </Fragment>
     <Fragment slot="note"><HeroTrust context="Local SEO for Google Maps and GBP" /></Fragment>
   </PageHero>
+
+  <AnswerFirst
+    title="Local SEO for Google Maps, <span>in short</span>"
+    answer="Our local SEO service helps businesses that serve nearby customers show up in Google Maps and local results. We work on your Google Business Profile, reviews, citations and location or service-area pages, and report profile actions apart from real calls and bookings. We never invent offices or reviews. Pricing is quoted by the number of locations and service areas."
+    facts={[{"label": "What we do", "value": "Google Business Profile review and updates, review process, citations and NAP consistency, location and service-area pages."}, {"label": "Who it is for", "value": "Clinics, trades, restaurants, professional services and service-area businesses, with or without a storefront."}, {"label": "How it works", "value": "Access and eligibility checks, first corrections, page work, then visibility compared over agreed reporting periods."}, {"label": "How pricing works", "value": "Quoted by locations, service areas, profile condition and competition. <a href=\"#pricing\">See the pricing guide</a>."}, {"label": "Timeline", "value": "Information changes and ranking changes run on different clocks. We do not promise a map-pack deadline."}, {"label": "Measurement", "value": "GBP calls count button clicks, not answered calls, so we compare against your real call or booking records where you share them."}]}
+    related={[{"label": "SEO services and packages", "href": "/seo-services-philippines/"}, {"label": "On-page SEO", "href": "/on-page-seo-services-philippines/"}, {"label": "Home services SEO", "href": "/home-services-seo/"}, {"label": "GBP verification guide", "href": "/blog/google-business-profile-verification-in-the-philippines/"}]}
+  />
 
   <Section pad="pt-2 pb-14">
     <div class="grid gap-4" style={autoGrid(240)}>
@@ -335,14 +346,23 @@ const heroProof: ProofItem[] = [
     secondary={{ label: 'View SEO Services', href: '/seo-services-philippines/' }}
   />
 
-  <ProofResults />
+  <PricingGuide
+    eyebrow="Local SEO pricing"
+    title="How <span>local SEO</span> is priced"
+    intro="Local SEO is quoted after we review your profile access, eligibility and the local results you compete in. The number of locations or service areas is the biggest single factor."
+    tiers={[{"name": "GBP and local audit", "bestFor": "Businesses unsure why they do not appear in Maps, or with a suspended or unverified profile.", "includes": ["Profile review: name, categories, address or service area, hours, photos", "Citation and NAP consistency check", "Location page review", "Prioritized fixes"], "drivers": "Number of profiles and the state of verification and citations."}, {"name": "Local SEO campaign", "bestFor": "Single-location businesses that win customers from Maps and local search.", "includes": ["Profile updates and review process", "Location and service-area pages", "Citation cleanup", "Reporting on profile actions and real inquiries"], "drivers": "Competition in your area and how much page work is needed."}, {"name": "Multi-location local SEO", "bestFor": "Businesses with several branches or service areas.", "includes": ["Profile management per location", "Location page template and content", "Consistent NAP across locations", "Per-location reporting"], "drivers": "Number of locations and markets."}]}
+    notes={["We do not create fake offices, virtual addresses or fake reviews.", "Read our guide to <a href=\"/blog/service-area-business-vs-storefront-on-google-maps/\">service-area businesses and storefronts on Google Maps</a>."]}
+    ctaHref="/contact/?service=local-seo#contactForm"
+  />
+
+  <ProofResults title="Results for businesses <span>that depend on local searches</span>" intro="ThermoPest is a UK pest control company that depends on local service searches. Its organic clicks rose from 10.3k to 23.5k across two six-month windows, and its case study states what that comparison can and cannot show." />
 
   <Section>
     <SectionHeading eyebrow="Questions" title="<span>Local SEO</span> questions about Maps, reviews, timing and measurement" />
     <Faq items={faqs.map((faq) => ({ q: faq.question, a: `<p>${escapeHtml(faq.answer)}</p>` }))} />
   </Section>
 
-  <ContactBand />
+  <ContactBand title="Missing from Google Maps?" highlight="Send us your profile." text="Send your Google Business Profile link, your website and the areas you serve. We will tell you what we would check first." />
   <Footer slot="footer" />
 </MainLayout>
 

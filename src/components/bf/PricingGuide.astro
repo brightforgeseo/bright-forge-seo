@@ -1,0 +1,50 @@
+---
+// Structured pricing section (content recovery, December 2026). Bright Forge publishes no rate card,
+// so each tier states what it covers, what moves the price and how to get a written quote.
+// No figures are shown until published prices are approved (see bf-recovery/NEEDS-BEN.md).
+import Section from './Section.astro';
+import SectionHeading from './SectionHeading.astro';
+import Button from './Button.astro';
+import { autoGrid } from './classes';
+interface Tier { name: string; bestFor: string; includes: string[]; drivers: string; timeline?: string }
+interface Props {
+  id?: string;
+  eyebrow?: string;
+  title: string;
+  intro: string;
+  tiers: Tier[];
+  notes?: string[];
+  ctaHref: string;
+  tone?: 'white' | 'tint';
+}
+const { id = 'pricing', eyebrow = 'Pricing', title, intro, tiers, notes = [], ctaHref, tone = 'white' } = Astro.props;
+---
+<Section tone={tone} id={id}>
+  <SectionHeading eyebrow={eyebrow} title={title} wide>
+    <p set:html={intro} />
+  </SectionHeading>
+  <div class="grid gap-4" style={autoGrid(280)}>
+    {tiers.map((t) => (
+      <article class="flex flex-col gap-4 rounded-[14px] border border-line bg-white p-[22px]">
+        <h3 class="m-0 font-display text-xl font-bold leading-tight text-ink">{t.name}</h3>
+        <p class="m-0 text-[15px] leading-[1.55] text-ink-soft [&_a]:font-semibold [&_a]:text-ink [&_a]:underline"><strong class="text-ink">Best for:</strong> <Fragment set:html={t.bestFor} /></p>
+        <ul class="m-0 flex list-none flex-col gap-2 p-0">
+          {t.includes.map((i) => (
+            <li class="flex items-start gap-2.5 text-[15px] leading-[1.5] text-ink-soft"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#B8430F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 flex-none"><path d="M4 10.5l4 4 8-9" /></svg><span>{i}</span></li>
+          ))}
+        </ul>
+        <p class="m-0 text-[15px] leading-[1.55] text-ink-soft"><strong class="text-ink">What moves the price:</strong> {t.drivers}</p>
+        {t.timeline && <p class="m-0 text-[15px] leading-[1.55] text-ink-soft"><strong class="text-ink">Timeline:</strong> {t.timeline}</p>}
+        <div class="mt-auto flex flex-col gap-3 border-t border-line pt-4">
+          <p class="m-0 font-display text-lg font-bold text-ink">Price: written quote after a preliminary review</p>
+          <div><Button href={ctaHref}>Request a quote</Button></div>
+        </div>
+      </article>
+    ))}
+  </div>
+  {notes.length > 0 && (
+    <ul class="m-0 flex list-none flex-col gap-2 p-0 text-[15px] leading-[1.55] text-ink-soft [&_a]:font-semibold [&_a]:text-ink [&_a]:underline">
+      {notes.map((n) => <li set:html={n} />)}
+    </ul>
+  )}
+</Section>

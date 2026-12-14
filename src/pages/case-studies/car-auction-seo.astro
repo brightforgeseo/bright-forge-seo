@@ -3,6 +3,8 @@ import MainLayout from "../../layouts/MainLayout.astro";
 import LegacyHeader from "../../components/LegacyHeader.astro";
 import Footer from "../../components/Footer.astro";
 import ContactBand from "../../components/bf/ContactBand.astro";
+import CaseAnswer from "../../components/bf/CaseAnswer.astro";
+import CaseNext from "../../components/bf/CaseNext.astro";
 import CaseStudyHero from "../../components/bf/CaseStudyHero.astro";
 import Section from "../../components/bf/Section.astro";
 import { caseProofItems, chartableResults } from "../../lib/caseMetrics";
@@ -63,6 +65,8 @@ const proofItems = caseProofItems(chartableResults(caseStudyData.results), `Sear
       <ButtonSecondary href="/contact/" text="Discuss Your Project" />
     </Fragment>
   </CaseStudyHero>
+
+  <CaseAnswer answer={"This anonymized car auction platform publishes a mixed result. Comparing the last six months with the previous six, impressions rose 32%, from 7.96M to 10.5M, and organic clicks rose 5%, from 398k to 419k. Average position worsened from 31.7 to 39.7 and CTR fell from 5% to 4%. It does not show registrations or bids."} />
 
   <!-- Key Metrics Section -->
   <Section pad="pt-2 pb-14">
@@ -168,6 +172,8 @@ const proofItems = caseProofItems(chartableResults(caseStudyData.results), `Sear
       </ul>
     </div>
   </Section>
+
+  <CaseNext {...{"title": "What this means for a <span>marketplace or platform</span>", "paragraphs": ["For a platform, an appearance in search only has value if the searcher might register and take part. When impressions grow much faster than clicks and position weakens, the first job is to find which new searches the site appears for and whether they match a buyer or seller.", "We would review query groups and landing pages before any new content, and track registrations from organic visits so the next comparison measures more than clicks."], "links": [{"label": "Technical SEO", "href": "/technical-seo-services-philippines/"}, {"label": "SEO audit", "href": "/seo-audit-services/"}, {"label": "Ecommerce SEO", "href": "/ecommerce-seo-services/"}], "related": [{"label": "Car recycler", "href": "/case-studies/car-recycling-seo/", "text": "A local trade business with more clicks and a lower click-through rate."}, {"label": "Metal recycling business", "href": "/case-studies/metal-recycling-search-growth/", "text": "A recycler with more exposure and a weaker average position, reported together."}]}} />
 
   <ContactBand />
   <Footer slot="footer" />

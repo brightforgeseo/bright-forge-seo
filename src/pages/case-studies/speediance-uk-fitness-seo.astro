@@ -3,6 +3,8 @@ import MainLayout from '../../layouts/MainLayout.astro';
 import LegacyHeader from '../../components/LegacyHeader.astro';
 import Footer from '../../components/Footer.astro';
 import ContactBand from '../../components/bf/ContactBand.astro';
+import CaseAnswer from "../../components/bf/CaseAnswer.astro";
+import CaseNext from "../../components/bf/CaseNext.astro";
 import CaseStudyHero from "../../components/bf/CaseStudyHero.astro";
 import Section from "../../components/bf/Section.astro";
 import { caseProofItems, chartableResults } from "../../lib/caseMetrics";
@@ -153,6 +155,8 @@ const proofItems = caseMetricsVerified ? caseProofItems(chartableResults(caseStu
     </Fragment>
   </CaseStudyHero>
 
+  <CaseAnswer answer={"Speediance UK sells Gym Monster and compact home gyms at speediance.co.uk. This case describes the campaign scope for UK buyers: a technical SEO audit, keyword research, content optimization, link building and user experience work. It publishes no traffic figures, so it shows how the work was approached, not what it achieved."} />
+
   {caseMetricsVerified && (
   <!-- Key Metrics Section -->
   <Section pad="pt-2 pb-14">
@@ -269,6 +273,8 @@ const proofItems = caseMetricsVerified ? caseProofItems(chartableResults(caseStu
       </ul>
     </div>
   </Section>
+
+  <CaseNext {...{"title": "What this means for a <span>considered-purchase store</span>", "paragraphs": ["A home gym is researched before it is bought: what fits the room, what it replaces, how it compares. Pages that answer those questions earn their place in search; pages that only list specifications compete on price alone.", "If you want measured results for the same product range, the Australian and New Zealand storefronts publish their Search Console comparisons."], "links": [{"label": "Ecommerce SEO", "href": "/ecommerce-seo-services/"}, {"label": "International SEO", "href": "/international-seo-services/"}, {"label": "Content SEO", "href": "/content-seo-services-philippines/"}], "related": [{"label": "Speediance Australia", "href": "/case-studies/speediance-au-fitness-seo/", "text": "The Australian storefront for the same home-gym range, with its six-month comparison."}, {"label": "Speediance New Zealand", "href": "/case-studies/speediance-nz-fitness-seo/", "text": "The New Zealand storefront for the same home-gym range, with its six-month comparison."}]}} />
 
   <ContactBand />
   <Footer slot="footer" />

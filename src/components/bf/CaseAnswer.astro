@@ -1,0 +1,15 @@
+---
+// Answer-first opening for case studies (content recovery, December 2026): who the client is,
+// the market, what the published comparison shows and what it does not show, in one paragraph.
+// Figures must already be published on the same case page.
+import Section from './Section.astro';
+import { eyebrow } from './classes';
+interface Props { answer: string }
+const { answer } = Astro.props;
+---
+<Section pad="pt-10 pb-4" id="case-in-brief">
+  <div class="flex max-w-[860px] flex-col gap-3 border-l-4 border-forge pl-5">
+    <p class:list={['m-0', eyebrow]}>This case in brief</p>
+    <p class="m-0 text-[19px] leading-[1.6] text-ink [&_a]:font-semibold [&_a]:underline [&_a]:underline-offset-4 hover:[&_a]:text-ember" set:html={answer} />
+  </div>
+</Section>

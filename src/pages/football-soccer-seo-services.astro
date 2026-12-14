@@ -13,6 +13,7 @@ import HeroFacts from "../components/bf/HeroFacts.astro";
 import HeroTrust from "../components/bf/HeroTrust.astro";
 import HeroMarketNote from "../components/bf/HeroMarketNote.astro";
 import ProofResults from "../components/bf/ProofResults.astro";
+import AnswerFirst from '../components/bf/AnswerFirst.astro';
 import DecisionSection from "../components/bf/DecisionSection.astro";
 import { autoGrid, card, eyebrow, h2 } from "../components/bf/classes";
 import { escapeHtml } from "../lib/escapeHtml";
@@ -120,7 +121,8 @@ const faqs = [
   {
     "question": "Can you guarantee new players or subscribers?",
     "answer": "No. We can improve the pages people find in search and test the inquiry route. Availability, pricing, follow-up and the product itself decide whether a search visitor becomes a player or subscriber."
-  }
+  },
+  { question: "What is football SEO?", answer: "Search engine optimization for football organizations and products: clubs, academies, coaching programs and team apps. It means making the pages people search for, such as age-group programs, trial dates, coaching sessions or team management features, easy to find and act on, and keeping seasonal information current." }
 ];
 const panel = pageProof['/football-soccer-seo-services/'];
 ---
@@ -143,6 +145,13 @@ const panel = pageProof['/football-soccer-seo-services/'];
     </Fragment>
     {!panel && <HeroFacts items={proof} />}
   </PageHero>
+
+  <AnswerFirst
+    title="Football SEO, <span>in short</span>"
+    answer="Our football SEO helps clubs, academies and football apps get found by the parents, players and managers searching for a program, product or team tool. We review program pages, seasonal information and signup routes. Pricing is quoted after a preliminary review. Our published TeamStats work rose from 200,000 to 268,000 organic clicks year on year."
+    facts={[{"label": "What we do", "value": "Program and product pages, seasonal updates, technical SEO and the booking or signup route."}, {"label": "Who it is for", "value": "Football clubs, academies, coaching providers and football apps."}, {"label": "How it works", "value": "Preliminary review, written proposal, then page and technical fixes planned around the season."}, {"label": "How pricing works", "value": "No rate card. Quoted after a preliminary review, by pages, markets and who implements."}, {"label": "Timeline", "value": "Most campaigns need 3 to 6 months; seasonal demand affects when changes can be judged."}, {"label": "Published proof", "value": "TeamStats, a UK grassroots team management app: 200,000 to 268,000 organic clicks. <a href=\"/case-studies/football-app-seo/\">Read the case</a>."}]}
+    related={[{"label": "SaaS SEO", "href": "/saas-seo-services/"}, {"label": "Local SEO", "href": "/local-seo-for-google-maps-and-gbp/"}, {"label": "Content SEO", "href": "/content-seo-services-philippines/"}, {"label": "TeamStats case", "href": "/case-studies/football-app-seo/"}]}
+  />
   {panel && (
     <Section tone="tint" pad="py-12">
       <div class="grid gap-4" style={autoGrid(260)}>
@@ -205,7 +214,7 @@ const panel = pageProof['/football-soccer-seo-services/'];
     </div>
   </Section>
 
-  <ProofResults />
+  <ProofResults title="Football and sports <span>results you can check</span>" intro="TeamStats, a team management app for grassroots football, went from 200,000 to 268,000 organic clicks across the same three months a year apart. The case study reports search clicks, not app signups." />
 
   <Section>
     <div class="flex flex-wrap items-start gap-x-14 gap-y-8">

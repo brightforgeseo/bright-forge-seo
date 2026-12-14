@@ -7,6 +7,8 @@ import HeroTrust from '../components/bf/HeroTrust.astro';
 import ProofResults from '../components/bf/ProofResults.astro';
 import EvidenceSection from '../components/bf/EvidenceSection.astro';
 import ContactBand from '../components/bf/ContactBand.astro';
+import AnswerFirst from '../components/bf/AnswerFirst.astro';
+import PricingGuide from '../components/bf/PricingGuide.astro';
 import PageHero from '../components/bf/PageHero.astro';
 import Breadcrumbs from '../components/bf/Breadcrumbs.astro';
 import ProofPanel from '../components/bf/ProofPanel.astro';
@@ -132,7 +134,10 @@ const faqs = [
   { question: 'Can technical SEO help AI search visibility?', answer: 'Technical work can make content accessible to search crawlers and keep structured data consistent with the page. Access requirements differ between AI search systems; crawlability or schema alone does not secure a citation. We check the relevant access controls when AI search is part of the brief.' },
   { question: 'Do you implement the fixes or only write the briefs?', answer: 'Either, and we agree which before work starts. Where you give us authorized access and the platform allows it, we make the change ourselves. We work on WordPress, Shopify and WooCommerce sites, and our web development team builds on Astro, WordPress and JavaScript frameworks. Where your developer or agency owns the codebase and the release, we write the brief, review the change on staging and test the live result. In both cases the release owner, and the person who can reverse a change, are named first.' },
   { question: 'Is ongoing technical SEO needed after the first fixes?', answer: 'That depends on how often the site changes. The first round clears the faults that exist today. New ones arrive with releases, plugin updates, template edits and new content. On an ongoing program we repeat the crawl comparison and the Search Console checks as the site changes, and we check each release before and after it goes live. A small site that rarely changes may only need a periodic review. The scope, one-off or ongoing, is set out in the written proposal.' },
-  { question: 'Can you provide technical SEO for overseas businesses and agencies?', answer: 'Yes. We support direct businesses and white label agency partners in the Philippines and overseas. The technical standards stay the same. Implementation notes, reporting, time-zone handovers and market-specific page architecture are adapted to the client and country.' }
+  { question: 'Can you provide technical SEO for overseas businesses and agencies?', answer: 'Yes. We support direct businesses and white label agency partners in the Philippines and overseas. The technical standards stay the same. Implementation notes, reporting, time-zone handovers and market-specific page architecture are adapted to the client and country.' },
+  { question: "Are you a technical SEO agency in Manila?", answer: "Yes. Our office is in Novaliches, Quezon City, in Metro Manila, and technical work is done by our own team there. We work for sites in the Philippines and overseas, and for agencies that need technical SEO delivered under their own name through our white label service." },
+  { question: "How do you conduct a technical SEO site audit?", answer: "We crawl the site and set the crawl against Search Console's indexing and performance data, so we see which pages Google has chosen not to index and why. We test the key templates on mobile, check redirects, canonicals, robots.txt, sitemaps and structured data, and measure Core Web Vitals on the pages that earn inquiries. Each fault is recorded with the affected URLs, the evidence, a priority, the fix and the test. See SEO audit services for the full audit." },
+  { question: "How much do technical SEO services cost?", answer: "We quote each site after a preliminary review rather than publish a rate card. The price depends on the number of URLs and templates, the platform, how much JavaScript rendering is involved and whether we implement the fixes or brief your developer. The pricing guide on this page shows the three usual shapes of the work." }
 ];
 const heroStats = [
   ['Indexation', 'Which pages Google should index, which it should not, and why the two lists differ.'],
@@ -229,6 +234,13 @@ const deliveryNotes = [
     </Fragment>
   </PageHero>
 
+  <AnswerFirst
+    title="Technical SEO services in the Philippines, <span>in short</span>"
+    answer="Our technical SEO service finds the crawl, indexing, speed and redirect faults that stop Google ranking your pages. Your developer receives the affected URLs, the change and a test, or we make the fix where we have access. It suits sites that lost traffic after a rebuild or slow down with each release. Pricing is quoted per site."
+    facts={[{"label": "What we fix", "value": "Indexation, crawl waste, redirects, canonicals, Core Web Vitals, structured data and mobile rendering."}, {"label": "Who it is for", "value": "In-house teams, developers and agencies in the Philippines and overseas, before or after a release, redesign or migration."}, {"label": "How it works", "value": "Reproduce the fault, agree the change, test the release, then watch recrawl and indexation in Search Console."}, {"label": "How pricing works", "value": "Quoted after a preliminary review, by URL count, templates, platform and whether we implement or brief your developer. <a href=\"#pricing\">See the pricing guide</a>."}, {"label": "Timeline", "value": "A deployed fix can be verified on release. Google's recrawl and any ranking change take longer and are reported separately."}, {"label": "Who does the work", "value": "Ben Lowe sets technical priorities; Jewe O. Manalo, our SEO Expert, runs the technical checks. We work on WordPress, Shopify and WooCommerce."}]}
+    related={[{"label": "Technical SEO audit", "href": "/seo-audit-services/"}, {"label": "Website migration SEO", "href": "/website-migration-services/"}, {"label": "On-page SEO", "href": "/on-page-seo-services-philippines/"}, {"label": "SEO services and packages", "href": "/seo-services-philippines/"}]}
+  />
+
   <Section pad="py-16" tone="tint">
     <SectionHeading eyebrow="Three core capabilities" title="Indexation, performance and release safety" />
     <div class="grid gap-4" style={autoGrid(280)}>
@@ -314,7 +326,16 @@ const deliveryNotes = [
     </div>
   </Section>
 
-  <ProofResults />
+  <PricingGuide
+    eyebrow="Technical SEO pricing"
+    title="Three ways to buy <span>technical SEO</span>, and what moves the price"
+    intro="We do not publish a rate card, because a twenty-template service site and a store with faceted navigation are different jobs. These are the three shapes technical work usually takes. Each is quoted after a preliminary review, with the billing currency and terms written into the proposal."
+    tiers={[{"name": "Technical SEO audit", "bestFor": "Sites with pages missing from Google, an unexplained traffic drop or a release that went wrong.", "includes": ["Crawl set against Search Console indexing and performance data", "Fault list with affected URLs, evidence and priority", "Fix briefs your developer can act on and test", "Senior walkthrough of the findings"], "drivers": "Number of URLs and templates, JavaScript rendering, number of platforms or markets.", "timeline": "Most audits for small and mid-sized sites take one to two weeks."}, {"name": "Fix implementation and release testing", "bestFor": "Teams that need fixes made, or checked on staging and live before they are trusted.", "includes": ["Changes made by us where access allows, or reviewed on staging", "Live test of each released fix", "Change log with the release owner named", "Rollback owner agreed before release"], "drivers": "Platform, number of fixes, access, and whether your developer or we own the release."}, {"name": "Ongoing technical monitoring", "bestFor": "Sites that release often, or that cannot afford another silent indexing fault.", "includes": ["Pre- and post-release checks on priority templates", "Search Console indexing and Core Web Vitals monitoring", "Monthly technical report", "Fix briefs as new faults appear"], "drivers": "Release frequency, site size and the number of templates that earn inquiries or sales."}]}
+    notes={["Every quote states who implements, who tests and who can reverse a change.", "Need everything, not just the technical side? See <a href=\"/seo-services-philippines/#pricing\">managed SEO packages</a>."]}
+    ctaHref="/contact/?service=technical-seo#contactForm"
+  />
+
+  <ProofResults title="Technical and site-wide results <span>you can check</span>" intro="ThermoPest, a UK pest control company, went from 10.3k to 23.5k organic clicks across two six-month windows, and a UK boiler and heating spares retailer from 14.1k to 16.6k. Neither case study credits a single technical change; both show how we report a site-wide comparison, limits included." />
 
   <EvidenceSection panel={serviceEvidence['technical-seo-services-philippines']} />
 
@@ -331,7 +352,7 @@ const deliveryNotes = [
     <Faq items={faqs.map((faq) => ({ q: faq.question, a: `<p>${escapeHtml(faq.answer)}</p>` }))} />
   </Section>
 
-  <ContactBand href="/contact/?service=technical-seo#contactForm" />
+  <ContactBand href="/contact/?service=technical-seo#contactForm" title="Pages missing from Google?" highlight="Send us the URLs." text="Send the pages that should be indexed or ranking, and the date anything changed on the site. We will tell you what we would check first." />
   <Footer slot="footer" />
 </MainLayout>
 

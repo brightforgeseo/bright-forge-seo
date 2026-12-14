@@ -12,6 +12,7 @@ import ProofPanel from '../components/bf/ProofPanel.astro';
 import Button from '../components/bf/Button.astro';
 import HeroTrust from '../components/bf/HeroTrust.astro';
 import ProofResults from '../components/bf/ProofResults.astro';
+import AnswerFirst from '../components/bf/AnswerFirst.astro';
 import { escapeHtml } from '../lib/escapeHtml';
 import type { ProofItem } from '../components/bf/scripts/proof';
 
@@ -37,6 +38,8 @@ const faqs = [
     question: "Do you guarantee page-one rankings for lawyers?",
     answer: "No. We can identify page gaps, agree changes and check the released result. Rankings depend on competition and search systems as well as the site, and legal markets are among the most contested. Our reporting distinguishes completed work from search movement and from consultations, so you can see what we did even in a month when positions did not move.",
   },
+  { question: "Do you offer law firm SEO in the Philippines?", answer: "Yes. We work from Quezon City for law firms in the Philippines and overseas. The work covers practice-area pages, lawyer profiles, local search and the consultation route, with every legal statement approved by the firm before publication." },
+  { question: "Can you act as an SEO consultant for our law firm rather than a full agency?", answer: "Yes. Some firms want a diagnosis and a roadmap their own team or web provider can implement. We can deliver an SEO audit with a prioritized plan for the practice areas you want to grow, then support implementation only if you ask us to." }
 ];
 // Hero proof: the published injury-law case (Search Console, two 90-day periods). Curve stylised.
 const heroProof: ProofItem[] = [
@@ -59,6 +62,13 @@ const heroProof: ProofItem[] = [
     </Fragment>
     <Fragment slot="note"><HeroTrust context="Legal SEO for law firms" /></Fragment>
   </PageHero>
+
+  <AnswerFirst
+    title="Law firm SEO, <span>in short</span>"
+    answer="Our legal SEO helps law firms in the Philippines and overseas get consultations from the practice areas they actually handle. We review practice-area pages, lawyer profiles and intake routes, and keep every claim within what the firm can say. Pricing is quoted after a preliminary review. Our published injury-law case rose from 1,000 to 2,065 organic clicks."
+    facts={[{"label": "What we do", "value": "Practice-area pages, lawyer profiles, local signals, technical fixes and the consultation route."}, {"label": "Who it is for", "value": "Law firms and individual lawyers who need inquiries from specific practice areas and locations."}, {"label": "How it works", "value": "Preliminary review, written proposal, then page, technical and local fixes in priority order. Legal claims are approved by the firm."}, {"label": "How pricing works", "value": "No rate card. Quoted after a preliminary review, by practice areas, locations and who implements."}, {"label": "Timeline", "value": "Most campaigns need 3 to 6 months to show clear change; competitive legal markets take longer."}, {"label": "Published proof", "value": "A personal-injury firm went from 1,000 to 2,065 organic clicks across two 90-day periods. <a href=\"/case-studies/injury-law-organic-growth/\">Read the case</a>."}]}
+    related={[{"label": "Local SEO", "href": "/local-seo-for-google-maps-and-gbp/"}, {"label": "Content SEO", "href": "/content-seo-services-philippines/"}, {"label": "B2B SEO", "href": "/b2b-seo-services/"}, {"label": "Injury law case", "href": "/case-studies/injury-law-organic-growth/"}]}
+  />
     <section class="bg-white text-ink">
       <div class="mx-auto w-full max-w-[1200px] px-6 py-[72px] flex flex-wrap items-start gap-x-14 gap-y-10">
         <div class="min-w-0 flex-[1_1_560px] flex flex-col gap-4 text-[17px] leading-[1.6] text-ink-soft [&_p_a]:text-ink [&_p]:m-0 [&_p_a]:font-semibold [&_p_a]:underline [&_p_a]:underline-offset-4">
@@ -168,7 +178,7 @@ const heroProof: ProofItem[] = [
       </div>
     </section>
 
-    <ProofResults />
+    <ProofResults title="Legal and professional-service <span>results you can check</span>" intro="Our published legal case is an anonymized personal-injury firm whose organic clicks rose from 1,000 to 2,065 across two 90-day periods. It reports search clicks, not signed cases." />
 
     <Section tone="white">
       <SectionHeading eyebrow="FAQ" title="<span>Legal SEO</span> questions" />
