@@ -2,7 +2,7 @@
 import MainLayout from "../../layouts/MainLayout.astro";
 import LegacyHeader from "../../components/LegacyHeader.astro";
 import Footer from "../../components/Footer.astro";
-import ContactSection from "../../components/ContactSection.astro";
+import ContactBand from "../../components/bf/ContactBand.astro";
 import CaseStudyHero from "../../components/bf/CaseStudyHero.astro";
 import { caseProofItems } from "../../lib/caseMetrics";
 import "../../styles/bf-case-study.css";
@@ -160,16 +160,10 @@ const proofItems = caseProofItems(metrics, 'Search Console, last six months vers
       <ButtonSecondary href="/contact/" text="Request an SEO Review" /></Fragment>
   </CaseStudyHero>
 
-  <main class="case-study-page">
+  <main class="case-study-page" data-bf>
 
     <section class="overview-section">
       <div class="case-container overview-grid">
-        <div>
-          <p class="eyebrow">The short version</p>
-          <h2>A six-month increase in pest control <span>search visibility</span></h2>
-          <p>The published screenshot compares Last 6 months versus Previous 6 months. Exact calendar dates, country and device filters are not visible. It supports a comparison of aggregate search performance, not a diagnosis of an algorithm hit.</p>
-          <p>Organic clicks increased from 10.3k to 23.5k and impressions from 1.26M to 3.12M. Average position moved from 19.1 to 17.2. The approximate 128% and 147.6% increases use the rounded totals displayed in the screenshot.</p>
-        </div>
         <aside class="case-summary-card">
           <h3>Comparison snapshot</h3>
           <dl>
@@ -180,6 +174,12 @@ const proofItems = caseProofItems(metrics, 'Search Console, last six months vers
             <div><dt>Evidence</dt><dd>Published Search Console screenshot, not a campaign change log</dd></div>
           </dl>
         </aside>
+        <div>
+          <p class="eyebrow">The short version</p>
+          <h2>A six-month increase in pest control <span>search visibility</span></h2>
+          <p>The published screenshot compares Last 6 months versus Previous 6 months. Exact calendar dates, country and device filters are not visible. It supports a comparison of aggregate search performance, not a diagnosis of an algorithm hit.</p>
+          <p>Organic clicks increased from 10.3k to 23.5k and impressions from 1.26M to 3.12M. Average position moved from 19.1 to 17.2. The approximate 128% and 147.6% increases use the rounded totals displayed in the screenshot.</p>
+        </div>
       </div>
     </section>
 
@@ -366,7 +366,7 @@ const proofItems = caseProofItems(metrics, 'Search Console, last six months vers
     </section>
   </main>
 
-  <ContactSection />
+  <ContactBand />
   <Footer slot="footer" />
 </MainLayout>
 
