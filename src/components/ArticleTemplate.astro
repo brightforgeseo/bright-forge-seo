@@ -5,7 +5,8 @@ import '../styles/light-theme.css';
 import '../styles/bf-effects.css';
 import AnalyticsScope from './AnalyticsScope.astro';
 import HeroTrust from './bf/HeroTrust.astro';
-import CtaBand from './bf/CtaBand.astro';
+import HomeHero from './bf/HomeHero.astro';
+import ProofResults from './bf/ProofResults.astro';
 import Breadcrumbs from './bf/Breadcrumbs.astro';
 import Button from './bf/Button.astro';
 import BlogToc from './bf/BlogToc.astro';
@@ -249,24 +250,24 @@ if (content && midCtaBeforeId) {
 
   <article class="blog-article">
   <!-- Article header: the bundle's blog-post header with the article's real data -->
-  <header class="bg-white text-ink">
-    <div class:list={[container, 'flex flex-col gap-[18px] border-b border-line pb-10 pt-11']}>
-      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Blog', href: '/blog/' }, { label: category }]} />
-      <p class:list={['m-0', eyebrowCls]}>{category}</p>
-      <h1 class:list={[h1Cls, 'max-w-[900px]']}>{titleHead}{titleHead && ' '}<span class="text-forge-deep">{titleTail}</span></h1>
-      {excerpt && <p class="m-0 max-w-[760px] text-[17px] leading-[1.6] text-ink-soft">{excerpt}</p>}
-      <div class="article-meta-row flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[15px] text-ink-soft">
+  <!-- Article header: the homepage hero (HomeHero) with the article's real data -->
+  <HomeHero eyebrow={category}>
+    <Breadcrumbs slot="above" items={[{ label: 'Home', href: '/' }, { label: 'Blog', href: '/blog/' }, { label: category }]} />
+    <Fragment slot="headline">{titleHead}{titleHead && ' '}<span>{titleTail}</span></Fragment>
+    <Fragment slot="body">
+      {excerpt && <p>{excerpt}</p>}
+    <div class="article-meta-row flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[15px] text-ink-soft">
         <span>By {author.slug ? <a href={`/authors/${author.slug}/`} class="font-semibold text-ink underline underline-offset-4 hover:text-ember">{author.name}</a> : <strong class="text-ink">{author.name}</strong>}</span>
         {publishDate && <time datetime={isoDate}>{formatDate(publishDate)}</time>}
         <span>{readTime}</span>
       </div>
-      <div class="mt-1.5 flex flex-wrap gap-3">
-        <Button href="#article-reading">Read the article</Button>
-        <Button href="/blog/" variant="ghost" arrow={false}>All articles</Button>
-      </div>
-      <div class="flex flex-col gap-2.5 text-sm leading-normal text-ink-mute"><BlogHeroNote /><HeroTrust context={`${title} ${category}`} /></div>
-    </div>
-  </header>
+    </Fragment>
+    <Fragment slot="actions">
+      <Button href="#article-reading">Read the article</Button>
+      <Button href="/blog/" variant="ghost" arrow={false}>All articles</Button>
+    </Fragment>
+    <div slot="note" class="flex flex-col gap-2.5"><BlogHeroNote /><HeroTrust context={`${title} ${category}`} /></div>
+  </HomeHero>
 
   <!-- Article Content: navigation beside the article on wide screens, above it on phones -->
   <section class="article-content" id="article-reading">
@@ -400,14 +401,20 @@ if (content && midCtaBeforeId) {
     </Section>
   )}
 
-  <!-- Keep Reading: the old newsletter card in the redesign's closing band -->
-  <div class="h-12 bg-white"></div>
-  <CtaBand
-    title="Keep Reading"
-    text="We do not run an email list. New articles are published in the blog archive, grouped by topic."
-    primary={{ label: 'Browse all articles', href: '/blog/' }}
-    secondary={{ label: 'Browse by topic', href: '/blog/topics/' }}
-  />
+  <!-- Published evidence, then the closing dark band (the old newsletter card's copy) -->
+  <ProofResults path="/blog/" tone="white" />
+  <Section tone="dark" pad="py-16">
+    <div class="flex flex-wrap items-center justify-between gap-x-12 gap-y-6">
+      <div class="flex min-w-0 flex-[1_1_480px] flex-col gap-3">
+        <h2 class="m-0 font-display text-[clamp(28px,2.8vw,38px)] font-bold leading-[1.1] tracking-[-0.02em] text-white">Keep Reading</h2>
+        <p class="m-0 max-w-[620px] text-[17px] leading-[1.55] text-mist">We do not run an email list. New articles are published in the blog archive, grouped by topic.</p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <Button href="/blog/">Browse all articles</Button>
+        <Button href="/blog/topics/" variant="ghost-dark">Browse by topic</Button>
+      </div>
+    </div>
+  </Section>
 </article>
 
 <style>
