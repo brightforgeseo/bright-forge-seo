@@ -3,12 +3,15 @@ title: A Technical SEO Checklist for Philippine Sites
 slug: a-technical-seo-checklist-for-philippine-sites
 excerpt: A practical technical SEO checklist for Philippine sites: crawl access, indexation, templates, speed, and Search Console. Use it to find blockers before you publish more pages.
 date: 2026-09-17
+updated: 2026-12-14
 author: Ben Lowe
 tags: [seo, technical-seo]
 image: /images/blog/a-technical-seo-checklist-for-philippine-sites.webp
 metaTitle: A Technical SEO Checklist for Philippine Sites
 metaDescription: Technical SEO checklist for Philippine sites covering crawl, indexation, templates, speed and Search Console. Find blockers before you publish more pages.
 ---
+
+**Short answer:** A technical SEO check for a Philippine site confirms five things in order: Google indexes the right host, nothing important is blocked or noindexed, sitemaps and canonicals point at real URLs, redirects survived the last redesign, and key templates load on a mid-range phone. Content volume comes after that, not before.
 
 Technical SEO is the unglamorous half of visibility: whether Google can fetch, render, and index the URLs that make money, without wasting crawl on junk. A Philippine site can have strong services and still stall because a plugin set noindex, a sitemap lists parameter copies, or a redesign dropped the 301s. This checklist is the order we use before anyone argues about content volume.
 
@@ -50,7 +53,7 @@ Check that important URLs appear in the sitemap and that junk URLs do not. Then 
 
 Every indexable page should have one self-referencing canonical that matches the URL you want in results. Canonicals that point at the homepage, at HTTP, or at a paginated view you did not mean to promote will collapse the wrong URLs.
 
-Duplicates on Philippine catalogue sites usually come from sort parameters, session IDs, print views, UTM copies that got indexed, and HTTP plus HTTPS. Faceted navigation (colour, size, price, brand stacked) can create thousands of near-duplicate listings. Index the facet pages that have demand and unique content. Noindex or nofollow-plus-robots the rest. Do not leave both strategies half-applied.
+Duplicates on Philippine catalog sites usually come from sort parameters, session IDs, print views, UTM copies that got indexed, and HTTP plus HTTPS. Faceted navigation (color, size, price, brand stacked) can create thousands of near-duplicate listings. Index the facet pages that have demand and unique content. Noindex or nofollow-plus-robots the rest. Do not leave both strategies half-applied.
 
 hreflang only if you truly have language or country versions. A Google Translate plugin that creates /en/ and /tl/ copies of the same thin page is a duplicate machine. If you use hreflang, the return tags must be reciprocal and the URLs must be live.
 
@@ -74,13 +77,13 @@ Speed is a template problem. Hero sliders, unoptimised banners, live chat that l
 
 Images need dimensions, modern formats where the stack allows, and lazy loading below the fold without lazy loading the LCP image. Favicons that are several megabytes still appear. So do stock videos autoplaying in the hero.
 
-Mobile is not a separate site for most stacks, but it is a separate failure mode. Tap targets under sticky headers, forms that fail on Android, click-to-call numbers that are images, and popups that cover the first screen all belong on a technical checklist because they stop the visit from becoming an enquiry.
+Mobile is not a separate site for most stacks, but it is a separate failure mode. Tap targets under sticky headers, forms that fail on Android, click-to-call numbers that are images, and popups that cover the first screen all belong on a technical checklist because they stop the visit from becoming an inquiry.
 
 ## 7. Structured Data That Matches The Visible Page
 
-Schema is not a ranking cheat. It is a machine-readable restatement of what the page already shows. Organisation and WebSite on the homepage. LocalBusiness only with the real address and hours. Product and Offer only with visible price and availability. FAQ only when the questions are on the page. Article on articles.
+Schema is not a ranking cheat. It is a machine-readable restatement of what the page already shows. Organization and WebSite on the homepage. LocalBusiness only with the real address and hours. Product and Offer only with visible price and availability. FAQ only when the questions are on the page. Article on articles.
 
-Do not mark up reviews that are not on the URL. Do not put a second organisation with a different city on every landing page. Do not copy a competitor’s JSON-LD. Invalid or misleading markup can be ignored or, in worse cases, become a manual issue.
+Do not mark up reviews that are not on the URL. Do not put a second organization with a different city on every landing page. Do not copy a competitor’s JSON-LD. Invalid or misleading markup can be ignored or, in worse cases, become a manual issue.
 
 Test a sample of templates, not one URL. Category, product, service, location, and blog often ship with three conflicting plugins. One clean graph per template is the goal.
 
@@ -104,12 +107,26 @@ Custom page builders: different title fields in the builder versus the SEO plugi
 
 Hosting: expired certificates, HTTP still live, WAF challenging Googlebot, PHP timeouts on heavy category pages, and CDN caching an old noindex header after you removed it. Purge cache after technical changes. Then fetch as Google, not only as yourself.
 
+## How We Hand This Checklist Over
+
+When we run this checklist for a client, each failed item becomes a fix brief: the affected URLs, the change required and the test that shows it worked. Your developer can act on it, or we make the change where we have access and the platform allows it. Every change is logged in the SEO Management Sheet with its owner and release date, so a later movement in Search Console can be lined up against what actually shipped.
+
+On a technical catalog, such as the [boiler and heating spares retailer](/case-studies/boiler-heating-spares-seo/) in our published case studies (14.1k to 16.6k organic clicks across successive six-month periods), the same checks extend to part pages, compatibility details and category links. The case study does not credit that movement to any single fix, and neither should a checklist.
+
+If you want the checklist set against your own Search Console data with a priority on every item, that is the core of our [SEO audit services](/seo-audit-services/). If the faults are already known and need fixing and testing, see [technical SEO services in the Philippines](/technical-seo-services-philippines/).
+
 ## 10. A Weekly Pass Once The Fire Is Out
 
 After the initial clearance, technical SEO is maintenance. New plugin, new theme update, new campaign landing page, new filter, new locale. Each can reintroduce noindex, duplicates, or a sitemap lie.
 
-Once a week, or after every deploy: spot-check robots, homepage and one service URL for noindex and canonical, Search Console coverage delta, and the enquiry form on mobile. Once a month: recrawl, sitemap sanity, speed on the two templates that earn money, schema sample.
+Once a week, or after every deploy: spot-check robots, homepage and one service URL for noindex and canonical, Search Console coverage delta, and the inquiry form on mobile. Once a month: recrawl, sitemap sanity, speed on the two templates that earn money, schema sample.
 
 [Technical SEO services in the Philippines](/technical-seo-services-philippines/) exist for teams that cannot keep that loop in house, or for sites where the template mess is larger than a weekly pass. The checklist still belongs to you. If a vendor cannot show which items failed on your host, they are selling a scan PDF.
 
 If you want this run against the live site, send the URL, CMS, and Search Console access if you have it. [Contact us](/contact/) with any recent redesign or plugin change. We will name the blockers in deployable language, not as a traffic forecast. Technical work is clearance. Rankings are a later conversation.
+
+## Frequently asked questions
+
+### What does technical SEO cover for a Philippine website?
+
+Technical SEO covers whether Google can fetch, render and index the pages that earn inquiries: the host and HTTPS setup, robots.txt and noindex rules, XML sitemaps, canonicals, redirects, status codes, mobile rendering, page speed and structured data. For Philippine sites the common local patterns are cheap shared hosting, page builders that bloat templates, and redesigns that drop the old redirects. The checklist above runs through each in order.
