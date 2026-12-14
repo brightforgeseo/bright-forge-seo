@@ -1,0 +1,30 @@
+---
+// Article "Quick Navigation": the bundle's Toc, keeping every heading the old list
+// linked to (H2, H3 and H4, with the same ids) and indenting the lower levels.
+import { label } from './classes';
+interface Props {
+  title?: string;
+  headings: { id: string; title: string; level: number }[];
+}
+const { title = 'Quick Navigation', headings } = Astro.props;
+const top = Math.min(...headings.map((h) => h.level));
+---
+<bf-toc class="flex flex-col gap-0.5 lg:sticky lg:top-24 lg:max-h-[calc(100vh-120px)] lg:overflow-y-auto lg:pr-2">
+  <p class:list={['m-0 pb-2', label]}>{title}</p>
+  <nav aria-label={title}>
+    <ul class="m-0 flex list-none flex-col gap-0.5 p-0">
+      {headings.map((h, i) => (
+        <li style={h.level > top ? `padding-left:${(h.level - top) * 18}px` : undefined}>
+          <a href={`#${h.id}`} aria-current={i === 0 ? 'true' : 'false'} class:list={['group flex items-start gap-2.5 py-1.5 leading-snug text-ink-soft no-underline hover:text-ember aria-[current=true]:font-semibold aria-[current=true]:text-ink', h.level > top ? 'text-sm' : 'text-[15px]']}>
+            <span aria-hidden="true" class:list={['mt-[7px] flex-none rounded-full bg-line-strong group-aria-[current=true]:bg-forge', h.level > top ? 'size-1.5' : 'size-2']}></span>
+            <span>{h.title}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</bf-toc>
+
+<script>
+  import './scripts/interactions';
+</script>
