@@ -14,8 +14,10 @@ interface Props {
   /** Short proof points under the buttons. HTML allowed, e.g. "<strong>5.0</strong> on Google" */
   trust?: string[];
   pickerLabel?: string;
+  /** id for the h1 (the site's analytics and aria-labelledby use one) */
+  titleId?: string;
 }
-const { eyebrow, sub, items, primary, secondary, trust = [], pickerLabel = 'Pick a client, see the data' } = Astro.props;
+const { eyebrow, sub, items, primary, secondary, trust = [], pickerLabel = 'Pick a client, see the data', titleId } = Astro.props;
 ---
 <bf-spotlight class="relative overflow-hidden bg-white text-ink">
   <div aria-hidden="true" class="bf-grid pointer-events-none absolute inset-0 opacity-45"></div>
@@ -25,19 +27,20 @@ const { eyebrow, sub, items, primary, secondary, trust = [], pickerLabel = 'Pick
     <div class="flex flex-wrap items-start gap-x-10 gap-y-8">
       <div class="flex min-w-0 flex-[1_1_640px] flex-col gap-[18px]">
         <p class:list={['m-0', eb]}>{eyebrow}</p>
-        <h1 class="m-0 font-display text-[clamp(38px,4.45vw,64px)] font-extrabold leading-[1.02] tracking-[-0.025em] text-ink">
+        <h1 id={titleId} class="m-0 font-display text-[clamp(38px,4.45vw,64px)] font-extrabold leading-[1.02] tracking-[-0.025em] text-ink">
           <slot name="headline" />
         </h1>
         <p class="m-0 max-w-[620px] text-[17px] leading-[1.55] text-ink-soft">{sub}</p>
         <div class="mt-1.5 flex flex-wrap gap-3">
-          <Button href={primary.href}>{primary.label}</Button>
-          {secondary && <Button href={secondary.href} variant="ghost">{secondary.label}</Button>}
+          <Button href={primary.href} data-analytics-event="hero_primary_cta">{primary.label}</Button>
+          {secondary && <Button href={secondary.href} variant="ghost" data-analytics-event="hero_secondary_cta">{secondary.label}</Button>}
         </div>
         {trust.length > 0 && (
           <ul class="m-0 flex list-none flex-wrap gap-x-5 gap-y-1.5 p-0 text-sm text-ink-soft [&_strong]:text-ink">
             {trust.map((t) => <li set:html={t} />)}
           </ul>
         )}
+        <slot />
       </div>
       <div class="flex min-w-60 flex-[0_1_300px] flex-col gap-2">
         <p class:list={['m-0 pb-1', label]}>{pickerLabel}</p>
