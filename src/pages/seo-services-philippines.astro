@@ -14,7 +14,7 @@ import Faq from '../components/bf/Faq.astro';
 import CtaBand from '../components/bf/CtaBand.astro';
 import ProofResults from '../components/bf/ProofResults.astro';
 import ContactBand from '../components/bf/ContactBand.astro';
-import { autoGrid, card, eyebrow, eyebrowDark, h2 } from '../components/bf/classes';
+import { autoGrid, card, cardDark, eyebrow, eyebrowDark, h2 } from '../components/bf/classes';
 import { serviceProof } from '../lib/bfServiceProof';
 import '../styles/bf-service.css';
 
@@ -230,10 +230,6 @@ const faqs = [
     </Fragment>
     <Fragment slot="note">
       <ul class="m-0 flex list-none flex-wrap gap-x-5 gap-y-1.5 p-0 text-sm text-ink-soft [&_strong]:text-ink [&_a]:text-ink-soft [&_a]:no-underline hover:[&_a]:text-ember" aria-label="Bright Forge at a glance">
-        <li><a href="/case-studies/"><strong>25</strong> case studies with Search Console data</a></li>
-        <li><strong>15+ years</strong> in SEO</li>
-        <li><strong>5.0</strong> on Google</li>
-        <li>Clutch Top SEO Company, Philippines and Manila <strong>2025</strong></li>
         <li><a href="/case-studies/bridal-dress-designer-seo/">Emily Bridalwear <strong>7.41k to 17.6k</strong> clicks, year on year</a></li>
       </ul>
       <dl class="m-0 mt-4 grid max-w-[620px] grid-cols-3 gap-4 border-t border-line pt-4">
@@ -246,7 +242,7 @@ const faqs = [
     </Fragment>
   </PageHero>
 
-  <Section pad="py-16">
+  <Section pad="py-16" tone="tint">
     <div class="flex flex-wrap items-start gap-x-14 gap-y-10">
       <div class="flex min-w-0 flex-[1_1_560px] flex-col gap-4">
         <p class:list={['m-0', eyebrow]}>What the service covers</p>
@@ -267,13 +263,13 @@ const faqs = [
     </div>
   </Section>
 
-  <Section tone="tint">
-    <SectionHeading eyebrow="Who it is for" title="Four situations where managed <span>SEO support</span> fits" />
+  <Section tone="dark">
+    <SectionHeading dark eyebrow="Who it is for" title="Four situations where managed <span>SEO support</span> fits" />
     <div class="grid gap-4" style={autoGrid(260)}>
-      <Tile title="Businesses with traffic but weak inquiries" text="The visits are there and the phone is quiet. We review page intent, calls to action, trust signals and conversion paths, and check the tracking, so existing organic visits have a better chance of turning into leads." />
-      <Tile title="Local service businesses" text="Your customers search with a place name or open Google Maps. We improve Google Business Profile signals, location pages, service pages, reviews and local relevance for searchers who are ready to call or book." />
-      <Tile title="Ecommerce and category-led sites" text="Hundreds of URLs compete with each other and filters multiply them. We strengthen architecture, category content, technical foundations and internal links, so shoppers and Google reach the right products." />
-      <Tile title="Teams that need senior SEO direction" text="You have people who can implement but nobody to set the order. We give internal teams, founders and marketing managers a prioritized roadmap, fix briefs a developer can act on and a monthly review of results." />
+      <Tile tone="dark" title="Businesses with traffic but weak inquiries" text="The visits are there and the phone is quiet. We review page intent, calls to action, trust signals and conversion paths, and check the tracking, so existing organic visits have a better chance of turning into leads." />
+      <Tile tone="dark" title="Local service businesses" text="Your customers search with a place name or open Google Maps. We improve Google Business Profile signals, location pages, service pages, reviews and local relevance for searchers who are ready to call or book." />
+      <Tile tone="dark" title="Ecommerce and category-led sites" text="Hundreds of URLs compete with each other and filters multiply them. We strengthen architecture, category content, technical foundations and internal links, so shoppers and Google reach the right products." />
+      <Tile tone="dark" title="Teams that need senior SEO direction" text="You have people who can implement but nobody to set the order. We give internal teams, founders and marketing managers a prioritized roadmap, fix briefs a developer can act on and a monthly review of results." />
     </div>
   </Section>
 
@@ -293,13 +289,13 @@ const faqs = [
     <p class="pf-note">If you are unsure which column you are in, the preliminary review answers it. Where SEO is not the right next step, we say so.</p>
   </Section>
 
-  <Section id="included">
+  <Section id="included" tone="tint">
     <SectionHeading eyebrow="What is included" title="Fully managed <span>SEO services</span>: the nine parts and what each delivers" text="No campaign uses all nine in equal measure. Some sites need technical fixes first. Others need stronger service pages, local trust, content depth, authority or better conversion paths. The diagnosis decides the mix, and each service below has its own page with the full scope." wide />
     <div class="grid gap-4" style={autoGrid(320)}>
       {servicePillars.map((service, index) => (
         <a href={service.href} class:list={[card, 'group flex flex-col gap-3']}>
           <span class="flex items-center justify-between">
-            <span class="grid size-11 place-items-center rounded-xl bg-tint" aria-hidden="true"><svg viewBox="0 0 32 32" width="24" height="24" fill="none" set:html={service.icon} /></span>
+            <span class="grid size-11 place-items-center rounded-xl bg-white" aria-hidden="true"><svg viewBox="0 0 32 32" width="24" height="24" fill="none" set:html={service.icon} /></span>
             <span class="font-display text-sm font-bold text-ember">{String(index + 1).padStart(2, '0')}</span>
           </span>
           <span class="text-xs font-semibold uppercase tracking-[0.14em] text-ink-mute">{service.kicker}</span>
@@ -369,16 +365,16 @@ const faqs = [
     </div>
   </Section>
 
-  <Section tone="tint">
-    <SectionHeading eyebrow="Proof of work" title="<span>Search Console evidence</span> from three named clients">
+  <Section tone="dark">
+    <SectionHeading dark eyebrow="Proof of work" title="<span>Search Console evidence</span> from three named clients">
       <p>We judge progress with rankings, Search Console data, traffic, inquiries and commercial context. These three published comparisons show how we report progress, limits included. They are three of the 25 in our <a href="/case-studies/">case studies</a>.</p>
     </SectionHeading>
     <div class="grid gap-4" style={autoGrid(280)}>
       {proofItems.map((item) => (
-        <a href={item.href} class:list={[card, 'group flex flex-col gap-3 border-tint-line']}>
-          <span class="text-xs font-semibold uppercase tracking-[0.1em] text-ember">{item.sector}</span>
-          <strong class="font-display text-[28px] font-extrabold leading-none tracking-[-0.02em] text-forge-deep">{item.result}</strong>
-          <p class="m-0 text-[15px] leading-[1.55] text-ink-soft">{item.copy}</p>
+        <a href={item.href} class:list={[cardDark, 'group flex flex-col gap-3']}>
+          <span class="text-xs font-semibold uppercase tracking-[0.1em] text-glow">{item.sector}</span>
+          <strong class="font-display text-[28px] font-extrabold leading-none tracking-[-0.02em] text-glow">{item.result}</strong>
+          <p class="m-0 text-[15px] leading-[1.55] text-mist">{item.copy}</p>
         </a>
       ))}
     </div>
