@@ -13,11 +13,11 @@ metaDescription: "Before accepting performance-based SEO in the Philippines, def
 
 “Pay for results” sounds straightforward until the invoice arrives. Does a result mean a higher ranking, an organic inquiry or a sale? Does an inquiry from an existing customer count? What happens if the target is reached before the agreed website changes go live?
 
-**The short answer:** performance-based SEO in the Philippines is only safe to sign when the contract defines the paid outcome (ranking, qualified lead or sale), records a baseline before work starts, names the attribution method and report source, separates provider work from your team's work, and includes a worked payment example you can check yourself.
+So should you sign one? Only if the contract does five things. It defines the outcome you pay for (a ranking, a qualified lead or a sale). It records a baseline before work starts. It names the attribution method and the report that settles disputes. It separates the provider's work from your own team's. And it includes a worked payment example you can check with a calculator.
 
 Before accepting performance-based SEO in the Philippines, make the payment rule specific enough that your team and the provider can apply it independently and reach the same conclusion. The contract needs an agreed outcome, a recorded starting point, an attribution method, clear responsibilities and a calculation that can be checked.
 
-Our SEO work connects technical fixes, useful pages and conversion improvements with evidence-led reporting. That distinction matters here: completed work and commercial outcomes belong in the same conversation, but they are not interchangeable. A performance-linked contract should explain how one is intended to contribute to the other, without treating a ranking promise as proof.
+Our SEO work connects technical fixes, useful pages and conversion improvements with evidence-led reporting. Completed work and commercial outcomes belong in the same conversation. They are not the same thing, and a contract that treats them as one will be argued over. A performance-linked contract should explain how one is intended to contribute to the other, without treating a ranking promise as proof.
 
 ## Define The Outcome Before Discussing The Fee
 
@@ -49,13 +49,13 @@ Specify the comparison period and explain why it is suitable. Comparing a busy t
 
 Separate existing performance from incremental performance. If a service description already produces inquiries, does payment apply to every eligible inquiry or only those above the baseline? Either structure can be described clearly, but they represent different purchases. The fee discussion is incomplete until this is settled.
 
-Our [SEO audit](https://brightforge.com.ph/seo-audit-services/) examines technical issues, content, links and competitor context, then provides a prioritized roadmap. That work can help identify what needs attention before delivery targets are agreed. The commercial baseline still needs its own recorded measurement rules; an audit finding is not a payment formula.
+An [SEO audit](https://brightforge.com.ph/seo-audit-services/) from us covers technical faults, content, links and competitors, and ends in a prioritized roadmap. Run one before anyone agrees delivery targets, so the targets reflect what the site actually needs. The commercial baseline still needs its own recorded measurement rules; an audit finding is not a payment formula.
 
 If measurement is unreliable, make fixing and validating it an initial deliverable. Starting a performance period before the chosen outcome can be measured creates a dispute that neither stronger rankings nor a better report can repair retrospectively.
 
 ## Agree How Results Will Be Attributed
 
-A customer might discover a service through organic search, return through another channel and inquire later. The contract must explain whether that journey counts and which system makes the decision. Otherwise, different reports can produce different billable totals from the same customer activity.
+A customer might discover a service through organic search, return through another channel and inquire later. The contract has to say whether that path counts, and which system decides. Otherwise, different reports can produce different billable totals from the same customer activity.
 
 Name the reporting source, attribution approach and relevant time window. For inquiries, explain how website events connect to lead records. For revenue, define the transaction status that counts and how cancellations or refunds affect the calculation. Do not use “SEO-generated sales” as a substitute for these rules.
 
@@ -73,7 +73,7 @@ For our [SEO services in the Philippines](https://brightforge.com.ph/seo-service
 
 Agree how delays affect the performance period. Does a late approval pause measurement, move a milestone or leave the original terms unchanged? Set a change process that requires evidence and agreement. Neither party should be able to rewrite a target simply because delivery became inconvenient.
 
-The scope should also preserve approval over material website changes. A financial incentive to produce results should not become unrestricted permission to publish claims, remove pages or alter important customer journeys.
+The scope should also preserve approval over material website changes. A financial incentive to produce results should not become unrestricted permission to publish claims, remove pages or alter the pages customers rely on.
 
 ## Keep Exclusions Narrow And Observable
 
@@ -97,7 +97,7 @@ Set out the report review period, dispute process and treatment of disputed amou
 
 Finally, define what happens at termination. Address access to reporting, ownership of commissioned work, handover responsibilities and any proposed payment for outcomes recorded after the engagement ends. An open-ended claim on future inquiries needs particular scrutiny because the relationship between past work and later demand becomes harder to assess.
 
-## Frequently Asked Questions
+## Questions To Settle Before You Sign
 
 ### Is performance-based SEO common in the Philippines?
 

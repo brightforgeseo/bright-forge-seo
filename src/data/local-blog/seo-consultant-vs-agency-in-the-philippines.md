@@ -11,7 +11,7 @@ metaTitle: SEO Consultant or Freelancer vs Agency in the Philippines
 metaDescription: Hire a consultant for diagnosis, a freelancer for one bounded task, and an agency when you need delivery, review and cover across more than one skill.
 ---
 
-**Short answer:** Hire an SEO consultant in the Philippines when you need a diagnosis and a bounded plan your own team can carry out. Hire a freelancer for one defined task. Hire an agency when you need the plan implemented, reviewed and covered across technical, content and link work without assembling that team yourself.
+Hire a consultant when you need a diagnosis and a bounded plan that your own people can carry out. Hire a freelancer for one defined task. Hire an agency when you need the plan carried out, checked and covered across technical, content and link work, and you do not want to build that team yourself.
 
 The job title is a poor buying signal. In the Philippine market, “consultant” can mean a senior specialist who will tell you what to do, a freelancer who will also implement, or a junior seller with a slide deck. “Agency” can mean a delivery team with review, or one person with a company name and a PDF. The useful comparison is coverage: who diagnoses, who writes, who changes the site, who checks the live result, and who is still accountable when one person is unavailable.
 
@@ -140,13 +140,13 @@ The first 90 days are a fairness window for whether the work is real, not a dead
 
 ## Where Bright Forge Sits In This Comparison
 
-We are an agency, so read this section with that in mind. Our setup is a named team in Quezon City: Ben Lowe, SEO Director, with more than 15 years in SEO, sets strategy; Sassin Lowe, Owner and Founder, runs operations; Jani A. Cañonero, Head of Team, manages campaign execution; and Jewe O. Manalo, SEO Expert, handles keyword mapping, technical checks and on-page changes. Every action is logged in a shared SEO Management Sheet with the person accountable for it.
+We are an agency, so read this section with that in mind. Our setup is a named team in Quezon City: Ben Lowe, SEO Director (15+ years in SEO), sets strategy; Sassin Lowe, Owner and Founder, runs operations; Jani A. Cañonero, Head of Team, manages campaign execution; and Jewe O. Manalo, SEO Expert, handles keyword mapping, technical checks and on-page changes. Every action is logged in a shared SEO Management Sheet with the person accountable for it.
 
 We also sell the consultant-shaped job on its own. Our [SEO audit](/seo-audit-services/) ends with a findings register and a 90-day roadmap you can implement with your own team, with no obligation to continue with us. When the work needs ongoing delivery, the four shapes a campaign usually takes are set out on our [SEO packages and pricing](/seo-services-philippines/#pricing) section.
 
 Whoever you hire, ask for the same evidence. Ours is in our [case studies](/case-studies/), each with its Search Console figures, comparison period and what the data cannot show. Our guide on [how to choose an SEO agency in the Philippines](/blog/how-to-choose-an-seo-agency-in-the-philippines/) lists the questions to put to every shortlist.
 
-## A Practical Way To Choose
+## The Choice, Briefly
 
 Choose a consultant when the task is named, the site is stable, and you can implement. Choose an agency when you need diagnosis plus delivery across more than one layer, and when organic search is important enough that a single point of failure is a business risk.
 
@@ -160,7 +160,7 @@ If you already have a consultant and the work is stalling, look at whether the s
 
 When the decision is still unclear, bring the current site, the commercial offer, and the work already tried. We can tell you whether the next step is a bounded advisory sprint or a broader program. If you want that view, [get in touch](/contact/) with the live URL and the outcome you need from organic search.
 
-## Frequently asked questions
+## About SEO Consultants
 
 ### What does an SEO consultant do?
 

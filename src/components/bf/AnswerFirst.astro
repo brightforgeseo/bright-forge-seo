@@ -19,9 +19,11 @@ interface Props {
   reviewer?: string;
   reviewed?: string;
   id?: string;
+  /** Small label above the heading; vary it per page */
+  eyebrow?: string;
   tone?: 'white' | 'tint';
 }
-const { title, answer, facts, related = [], relatedLabel = 'Related services', reviewer = 'ben-lowe', reviewed = '2026-12-14', id = 'short-answer', tone = 'white' } = Astro.props;
+const { title, answer, facts, related = [], relatedLabel = 'Related services', reviewer = 'ben-lowe', reviewed = '2026-12-14', id = 'short-answer', eyebrow: kicker = 'Before you read on', tone = 'white' } = Astro.props;
 const person = authors[reviewer];
 const personLd = person && {
   '@context': 'https://schema.org',
@@ -40,7 +42,7 @@ const personLd = person && {
 <Section tone={tone} id={id} pad="py-14">
   <div class="flex flex-wrap items-start gap-x-14 gap-y-8">
     <div class="flex min-w-0 flex-[1_1_520px] flex-col gap-4">
-      <p class:list={['m-0', eyebrow]}>The short answer</p>
+      <p class:list={['m-0', eyebrow]}>{kicker}</p>
       <h2 class:list={[h2, 'text-ink [&_span]:text-forge-deep']} set:html={title} />
       <p class="m-0 text-[19px] leading-[1.6] text-ink [&_a]:font-semibold [&_a]:underline [&_a]:underline-offset-4 hover:[&_a]:text-ember" set:html={answer} />
       {related.length > 0 && (

@@ -11,7 +11,7 @@ metaTitle: A Technical SEO Checklist for Philippine Sites
 metaDescription: Technical SEO checklist for Philippine sites covering crawl, indexation, templates, speed and Search Console. Find blockers before you publish more pages.
 ---
 
-**Short answer:** A technical SEO check for a Philippine site confirms five things in order: Google indexes the right host, nothing important is blocked or noindexed, sitemaps and canonicals point at real URLs, redirects survived the last redesign, and key templates load on a mid-range phone. Content volume comes after that, not before.
+Five checks come before any content plan on a Philippine site, and we run them in this order. Is Google indexing the right host? Is anything important blocked or noindexed? Do the sitemaps and canonicals point at real URLs? Did the redirects survive the last redesign? Do the key templates load on a mid-range phone? Write more pages after that, not before.
 
 Technical SEO is the unglamorous half of visibility: whether Google can fetch, render, and index the URLs that make money, without wasting crawl on junk. A Philippine site can have strong services and still stall because a plugin set noindex, a sitemap lists parameter copies, or a redesign dropped the 301s. This checklist is the order we use before anyone argues about content volume.
 
@@ -73,7 +73,7 @@ WWW, trailing slash, and uppercase path rules should be enforced in one place, u
 
 Googlebot renders JavaScript, with limits. If the primary content of a service page only appears after a client-side fetch, check the rendered HTML, not only the view-source. Page builders that hydrate everything late are a risk.
 
-Speed is a template problem. Hero sliders, unoptimised banners, live chat that loads before content, font CDNs, and image carousels on mobile are the usual offenders. Fix the template that every URL inherits. Do not compress one blog image and call Core Web Vitals done.
+Speed is a template problem. Hero sliders, unoptimized banners, live chat that loads before content, font CDNs, and image carousels on mobile are the usual offenders. Fix the template that every URL inherits. Do not compress one blog image and call Core Web Vitals done.
 
 Images need dimensions, modern formats where the stack allows, and lazy loading below the fold without lazy loading the LCP image. Favicons that are several megabytes still appear. So do stock videos autoplaying in the hero.
 
@@ -125,7 +125,7 @@ Once a week, or after every deploy: spot-check robots, homepage and one service 
 
 If you want this run against the live site, send the URL, CMS, and Search Console access if you have it. [Contact us](/contact/) with any recent redesign or plugin change. We will name the blockers in deployable language, not as a traffic forecast. Technical work is clearance. Rankings are a later conversation.
 
-## Frequently asked questions
+## Questions About Technical SEO Checks
 
 ### What does technical SEO cover for a Philippine website?
 

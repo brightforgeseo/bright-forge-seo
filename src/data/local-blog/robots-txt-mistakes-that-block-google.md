@@ -11,7 +11,7 @@ metaTitle: robots.txt Mistakes That Block Google
 metaDescription: Fix robots.txt mistakes that block Googlebot: leftover Disallow, blocked CSS and JS, wildcards, and using crawl rules when you needed noindex.
 ---
 
-**Short answer:** the robots.txt mistakes that block Google are a leftover `Disallow: /` from staging, wildcard rules that match money pages, blocked CSS and JavaScript that Google needs to render the page, and using Disallow when you meant noindex. Fetch the live file on the public host, test your key URLs against it and check Search Console's "Blocked by robots.txt" report.
+The robots.txt mistakes that actually block Google are boringly familiar. A `Disallow: /` left over from staging. A wildcard rule that catches money pages. Blocked CSS and JavaScript that Google needs to render the page. Disallow used where someone meant noindex. Fetch the live file on the public host, test your key URLs against it, and look at the "Blocked by robots.txt" report in Search Console.
 
 robots.txt looks like a small text file, so teams treat it like a comment. Googlebot treats it as the first permission check on the host. A leftover Disallow from staging, a wildcard that matches more than you think, or a rule that blocks the CSS Google needs to render the page will do more damage than a missing meta description. We still find these on otherwise expensive rebuilds.
 
@@ -72,7 +72,7 @@ Sitemap: lines in robots.txt must be absolute URLs. Google does not guess www ve
 
 Sitemaps are a hint about what you want crawled. robots.txt is a constraint on what may be crawled. They should agree. After a migration, update both, on the host Google uses.
 
-## Security Theatre
+## robots.txt Is Not A Lock
 
 robots.txt is public. Disallow: /private-folder/ advertises the folder. It does not lock it. Google Search Central says if you want something off the public web, password-protect it or do not put it on the server. We still find /backup.zip, /wp-admin/ with no rate limit, and /dev/ named in robots as if that were access control. Treat those as security tickets, not SEO tickets.
 
@@ -86,9 +86,9 @@ After deploy, watch "Blocked by robots.txt" and "Crawled - currently not indexed
 
 If you are in a redesign or host move, put this file on the same checklist as redirects and canonicals. Our [website migration SEO checklist](/blog/website-migration-seo-checklist/) is the companion for that sequence. robots.txt is the first fetch. It should not be the last thing anyone opens.
 
-## How We Record A robots.txt Change
+## Treat Every Edit As A Release
 
-Because one line can take a site out of the crawl, we treat robots.txt as a release item, not a text edit. Every change gets a brief with the rule being added or removed, the URL patterns it is meant to match, a list of money URLs that must stay allowed, and the test we will run after release. The previous version is saved and the change is logged with its owner and live date. If you are about to launch a redesign, also check the page-level instruction covered in [accidental noindex after a redesign](/blog/accidental-noindex-after-a-redesign/). This is standard in our [technical SEO](/technical-seo-services-philippines/) and [website migration](/website-migration-services/) work.
+One line in this file can take a whole site out of the crawl, so we never treat it as a quick text edit. Each change gets a brief with the rule being added or removed, the URL patterns it is meant to match, a list of money URLs that must stay allowed, and the test we will run after release. The previous version is saved and the change is logged with its owner and live date. If you are about to launch a redesign, also check the page-level instruction covered in [accidental noindex after a redesign](/blog/accidental-noindex-after-a-redesign/). This is standard in our [technical SEO](/technical-seo-services-philippines/) and [website migration](/website-migration-services/) work.
 
 ## What We Do When A Site Is Already Dark
 
@@ -98,7 +98,7 @@ Then we add a monitor: a scheduled fetch of /robots.txt and a diff against the l
 
 If you suspect Googlebot is being polite because you asked it not to come in, [send the live robots.txt URL and the money pages](/contact/). We can tell you whether the file is the block, whether noindex is the block, or whether the crawler never reaches the host at all.
 
-## Frequently asked questions
+## robots.txt Questions
 
 ### What does "Googlebot blocked by robots.txt" mean?
 

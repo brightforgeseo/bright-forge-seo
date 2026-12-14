@@ -12,7 +12,7 @@ metaDescription: Set storefront, service-area, or hybrid on Google Maps from how
 
 Google Maps does not have a single “local business” setting that fits every Philippine operator. A bakery with a door on the street, a plumber who only works in customer homes, and a dental clinic that also sends a hygienist out are three different listing types. If you pick the wrong one, verification videos fail, the address shows when it should be hidden, or the pin pretends people can walk in when they cannot.
 
-**The short answer:** choose storefront if customers visit a signed, staffed location during your hours; service-area if you travel to customers and never serve them at your address, in which case the address is hidden; and hybrid only if you genuinely do both. Set the type before categories, photos or reviews, because verification and the website both depend on it.
+Do customers come to a signed, staffed location during your hours? Choose storefront. Do you go to them, and never serve anyone at your address? Choose service-area, and the address gets hidden. Pick hybrid only if you genuinely do both. Make this decision before you touch categories, photos or reviews, because verification and your website both depend on it.
 
 Google’s Help on service-area and hybrid businesses is the official split. We apply it to how you actually serve people, not to how you wish the map looked. Getting the type right is the first job in [local SEO services](/local-seo-for-google-maps-and-gbp/), before categories, photos, or review requests.
 
@@ -78,7 +78,7 @@ If you are opening a second branch, verify and type that branch on its own facts
 
 Service-area operators who later open a shop should change type when the shop is real: permanent signage, staffed hours, customers on site. Until then, keep the address hidden. Switching too early produces a storefront video request you will fail.
 
-## Set Type Before You Optimize Anything Else
+## Get The Type Right Before Anything Else
 
 Categories, services, and photos should describe the type you chose. A plumber listed as a storefront with a living-room photo is a mixed signal. A clinic listed as service-area with a full waiting-room gallery but a hidden address confuses users who want directions.
 

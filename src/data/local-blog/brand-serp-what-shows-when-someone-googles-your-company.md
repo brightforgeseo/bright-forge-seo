@@ -15,7 +15,7 @@ A brand search is rarely idle curiosity. A buyer types your company name after a
 
 We treat that result as a commercial surface. Rankings for non-brand terms still matter. The brand SERP decides whether the rest of the work is allowed to convert.
 
-**The short answer:** a brand SERP is the Google results page for your company name: your site and sitelinks, a knowledge panel, reviews, maps, social profiles, news and People Also Ask. You cannot control it directly, but you can make your own site the clear official result, keep identity details consistent, claim the profiles that rank and answer the questions already attached to your name.
+Type your company name into Google. Everything on that page is your brand SERP: your site and its sitelinks, a knowledge panel, reviews, a map, social profiles, news and People Also Ask. You do not control it. You can influence it, though. Make your own site the obvious official result, keep your identity details the same everywhere, claim the profiles that rank, and answer the questions already sitting next to your name.
 
 ## What A Brand Search Is For
 
@@ -111,7 +111,7 @@ We do not treat a number-one organic listing for the exact brand as a finished j
 
 We do not invent press. An "as seen in" row of logos you never earned is one of the fastest ways to make a brand SERP look worse once someone clicks through.
 
-## Frequently Asked Questions
+## Brand SERP Questions We Hear
 
 ### What is a brand SERP?
 

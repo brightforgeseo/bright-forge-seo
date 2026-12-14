@@ -11,7 +11,7 @@ metaTitle: Faceted Navigation SEO Without Index Bloat | Bright Forge
 metaDescription: How we decide which filter URLs may rank, and which must stay out of the index. Send the category tree if crawl is stuck on facets.
 ---
 
-**Short answer:** decide per filter whether the filtered view deserves to rank. Index only the few facets that match real searches and can carry their own title and copy. Keep sort, view and multi-filter combinations out of the crawl with robots.txt or URL fragments, return 404 for empty combinations, and list only approved landings in the sitemap.
+Go through the filters one at a time and ask whether that filtered view deserves to rank. Very few do. Index the handful that match real searches and can carry their own title and copy. Keep sort orders, view toggles and multi-filter combinations out of the crawl with robots.txt or URL fragments. Return a 404 when a combination is empty, and put only the approved landing pages in the sitemap.
 
 Faceted navigation is how a shopper narrows a catalog. It is also, according to Google, the most common source of overcrawl that site owners report. Each extra filter is not one URL. It is every previous combination multiplied by the new value. Color times size times brand times sort times page number is how a 400-product storefront presents as a million-URL site.
 
@@ -89,9 +89,9 @@ Watch the first weeks after a robots.txt change. If you disallow URLs that were 
 
 Rendering still matters. A filter implemented only in JavaScript, with no crawlable link, may already be invisible to Googlebot. Do not "fix" that by suddenly exposing every combination as HTML unless you have the buckets ready.
 
-## What We Deliver On A Faceted Catalog
+## The Parameter Inventory We Hand Back
 
-The output is a parameter inventory with a decision for every filter (index, keep out of the index, do not crawl, 404 when empty, canonical only), the robots.txt and template changes that implement those decisions, and a test plan: the two crawls, the Search Console patterns to watch and the URLs to inspect. Your developer receives each change as a brief with the affected URL patterns and the check that proves it worked. This work usually sits inside [technical SEO](/technical-seo-services-philippines/), and titles for the approved facet landings follow the template rules in our guide to [duplicate title tags at scale](/blog/duplicate-title-tags-at-scale/). Empty filter views that slip through show up as [soft 404s in Search Console](/blog/soft-404s-in-search-console/).
+What you get is a parameter inventory with a decision for every filter (index, keep out of the index, do not crawl, 404 when empty, canonical only), the robots.txt and template changes that implement those decisions, and a test plan: the two crawls, the Search Console patterns to watch and the URLs to inspect. Your developer receives each change as a brief with the affected URL patterns and the check that proves it worked. This work usually sits inside [technical SEO](/technical-seo-services-philippines/), and titles for the approved facet landings follow the template rules in our guide to [duplicate title tags at scale](/blog/duplicate-title-tags-at-scale/). Empty filter views that slip through show up as [soft 404s in Search Console](/blog/soft-404s-in-search-console/).
 
 ## Working Order
 
