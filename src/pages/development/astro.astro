@@ -1,4 +1,5 @@
 ---
+import AnswerFirst from "../../components/bf/AnswerFirst.astro";
 import PageHero from "../../components/bf/PageHero.astro";
 import Breadcrumbs from "../../components/bf/Breadcrumbs.astro";
 import Button from "../../components/bf/Button.astro";
@@ -112,6 +113,14 @@ const faqs=[
   {
     "question": "Does Astro guarantee better rankings?",
     "answer": "No. HTML delivery and selective JavaScript support a usable, crawlable site, but content, competition, links and implementation still matter. We check the actual pages and their performance, and we never treat the framework name as an SEO result."
+  },
+  {
+    "question": "Astro or WordPress: which is better for SEO?",
+    "answer": "Neither ranks a site on its own. Astro ships HTML with little JavaScript, which makes fast, crawlable pages easier to achieve. WordPress gives editors more independence and a larger plugin ecosystem, in return for steady updates and maintenance. We recommend Astro when the site is mostly content and speed matters, and WordPress when your team needs to edit and publish without a deploy. Our article on Astro vs WordPress for SEO sets out the trade-offs in detail."
+  },
+  {
+    "question": "Do Astro sites need an SEO plugin?",
+    "answer": "No. Titles, descriptions, canonical tags, structured data and Open Graph tags are fields in the templates from the first build, so every page gets them without a plugin. What still needs a person is the content, the internal links and checking the released pages."
   }
 ];
 const panel = pageProof['/development/astro/'];
@@ -135,6 +144,12 @@ const panel = pageProof['/development/astro/'];
     </Fragment>
     {!panel && <HeroFacts items={proof} />}
   </PageHero>
+  <AnswerFirst
+    title="Astro development, <span>in short</span>"
+    answer="We build Astro sites for businesses that are mostly pages rather than an app: service sites, content sites and blogs that need fast HTML and JavaScript only where it earns a place. This site runs on Astro with its blog fed from a CMS. We agree the editing and release workflow up front. Each project is quoted after we review the brief."
+    facts={[{"label": "What we build", "value": "Content-led marketing sites, service sites and blogs on Astro, with a headless CMS where editors need one."}, {"label": "Who it is for", "value": "Businesses whose site is mostly pages and where speed and crawlable HTML matter more than app features."}, {"label": "How it works", "value": "Content model and editing route agreed, HTML-first build, release validated and the public host checked."}, {"label": "How pricing works", "value": "A private proposal after we review pages, templates, CMS needs, forms and hosting."}, {"label": "Proof you can inspect", "value": "The page you are reading: this Bright Forge site is built on Astro."}, {"label": "Maintenance", "value": "Framework and package updates, CMS changes, hosting and integration tests each get a named owner."}]}
+    related={[{"label": "WordPress development", "href": "/development/wordpress/"}, {"label": "Web design and development", "href": "/development/"}, {"label": "Website migration SEO", "href": "/website-migration-services/"}, {"label": "Astro vs WordPress for SEO", "href": "/blog/astro-vs-wordpress-for-seo-how-to-choose-the-right-one-for-your-website/"}]}
+  />
   {panel && (
     <Section tone="tint" pad="py-12">
       <div class="grid gap-4" style={autoGrid(260)}>

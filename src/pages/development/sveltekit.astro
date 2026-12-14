@@ -1,4 +1,5 @@
 ---
+import AnswerFirst from "../../components/bf/AnswerFirst.astro";
 import PageHero from "../../components/bf/PageHero.astro";
 import Breadcrumbs from "../../components/bf/Breadcrumbs.astro";
 import Button from "../../components/bf/Button.astro";
@@ -112,6 +113,10 @@ const faqs=[
   {
     "question": "What belongs in the handover?",
     "answer": "The agreed handover should identify the SvelteKit version, adapter, hosting accounts, CMS dependencies, build commands and rollback steps. It should also name who owns updates and form delivery after launch. We can work with your developer on SEO direction and QA. The framework choice does not guarantee rankings."
+  },
+  {
+    "question": "Is SvelteKit good for SEO?",
+    "answer": "It can be. SvelteKit renders pages on the server by default and lets stable pages be prerendered, so search engines receive real HTML. The risks come from turning server rendering off, from content loaded only in the browser, and from forms or routes that depend on a server the host does not provide. We check those per route before launch."
   }
 ];
 const panel = pageProof['/development/sveltekit/'];
@@ -135,6 +140,12 @@ const panel = pageProof['/development/sveltekit/'];
     </Fragment>
     {!panel && <HeroFacts items={proof} />}
   </PageHero>
+  <AnswerFirst
+    title="SvelteKit development, <span>in short</span>"
+    answer="We build SvelteKit sites that combine published content with server-backed interactions such as forms. We plan which pages are prerendered, which run on the server, how forms reach the business and which adapter and host the site needs, then test forms with and without JavaScript. Projects are quoted after we review the brief, hosting and CMS needs."
+    facts={[{"label": "What we build", "value": "Content sites and server-backed features on SvelteKit, with prerendering where the content is stable."}, {"label": "Who it is for", "value": "Businesses that want server-rendered pages and small scripts, and can accept a smaller ecosystem than React."}, {"label": "How it works", "value": "Prerender what is stable, test forms both ways, match the adapter to the host before choosing it."}, {"label": "How pricing works", "value": "A private proposal after we review routes, forms, CMS integration and the hosting target."}, {"label": "Editing", "value": "SvelteKit has no built-in CMS; the editing route is scoped separately."}, {"label": "Handover", "value": "SvelteKit version, adapter, hosting accounts, build commands, rollback steps and update owner."}]}
+    related={[{"label": "Web design and development", "href": "/development/"}, {"label": "Astro development", "href": "/development/astro/"}, {"label": "Next.js development", "href": "/development/nextjs/"}, {"label": "Technical SEO", "href": "/technical-seo-services-philippines/"}]}
+  />
   {panel && (
     <Section tone="tint" pad="py-12">
       <div class="grid gap-4" style={autoGrid(260)}>

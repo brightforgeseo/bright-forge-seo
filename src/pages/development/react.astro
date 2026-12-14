@@ -1,4 +1,5 @@
 ---
+import AnswerFirst from "../../components/bf/AnswerFirst.astro";
 import PageHero from "../../components/bf/PageHero.astro";
 import Breadcrumbs from "../../components/bf/Breadcrumbs.astro";
 import Button from "../../components/bf/Button.astro";
@@ -112,6 +113,14 @@ const faqs=[
   {
     "question": "Who maintains the interface after handover?",
     "answer": "The proposal should name the owner of React and package dependencies, API changes, deployment access and regression tests. Hosting and backend support are not implied by an interface build. Better rendering can remove a technical obstacle, but it does not guarantee search rankings."
+  },
+  {
+    "question": "Can we hire dedicated React developers in the Philippines through you?",
+    "answer": "We take on React work as a scoped project or a defined stage, with a named owner for the interface, the API connection and the release, rather than as open-ended hours. If you are looking for ongoing dedicated capacity, describe the work and the hours in your inquiry and we will tell you plainly whether we can support it."
+  },
+  {
+    "question": "Is React bad for SEO?",
+    "answer": "No, but a browser-only React setup can be. If a public page only gets its content after JavaScript runs, a crawler may see an empty shell. Public pages should deliver their content, title and links in the HTML, through server rendering or static generation with a React framework such as Next.js. Signed-in screens do not need to rank."
   }
 ];
 const panel = pageProof['/development/react/'];
@@ -135,6 +144,12 @@ const panel = pageProof['/development/react/'];
     </Fragment>
     {!panel && <HeroFacts items={proof} />}
   </PageHero>
+  <AnswerFirst
+    title="React development, <span>in short</span>"
+    answer="We build React interfaces such as calculators, account views and dashboards, and we make sure the public pages around them can still be found in search. Each project maps the interface states, the connection to your existing systems and how public routes render. We can work alongside your developer. Work is quoted after we review the API, hosting and scope."
+    facts={[{"label": "What we build", "value": "Interactive tools, account views, dashboards and the public pages that lead to them."}, {"label": "Who it is for", "value": "Businesses with an existing API or product that need a reliable interface, and teams whose React site is losing search visibility."}, {"label": "How it works", "value": "Audit, plan, build, QA against normal, loading, empty, error and success states, launch, then improve from data."}, {"label": "How pricing works", "value": "Quoted in a private proposal once we have the API contract, test access and the routes that must rank."}, {"label": "SEO risk we check", "value": "Direct URL visits, refreshes, metadata and links, because a crawler arrives cold and does not click through the app."}, {"label": "After handover", "value": "The proposal names who owns React dependencies, API changes, deployment and regression tests."}]}
+    related={[{"label": "Next.js development", "href": "/development/nextjs/"}, {"label": "Web design and development", "href": "/development/"}, {"label": "Technical SEO", "href": "/technical-seo-services-philippines/"}, {"label": "SaaS SEO", "href": "/saas-seo-services/"}]}
+  />
   {panel && (
     <Section tone="tint" pad="py-12">
       <div class="grid gap-4" style={autoGrid(260)}>
