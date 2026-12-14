@@ -1,58 +1,82 @@
 ---
-// Homepage hero: headline, CTAs, a client switcher and the wide proof chart,
-// over a grid that lights up under the cursor.
+// The site hero (homepage and, through PageHero, every inner page): headline, CTAs,
+// a client switcher and the wide proof chart, over a grid that lights up under the cursor.
+// The curves are stylised: only the start and end figures are published data.
+// Slots: "headline" (h1 content), "above" (breadcrumbs), "body" (rich intro in place of `sub`),
+// "actions" (buttons in place of primary/secondary), "note" (small lines under the trust strip),
+// default (extra content in the text column) and "aside" (right column when a page has no published figures).
 import Button from './Button.astro';
 import ProofStage from './ProofStage.astro';
 import { container, eyebrow as eb, label } from './classes';
 import type { ProofItem } from './scripts/proof';
 interface Props {
-  eyebrow: string;
-  sub: string;
-  items: ProofItem[];
-  primary: { label: string; href: string };
+  eyebrow?: string;
+  sub?: string;
+  items?: ProofItem[];
+  primary?: { label: string; href: string };
   secondary?: { label: string; href: string };
   /** Short proof points under the buttons. HTML allowed, e.g. "<strong>5.0</strong> on Google" */
   trust?: string[];
   pickerLabel?: string;
   /** id for the h1 (the site's analytics and aria-labelledby use one) */
   titleId?: string;
+  /** Show "Read the ... case study" under the switcher (inner pages) */
+  caseLink?: boolean;
 }
-const { eyebrow, sub, items, primary, secondary, trust = [], pickerLabel = 'Pick a client, see the data', titleId } = Astro.props;
+const { eyebrow, sub, items = [], primary, secondary, trust = [], pickerLabel, titleId, caseLink = false } = Astro.props;
+const first = items[0];
+const pick = pickerLabel ?? (items.length > 1 ? 'Pick a client, see the data' : 'Published result');
+const hasAside = Astro.slots.has('aside');
 ---
-<bf-spotlight class="relative overflow-hidden bg-white text-ink">
+<bf-spotlight class="relative block overflow-hidden bg-white text-ink">
   <div aria-hidden="true" class="bf-grid pointer-events-none absolute inset-0 opacity-45"></div>
   <div aria-hidden="true" class="bf-grid bf-spot pointer-events-none absolute inset-0"></div>
   <div aria-hidden="true" class="bf-glow pointer-events-none absolute inset-0"></div>
-  <bf-proof data-variant="wide" data-items={JSON.stringify(items)} class:list={[container, 'relative flex flex-col gap-4 pb-7 pt-9']}>
+  <bf-proof data-variant="wide" data-items={JSON.stringify(items)} class:list={[container, 'relative flex flex-col gap-4 pt-9', items.length ? 'pb-7' : 'pb-16']}>
     <div class="flex flex-wrap items-start gap-x-10 gap-y-8">
       <div class="flex min-w-0 flex-[1_1_640px] flex-col gap-[18px]">
-        <p class:list={['m-0', eb]}>{eyebrow}</p>
-        <h1 id={titleId} class="m-0 font-display text-[clamp(38px,4.45vw,64px)] font-extrabold leading-[1.02] tracking-[-0.025em] text-ink">
+        <slot name="above" />
+        {eyebrow && <p class:list={['m-0', eb]}>{eyebrow}</p>}
+        <h1 id={titleId} class="m-0 font-display text-[clamp(38px,4.45vw,64px)] font-extrabold leading-[1.02] tracking-[-0.025em] text-ink text-balance [&_span:not(.bf-hollow):not(.block)]:text-forge-deep">
           <slot name="headline" />
         </h1>
-        <p class="m-0 max-w-[620px] text-[17px] leading-[1.55] text-ink-soft">{sub}</p>
-        <div class="mt-1.5 flex flex-wrap gap-3">
-          <Button href={primary.href} data-analytics-event="hero_primary_cta">{primary.label}</Button>
-          {secondary && <Button href={secondary.href} variant="ghost" data-analytics-event="hero_secondary_cta">{secondary.label}</Button>}
-        </div>
+        {sub && <p class="m-0 max-w-[620px] text-[17px] leading-[1.55] text-ink-soft">{sub}</p>}
+        {Astro.slots.has('body') && <div class="flex max-w-[680px] flex-col gap-3 text-[17px] leading-[1.55] text-ink-soft [&_a]:font-semibold [&_a]:text-ember [&_a]:underline [&_p]:m-0"><slot name="body" /></div>}
+        {Astro.slots.has('actions') ? (
+          <div class="mt-1.5 flex flex-wrap gap-3"><slot name="actions" /></div>
+        ) : primary && (
+          <div class="mt-1.5 flex flex-wrap gap-3">
+            <Button href={primary.href} data-analytics-event="hero_primary_cta">{primary.label}</Button>
+            {secondary && <Button href={secondary.href} variant="ghost" data-analytics-event="hero_secondary_cta">{secondary.label}</Button>}
+          </div>
+        )}
         {trust.length > 0 && (
-          <ul class="m-0 flex list-none flex-wrap gap-x-5 gap-y-1.5 p-0 text-sm text-ink-soft [&_strong]:text-ink">
+          <ul class="m-0 flex list-none flex-wrap gap-x-5 gap-y-1.5 p-0 text-sm text-ink-soft [&_a]:text-ink-soft [&_a]:no-underline hover:[&_a]:text-ember [&_strong]:text-ink">
             {trust.map((t) => <li set:html={t} />)}
           </ul>
         )}
+        {Astro.slots.has('note') && <div class="text-sm leading-normal text-ink-mute"><slot name="note" /></div>}
         <slot />
       </div>
-      <div class="flex min-w-60 flex-[0_1_300px] flex-col gap-2">
-        <p class:list={['m-0 pb-1', label]}>{pickerLabel}</p>
-        {items.map((c, i) => (
-          <button type="button" data-tab aria-pressed={i === 0 ? 'true' : 'false'} class="group flex min-h-14 w-full cursor-pointer items-center justify-between gap-3 rounded-xl border border-ink/15 bg-ink/[0.03] px-4 text-left text-[15px] font-semibold text-ink transition duration-200 hover:-translate-x-1 aria-pressed:border-forge aria-pressed:bg-forge/15">
-            <span>{c.name}</span>
-            <span class="font-display text-base font-bold text-ink-soft group-aria-pressed:text-ember">{c.chip}</span>
-          </button>
-        ))}
-      </div>
+      {(items.length > 0 || hasAside) && (
+        <div class:list={['flex min-w-0 flex-col gap-2', items.length ? 'min-w-60 flex-[0_1_300px]' : 'flex-[0_1_420px]']}>
+          {items.length > 0 && (
+            <>
+              <p class:list={['m-0 pb-1', label]}>{pick}</p>
+              {items.map((c, i) => (
+                <button type="button" data-tab aria-pressed={i === 0 ? 'true' : 'false'} class="group flex min-h-14 w-full cursor-pointer items-center justify-between gap-3 rounded-xl border border-ink/15 bg-ink/[0.03] px-4 text-left text-[15px] font-semibold text-ink transition duration-200 hover:-translate-x-1 aria-pressed:border-forge aria-pressed:bg-forge/15">
+                  <span>{c.name}</span>
+                  <span class="font-display text-base font-bold text-ink-soft group-aria-pressed:text-ember">{c.chip}</span>
+                </button>
+              ))}
+              {caseLink && <a data-link href={first.href ?? '/case-studies/'} class="mt-1 block py-2 text-[15px] font-semibold leading-snug text-ink underline hover:text-ember">Read the <span data-name>{first.name}</span> case study</a>}
+            </>
+          )}
+          {hasAside && <slot name="aside" />}
+        </div>
+      )}
     </div>
-    <ProofStage item={items[0]} />
+    {first && <ProofStage item={first} />}
   </bf-proof>
 </bf-spotlight>
 
