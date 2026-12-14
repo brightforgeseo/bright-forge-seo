@@ -53,6 +53,7 @@ export function getLocalBlogPosts() {
         slug: data.slug,
         excerpt: data.excerpt || '',
         publishDate: data.date ? new Date(data.date) : new Date(),
+        updatedDate: data.updated ? new Date(data.updated) : null,
         author: data.author || 'Ben Lowe',
         featuredImage: versionBlogImage(data.image),
         tags: data.tags || ['seo'],

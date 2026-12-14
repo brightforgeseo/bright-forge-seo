@@ -12,6 +12,8 @@ metaDescription: Lock one name, address, and phone across your Philippine site, 
 
 NAP is name, address, and phone. It is the dullest part of local SEO and the one Philippine businesses break most often. The Google profile says one string, the website footer says another, Facebook has a third, and the Facebook ads use a mobile number that is not on any of them. Customers still find you. Google has a harder time deciding which record is the business.
 
+**The short answer:** NAP consistency means your business name, address and phone number are written exactly the same way on your Google Business Profile, website, Facebook page and the directories that matter. Pick one version, sign it off, update the sources you control first, then fix or close duplicates. Submitting to more directories comes last.
+
 We do not treat NAP as a superstition that “citations rank you.” We treat it as identity. If the public facts disagree, every later local task is noisier: [Google Business Profile verification](/blog/google-business-profile-verification-in-the-philippines/), local pack work, directory cleanup, and even call tracking. One canonical version has to win, then everything else copies it.
 
 ## What Has To Match, And What Does Not
@@ -28,7 +30,7 @@ Legal entity names and trading names need an explicit choice. If the SEC papers 
 
 The usual name errors are city stuffing, branch labels, and Facebook creativity. A single Quezon City shop becomes “Bright Auto Repair QC” on Maps, “Bright Auto Repair Cubao” on the site H1, and “Bright Auto” on Instagram. None of those is illegal. Together they look like three shops.
 
-Branch names need a rule. If you have one location, do not put the city in the business name just to rank for it. If you have several staffed locations, each profile can use a real branch identifier the way customers already say it, without turning the name into a keyword sentence. Google’s own examples reject location stuffing that is not how the business is recognised.
+Branch names need a rule. If you have one location, do not put the city in the business name just to rank for it. If you have several staffed locations, each profile can use a real branch identifier the way customers already say it, without turning the name into a keyword sentence. Google’s own examples reject location stuffing that is not how the business is recognized.
 
 Punctuation and legal suffixes cause fake mismatches. “Santos Dental Clinic,” “Santos Dental Clinic.”, and “Santos Dental Clinic Inc.” will be copied differently by directories. Unless the sign actually includes Inc. or LLC, leave it off the public name. Google’s name guidelines treat irrelevant legal terms as extra unless you can prove they are part of the real-world name.
 
@@ -58,7 +60,7 @@ Viber-only numbers and numbers that change when the SIM expires are toxic for NA
 
 Do not list a number that dumps into an IVR if you still need SMS verification or if customers expect a human. Google has already said IVR will not receive verification codes. Customers are equally unimpressed.
 
-Country code consistency matters for click-to-call on mobile. If the website uses +63 and the profile uses 0, many calls still connect, but some directories will treat them as different. We standardise on one written form for humans and make sure the tel link dials correctly.
+Country code consistency matters for click-to-call on mobile. If the website uses +63 and the profile uses 0, many calls still connect, but some directories will treat them as different. We standardize on one written form for humans and make sure the tel link dials correctly.
 
 ## Where Philippine Businesses Scatter NAP
 
@@ -86,6 +88,6 @@ Once the business signs off on one name, one visit or hidden base address, and o
 
 NAP work does not replace categories, photos, or reviews. It stops those things from sitting on a confused entity. A clean identity with a weak site will still lose pack visibility. A strong site with three phone numbers will still leak calls and confuse local data.
 
-We keep a short internal record of the canonical string so later designers and media buyers cannot “improve” it. If the business moves, we change the record once and roll it out again. That is the whole system.
+On client work, that record lives in the shared SEO Management Sheet next to every change we make, so anyone on either side can see which version is approved and when each platform was last updated. NAP checks are also part of every [SEO audit](/seo-audit-services/) we run for a local business. We keep a short internal record of the canonical string so later designers and media buyers cannot “improve” it. If the business moves, we change the record once and roll it out again. That is the whole system.
 
 If you want that audit done on the live properties, [send the website and the Maps listing](/contact/). We will line the public name, address, and phone up with [local SEO services](/local-seo-for-google-maps-and-gbp/) rather than spraying new citations on top of three versions of the same shop.

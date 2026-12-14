@@ -2,8 +2,8 @@
 // ContactSection in the bundle's CtaBand design: same copy, links and contact details.
 import Button from './Button.astro';
 import { container } from './classes';
-interface Props { href?: string }
-const { href = '/contact/' } = Astro.props;
+interface Props { href?: string; /** Page-specific heading lead and highlight */ title?: string; highlight?: string; text?: string }
+const { href = '/contact/', title = 'Show us the site.', highlight = 'We will find the gaps.', text = 'Tell us about your website, target market and the search problems you want to address.' } = Astro.props;
 const info = [
   { label: 'Call us', value: '(+63) 969 620 6182', href: 'tel:+639696206182' },
   { label: 'Office hours', value: 'Mon - Fri: 9AM - 6PM' },
@@ -17,8 +17,8 @@ const info = [
       <div class="relative flex flex-wrap items-center justify-between gap-x-12 gap-y-7">
         <div class="flex min-w-0 flex-[1_1_420px] flex-col gap-3">
           <p class="m-0 text-xs font-semibold uppercase tracking-[0.14em] text-glow">Let's Talk</p>
-          <h2 class="m-0 font-display text-[clamp(28px,3vw,42px)] font-extrabold leading-[1.05] tracking-[-0.02em] text-white">Show us the site. <span class="text-glow">We will find the gaps.</span></h2>
-          <p class="m-0 text-[17px] leading-[1.55] text-mist">Tell us about your website, target market and the search problems you want to address.</p>
+          <h2 class="m-0 font-display text-[clamp(28px,3vw,42px)] font-extrabold leading-[1.05] tracking-[-0.02em] text-white">{title} <span class="text-glow">{highlight}</span></h2>
+          <p class="m-0 text-[17px] leading-[1.55] text-mist">{text}</p>
         </div>
         <div class="relative flex flex-wrap gap-3">
           <Button href={href}>Discuss Your Website</Button>

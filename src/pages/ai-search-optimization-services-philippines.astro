@@ -15,6 +15,8 @@ import CtaBand from '../components/bf/CtaBand.astro';
 import ProofResults from '../components/bf/ProofResults.astro';
 import EvidenceSection from '../components/bf/EvidenceSection.astro';
 import ContactBand from '../components/bf/ContactBand.astro';
+import AnswerFirst from '../components/bf/AnswerFirst.astro';
+import PricingGuide from '../components/bf/PricingGuide.astro';
 import { autoGrid, card, eyebrow, eyebrowDark, h2 } from '../components/bf/classes';
 import { serviceProof } from '../lib/bfServiceProof';
 import '../styles/bf-service.css';
@@ -63,7 +65,10 @@ const aiSearchFaqs = [
   {
     question: 'Which sectors have you published AI search reviews for?',
     answer: 'Five so far: a UK football team-management app (TeamStats), self storage (Newbury Self Store), leather goods ecommerce (Lost Dutchman Leather), bridal ecommerce (Emily Bridalwear) and a fintech software company. Each reviews an AI referral report for August 2025 to January 2026, showing which pages received AI referrals and what we recommended for them. The reviews record what each report showed; they do not attribute growth to a single edit or forecast future citations.'
-  }
+  },
+  { question: "Are you an AI SEO agency in the Philippines?", answer: "Yes. We are an SEO agency in Quezon City that also does AI search work: AI SEO, answer engine optimization and generative engine optimization. We treat it as a layer on top of technical SEO and content, and we publish our AI referral reviews so you can see how we report it." },
+  { question: "How should a Philippine brand choose an AI search optimization agency?", answer: "Ask four things. Does the agency show real AI referral or citation data from client sites, with the limits stated? Does it fix the underlying pages, or only sell prompts and reports? Does it keep citations, visits and leads apart in reporting? And does it refuse to guarantee citations, since no one controls them? Be wary of any agency that treats AI search as separate from SEO." },
+  { question: "What is answer engine optimization (AEO)?", answer: "Answer engine optimization means making your pages the clearest, most trustworthy source for the questions people ask AI tools and search engines. In practice it is SEO work: direct answers near the top of the page, facts that agree across your site and profiles, structured data, named experts and evidence. We cover it alongside generative engine optimization (GEO) in the same engagement." }
 ];
 
 const methodSteps = [
@@ -168,6 +173,13 @@ const geoCases = [
       <p class="m-0 mt-2">Based in the Philippines. Working across the world. British-led SEO. Clear priorities, experienced people and work you can see. <a href="/case-studies/" class="font-semibold text-ink underline hover:text-ember">Explore our work</a></p>
     </Fragment>
   </PageHero>
+
+  <AnswerFirst
+    title="AI search optimization, <span>in short</span>"
+    answer="Our AI search optimization service checks what Google's AI answers, ChatGPT, Perplexity and Copilot say about your business, finds what is missing or wrong, and improves the pages and facts those answers draw on. It sits on top of technical SEO and content work, with no citation guarantees. Pricing is a private proposal after a review of your site."
+    facts={[{"label": "What we check", "value": "Answers on Google, ChatGPT, Perplexity and Copilot for an agreed set of buyer prompts, plus the pages and facts they cite."}, {"label": "Who it is for", "value": "Businesses that buyers research before choosing, where specifications, experience or service details decide the shortlist."}, {"label": "How it works", "value": "Buyer questions, AI visibility review, page and entity fixes, then monitoring that separates citations, visits and leads."}, {"label": "How pricing works", "value": "A private proposal by pages, markets and technical work. <a href=\"#pricing\">See the pricing guide</a>."}, {"label": "Timeline", "value": "Delivery dates are set after review. Platforms recrawl on their own schedules, so completed work and observed results are reported apart."}, {"label": "Evidence", "value": "Five published AI referral reviews for real client sites, listed on this page."}]}
+    related={[{"label": "Technical SEO", "href": "/technical-seo-services-philippines/"}, {"label": "Content SEO", "href": "/content-seo-services-philippines/"}, {"label": "On-page SEO", "href": "/on-page-seo-services-philippines/"}, {"label": "SEO services and packages", "href": "/seo-services-philippines/"}]}
+  />
   <Section pad="py-12" id="proof" tone="tint">
     <div class="bf-prose max-w-[900px] rounded-[14px] border border-line bg-white p-[22px] text-base"><p>Work led by <a href="/authors/ben-lowe/">Ben Lowe</a> and <a href="/authors/sassin-lowe/">Sassin Lowe</a>. We review the pages that explain your offer and the evidence a buyer needs before contacting you, and we publish the limits of what the data shows.</p></div>
   </Section>
@@ -424,7 +436,16 @@ const geoCases = [
       </a>
     </div>
   </Section>
-  <ProofResults />
+  <PricingGuide
+    eyebrow="AI search pricing"
+    title="How <span>AI search work</span> is priced"
+    intro="AI search work is quoted privately, by the pages, markets and technical work involved. These are the three shapes it usually takes; each proposal sets out the implementation responsibilities and the reporting."
+    tiers={[{"name": "AI search visibility assessment", "bestFor": "Established sites that want to know what AI answers say about them today.", "includes": ["Agreed set of buyer prompts", "Answers checked across Google AI, ChatGPT, Perplexity and Copilot", "Entity, schema and proof gaps", "Prioritized fixes that support SEO first"], "drivers": "Number of prompts, products or services, and markets."}, {"name": "Page and entity fixes", "bestFor": "Sites where the assessment found missing, unclear or wrong facts.", "includes": ["Page edits for approval", "Structured data and entity consistency", "Author and proof improvements", "Live checks after release"], "drivers": "Number of pages and who implements."}, {"name": "Ongoing AI search monitoring", "bestFor": "Brands that want to track citations and AI referrals over time.", "includes": ["Repeat prompt checks", "Search Console, Bing and GA4 referral data", "Reports that keep citation, visit, action and lead apart", "Quarterly priorities"], "drivers": "Prompt set size, platforms covered and reporting frequency."}]}
+    notes={["We do not guarantee citations in any AI product.", "AI work builds on the same foundations as <a href=\"/technical-seo-services-philippines/\">technical SEO</a> and <a href=\"/content-seo-services-philippines/\">content SEO</a>."]}
+    ctaHref="/contact/?service=ai-search-readiness#contactForm"
+  />
+
+  <ProofResults title="Search results behind <span>the AI answers</span>" intro="AI answers draw on pages that already rank and earn clicks. These are conventional Search Console results from published client campaigns, shown alongside the AI referral reviews above." />
 
   <Section>
     <SectionHeading eyebrow="Straight answers" title="AI SEO, GEO and AEO <span>FAQs</span>">
@@ -434,6 +455,6 @@ const geoCases = [
   </Section>
   <CtaBand eyebrow="START WITH YOUR BUYING JOURNEY" title="Show us the work <span>you want to win</span>." text="Send your website, your priority services or products, your target markets and the questions buyers ask before they contact you. We will review the fit, discuss the evidence and access we would need, and scope an audit or an implementation program in a private proposal." primary={{ label: 'Request an AI visibility audit', href: '/contact/?service=ai-search-readiness#contactForm' }} />
 
-  <ContactBand href="/contact/?service=ai-search-readiness#contactForm" />
+  <ContactBand href="/contact/?service=ai-search-readiness#contactForm" title="Want to know what AI says about you?" highlight="Send us the questions buyers ask." text="Send your website and the questions buyers ask before they choose a supplier. We will tell you which ones to check first." />
   <Footer slot="footer" />
 </MainLayout>

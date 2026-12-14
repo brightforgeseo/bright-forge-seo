@@ -14,6 +14,8 @@ Service businesses keep asking for an E-E-A-T score. There is not one. Google us
 
 That is the whole job for a plumber, a law firm, an HVAC company, a clinic, or an SEO agency. The searcher is buying a job they cannot inspect before they hire. The site either looks like a firm that has done the job, or it looks like a brochure that could sit on any domain.
 
+**The short answer:** E-E-A-T is not a score you can buy or mark up. For a service business it means showing who did the work, with names and real roles; proving it with first-hand methods, photos or data; keeping contact, legal and business details consistent; and never inventing reviews, credentials or results. Trust matters most of the four.
+
 ## What E-E-A-T Actually Means
 
 Experience is first-hand involvement. The page should show that someone used the product, ran the process, stood on the site, or delivered the service. Screenshots of a Search Console coverage report, a crawl of a broken canonical, or a method written from a live account beat a paragraph that says we are experienced.
@@ -22,7 +24,7 @@ Expertise is command of the subject. For a service firm that is usually trade kn
 
 Authoritativeness is whether other people treat you as a source worth citing. It is mostly earned off your own site: mentions, links, reviews, association listings, and repeat work in a defined market. You cannot schema your way into it.
 
-Trust is the centre of the four. Google has said so in the quality rater guidelines and in public Search Central writing. An untrustworthy page rates poorly even if the writer sounds senior. Fake reviews, hidden owners, a contact form that goes nowhere, and invented case studies destroy trust faster than a thin bio.
+Trust is the center of the four. Google has said so in the quality rater guidelines and in public Search Central writing. An untrustworthy page rates poorly even if the writer sounds senior. Fake reviews, hidden owners, a contact form that goes nowhere, and invented case studies destroy trust faster than a thin bio.
 
 E-E-A-T itself is not a ranking factor you can score. Raters do not push a slider that changes your positions overnight. They label examples so Google can check whether its systems are surfacing helpful results. The practical implication is still blunt: if a careful human cannot tell who you are, what you have done, and how to reach you, the page is weak on the same qualities those systems are trying to detect.
 
@@ -43,7 +45,7 @@ A photograph or screenshot from the work, not a stock image of a handshake.
 A method: what was diagnosed, what was changed, what was measured, and what was left alone.
 A limit: what the work did not cover, and what the data cannot prove.
 
-On SEO accounts we treat Google Search Console, crawl data, ranking software with the engine and location stated, and enquiry events the business already tracks as evidence. Traffic by itself is not a win if the page is not generating the action the business wants. That rule is written into our [editorial standards](/editorial-standards/) because it is the same rule a rater is reaching for: is this write-up honest about what happened?
+On SEO accounts we treat Google Search Console, crawl data, ranking software with the engine and location stated, and inquiry events the business already tracks as evidence. Traffic by itself is not a win if the page is not generating the action the business wants. That rule is written into our [editorial standards](/editorial-standards/) because it is the same rule a rater is reaching for: is this write-up honest about what happened?
 
 Stock photography of a smiling crew does not count as experience. A testimonial with a first name and a city that cannot be checked is weak. A “500% growth” claim with no tool, no date, and no definition of growth is not proof. It is advertising copy wearing a results costume.
 
@@ -79,7 +81,7 @@ Safe properties when they are visible:
 - url (the author page itself)
 - image
 - jobTitle
-- worksFor (the organisation, with a matching Organization record)
+- worksFor (the organization, with a matching Organization record)
 - description (the visible short bio, not a secret longer one)
 - sameAs (only profiles that are clearly the same person)
 
@@ -129,11 +131,11 @@ Privacy policies fail when they are pasted from a generator and still mention to
 - The editorial or claims policy does not exist, so sales and delivery contradict each other.
 - The contact URL is noindexed by accident.
 
-## Case Studies Without Theatre
+## Case Studies Without Theater
 
 Case studies are the service-business version of first-hand experience. They fail when they become a press release.
 
-Write the problem, the diagnosis, the work, and the measurement. Name the market and the job type. Use a data source the client already has. Do not publish another company’s URL to win a pitch unless that business has given written permission. We anonymise client websites by default for that reason. Proof is the method and the change in the account, not a screenshot of someone else’s domain.
+Write the problem, the diagnosis, the work, and the measurement. Name the market and the job type. Use a data source the client already has. Do not publish another company’s URL to win a pitch unless that business has given written permission. We anonymize client websites by default for that reason. Proof is the method and the change in the account, not a screenshot of someone else’s domain.
 
 Never invent a client, a quote, a ranking, a traffic number, a lead count or a revenue figure. If you do not have permission or a source, leave the number out. A rater who suspects fabrication will treat the whole site as low trust. Buyers who later compare your case study with their own Search Console will not hire you twice.
 
@@ -141,7 +143,7 @@ Guaranteed rankings and guaranteed AI Overview inclusion belong in the same bin.
 
 ## Checks Before A Quoted Name Goes Live
 
-- Search the exact name in quotes plus the organisation. If nothing credible appears and they are not on the client's staff list, stop.
+- Search the exact name in quotes plus the organization. If nothing credible appears and they are not on the client's staff list, stop.
 - Open the alleged source. Confirm the sentence, the date, and that the URL is not a marketing blog repeating the same unsourced line.
 - Confirm permission. Public talks and published papers can usually be quoted with attribution. Private emails and sales calls cannot, unless the person agreed.
 - Confirm the incentive. If the quoted person sells the product the article recommends, the reader should be able to see that.
@@ -185,7 +187,9 @@ Then maintain it. A trust record that goes stale is worse than a short, current 
 
 ## How We Apply This To Our Own Work
 
-We run a Philippines SEO agency, so we are a service business making the same claims we ask clients to make. Strategy sits with Ben Lowe. Delivery sits with the in-house team in Quezon City. Public pages carry named authors. Recommendations go through senior review before they are treated as ready to implement. Reporting uses Search Console, crawls, ranking tools with the engine and location stated, and enquiry events the business already tracks.
+We run a Philippines SEO agency, so we are a service business making the same claims we ask clients to make. Strategy sits with Ben Lowe, our SEO Director, who has more than 15 years in SEO. Delivery sits with the in-house team in Quezon City. Public pages carry named authors. Recommendations go through senior review before they are treated as ready to implement. Reporting uses Search Console, crawls, ranking tools with the engine and location stated, and inquiry events the business already tracks.
+
+Our [published case studies](/case-studies/) follow the same rule: each states its comparison period, its data source and what it cannot show. The [Emily Bridalwear case](/case-studies/bridal-dress-designer-seo/), for example, reports organic clicks rising from 7.41k to 17.6k across three months against the same three months a year earlier, and says plainly that it measures search clicks, not appointments or sales.
 
 We will not fill a tracking gap with made-up conversions. We will not mint thin city pages for offices we do not have. We will not publish a separate thin URL for GEO or ChatGPT SEO when the work belongs on the existing AI search service.
 
