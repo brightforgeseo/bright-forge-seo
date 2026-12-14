@@ -136,14 +136,14 @@ const panel = pageProof['/development/astro/'];
     {!panel && <HeroFacts items={proof} />}
   </PageHero>
   {panel && (
-    <Section pad="pt-2 pb-12">
+    <Section tone="tint" pad="py-12">
       <div class="grid gap-4" style={autoGrid(260)}>
-        {proof.map((item, i) => <Tile tone="tint" kicker={String(i + 1).padStart(2, '0')} title={item.title} text={escapeHtml(item.text)} />)}
+        {proof.map((item, i) => <Tile tone="white" kicker={String(i + 1).padStart(2, '0')} title={item.title} text={escapeHtml(item.text)} />)}
       </div>
     </Section>
   )}
 
-  <Section id="checks">
+  <Section tone={panel ? 'white' : 'tint'} id="checks">
     <div class="flex flex-wrap items-start gap-x-14 gap-y-10">
       <div class="flex min-w-0 flex-[1.4_1_520px] flex-col gap-4">
         <p class:list={['m-0', eyebrow]}>Build focus</p>
@@ -180,25 +180,25 @@ const panel = pageProof['/development/astro/'];
     </div>
   </Section>
 
-  <Section>
+  <Section tone="tint">
     <div class="flex flex-wrap items-start gap-x-14 gap-y-10">
       <div class="flex min-w-0 flex-[1.4_1_520px] flex-col gap-4">
         <p class:list={['m-0', eyebrow]}>Who this suits</p>
         <h2 class:list={[h2, 'text-ink [&_span]:text-forge-deep']}>Where <span>Astro fits</span>, and when another stack is the better choice</h2>
         <div class="flex flex-col gap-4 text-[17px] leading-[1.6] text-ink-soft [&_p]:m-0 [&_a]:font-semibold [&_a]:text-ink [&_a]:underline [&_a]:underline-offset-4 hover:[&_a]:text-ember"><p>Astro suits service businesses, content sites, lean marketing sites and rebuilds where speed, maintainability and crawlable content come first. There is little to patch on the public side, and what the build generates is what the visitor receives.</p></div>
       </div>
-      <div class="flex min-w-0 flex-[1_1_340px] flex-col gap-3 rounded-[18px] border border-tint-line bg-tint p-7 text-ink [&_h3]:text-ink [&_p]:text-ink-soft [&_li]:text-ink-soft [&_a]:text-ink [&_h3]:m-0 [&_h3]:font-display [&_h3]:text-xl [&_h3]:font-bold [&_p]:m-0 [&_p]:text-[15px] [&_p]:leading-[1.6] [&_a]:font-semibold [&_a]:underline">
+      <div class="flex min-w-0 flex-[1_1_340px] flex-col gap-3 rounded-[18px] border border-line bg-white p-7 text-ink [&_h3]:text-ink [&_p]:text-ink-soft [&_li]:text-ink-soft [&_a]:text-ink [&_h3]:m-0 [&_h3]:font-display [&_h3]:text-xl [&_h3]:font-bold [&_p]:m-0 [&_p]:text-[15px] [&_p]:leading-[1.6] [&_a]:font-semibold [&_a]:underline">
         <h3>When another approach may fit</h3><p>If editors need unrestricted page building or the product centers on authenticated application state, compare the alternatives before migrating. Existing integrations, preview needs and the maintenance team can outweigh a smaller front-end payload.</p>
       </div>
     </div>
   </Section>
 
-  <Section>
-    <SectionHeading eyebrow="Related development services" title={'Compare Astro with <span>editor-led and application stacks</span>'} />
+  <Section tone="dark">
+    <SectionHeading dark eyebrow="Related development services" title={'Compare Astro with <span>editor-led and application stacks</span>'} />
     <div class="grid gap-4" style={autoGrid(260)}>
-      <a href="/development/astro/" class:list={[card, 'flex flex-col gap-2']}><span class="font-display text-lg font-bold text-ink">Astro development</span><span class="text-[15px] leading-[1.55] text-ink-soft">Content-led pages shipped as HTML. The stack on this page.</span></a>
-      <a href="/development/wordpress/" class:list={[card, 'flex flex-col gap-2']}><span class="font-display text-lg font-bold text-ink">WordPress development</span><span class="text-[15px] leading-[1.55] text-ink-soft">Editors build and publish pages without a code release.</span></a>
-      <a href="/development/nextjs/" class:list={[card, 'flex flex-col gap-2']}><span class="font-display text-lg font-bold text-ink">Next.js development</span><span class="text-[15px] leading-[1.55] text-ink-soft">An application framework for live data and signed-in features.</span></a>
+      <a href="/development/astro/" class:list={['flex flex-col gap-2 rounded-[14px] border border-white/15 bg-white/5 p-[22px] text-white no-underline transition duration-200 hover:-translate-y-[3px] hover:border-forge']}><span class="font-display text-lg font-bold text-white">Astro development</span><span class="text-[15px] leading-[1.55] text-mist">Content-led pages shipped as HTML. The stack on this page.</span></a>
+      <a href="/development/wordpress/" class:list={['flex flex-col gap-2 rounded-[14px] border border-white/15 bg-white/5 p-[22px] text-white no-underline transition duration-200 hover:-translate-y-[3px] hover:border-forge']}><span class="font-display text-lg font-bold text-white">WordPress development</span><span class="text-[15px] leading-[1.55] text-mist">Editors build and publish pages without a code release.</span></a>
+      <a href="/development/nextjs/" class:list={['flex flex-col gap-2 rounded-[14px] border border-white/15 bg-white/5 p-[22px] text-white no-underline transition duration-200 hover:-translate-y-[3px] hover:border-forge']}><span class="font-display text-lg font-bold text-white">Next.js development</span><span class="text-[15px] leading-[1.55] text-mist">An application framework for live data and signed-in features.</span></a>
     </div>
   </Section>
 

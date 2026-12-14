@@ -144,14 +144,14 @@ const panel = pageProof['/development/'];
     {!panel && <HeroFacts items={proof} />}
   </PageHero>
   {panel && (
-    <Section pad="pt-2 pb-12">
+    <Section tone="tint" pad="py-12">
       <div class="grid gap-4" style={autoGrid(260)}>
-        {proof.map((item, i) => <Tile tone="tint" kicker={String(i + 1).padStart(2, '0')} title={item.title} text={escapeHtml(item.text)} />)}
+        {proof.map((item, i) => <Tile tone="white" kicker={String(i + 1).padStart(2, '0')} title={item.title} text={escapeHtml(item.text)} />)}
       </div>
     </Section>
   )}
 
-  <Section>
+  <Section tone={panel ? 'white' : 'tint'}>
     <div class="flex flex-wrap items-start gap-x-14 gap-y-10">
       <div class="flex min-w-0 flex-[1.4_1_520px] flex-col gap-4">
         <p class:list={['m-0', eyebrow]}>Build focus</p>
@@ -178,14 +178,14 @@ const panel = pageProof['/development/'];
     <Steps steps={process} />
   </Section>
 
-  <Section>
+  <Section tone="tint">
     <div class="flex flex-wrap items-start gap-x-14 gap-y-10">
       <div class="flex min-w-0 flex-[1.4_1_520px] flex-col gap-4">
         <p class:list={['m-0', eyebrow]}>Who this suits</p>
         <h2 class:list={[h2, 'text-ink [&_span]:text-forge-deep']}>Who this suits: <span>rebuilds, slow WordPress sites and new service sites</span></h2>
         <div class="flex flex-col gap-4 text-[17px] leading-[1.6] text-ink-soft [&_p]:m-0 [&_a]:font-semibold [&_a]:text-ink [&_a]:underline [&_a]:underline-offset-4 hover:[&_a]:text-ember"><p>This suits businesses replacing an old website, rebuilding a slow WordPress site, launching a new service site or protecting rankings during a design refresh. Compare the framework options below when editing or application requirements affect the build. For a domain or CMS cutover, review our <a href="/website-migration-services/">website migration</a>.</p></div>
       </div>
-      <div class="flex min-w-0 flex-[1_1_340px] flex-col gap-3 rounded-[18px] border border-tint-line bg-tint p-7 text-ink [&_h3]:text-ink [&_p]:text-ink-soft [&_li]:text-ink-soft [&_a]:text-ink [&_h3]:m-0 [&_h3]:font-display [&_h3]:text-xl [&_h3]:font-bold [&_p]:m-0 [&_p]:text-[15px] [&_p]:leading-[1.6] [&_a]:font-semibold [&_a]:underline">
+      <div class="flex min-w-0 flex-[1_1_340px] flex-col gap-3 rounded-[18px] border border-line bg-white p-7 text-ink [&_h3]:text-ink [&_p]:text-ink-soft [&_li]:text-ink-soft [&_a]:text-ink [&_h3]:m-0 [&_h3]:font-display [&_h3]:text-xl [&_h3]:font-bold [&_p]:m-0 [&_p]:text-[15px] [&_p]:leading-[1.6] [&_a]:font-semibold [&_a]:underline">
         <h3>What the brief must settle</h3><p>It sets out the important URLs and content to retain, who approves changes and how launch checks will be recorded. Ranking movement can still occur after a carefully tested rebuild.</p>
       </div>
     </div>
@@ -204,13 +204,13 @@ const panel = pageProof['/development/'];
     </div>
   </Section>
 
-<DecisionSection id="choose-design-team" eyebrow="Compare the work, not the pitch" title="Choosing a web design agency?" emphasis="Test a site they have shipped.">
+<DecisionSection tone="dark" id="choose-design-team" eyebrow="Compare the work, not the pitch" title="Choosing a web design agency?" emphasis="Test a site they have shipped.">
   <p>Open a real project on your phone, test an inquiry path and check whether the main services are easy to find. Ask the agency to explain the design decisions and the launch checks behind that work. A gallery of desktop mockups cannot answer those questions.</p>
   <p>Then compare the proposals on the same basis: who writes and migrates content, how many design reviews are included, who owns the CMS and accounts, and what handover and post-launch support cover. A lower quote with those items excluded is a different scope, and often poorer value.</p>
   <p>The Shinobi build shown on this page is our own-brand demonstration: a working site you can inspect, and a concrete starting point for discussing our approach. Bring your requirements and we will explain which parts of that approach fit your site. No two businesses get the same build.</p>
 </DecisionSection>
 
-<DecisionSection id="store-build-scope" eyebrow="Selling through the site" title="Ecommerce web design" emphasis="starts with the catalog.">
+<DecisionSection tone="tint" id="store-build-scope" eyebrow="Selling through the site" title="Ecommerce web design" emphasis="starts with the catalog.">
   <p>A store brief needs more than a page count. Product variants, category navigation, stock rules, delivery information and checkout all affect what the build must do. We establish those requirements before recommending a design or platform.</p>
   <dl>
     <dt>What shoppers need to compare</dt><dd>Category and product templates should make specifications, options and purchase conditions easy to find. A striking homepage cannot compensate for a product page that leaves the buying decision unresolved.</dd>
@@ -233,14 +233,14 @@ const panel = pageProof['/development/'];
     </div>
   </Section>
 
-  <Section>
-    <SectionHeading eyebrow="Related development services" title={'Five stacks, chosen by <span>who edits the site and what it must do</span>'} />
+  <Section tone="dark">
+    <SectionHeading dark eyebrow="Related development services" title={'Five stacks, chosen by <span>who edits the site and what it must do</span>'} />
     <div class="grid gap-4" style={autoGrid(260)}>
-      <a href="/development/astro/" class:list={[card, 'flex flex-col gap-2']}><span class="font-display text-lg font-bold text-ink">Astro development</span><span class="text-[15px] leading-[1.55] text-ink-soft">Content-led sites shipped as HTML. What this site runs on.</span></a>
-      <a href="/development/wordpress/" class:list={[card, 'flex flex-col gap-2']}><span class="font-display text-lg font-bold text-ink">WordPress development</span><span class="text-[15px] leading-[1.55] text-ink-soft">Editors publish without a deploy, with SEO fields in the templates.</span></a>
-      <a href="/development/nextjs/" class:list={[card, 'flex flex-col gap-2']}><span class="font-display text-lg font-bold text-ink">Next.js development</span><span class="text-[15px] leading-[1.55] text-ink-soft">Public pages, live data and accounts in one React codebase.</span></a>
-      <a href="/development/react/" class:list={[card, 'flex flex-col gap-2']}><span class="font-display text-lg font-bold text-ink">React development</span><span class="text-[15px] leading-[1.55] text-ink-soft">Calculators, dashboards and tools, with public pages still crawlable.</span></a>
-      <a href="/development/sveltekit/" class:list={[card, 'flex flex-col gap-2']}><span class="font-display text-lg font-bold text-ink">SvelteKit development</span><span class="text-[15px] leading-[1.55] text-ink-soft">Server-rendered routes and small scripts, for lean sites and apps.</span></a>
+      <a href="/development/astro/" class:list={['flex flex-col gap-2 rounded-[14px] border border-white/15 bg-white/5 p-[22px] text-white no-underline transition duration-200 hover:-translate-y-[3px] hover:border-forge']}><span class="font-display text-lg font-bold text-white">Astro development</span><span class="text-[15px] leading-[1.55] text-mist">Content-led sites shipped as HTML. What this site runs on.</span></a>
+      <a href="/development/wordpress/" class:list={['flex flex-col gap-2 rounded-[14px] border border-white/15 bg-white/5 p-[22px] text-white no-underline transition duration-200 hover:-translate-y-[3px] hover:border-forge']}><span class="font-display text-lg font-bold text-white">WordPress development</span><span class="text-[15px] leading-[1.55] text-mist">Editors publish without a deploy, with SEO fields in the templates.</span></a>
+      <a href="/development/nextjs/" class:list={['flex flex-col gap-2 rounded-[14px] border border-white/15 bg-white/5 p-[22px] text-white no-underline transition duration-200 hover:-translate-y-[3px] hover:border-forge']}><span class="font-display text-lg font-bold text-white">Next.js development</span><span class="text-[15px] leading-[1.55] text-mist">Public pages, live data and accounts in one React codebase.</span></a>
+      <a href="/development/react/" class:list={['flex flex-col gap-2 rounded-[14px] border border-white/15 bg-white/5 p-[22px] text-white no-underline transition duration-200 hover:-translate-y-[3px] hover:border-forge']}><span class="font-display text-lg font-bold text-white">React development</span><span class="text-[15px] leading-[1.55] text-mist">Calculators, dashboards and tools, with public pages still crawlable.</span></a>
+      <a href="/development/sveltekit/" class:list={['flex flex-col gap-2 rounded-[14px] border border-white/15 bg-white/5 p-[22px] text-white no-underline transition duration-200 hover:-translate-y-[3px] hover:border-forge']}><span class="font-display text-lg font-bold text-white">SvelteKit development</span><span class="text-[15px] leading-[1.55] text-mist">Server-rendered routes and small scripts, for lean sites and apps.</span></a>
     </div>
   </Section>
 
