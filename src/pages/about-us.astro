@@ -10,7 +10,7 @@ import Button from '../components/bf/Button.astro';
 import Section from '../components/bf/Section.astro';
 import SectionHeading from '../components/bf/SectionHeading.astro';
 import Faq from '../components/bf/Faq.astro';
-import { autoGrid, h2 } from '../components/bf/classes';
+import { autoGrid, container, h2 } from '../components/bf/classes';
 
 const features = [
   ['fas fa-trophy', 'Published case studies'],
@@ -67,8 +67,6 @@ const heroTitle = 'About <span>Bright Forge SEO Agency</span>';
 >
   <LegacyHeader slot="header" />
 
-  <!-- The wrapper keeps the tinted and dark sections out of the global "main > section" white override. -->
-  <div class="bf-page">
   <PageHero eyebrow="About Us" sub="We work on technical SEO, content, local search and AI-search readiness for businesses in the Philippines and overseas.">
     <Breadcrumbs slot="above" items={[{ label: 'Home', href: '/' }, { label: 'About Us' }]} />
     <Fragment slot="title" set:html={heroTitle} />
@@ -99,7 +97,7 @@ const heroTitle = 'About <span>Bright Forge SEO Agency</span>';
       </div>
       <ul class="m-0 grid min-w-0 flex-[1_1_320px] list-none gap-2.5 p-0">
         {features.map(([icon, text]) => (
-          <li class="flex min-h-[52px] items-center gap-3.5 rounded-xl border border-tint-line bg-[#fff] px-4 py-2.5 text-[15px] font-semibold text-ink">
+          <li class="flex min-h-[52px] items-center gap-3.5 rounded-xl border border-tint-line bg-white px-4 py-2.5 text-[15px] font-semibold text-ink">
             <i class:list={[icon, 'w-5 flex-none text-center text-ember']} aria-hidden="true"></i>
             <span>{text}</span>
           </li>
@@ -153,8 +151,8 @@ const heroTitle = 'About <span>Bright Forge SEO Agency</span>';
     <p class="m-0 [max-width:760px] text-base leading-[1.6] text-ink-soft">Our <a href="/editorial-standards/" class="font-semibold text-ember underline underline-offset-2">editorial standards</a> explain how we check work, what we will not claim and how written permission governs the client examples we name.</p>
   </Section>
 
-  <section class="bg-[#fff] text-ink">
-    <div class="mx-auto flex w-full [max-width:1200px] flex-wrap items-start gap-x-16 gap-y-10 px-6 py-[72px]">
+  <section class="text-ink">
+    <div class:list={[container, 'flex flex-wrap items-start gap-x-16 gap-y-10 py-[72px]']}>
       <div class="flex min-w-0 flex-[1_1_440px] flex-wrap items-start gap-x-10 gap-y-6">
         <img src="/images/About us/ben-lowe-owner.webp" alt="Ben Lowe - SEO Director" width="200" height="200" loading="lazy" decoding="async" class="size-[200px] flex-none rounded-[18px] bg-tint-line object-cover" />
         <div class="flex min-w-0 flex-[1_1_300px] flex-col gap-4">
@@ -170,7 +168,6 @@ const heroTitle = 'About <span>Bright Forge SEO Agency</span>';
       </div>
     </div>
   </section>
-  </div>
 
   <ContactSection />
   <Footer slot="footer" />
