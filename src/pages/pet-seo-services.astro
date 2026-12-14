@@ -13,6 +13,7 @@ import HeroFacts from "../components/bf/HeroFacts.astro";
 import HeroTrust from "../components/bf/HeroTrust.astro";
 import HeroMarketNote from "../components/bf/HeroMarketNote.astro";
 import ProofResults from "../components/bf/ProofResults.astro";
+import AnswerFirst from '../components/bf/AnswerFirst.astro';
 import DecisionSection from "../components/bf/DecisionSection.astro";
 import { autoGrid, card, eyebrow, h2 } from "../components/bf/classes";
 import { escapeHtml } from "../lib/escapeHtml";
@@ -120,7 +121,9 @@ const faqs = [
   {
     "question": "Can you guarantee map rankings or more appointments?",
     "answer": "No. Location, competition, service availability and follow-up all affect outcomes. We check the pages, the business information and the inquiry journey, then report the changes made and the performance observed."
-  }
+  },
+  { question: "Do you offer SEO for pet food brands and pet stores?", answer: "Yes. For pet food and product brands the work centers on category and product pages: ingredients, sizes, suitability and delivery details stated clearly, plus the technical checks that keep product URLs indexable. Health or nutrition claims are approved by your team or specialist before publication." },
+  { question: "Are you a pet industry SEO company?", answer: "We are an SEO agency in Quezon City that works across sectors, including pet services and stores. The pet-specific part is knowing what owners ask before they book or buy, and keeping animal health claims accurate. We have not yet published a pet-sector case study, so we show the closest published results instead." }
 ];
 const panel = pageProof['/pet-seo-services/'];
 ---
@@ -143,6 +146,13 @@ const panel = pageProof['/pet-seo-services/'];
     </Fragment>
     {!panel && <HeroFacts items={proof} />}
   </PageHero>
+
+  <AnswerFirst
+    title="Pet SEO, <span>in short</span>"
+    answer="Our pet SEO helps veterinary practices, groomers, trainers, pet stores and pet food brands answer the questions owners search before they book or buy. We review appointment, service and product pages, fix technical and local gaps, and make the next step obvious. Pricing is quoted after a preliminary review, and clear results usually take 3 to 6 months."
+    facts={[{"label": "What we do", "value": "Service and appointment pages, product and category pages, local search for practices and the booking or order route."}, {"label": "Who it is for", "value": "Vets, groomers, trainers, pet stores and pet food or accessory brands."}, {"label": "How it works", "value": "Preliminary review, written proposal, then page, technical and local fixes in priority order."}, {"label": "How pricing works", "value": "No rate card. Quoted after a preliminary review, by locations, catalog size and who implements."}, {"label": "Timeline", "value": "Fixes can move within weeks; most campaigns need 3 to 6 months to show clear change."}, {"label": "Closest published proof", "value": "Lost Dutchman Leather, a product store, went from 15,200 to 22,700 organic clicks year on year. <a href=\"/case-studies/leather-wallet-ecommerce-seo/\">Read the case</a>."}]}
+    related={[{"label": "Local SEO", "href": "/local-seo-for-google-maps-and-gbp/"}, {"label": "Ecommerce SEO", "href": "/ecommerce-seo-services/"}, {"label": "On-page SEO", "href": "/on-page-seo-services-philippines/"}, {"label": "Case studies", "href": "/case-studies/"}]}
+  />
   {panel && (
     <Section tone="tint" pad="py-12">
       <div class="grid gap-4" style={autoGrid(260)}>
@@ -205,7 +215,7 @@ const panel = pageProof['/pet-seo-services/'];
     </div>
   </Section>
 
-  <ProofResults />
+  <ProofResults title="Published results for <span>local services and product stores</span>" intro="We have no published pet-sector case yet. These are the closest: ThermoPest, a local service business, and two product stores, each with its Search Console comparison period stated." />
 
   <Section>
     <div class="flex flex-wrap items-start gap-x-14 gap-y-8">

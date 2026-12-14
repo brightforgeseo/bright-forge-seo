@@ -13,6 +13,7 @@ import HeroFacts from "../components/bf/HeroFacts.astro";
 import HeroTrust from "../components/bf/HeroTrust.astro";
 import HeroMarketNote from "../components/bf/HeroMarketNote.astro";
 import ProofResults from "../components/bf/ProofResults.astro";
+import AnswerFirst from '../components/bf/AnswerFirst.astro';
 import DecisionSection from "../components/bf/DecisionSection.astro";
 import { autoGrid, card, eyebrow, h2 } from "../components/bf/classes";
 import { escapeHtml } from "../lib/escapeHtml";
@@ -120,7 +121,9 @@ const faqs = [
   {
     "question": "What do you need from our team?",
     "answer": "The target locations and property services, representative listings, the CMS or feed contact, and the person who approves local facts and claims. Access and implementation responsibilities are agreed before work starts, in a written proposal. Search rankings, viewing volumes and sales are not guaranteed."
-  }
+  },
+  { question: "Do you offer real estate SEO in the Philippines?", answer: "Yes. We work from Quezon City for agents, brokerages, developers and property managers in the Philippines and overseas. The work covers area and property-type pages, listing and feed output, sold or withdrawn stock, Google Business Profile and the inquiry route. It starts with a preliminary review and a written proposal." },
+  { question: "Do you provide SEO services for real estate agents and realtors?", answer: "Yes. For an individual agent or realtor the priorities are usually the agent profile, the areas served, current listings and a clear way to book a viewing or request a valuation. We check what an agent can change directly and what is controlled by a brokerage or listing platform before recommending work." }
 ];
 const panel = pageProof['/real-estate-seo-services/'];
 ---
@@ -143,6 +146,13 @@ const panel = pageProof['/real-estate-seo-services/'];
     </Fragment>
     {!panel && <HeroFacts items={proof} />}
   </PageHero>
+
+  <AnswerFirst
+    title="Real estate SEO, <span>in short</span>"
+    answer="Our real estate SEO helps agents, brokerages and developers in the Philippines and overseas get area pages, listings and services found by the right buyers and renters. We review structure, listing feeds and inquiry routes, then fix the pages that should earn viewings. Pricing is quoted after a preliminary review, and clear results usually take 3 to 6 months."
+    facts={[{"label": "What we do", "value": "Area and property-type pages, listing and feed checks, sold-stock handling, local signals and inquiry routes."}, {"label": "Who it is for", "value": "Real estate agents, brokerages, developers and property managers competing with portals."}, {"label": "How it works", "value": "Preliminary review, written proposal, then a roadmap of page, technical and local fixes."}, {"label": "How pricing works", "value": "No rate card. Quoted after a preliminary review, by locations, listing volume and who implements."}, {"label": "Timeline", "value": "Fixes can move within weeks; most campaigns need 3 to 6 months to show clear change."}, {"label": "Closest published proof", "value": "A custom home builder went from 7,201 to 9,634 organic clicks across two 90-day periods. <a href=\"/case-studies/custom-home-builder-search-growth/\">Read the case</a>."}]}
+    related={[{"label": "Local SEO", "href": "/local-seo-for-google-maps-and-gbp/"}, {"label": "Technical SEO", "href": "/technical-seo-services-philippines/"}, {"label": "Construction SEO", "href": "/construction-seo-services/"}, {"label": "Real estate SEO guide", "href": "/blog/seo-for-real-estate-businesses-in-the-philippines/"}]}
+  />
   {panel && (
     <Section tone="tint" pad="py-12">
       <div class="grid gap-4" style={autoGrid(260)}>
@@ -205,7 +215,7 @@ const panel = pageProof['/real-estate-seo-services/'];
     </div>
   </Section>
 
-  <ProofResults />
+  <ProofResults title="Published results <span>closest to property</span>" intro="We have no published real estate case yet. The nearest is a custom home builder whose organic clicks rose from 7,201 to 9,634 across two 90-day periods, while average position weakened, which the case study reports plainly." />
 
   <Section>
     <div class="flex flex-wrap items-start gap-x-14 gap-y-8">
