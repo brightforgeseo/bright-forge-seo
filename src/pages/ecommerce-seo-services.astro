@@ -1,12 +1,11 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
-import ServiceEvidencePanel from '../components/ServiceEvidencePanel.astro';
 import serviceEvidence from '../data/serviceEvidence.json';
 import LegacyHeader from '../components/LegacyHeader.astro';
 import Footer from '../components/Footer.astro';
-import ContactSection from '../components/ContactSection.astro';
-import ProofBand from '../components/ProofBand.astro';
-import ForgeProofCards from '../components/ForgeProofCards.astro';
+import HeroTrust from '../components/bf/HeroTrust.astro';
+import ProofResults from '../components/bf/ProofResults.astro';
+import EvidenceSection from '../components/bf/EvidenceSection.astro';
 import PageHero from '../components/bf/PageHero.astro';
 import Breadcrumbs from '../components/bf/Breadcrumbs.astro';
 import ProofPanel from '../components/bf/ProofPanel.astro';
@@ -137,6 +136,7 @@ const phases = [
 ---
 
 <MainLayout
+  bf
   title="Ecommerce SEO Services for Online Stores | Bright Forge"
   description="Ecommerce SEO for Shopify and WooCommerce stores: category pages, product pages and template fixes, with published Search Console results for five shops."
   canonical="https://brightforge.com.ph/ecommerce-seo-services/"
@@ -168,7 +168,8 @@ const phases = [
       <Button href="#store-results" variant="ghost">See Store Results</Button>
     </Fragment>
     <Fragment slot="note">
-      <p class="m-0">Based in the Philippines. Working across the world. British-led SEO. Clear priorities, experienced people and work you can see. <a href="/case-studies/" class="font-semibold text-ink underline hover:text-ember">Explore our work</a></p>
+      <HeroTrust context="Ecommerce SEO Services for Categories, Products and Store Templates" />
+      <p class="m-0 mt-2">Based in the Philippines. Working across the world. British-led SEO. Clear priorities, experienced people and work you can see. <a href="/case-studies/" class="font-semibold text-ink underline hover:text-ember">Explore our work</a></p>
     </Fragment>
     <div class="flex flex-col gap-3" aria-label="Published organic click comparisons for online stores">
       <ProofPanel items={ecommerceProof} />
@@ -176,51 +177,20 @@ const phases = [
     </div>
   </PageHero>
 
-  <ForgeProofCards context="Ecommerce SEO Services for Categories, Products and Store Templates" />
-
-  <Section pad="pt-4 pb-14">
+  <Section pad="pt-2 pb-12">
     <div class="grid gap-4" style={autoGrid(240)} aria-label="Ecommerce SEO proof points">
       {proofPoints.map(([title, text]) => <Tile tone="tint" title={title} text={text} />)}
     </div>
   </Section>
 
-  <ProofBand />
-
-  <Section tone="dark" id="who-for">
-    <SectionHeading dark eyebrow="Who this is for" title="An ecommerce SEO agency for stores that <span>compete on more than ad spend</span>" wide>
+  <Section id="who-for" pad="py-16">
+    <SectionHeading eyebrow="Who this is for" title="An ecommerce SEO agency for stores that <span>compete on more than ad spend</span>" wide>
       <p>We fix those catalog problems where it pays, at the template. We review categories, filters, variants, internal links and product information against search demand, then write a proposal that separates template changes from content work and names what needs your developer or your merchandising team.</p>
-      <p class="text-white">You stock products people search for, yet the range has no category page that could rank for it. Or your filters create duplicate URLs while the products you most want to sell stay hidden. Paid traffic covers the gap for as long as you keep paying. We find the page and template changes that close it.</p>
+      <p>You stock products people search for, yet the range has no category page that could rank for it. Or your filters create duplicate URLs while the products you most want to sell stay hidden. Paid traffic covers the gap for as long as you keep paying. We find the page and template changes that close it.</p>
       <p>We work with stores that want category terms, product long-tail searches and buying-intent content pulling in the same direction, whether the competition is a marketplace, a big-box retailer or a well-funded DTC rival.</p>
     </SectionHeading>
     <div class="grid gap-4" style={autoGrid(240)}>
-      {audiences.map(([title, text]) => <Tile tone="dark" title={title} text={text} />)}
-    </div>
-  </Section>
-
-  <Section tone="tint" id="store-results">
-    <SectionHeading eyebrow="Published store results" title="Five stores <span>with published Search Console figures</span>" text="Each comparison states its period and what it cannot show. Three cards report click comparisons for named clients across four storefronts and one covers an unnamed parts retailer; the Speediance UK card sets out project scope, and the last is a review of an AI referral report. Click totals are not orders or revenue." wide />
-    <div class="grid gap-4" style={autoGrid(320)}>
-      {storeResults.map((r) => (
-        <article class:list={[card, 'flex flex-col gap-2.5 hover:translate-y-0']}>
-          <p class="m-0 text-xs font-semibold uppercase tracking-[0.1em] text-ember">{r.tag}</p>
-          <h3 class="m-0 font-display text-xl font-bold leading-tight text-ink">{r.title}</h3>
-          <p class="m-0 text-[15px] leading-[1.55] text-ink-soft">{r.copy}</p>
-          <a href={r.href} class="mt-auto inline-flex min-h-11 items-center self-start text-[15px] font-semibold text-ink underline hover:text-ember">{r.link} <span aria-hidden="true" class="ml-1">→</span></a>
-        </article>
-      ))}
-    </div>
-  </Section>
-
-  <Section id="services">
-    <SectionHeading eyebrow="What we deliver" title="Technical and content <span>SEO for online stores</span>" text="An ecommerce campaign combines technical, content, authority and measurement work. We sequence it by what it could earn on your ranges, which rarely matches a fixed monthly task list." wide />
-    <div class="grid gap-4" style={autoGrid(250)}>
-      {deliver.map((d, i) => (
-        <article class="flex flex-col gap-2.5 rounded-[14px] border border-line bg-white p-[22px] text-ink">
-          <p class="m-0 flex items-center gap-2.5 font-display text-sm font-bold text-ember"><i class:list={['fas', d.icon]} aria-hidden="true"></i>{String(i + 1).padStart(2, '0')}</p>
-          <h3 class="m-0 font-display text-xl font-bold leading-tight text-ink" set:html={d.title} />
-          <p class="m-0 text-[15px] leading-[1.55] text-ink-soft [&_a]:font-semibold [&_a]:text-ember [&_a]:underline" set:html={d.copy} />
-        </article>
-      ))}
+      {audiences.map(([title, text]) => <Tile tone="tint" title={title} text={text} />)}
     </div>
   </Section>
 
@@ -243,9 +213,22 @@ const phases = [
     <p class="m-0 max-w-[860px] text-base leading-[1.6] text-ink-soft">We map those roles before changing a single title or expanding any content. When the constraint is the store itself and search visibility is not the problem, <a href="/development/#store-build-scope" class="font-semibold text-ember underline">review the ecommerce development scope</a> before committing to more SEO activity.</p>
   </Section>
 
+  <Section tone="tint" id="services">
+    <SectionHeading eyebrow="What we deliver" title="Technical and content <span>SEO for online stores</span>" text="An ecommerce campaign combines technical, content, authority and measurement work. We sequence it by what it could earn on your ranges, which rarely matches a fixed monthly task list." wide />
+    <div class="grid gap-4" style={autoGrid(250)}>
+      {deliver.map((d, i) => (
+        <article class="flex flex-col gap-2.5 rounded-[14px] border border-line bg-white p-[22px] text-ink">
+          <p class="m-0 flex items-center gap-2.5 font-display text-sm font-bold text-ember"><i class:list={['fas', d.icon]} aria-hidden="true"></i>{String(i + 1).padStart(2, '0')}</p>
+          <h3 class="m-0 font-display text-xl font-bold leading-tight text-ink" set:html={d.title} />
+          <p class="m-0 text-[15px] leading-[1.55] text-ink-soft [&_a]:font-semibold [&_a]:text-ember [&_a]:underline" set:html={d.copy} />
+        </article>
+      ))}
+    </div>
+  </Section>
+
   <Section tone="dark" id="platforms">
     <SectionHeading dark eyebrow="Platforms" title="Check what the platform outputs <span>before blaming the platform</span>" wide>
-      <p class="text-white">Stores are often told the platform is the problem. Usually it is a setting, a theme or an app. Our first technical review reads what your platform actually outputs: the links, canonicals, structured data and HTML that shoppers and crawlers receive.</p>
+      <p>Stores are often told the platform is the problem. Usually it is a setting, a theme or an app. Our first technical review reads what your platform actually outputs: the links, canonicals, structured data and HTML that shoppers and crawlers receive.</p>
       <p>Shopify SEO includes checking the duplicate product paths created through collections. WooCommerce SEO includes reviewing the filters and plugins that can create competing archives. Our store work is built on those platforms. Layered navigation on Magento and rendering on a headless build raise different questions, and we would assess such a store before agreeing to take it on. Either way, we confirm the real fault before asking a developer to change a template.</p>
     </SectionHeading>
     <div class="flex flex-col gap-4">
@@ -279,6 +262,24 @@ const phases = [
     <Steps steps={phases} />
   </Section>
 
+  <Section tone="tint" id="store-results">
+    <SectionHeading eyebrow="Published store results" title="Five stores <span>with published Search Console figures</span>" text="Each comparison states its period and what it cannot show. Three cards report click comparisons for named clients across four storefronts and one covers an unnamed parts retailer; the Speediance UK card sets out project scope, and the last is a review of an AI referral report. Click totals are not orders or revenue." wide />
+    <div class="grid gap-4" style={autoGrid(320)}>
+      {storeResults.map((r) => (
+        <article class:list={[card, 'flex flex-col gap-2.5 hover:translate-y-0']}>
+          <p class="m-0 text-xs font-semibold uppercase tracking-[0.1em] text-ember">{r.tag}</p>
+          <h3 class="m-0 font-display text-xl font-bold leading-tight text-ink">{r.title}</h3>
+          <p class="m-0 text-[15px] leading-[1.55] text-ink-soft">{r.copy}</p>
+          <a href={r.href} class="mt-auto inline-flex min-h-11 items-center self-start text-[15px] font-semibold text-ink underline hover:text-ember">{r.link} <span aria-hidden="true" class="ml-1">→</span></a>
+        </article>
+      ))}
+    </div>
+  </Section>
+
+  <EvidenceSection panel={serviceEvidence['ecommerce-seo-services']} />
+
+  <ProofResults />
+
   <Section pad="py-16">
     <SectionHeading eyebrow="Ecommerce SEO FAQs" title="<span>Questions store owners ask</span> before working with us" />
     <Faq items={faqs.map((faq) => ({ q: faq.question, a: `<p>${escapeHtml(faq.answer)}</p>` }))} />
@@ -291,10 +292,6 @@ const phases = [
     primary={{ label: 'Get an Ecommerce SEO Proposal', href: '/contact/' }}
     secondary={{ label: 'View All Case Studies', href: '/case-studies/' }}
   />
-
-  <ServiceEvidencePanel panel={serviceEvidence['ecommerce-seo-services']} />
-
-  <ContactSection slot="contact" />
   <Footer slot="footer" />
 </MainLayout>
 

@@ -13,15 +13,15 @@
 /* ---------- type ---------- */
 html:not(#_) main :is(h1, h2, h3) { text-wrap: balance; }
 html:not(#_) main :is(p, li, dd, blockquote, figcaption) { text-wrap: pretty; }
-html:not(#_) main h2 { letter-spacing: -0.032em; line-height: 1.08; }
-html:not(#_) main h3 { letter-spacing: -0.02em; line-height: 1.2; }
+html:not(#_) main:not([data-bf]) h2 { letter-spacing: -0.032em; line-height: 1.08; }
+html:not(#_) main:not([data-bf]) h3 { letter-spacing: -0.02em; line-height: 1.2; }
 html:not(#_) main h2 span { letter-spacing: inherit; }
 html:not(#_) body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-feature-settings: 'kern', 'liga', 'calt'; }
 html:not(#_) main :is(p, li) a:not([class]) { text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color .18s var(--pf-ease), text-decoration-color .18s var(--pf-ease); }
 html:not(#_) main ::selection { background: #ffd9c7; color: var(--pf-ink); }
 
 /* ---------- section rhythm: white ground stays (owner's direction); a hairline marks each section ---------- */
-html:not(#_) main > section:not(.forge-hero-section) + section { border-top: 1px solid #eceef1; }
+html:not(#_) main:not([data-bf]) > section:not(.forge-hero-section) + section { border-top: 1px solid #eceef1; }
 
 /* ---------- hero feature strip: full-width equal columns under the proof cards ---------- */
 html:not(#_) .forge-details .forge-retained-details:has(> div:empty) { grid-template-columns: 1fr; }

@@ -1,0 +1,50 @@
+---
+// The proof band (ProofBand.astro) in the bundle's design: ResultCard-style case cards on a tint band,
+// a named public review in a dark card and the Clutch listings as pills. Same data: src/lib/proofBand.ts.
+import { proofBand } from '../../lib/proofBand';
+import Section from './Section.astro';
+import SectionHeading from './SectionHeading.astro';
+import { autoGrid } from './classes';
+const band = proofBand(Astro.url.pathname);
+const awards = [
+  { img: '/images/awards/top-clutch-seo-company-philippines-2025-288.webp', label: 'Top SEO Company, Clutch Philippines 2025', href: 'https://clutch.co/ph/seo-firms/international' },
+  { img: '/images/awards/top-clutch-seo-company-manila-2025-288.webp', label: 'Top SEO Company Manila, Clutch 2025', href: 'https://clutch.co/ph/seo-firms/manila' },
+  { img: '/images/awards/top-clutch-seo-company-ecommerce-philippines-288.webp', label: 'Top E-commerce SEO Company, Clutch Philippines', href: 'https://clutch.co/ph/seo-firms/ecommerce-industry/manila' },
+];
+---
+{band && (
+<Section tone="tint" id="published-evidence">
+  <SectionHeading eyebrow="Published evidence" title="Results you can <span>check for yourself</span>">
+    <p>Each figure is organic search clicks as reported in Google Search Console, and each case study states its comparison period and exactly what the data covers. <a href="/case-studies/">See all 25 case studies</a>.</p>
+  </SectionHeading>
+  <div class="grid gap-4" style={autoGrid(260)}>
+    {band.cases.map((c) => (
+      <a href={c.href} class="flex flex-col gap-3 overflow-hidden rounded-[14px] border border-tint-line bg-white text-ink no-underline transition duration-200 hover:-translate-y-[3px] hover:border-forge hover:shadow-[0_14px_34px_rgba(26,31,43,0.10)]">
+        <img src={c.image} alt={c.alt} width="640" height="360" loading="lazy" decoding="async" class="block aspect-[16/9] w-full border-b border-[#F0E4DC] object-cover object-left-top" />
+        <div class="flex flex-1 flex-col gap-2 px-6 pb-6">
+          <p class="m-0 text-xs font-semibold uppercase tracking-[0.1em] text-ember">{c.sector}</p>
+          <h3 class="m-0 text-sm font-semibold">{c.name}</h3>
+          <div class="font-display text-5xl font-extrabold leading-none tracking-[-0.03em] text-forge-deep">{c.pct || c.range}</div>
+          <p class="m-0 text-sm text-ink-soft">{c.pct ? `Organic clicks: ${c.range}` : 'Organic clicks'}</p>
+          <p class="m-0 text-[13px] text-ink-mute">{c.period}.</p>
+          <span class="mt-auto pt-1 text-[15px] font-semibold text-ink underline">Read the case study</span>
+        </div>
+      </a>
+    ))}
+  </div>
+  <div class="grid items-stretch gap-4" style={autoGrid(320)}>
+    <figure class="m-0 flex flex-col gap-4 rounded-[18px] bg-ink p-8 text-white">
+      <blockquote class="m-0"><p class="m-0 font-display text-[22px] font-bold leading-snug">{band.review.quote}</p></blockquote>
+      <figcaption class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-mist"><strong class="text-white">{band.review.name}</strong><span>{band.review.meta} · public Google review</span><a href={band.review.href} target="_blank" rel="noopener noreferrer" data-analytics-event="review_source_click" class="font-semibold text-glow underline">Read it on Google</a></figcaption>
+    </figure>
+    <div class="flex flex-col gap-3">
+      <p class="m-0 text-xs font-semibold uppercase tracking-[0.14em] text-ink-mute">Recognition</p>
+      <ul class="m-0 flex list-none flex-col gap-2.5 p-0">
+        {awards.map((a) => (
+          <li><a href={a.href} target="_blank" rel="noopener noreferrer" data-analytics-event="clutch_evidence_click" class="flex min-h-11 items-center gap-3 rounded-full border border-line bg-white py-1.5 pl-2 pr-4 text-sm font-semibold text-ink no-underline hover:border-forge"><img src={a.img} alt="" width="36" height="36" loading="lazy" decoding="async" class="size-9" /><span>{a.label}</span></a></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</Section>
+)}

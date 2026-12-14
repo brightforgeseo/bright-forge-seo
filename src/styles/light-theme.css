@@ -24,13 +24,13 @@ html body :is(.mega-menu-professional,.dropdown-professional,.mobile-nav-link) i
 .footer-modern { border-top: 1px solid var(--bf-line); }
 .logo-item img { filter: brightness(0) !important; opacity: .72; }
 /* Orange remains the brand accent. Smaller links use a deeper accessible orange. */
-main p a:not([class*="btn"]), main li a:not([class*="btn"]), .text-link {
+main:not([data-bf]) p a:not([class*="btn"]), main:not([data-bf]) li a:not([class*="btn"]), .text-link {
  color: var(--bf-link); text-decoration-thickness: 1px; text-underline-offset: 3px;
 }
-main p a:hover, main li a:hover { text-decoration: underline; }
+main:not([data-bf]) p a:hover, main:not([data-bf]) li a:hover { text-decoration: underline; }
 input, textarea, select { color-scheme: light; }
 /* Bright orange is reserved for large display type and brand artwork. */
-html body :is(h1,h2) :is(span,.highlight,.gradient-text,.accent-text) { color: #f0622a !important; -webkit-text-fill-color: #f0622a; }
+html body :is(h1,h2):not(:where([data-bf] *)) :is(span,.highlight,.gradient-text,.accent-text) { color: #f0622a !important; -webkit-text-fill-color: #f0622a; }
 html body .menu-icon { color: #f0622a !important; }
 html body .ben-info h2 span { color: #b83e12 !important; -webkit-text-fill-color: #b83e12; }
 html body :is(.btn-hero-primary,.btn-primary-modern,.btn-primary,.cta-button,.btn-view-all) { background: #f0622a !important; color: #19212e !important; border-color: #f0622a; }
@@ -45,8 +45,8 @@ input::placeholder, textarea::placeholder { color: #657286; opacity: 1; }
 /* Browser autofill must stay readable on the new light forms. */
 input:-webkit-autofill { -webkit-text-fill-color: #19212e; box-shadow: 0 0 0 1000px #fff inset; }
 /* Ben's direction: white page backgrounds, light-grey element boxes. */
-html body main > section { background: #ffffff !important; background-color: #ffffff !important; }
-html body main > section:is(.homepage-hero,.hero-modern,.hero-section) {
+html body main:not([data-bf]) > section { background: #ffffff !important; background-color: #ffffff !important; }
+html body main:not([data-bf]) > section:is(.homepage-hero,.hero-modern,.hero-section) {
  background: #ffffff !important; background-color: #ffffff !important;
  border-bottom: 1px solid #e1e5eb;
 }
@@ -58,9 +58,9 @@ html body main :is(.service-card,.feature-card,.case-study-card,.benefit-card,.d
  background: #f3f4f6 !important; border-color: #e1e5eb !important;
  box-shadow: 0 4px 18px rgba(25,33,46,.025);
 }
-html body main > section:is(.contact-cta-section,.cta-section) { background: #ffffff !important; background-color: #ffffff !important; border-top: 1px solid #e1e5eb; }
+html body main:not([data-bf]) > section:is(.contact-cta-section,.cta-section) { background: #ffffff !important; background-color: #ffffff !important; border-top: 1px solid #e1e5eb; }
 html body .footer-modern { background: #ffffff !important; border-top: 3px solid #f0622a; }
-html body :is(h1,h2) :is(span,.highlight,.gradient-text,.accent-text) { color: #cf4b1c !important; -webkit-text-fill-color: #cf4b1c; }
+html body :is(h1,h2):not(:where([data-bf] *)) :is(span,.highlight,.gradient-text,.accent-text) { color: #cf4b1c !important; -webkit-text-fill-color: #cf4b1c; }
 html body main :is(.eyebrow,.section-label,.kicker,.proof-label) { color: #a63c15 !important; }
 @media (max-width: 767px) {
  html body .homepage-hero > .max-w-7xl { padding-top: 40px; padding-bottom: 44px; }
