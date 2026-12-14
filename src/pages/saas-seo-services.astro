@@ -13,6 +13,7 @@ import ProofPanel from '../components/bf/ProofPanel.astro';
 import Button from '../components/bf/Button.astro';
 import HeroTrust from '../components/bf/HeroTrust.astro';
 import ProofResults from '../components/bf/ProofResults.astro';
+import AnswerFirst from '../components/bf/AnswerFirst.astro';
 import EvidenceSection from '../components/bf/EvidenceSection.astro';
 import ContactBand from '../components/bf/ContactBand.astro';
 import { escapeHtml } from '../lib/escapeHtml';
@@ -62,7 +63,9 @@ const faqs = [
   {
     question: 'Can you handle international SEO for SaaS?',
     answer: "We can scope country and language targeting around the markets your product supports. We review regional availability, pricing, integrations and documentation before proposing hreflang or new market pages. Country-level traffic alone does not show that the product can serve those buyers, so the product facts come first."
-  }
+  },
+  { question: "Can SEO help when SaaS trials are not converting?", answer: "Partly. SEO can bring in visitors at the right stage and make sure the pages they land on explain the product, pricing model and next step clearly. If trials start but do not convert, the cause is often in onboarding or the product itself, which SEO does not fix. We review the search and landing-page side and say plainly where the problem sits elsewhere." },
+  { question: "Do you work with software development companies as well as SaaS products?", answer: "Yes. A software development company sells a service rather than a product, so the work looks more like B2B SEO: capability pages, project evidence and the route to an inquiry. See our B2B SEO page for how we approach service firms." }
 ];
 // Hero proof: the published TeamStats case (Search Console, three months year on year). Curve stylised.
 const heroProof: ProofItem[] = [
@@ -120,6 +123,13 @@ const heroProof: ProofItem[] = [
       </div>
     </div>
   </PageHero>
+
+  <AnswerFirst
+    title="SaaS SEO, <span>in short</span>"
+    answer="Our SaaS SEO builds the feature, comparison and integration pages buyers search while evaluating software, and fixes the technical faults on your marketing site and public docs. It suits trial, demo and self-serve products. Pricing is quoted after a preliminary review. Our published TeamStats work went from 200k to 268k organic clicks year on year."
+    facts={[{"label": "What we do", "value": "Problem, feature, comparison and integration pages, technical SEO on the marketing site and docs, and AI search readiness."}, {"label": "Who it is for", "value": "SaaS and software companies with a trial, demo or self-serve purchase journey."}, {"label": "How it works", "value": "Preliminary review, written proposal, then pages and fixes planned around your evaluation journey."}, {"label": "How pricing works", "value": "No rate card. Quoted after a preliminary review, by pages, markets and who implements."}, {"label": "Timeline", "value": "Fixes can move within weeks; most campaigns need 3 to 6 months to show clear change."}, {"label": "Published proof", "value": "TeamStats, a UK football team management app: 200,000 to 268,000 organic clicks, three months year on year. <a href=\"/case-studies/football-app-seo/\">Read the case</a>."}]}
+    related={[{"label": "Technical SEO", "href": "/technical-seo-services-philippines/"}, {"label": "Content SEO", "href": "/content-seo-services-philippines/"}, {"label": "AI search optimization", "href": "/ai-search-optimization-services-philippines/"}, {"label": "B2B SEO", "href": "/b2b-seo-services/"}]}
+  />
 
   <section class="bg-white text-ink" aria-label="SaaS SEO proof points">
     <div class="mx-auto w-full max-w-[1200px] px-6 pb-12">
@@ -255,7 +265,7 @@ const heroProof: ProofItem[] = [
     <Faq items={faqs.map((faq) => ({ q: faq.question, a: `<p>${escapeHtml(faq.answer)}</p>` }))} />
   </Section>
 
-  <ProofResults />
+  <ProofResults title="Software and product <span>results you can check</span>" intro="TeamStats is our published software case: organic clicks rose from 200,000 to 268,000 across the same three months a year apart. Those are search clicks, not signups, and the case study says so." />
 
   <CtaBand
     eyebrow="Ready to talk?"

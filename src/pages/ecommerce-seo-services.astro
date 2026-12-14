@@ -6,6 +6,7 @@ import LegacyHeader from '../components/LegacyHeader.astro';
 import Footer from '../components/Footer.astro';
 import HeroTrust from '../components/bf/HeroTrust.astro';
 import ProofResults from '../components/bf/ProofResults.astro';
+import AnswerFirst from '../components/bf/AnswerFirst.astro';
 import EvidenceSection from '../components/bf/EvidenceSection.astro';
 import PageHero from '../components/bf/PageHero.astro';
 import Breadcrumbs from '../components/bf/Breadcrumbs.astro';
@@ -70,7 +71,9 @@ const faqs = [
   {
     question: 'Will you work with our existing developers?',
     answer: "Yes. We agree who implements each change and give your developers the affected URLs or templates, the priority and the acceptance checks for each item. Whether we implement directly depends on the platform and access. Either way, changes are approved before release and checked on the live store afterwards."
-  }
+  },
+  { question: "Do you offer Shopify SEO services in the Philippines?", answer: "Yes. Shopify is one of the platforms we work on, for stores in the Philippines and overseas. Typical Shopify work covers collection architecture, duplicate URLs created by tags and collections, app bloat, product page detail and structured data." },
+  { question: "Do you offer ongoing ecommerce SEO management?", answer: "Yes. After a diagnosis we can run the store's SEO month by month: technical checks as the catalog changes, category and product content, internal links and reporting. The scope and reporting are written into the proposal." }
 ];
 
 const proofPoints = [
@@ -177,6 +180,13 @@ const phases = [
     </div>
   </PageHero>
 
+  <AnswerFirst
+    title="Ecommerce SEO, <span>in short</span>"
+    answer="Our ecommerce SEO makes category and product pages rank and sell: clean architecture, filters that do not create thousands of duplicate URLs, and product detail buyers need. We work on Shopify, WooCommerce and WordPress stores in the Philippines and overseas. Pricing is quoted after a preliminary review, and clear results usually take 3 to 6 months."
+    facts={[{"label": "What we do", "value": "Category architecture, faceted navigation, product and category content, technical SEO and structured data."}, {"label": "Who it is for", "value": "Online stores and brands with a catalog to rank, from single-country shops to multi-store setups."}, {"label": "Platforms", "value": "Shopify, WooCommerce and WordPress."}, {"label": "How pricing works", "value": "No rate card. Quoted after a preliminary review, by catalog size, platform and who implements."}, {"label": "Timeline", "value": "Fixes can move within weeks; most campaigns need 3 to 6 months to show clear change."}, {"label": "Published proof", "value": "Lost Dutchman Leather: 15,200 to 22,700 organic clicks year on year. <a href=\"/case-studies/leather-wallet-ecommerce-seo/\">Read the case</a>."}]}
+    related={[{"label": "Technical SEO", "href": "/technical-seo-services-philippines/"}, {"label": "Website migration SEO", "href": "/website-migration-services/"}, {"label": "Keyword research", "href": "/keyword-research-services/"}, {"label": "International SEO", "href": "/international-seo-services/"}]}
+  />
+
   <Section pad="pt-2 pb-12" tone="tint">
     <div class="grid gap-4" style={autoGrid(240)} aria-label="Ecommerce SEO proof points">
       {proofPoints.map(([title, text]) => <Tile title={title} text={text} />)}
@@ -274,7 +284,7 @@ const phases = [
 
   <EvidenceSection panel={serviceEvidence['ecommerce-seo-services']} />
 
-  <ProofResults />
+  <ProofResults title="Store results <span>you can check</span>" intro="Lost Dutchman Leather went from 15,200 to 22,700 organic clicks and Emily Bridalwear from 7,410 to 17,600, each over three months against the same months a year earlier. Speediance Australia went from 6,550 to 10,900 over six months. All are search clicks, not orders." />
 
   <Section pad="py-16">
     <SectionHeading eyebrow="Ecommerce SEO FAQs" title="<span>Questions store owners ask</span> before working with us" />
