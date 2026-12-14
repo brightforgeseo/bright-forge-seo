@@ -1,11 +1,20 @@
 ---
+// Anonymized Search Console case studies in the redesign's case-study design: CaseStudyHero with the
+// metric switcher (only published rows that rose; the curve between start and end is stylised), the
+// published metric tiles, the redacted evidence, tint and dark bands, the results table and the CTAs.
 import MainLayout from "../layouts/MainLayout.astro";
-import ForgeHero from './ForgeHero.astro';
 import LegacyHeader from "./LegacyHeader.astro";
 import Footer from "./Footer.astro";
-import ContactSection from "./ContactSection.astro";
+import ContactBand from "./bf/ContactBand.astro";
 import ButtonPrimary from "./ButtonPrimary.astro";
 import ButtonSecondary from "./ButtonSecondary.astro";
+import CaseStudyHero from "./bf/CaseStudyHero.astro";
+import Section from "./bf/Section.astro";
+import SectionHeading from "./bf/SectionHeading.astro";
+import CtaBand from "./bf/CtaBand.astro";
+import { caseProofItems, chartableResults } from "../lib/caseMetrics";
+import { escapeHtml } from "../lib/escapeHtml";
+import { eyebrow, eyebrowDark, h2 } from "./bf/classes";
 
 const { data } = Astro.props;
 const schema = {
@@ -19,87 +28,70 @@ const schema = {
   publisher: { "@type": "Organization", name: "Bright Forge SEO", url: "https://brightforge.com.ph/" },
   about: data.industry
 };
+const proofItems = caseProofItems(
+  chartableResults(data.results.map((r) => ({ metric: r.metric, before: r.before, after: r.after, improvement: r.note.split(',')[0] }))),
+  `Search Console, ${data.period}`,
+  'Previous 90 days'
+);
+const tile = 'flex flex-col gap-1.5 rounded-[14px] border border-line bg-white p-[22px]';
 ---
 
-<MainLayout title={data.metaTitle} description={data.description}>
+<MainLayout bf title={data.metaTitle} description={data.description}>
   <LegacyHeader slot="header" />
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
 
-  <main>
-    <ForgeHero title={data.title} eyebrow="Anonymized Search Console comparison" breadcrumb={data.breadcrumb}>
-      <p class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/case-studies/">Case Studies</a><span>/</span>{data.breadcrumb}</p>
-      <p class="lede">{data.lede}</p>
-      <div class="hero-meta"><span>{data.industry}</span><span>Google organic search</span><span>{data.period}</span></div>
-      <Fragment slot="actions"><ButtonPrimary href="#results" text="View the evidence" /><ButtonSecondary href="/contact/" text="Discuss your search growth" /></Fragment>
-    </ForgeHero>
+  <CaseStudyHero
+    title={escapeHtml(data.title)}
+    current={data.breadcrumb}
+    eyebrow="Anonymized Search Console comparison"
+    meta={[escapeHtml(data.industry), 'Google organic search', escapeHtml(data.period)]}
+    items={proofItems}
+  >
+    <p class="lede">{data.lede}</p>
+    <Fragment slot="actions"><ButtonPrimary href="#results" text="View the evidence" /><ButtonSecondary href="/contact/" text="Discuss your search growth" /></Fragment>
+  </CaseStudyHero>
 
-    <section class="summary" aria-label="Case study results">
-      <div class="container metrics">
-        {data.metrics.map((metric) => <article class="metric"><strong>{metric.value}</strong><span>{metric.label}</span><small>{metric.note}</small></article>)}
-      </div>
-    </section>
+  <Section pad="pt-2 pb-14">
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="Case study results">
+      {data.metrics.map((metric) => <article class={tile}><strong class="font-display text-[28px] font-extrabold leading-none tracking-[-0.02em] text-forge-deep">{metric.value}</strong><span class="text-[15px] font-semibold text-ink">{metric.label}</span><small class="text-sm text-ink-mute">{metric.note}</small></article>)}
+    </div>
+  </Section>
 
-    <section class="evidence-section" id="results">
-      <div class="container narrow">
-        <p class="eyebrow">Redacted Search Console evidence</p>
-        <h2>{data.evidenceHeading}</h2>
-        <p>{data.evidenceIntro}</p>
-        <figure>
-          <img src={data.evidenceImage} alt={data.evidenceAlt} width="1600" height="900" loading="eager" decoding="async" />
-          <figcaption>Google Search Console performance evidence. The property, the queries and the client identity are redacted.</figcaption>
-        </figure>
-      </div>
-    </section>
+  <Section id="results" pad="pt-0 pb-[72px]">
+    <SectionHeading eyebrow="Redacted Search Console evidence" title={escapeHtml(data.evidenceHeading)} text={data.evidenceIntro} />
+    <figure class="m-0 flex flex-col gap-3 overflow-hidden rounded-[18px] border border-tint-line bg-white p-2.5">
+      <img src={data.evidenceImage} alt={data.evidenceAlt} width="1600" height="900" loading="eager" decoding="async" class="block h-auto w-full rounded-xl" />
+      <figcaption class="px-2 pb-1 text-sm text-ink-mute">Google Search Console performance evidence. The property, the queries and the client identity are redacted.</figcaption>
+    </figure>
+  </Section>
 
-    <section class="content-section">
-      <div class="container two-col">
-        <div><p class="eyebrow">The search problem</p><h2>{data.problemHeading}</h2></div>
-        <div>{data.problem.map((paragraph) => <p>{paragraph}</p>)}</div>
-      </div>
-    </section>
+  <Section tone="tint">
+    <div class="flex flex-wrap gap-x-14 gap-y-6">
+      <div class="flex min-w-0 flex-[1_1_320px] flex-col gap-3"><p class:list={['m-0', eyebrow]}>The search problem</p><h2 class:list={[h2, 'text-ink']}>{data.problemHeading}</h2></div>
+      <div class="flex min-w-0 flex-[1.4_1_440px] flex-col gap-4 text-[17px] leading-[1.6] text-ink-soft [&_p]:m-0">{data.problem.map((paragraph) => <p>{paragraph}</p>)}</div>
+    </div>
+  </Section>
 
-    <section class="content-section muted">
-      <div class="container two-col">
-        <div><p class="eyebrow">Reading the result properly</p><h2>{data.readingHeading}</h2></div>
-        <div>
-          {data.reading.map((paragraph) => <p>{paragraph}</p>)}
-          <ul>{data.takeaways.map((item) => <li>{item}</li>)}</ul>
-        </div>
-      </div>
-    </section>
+  <Section>
+    <div class="flex flex-wrap gap-x-14 gap-y-6">
+      <div class="flex min-w-0 flex-[1_1_320px] flex-col gap-3"><p class:list={['m-0', eyebrow]}>Reading the result properly</p><h2 class:list={[h2, 'text-ink']}>{data.readingHeading}</h2></div>
+      <div class="flex min-w-0 flex-[1.4_1_440px] flex-col gap-4 text-[17px] leading-[1.6] text-ink-soft [&_p]:m-0">{data.reading.map((paragraph) => <p>{paragraph}</p>)}</div>
+    </div>
+    <ul class="m-0 grid list-none gap-4 p-0 [grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))]">
+      {data.takeaways.map((item, i) => <li class="flex flex-col gap-2 rounded-[14px] border border-tint-line bg-tint p-[22px] text-[15px] leading-[1.55] text-ink-soft"><span class="font-display text-sm font-bold text-ember">{String(i + 1).padStart(2, '0')}</span>{item}</li>)}
+    </ul>
+  </Section>
 
-    <section class="content-section">
-      <div class="container narrow">
-        <p class="eyebrow">Before and after</p>
-        <h2>90-day Search Console comparison</h2>
-        <div class="result-table-wrap"><table><thead><tr><th>Metric</th><th>Previous 90 days</th><th>Latest 90 days</th><th>Readout</th></tr></thead><tbody>{data.results.map((row) => <tr><th>{row.metric}</th><td>{row.before}</td><td>{row.after}</td><td>{row.note}</td></tr>)}</tbody></table></div>
-      </div>
-    </section>
+  <Section tone="tint">
+    <SectionHeading eyebrow="Before and after" title="90-day Search Console comparison" />
+    <div class="overflow-x-auto rounded-[14px] border border-tint-line bg-white"><table class="w-full min-w-[700px] border-collapse text-left [&_td]:border-b [&_td]:border-line [&_td]:px-5 [&_td]:py-4 [&_td]:text-[15px] [&_td]:text-ink-soft [&_tbody_th]:border-b [&_tbody_th]:border-line [&_tbody_th]:px-5 [&_tbody_th]:py-4 [&_tbody_th]:font-display [&_tbody_th]:font-semibold [&_tbody_th]:text-ink [&_thead_th]:border-b [&_thead_th]:border-line [&_thead_th]:px-5 [&_thead_th]:py-3.5 [&_thead_th]:text-xs [&_thead_th]:font-semibold [&_thead_th]:uppercase [&_thead_th]:tracking-[0.14em] [&_thead_th]:text-ink-mute [&_tr:last-child>*]:border-b-0"><thead><tr><th>Metric</th><th>Previous 90 days</th><th>Latest 90 days</th><th>Readout</th></tr></thead><tbody>{data.results.map((row) => <tr><th>{row.metric}</th><td>{row.before}</td><td>{row.after}</td><td>{row.note}</td></tr>)}</tbody></table></div>
+  </Section>
 
-    <section class="boundary-section">
-      <div class="container narrow"><p class="eyebrow">Evidence boundary</p><h2>What this case study does and does not prove</h2><p>{data.boundary}</p></div>
-    </section>
+  <Section tone="dark">
+    <div class="flex max-w-[780px] flex-col gap-3"><p class:list={['m-0', eyebrowDark]}>Evidence boundary</p><h2 class:list={[h2, 'text-white']}>What this case study does and does not prove</h2><p class="m-0 text-[17px] leading-[1.6] text-mist">{data.boundary}</p></div>
+  </Section>
 
-    <section class="cta"><div class="container"><div><p class="eyebrow">Your next move</p><h2>Find the search demand already within reach.</h2><p>Send us your site and we will review the pages, query patterns and technical barriers holding useful search visibility back, then tell you which to fix first.</p></div><ButtonPrimary href="/contact/" text="Request an SEO review" /></div></section>
-  </main>
-  <ContactSection />
+  <CtaBand eyebrow="Your next move" title="Find the search demand already within reach." text="Send us your site and we will review the pages, query patterns and technical barriers holding useful search visibility back, then tell you which to fix first." primary={{ label: 'Request an SEO review', href: '/contact/' }} />
+  <ContactBand />
   <Footer slot="footer" />
 </MainLayout>
-
-<style>
-  .container { width:min(1160px, calc(100% - 40px)); margin:0 auto; }
-  .narrow { width:min(900px, calc(100% - 40px)); }
-  .hero { background:#f7f8fa; color:#19212e; padding:100px 0 82px; }
-  .eyebrow { color:#b83e12; text-transform:uppercase; letter-spacing:.12em; font-size:.78rem; font-weight:800; margin:0 0 14px; }
-  .breadcrumbs { display:flex; flex-wrap:wrap; gap:9px; color:#465365; font-size:.9rem; margin:0 0 24px; }.breadcrumbs a { color:#19212e; text-decoration:none; }.breadcrumbs a:hover { color:#b83e12; }
-  h1 { max-width:900px; min-width:0; font-size:clamp(2.35rem, 5.2vw, 4.8rem); line-height:1.04; letter-spacing:-.045em; margin:0 0 24px; color:#19212e; overflow-wrap:anywhere; }
-  h1 span { white-space:normal !important; overflow-wrap:anywhere; }
-  h2 { color:#171a2b; font-size:clamp(1.85rem,3.4vw,3rem); line-height:1.1; letter-spacing:-.035em; margin:0 0 20px; }.hero h2 { color:#19212e; }
-  .lede { max-width:800px; min-width:0; font-size:1.22rem; line-height:1.7; color:#19212e; margin:0; overflow-wrap:anywhere; }.hero-meta { display:flex; flex-wrap:wrap; gap:10px; margin:30px 0; }.hero-meta span { border:1px solid rgba(25, 33, 46, 0.09); color:#19212e; padding:8px 12px; border-radius:99px; font-size:.9rem; }.hero-actions { display:flex; gap:12px; flex-wrap:wrap; }
-  .summary { background:#f7f8fa; padding:32px 0; }.metrics { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }.metric { padding:8px 4px; }.metric strong { display:block; color:#b83e12; font-size:2rem; line-height:1.1; }.metric span { display:block; color:#19212e; font-weight:700; margin:8px 0 4px; }.metric small { color:#465365; line-height:1.45; }
-  .evidence-section, .content-section, .boundary-section { padding:90px 0; }.evidence-section { background:#fff; }.evidence-section p, .content-section p, .boundary-section p { color:#4d5360; font-size:1.08rem; line-height:1.75; }.evidence-section figure { margin:36px 0 0; border:1px solid #dde1e8; border-radius:16px; overflow:hidden; background:#fff; box-shadow:0 16px 45px rgba(17,22,41,.09); }.evidence-section figure img { display:block; width:100%; height:auto; }.evidence-section figcaption { padding:15px 18px; color:#5f6571; font-size:.92rem; border-top:1px solid #dde1e8; }
-  .content-section { background:#fff; border-top:1px solid #edf0f4; }.content-section.muted, .boundary-section { background:#f6f7fa; }.two-col { display:grid; grid-template-columns:minmax(240px,.82fr) minmax(0,1.18fr); gap:80px; }.two-col p:first-child { margin-top:0; }.two-col p + p, .two-col p + ul { margin-top:1.1em; }.two-col ul { padding-left:22px; color:#3f4654; line-height:1.65; }.two-col li { margin:10px 0; }
-  .result-table-wrap { overflow-x:auto; border:1px solid #dde1e8; border-radius:14px; }.result-table-wrap table { border-collapse:collapse; width:100%; min-width:700px; }.result-table-wrap th, .result-table-wrap td { padding:17px 18px; text-align:left; border-bottom:1px solid #e8ebef; color:#414754; line-height:1.45; }.result-table-wrap thead th { background:#f7f8fa; color:#19212e; font-size:.88rem; }.result-table-wrap tbody th { color:#171a2b; }.result-table-wrap tr:last-child th,.result-table-wrap tr:last-child td { border:0; }
-  .cta { background:#f7f8fa; color:#19212e; padding:64px 0; }.cta .container { display:flex; gap:36px; justify-content:space-between; align-items:center; }.cta h2 { color:#19212e; max-width:650px; }.cta p:not(.eyebrow) { color:#465365; font-size:1.08rem; margin-bottom:0; max-width:680px; }
-  @media(max-width:760px) { .hero { padding:72px 0 58px; }.metrics { grid-template-columns:repeat(2,1fr); gap:22px; }.evidence-section, .content-section, .boundary-section { padding:64px 0; }.two-col { grid-template-columns:1fr; gap:22px; }.cta .container { align-items:flex-start; flex-direction:column; }.cta { padding:54px 0; } }
-</style>
