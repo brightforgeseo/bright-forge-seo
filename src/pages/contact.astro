@@ -44,7 +44,7 @@ const nextSteps = [
   ['We recommend a sensible next step.', 'That may be an audit, monthly SEO, technical clean-up, content improvement, migration support or AI search readiness work.']
 ];
 // Bundle field styles (ContactForm.astro), applied to the existing Netlify form so its field names stay unchanged.
-const input = 'min-h-12 w-full rounded-[10px] border border-[#8A93A1] bg-[#fff] px-3.5 text-base text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember';
+const input = 'min-h-12 w-full rounded-[10px] border border-[#8A93A1] bg-white px-3.5 text-base text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember';
 const lab = 'text-sm font-semibold text-ink';
 const heroTitle = 'Request an SEO Review That <span>Gets to the Point</span>';
 ---
@@ -53,9 +53,7 @@ const heroTitle = 'Request an SEO Review That <span>Gets to the Point</span>';
   <LegacyHeader slot="header" />
   <Footer slot="footer" />
 
-  <!-- The wrapper keeps the tinted and dark sections out of the global "main > section" white override. -->
-  <div class="bf-page">
-  <section id="contact-form" class="relative overflow-hidden bg-[#fff] text-ink">
+  <section id="contact-form" class="relative overflow-hidden text-ink">
     <div aria-hidden="true" class="bf-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_60%_80%_at_15%_20%,#000_0%,transparent_75%)]"></div>
     <div class:list={[container, 'relative flex flex-wrap items-start gap-x-16 gap-y-10 pb-20 pt-14']}>
       <div class="flex min-w-0 flex-[1_1_420px] flex-col gap-5">
@@ -102,7 +100,7 @@ const heroTitle = 'Request an SEO Review That <span>Gets to the Point</span>';
       </div>
 
       <div class="min-w-0 flex-[1_1_480px]">
-        <div class="flex min-w-0 flex-col gap-[18px] rounded-[18px] border border-line bg-[#fff] p-6 shadow-[0_24px_60px_rgba(26,31,43,0.10)] sm:p-8">
+        <div class="flex min-w-0 flex-col gap-[18px] rounded-[18px] border border-line bg-white p-6 shadow-[0_24px_60px_rgba(26,31,43,0.10)] sm:p-8">
           <div class="flex flex-col gap-2">
             <h3 class="m-0 font-display text-2xl font-bold text-ink">Tell us what needs fixing</h3>
             <p class="m-0 text-[15px] leading-[1.6] text-ink-soft">Include the site URL, target market and what success should look like. Rankings are useful, but leads, inquiries and sales context matter too.</p>
@@ -152,7 +150,7 @@ const heroTitle = 'Request an SEO Review That <span>Gets to the Point</span>';
                 {serviceOptions.map(([value, text]) => (
                   <label class="cursor-pointer">
                     <input type="radio" name="service" value={value} data-label={text} class="peer sr-only" />
-                    <span class="inline-flex min-h-11 items-center rounded-full border border-line-strong bg-[#fff] px-4 text-sm font-semibold text-ink transition peer-checked:border-ink peer-checked:bg-ink peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ember">{text}</span>
+                    <span class="inline-flex min-h-11 items-center rounded-full border border-line-strong bg-white px-4 text-sm font-semibold text-ink transition peer-checked:border-ink peer-checked:bg-ink peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ember">{text}</span>
                   </label>
                 ))}
               </div>
@@ -198,7 +196,7 @@ const heroTitle = 'Request an SEO Review That <span>Gets to the Point</span>';
   <Section tone="tint">
     <SectionHeading eyebrow="Send the useful context" title="Request a <span>practical SEO review</span>" text="Use the form for new campaigns, technical problems, content performance issues, AI search readiness, migration checks or existing SEO work that needs a sharper plan." />
     <div class="grid gap-4" style={autoGrid(300)}>
-      <div class="flex flex-col gap-3 rounded-[14px] border border-tint-line bg-[#fff] p-[22px]">
+      <div class="flex flex-col gap-3 rounded-[14px] border border-tint-line bg-white p-[22px]">
         <p class:list={['m-0', eyebrow]}>What helps us reply properly</p>
         <ul class="m-0 flex list-disc flex-col gap-1.5 pl-5 text-[15px] leading-[1.55] text-ink-soft marker:text-forge">
           <li>Your website URL</li>
@@ -208,7 +206,7 @@ const heroTitle = 'Request an SEO Review That <span>Gets to the Point</span>';
         </ul>
         <p class="m-0 mt-auto text-sm font-semibold text-ink">We usually reply within one business day.</p>
       </div>
-      <div class="flex flex-col gap-3 rounded-[14px] border border-tint-line bg-[#fff] p-[22px]">
+      <div class="flex flex-col gap-3 rounded-[14px] border border-tint-line bg-white p-[22px]">
         <p class:list={['m-0', eyebrow]}>Good fit</p>
         <h3 class="m-0 font-display text-xl font-bold leading-tight text-ink">This is worth sending if...</h3>
         <ul class="m-0 flex list-disc flex-col gap-1.5 pl-5 text-[15px] leading-[1.55] text-ink-soft marker:text-forge">
@@ -249,7 +247,7 @@ const heroTitle = 'Request an SEO Review That <span>Gets to the Point</span>';
         <h2 class:list={[h2, 'text-white']}>Philippines <span>SEO support</span> with international search experience</h2>
         <p class="m-0 text-[17px] leading-[1.55] text-mist">We are based in Quezon City and work with Philippine and international businesses that need SEO handled properly, from technical clean-up to content, authority, migrations and AI search readiness.</p>
       </div>
-      <div class="h-[360px] min-w-0 flex-[1.15_1_420px] overflow-hidden rounded-[18px] border border-white/15 bg-[#fff] max-sm:h-[300px]">
+      <div class="h-[360px] min-w-0 flex-[1.15_1_420px] overflow-hidden rounded-[18px] border border-white/15 bg-white max-sm:h-[300px]">
         <iframe
           title="Bright Forge SEO office map"
           src="https://www.google.com/maps?q=14.704227661571542,121.04448433671261&hl=en&z=16&output=embed"
@@ -263,7 +261,6 @@ const heroTitle = 'Request an SEO Review That <span>Gets to the Point</span>';
       </div>
     </div>
   </Section>
-  </div>
 </Layout>
 
 <script is:inline data-contact-context>
