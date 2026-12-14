@@ -3,6 +3,8 @@ import MainLayout from "../../layouts/MainLayout.astro";
 import LegacyHeader from "../../components/LegacyHeader.astro";
 import Footer from "../../components/Footer.astro";
 import ContactBand from "../../components/bf/ContactBand.astro";
+import CaseAnswer from "../../components/bf/CaseAnswer.astro";
+import CaseNext from "../../components/bf/CaseNext.astro";
 import CaseStudyHero from "../../components/bf/CaseStudyHero.astro";
 import { caseProofItems } from "../../lib/caseMetrics";
 import "../../styles/bf-case-study.css";
@@ -159,6 +161,8 @@ const proofItems = caseProofItems(metrics, 'Search Console, last 6 months versus
     <Fragment slot="actions"><ButtonPrimary href="#results" text="View Results" />
       <ButtonSecondary href="/contact/" text="Request an SEO Review" /></Fragment>
   </CaseStudyHero>
+
+  <CaseAnswer answer={"This anonymized UK retailer sells boiler and heating spare parts online. Its Search Console comparison shows about 18% more organic clicks, from 14.1k to 16.6k, across successive six-month periods, with CTR up from 1.3% to 1.4%. It does not reveal exact dates, country or device filters, or which pages and queries changed."} />
 
   <main class="case-study-page" data-bf>
 
@@ -365,6 +369,9 @@ const proofItems = caseProofItems(metrics, 'Search Console, last 6 months versus
       </div>
     </section>
   </main>
+
+  <CaseNext {...{"title": "What this means for a <span>technical parts catalog</span>", "paragraphs": ["Parts buyers search by part number, boiler model, fault or category, and each search should land on the right part or category without duplicate or thin pages in between. That makes catalog structure, compatibility information and internal links the first things to check.", "We would compare those query types against the pages they land on before recommending new content. The comparison shows search clicks, not orders."], "links": [{"label": "Ecommerce SEO", "href": "/ecommerce-seo-services/"}, {"label": "Technical SEO", "href": "/technical-seo-services-philippines/"}, {"label": "Website migration SEO", "href": "/website-migration-services/"}, {"label": "SEO audit", "href": "/seo-audit-services/"}], "related": [{"label": "ThermoPest", "href": "/case-studies/pest-control-core-update-seo/", "text": "A UK pest control business, compared across two six-month windows."}, {"label": "Speediance Australia", "href": "/case-studies/speediance-au-fitness-seo/", "text": "The Australian storefront for the same home-gym range, with its six-month comparison."}]}} />
+
 
   <ContactBand />
   <Footer slot="footer" />
