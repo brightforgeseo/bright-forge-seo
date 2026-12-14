@@ -1,0 +1,38 @@
+---
+// ContactSection in the bundle's CtaBand design: same copy, links and contact details.
+import Button from './Button.astro';
+import { container } from './classes';
+interface Props { href?: string }
+const { href = '/contact/' } = Astro.props;
+const info = [
+  { label: 'Call us', value: '(+63) 969 620 6182', href: 'tel:+639696206182' },
+  { label: 'Office hours', value: 'Mon - Fri: 9AM - 6PM' },
+  { label: 'Location', value: 'Quezon City, Philippines' },
+];
+---
+<div class="bg-white">
+  <div class:list={[container, 'pb-[72px] pt-6']}>
+    <div class="relative flex flex-col gap-8 overflow-hidden rounded-[20px] bg-ink p-8 sm:p-12">
+      <div aria-hidden="true" class="pointer-events-none absolute -right-20 -top-20 size-[360px] rounded-full bg-[radial-gradient(circle,rgba(242,101,34,0.45)_0%,rgba(242,101,34,0)_70%)]"></div>
+      <div class="relative flex flex-wrap items-center justify-between gap-x-12 gap-y-7">
+        <div class="flex min-w-0 flex-[1_1_420px] flex-col gap-3">
+          <p class="m-0 text-xs font-semibold uppercase tracking-[0.14em] text-glow">Let's Talk</p>
+          <h2 class="m-0 font-display text-[clamp(28px,3vw,42px)] font-extrabold leading-[1.05] tracking-[-0.02em] text-white">Show us the site. <span class="text-glow">We will find the gaps.</span></h2>
+          <p class="m-0 text-[17px] leading-[1.55] text-mist">Tell us about your website, target market and the search problems you want to address.</p>
+        </div>
+        <div class="relative flex flex-wrap gap-3">
+          <Button href={href}>Discuss Your Website</Button>
+          <Button href="mailto:seo@brightforgeseo.com" variant="ghost-dark" arrow={false}>seo@brightforgeseo.com</Button>
+        </div>
+      </div>
+      <dl class="relative m-0 grid gap-4 border-t border-white/15 pt-6 sm:grid-cols-3">
+        {info.map((i) => (
+          <div class="flex flex-col gap-1">
+            <dt class="text-xs font-semibold uppercase tracking-[0.14em] text-mist">{i.label}</dt>
+            <dd class="m-0 font-display text-lg font-bold text-white">{i.href ? <a href={i.href} class="text-white no-underline hover:text-glow">{i.value}</a> : i.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </div>
+</div>

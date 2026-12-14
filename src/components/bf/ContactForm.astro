@@ -1,0 +1,77 @@
+---
+// The review request form. The "need" chips are real radio inputs, so the
+// form posts normally without JavaScript. Point `action` at your form handler.
+interface Props {
+  action: string;
+  method?: 'post' | 'get';
+  needs: string[];
+  markets: string[];
+  submitLabel?: string;
+  note?: string;
+}
+const { action, method = 'post', needs, markets, submitLabel = 'Send SEO Review Request', note = 'We usually reply within one business day.' } = Astro.props;
+const input = 'min-h-12 w-full rounded-[10px] border border-[#8A93A1] bg-white px-3.5 text-base text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember';
+const lab = 'text-sm font-semibold text-ink';
+---
+<form id="contactForm" action={action} method={method} class="flex min-w-0 flex-col gap-[18px] rounded-[18px] border border-line bg-white p-6 shadow-[0_24px_60px_rgba(26,31,43,0.10)] sm:p-8">
+  <div class="grid gap-[18px] sm:grid-cols-2">
+    <div class="flex flex-col gap-1.5">
+      <label for="bf-name" class={lab}>Full name</label>
+      <input id="bf-name" name="name" type="text" autocomplete="name" required class={input} />
+    </div>
+    <div class="flex flex-col gap-1.5">
+      <label for="bf-email" class={lab}>Work email address</label>
+      <input id="bf-email" name="email" type="email" autocomplete="email" required class={input} />
+    </div>
+    <div class="flex flex-col gap-1.5">
+      <label for="bf-phone" class={lab}>Phone number <span class="font-normal text-ink-mute">(optional)</span></label>
+      <input id="bf-phone" name="phone" type="tel" autocomplete="tel" class={input} />
+    </div>
+    <div class="flex flex-col gap-1.5">
+      <label for="bf-url" class={lab}>Website URL</label>
+      <input id="bf-url" name="website" type="text" inputmode="url" class={input} />
+    </div>
+  </div>
+  <fieldset class="m-0 flex min-w-0 flex-col gap-2 border-0 p-0">
+    <legend class:list={[lab, 'mb-2 p-0']}>What do you need help with?</legend>
+    <div class="flex flex-wrap gap-2">
+      {needs.map((n) => (
+        <label class="cursor-pointer">
+          <input type="radio" name="need" value={n} class="peer sr-only" />
+          <span class="inline-flex min-h-11 items-center rounded-full border border-line-strong bg-white px-4 text-sm font-semibold text-ink transition peer-checked:border-ink peer-checked:bg-ink peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ember">{n}</span>
+        </label>
+      ))}
+    </div>
+  </fieldset>
+  <div class="flex flex-col gap-1.5">
+    <label for="bf-market" class={lab}>Target market <span class="font-normal text-ink-mute">(optional)</span></label>
+    <select id="bf-market" name="market" class={input}>
+      <option value="">Select a market</option>
+      {markets.map((m) => <option>{m}</option>)}
+    </select>
+  </div>
+  <div class="flex flex-col gap-1.5">
+    <label for="bf-fix" class={lab}>What should SEO fix?</label>
+    <textarea id="bf-fix" name="message" rows="4" required class:list={[input, 'resize-y py-3 leading-normal']}></textarea>
+  </div>
+  <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
+    <button type="submit" class="inline-flex min-h-[52px] cursor-pointer items-center gap-2.5 rounded-[10px] border-0 bg-forge px-6 text-base font-semibold text-ink transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(242,101,34,0.35)]">
+      {submitLabel}
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M6 4h6v6" /></svg>
+    </button>
+    <p class="m-0 text-sm text-ink-soft">{note}</p>
+  </div>
+</form>
+
+<script>
+  // Pre-fill the message with problems ticked on a service page (ProblemChecklist).
+  try {
+    const issues: string[] = JSON.parse(sessionStorage.getItem('bf-issues') || '[]');
+    const box = document.querySelector<HTMLTextAreaElement>('#bf-fix');
+    if (box && !box.value && issues.length) {
+      box.value = 'Problems I ticked on your site:\n' + issues.map((i) => `- ${i}`).join('\n') + '\n\n';
+    }
+  } catch {
+    /* storage unavailable: nothing to pre-fill */
+  }
+</script>

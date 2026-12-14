@@ -2,42 +2,47 @@
 import MainLayout from '../layouts/MainLayout.astro';
 import LegacyHeader from '../components/LegacyHeader.astro';
 import Footer from '../components/Footer.astro';
-import ContactSection from '../components/ContactSection.astro';
-import Hero from '../components/Hero.astro';
-import ButtonPrimary from '../components/ButtonPrimary.astro';
-import ButtonSecondary from '../components/ButtonSecondary.astro';
+import ContactBand from '../components/bf/ContactBand.astro';
+import PageHero from '../components/bf/PageHero.astro';
+import Breadcrumbs from '../components/bf/Breadcrumbs.astro';
+import Button from '../components/bf/Button.astro';
+import HeroTrust from '../components/bf/HeroTrust.astro';
+import '../styles/bf-legal.css';
 
 ---
 
 <MainLayout
+  bf
   title="Editorial Standards | How We Prove SEO Work"
   description="How Bright Forge checks SEO work and distinguishes search metrics, tracked actions and confirmed inquiries, with sources and measurement limits."
 >
   <LegacyHeader slot="header" />
 
-  <Hero
-    title="How we <span>prove SEO work</span>"
-    breadcrumbCurrent="Editorial Standards"
-  >
-    <Fragment slot="story">
-      <p class="hero-subtitle">Search advice is easy to fake. This page is the public rule for how we write, check and report work.</p>
+  <PageHero eyebrow="Editorial Standards">
+    <Breadcrumbs slot="above" items={[{ label: 'Home', href: '/' }, { label: 'Editorial Standards' }]} />
+    <Fragment slot="title">How we <span>prove SEO work</span></Fragment>
+    <Fragment slot="body">
+      <p class="font-semibold text-ink">Search advice is easy to fake. This page is the public rule for how we write, check and report work.</p>
       <p>A business name or domain does not prove a result. Assess the method, data source, comparison period and measurement limits alongside the work described.</p>
     </Fragment>
     <Fragment slot="actions">
-      <ButtonPrimary href="/about-us/" text="Meet the team" icon="fas fa-users" />
-      <ButtonSecondary href="/contact/" text="Talk to us" icon="fas fa-comments" />
+      <Button href="/about-us/">Meet the team</Button>
+      <Button href="/contact/" variant="ghost">Talk to us</Button>
     </Fragment>
-  </Hero>
+    <Fragment slot="note"><HeroTrust context="Editorial Standards How we prove SEO work" /><p class="m-0 mt-2">Based in the Philippines. Working across the world. British-led SEO. Clear priorities, experienced people and work you can see. <a href="/case-studies/" class="font-semibold text-ink underline hover:text-ember">Explore our work</a></p></Fragment>
+  </PageHero>
 
-  <section class="editorial-body">
-    <div class="max-w-4xl mx-auto px-4">
-      <div class="block">
+  <section class="editorial-body bg-tint">
+    <div class="bf-legal mx-auto grid w-full max-w-[1200px] gap-4 px-6 py-[72px]" style="grid-template-columns:repeat(auto-fit,minmax(min(460px,100%),1fr))">
+      <div class="block flex flex-col rounded-[14px] border border-tint-line bg-white p-7">
+        <p class="m-0 mb-2 font-display text-sm font-bold text-ember">01</p>
         <h2>Who writes and who checks</h2>
         <p>Public pages and client recommendations are written by the people named on our <a href="/about-us/">about page</a>. Strategy sits with Ben Lowe. Campaign delivery is run by the in-house team in Quezon City, including Jani A. Cañonero and Jewe O. Manalo. Senior review happens before a recommendation is treated as ready to implement.</p>
         <p>Blog posts carry a named author, not a generic agency byline, so a reader can see who is accountable for the advice.</p>
       </div>
 
-      <div class="block">
+      <div class="block flex flex-col rounded-[14px] border border-tint-line bg-white p-7">
+        <p class="m-0 mb-2 font-display text-sm font-bold text-ember">02</p>
         <h2>What we use as evidence</h2>
         <ul>
           <li>Google Search Console for queries, pages, coverage and crawl issues.</li>
@@ -48,13 +53,15 @@ import ButtonSecondary from '../components/ButtonSecondary.astro';
         <p>If a channel was not set up by us, we say so. A tracking gap is not treated as an SEO delivery failure, and it is not filled with made-up conversions.</p>
       </div>
 
-      <div class="block">
+      <div class="block flex flex-col rounded-[14px] border border-tint-line bg-white p-7">
+        <p class="m-0 mb-2 font-display text-sm font-bold text-ember">03</p>
         <h2>How we talk about results</h2>
         <p>Our case studies include named businesses and anonymized examples. Read each case for the problem, work described, source and comparison limits. Search clicks, tracked events and confirmed inquiries are different measures; a published name or domain does not validate the numbers.</p>
         <p>We do not claim guaranteed rankings, guaranteed AI Overview inclusion, or guaranteed citations in ChatGPT, Gemini, Perplexity or Copilot. Those systems choose sources. We can improve eligibility. We cannot sell inclusion.</p>
       </div>
 
-      <div class="block">
+      <div class="block flex flex-col rounded-[14px] border border-tint-line bg-white p-7">
+        <p class="m-0 mb-2 font-display text-sm font-bold text-ember">04</p>
         <h2>What we will not publish</h2>
         <ul>
           <li>Invented clients, quotes, rankings, traffic, leads or revenue.</li>
@@ -65,7 +72,8 @@ import ButtonSecondary from '../components/ButtonSecondary.astro';
         </ul>
       </div>
 
-      <div class="block">
+      <div class="block flex flex-col rounded-[14px] border border-tint-line bg-white p-7">
+        <p class="m-0 mb-2 font-display text-sm font-bold text-ember">05</p>
         <h2>How this site is maintained</h2>
         <p>Service pages, this standards page and named author profiles are part of the same record. Contact details, the Quezon City address and the company LinkedIn profile are kept consistent so a person or a search system can tell who runs the work.</p>
         <p>If you want the same standard applied to your own site, start with an <a href="/seo-audit-services/">SEO audit</a> or the <a href="/contact/">contact form</a>.</p>
@@ -73,35 +81,7 @@ import ButtonSecondary from '../components/ButtonSecondary.astro';
     </div>
   </section>
 
-  <ContactSection />
+  <ContactBand />
   <Footer />
 </MainLayout>
 
-<style>
-  .editorial-body {
-    padding: 70px 0 40px;
-    background: #ffffff;
-  }
-  .editorial-body .block {
-    margin-bottom: 48px;
-  }
-  .editorial-body h2 {
-    font-family: Outfit, sans-serif;
-    font-size: 28px;
-    color: #19212e;
-    margin-bottom: 16px;
-  }
-  .editorial-body p,
-  .editorial-body li {
-    color: #465365;
-    line-height: 1.7;
-    font-size: 17px;
-  }
-  .editorial-body p { margin-bottom: 14px; }
-  .editorial-body ul {
-    margin: 0 0 16px;
-    padding-left: 1.2rem;
-  }
-  .editorial-body li { margin-bottom: 8px; }
-  .editorial-body a { color: #b83e12; }
-</style>

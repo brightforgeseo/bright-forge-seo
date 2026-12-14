@@ -2,10 +2,23 @@
 import MainLayout from '../layouts/MainLayout.astro';
 import LegacyHeader from '../components/LegacyHeader.astro';
 import Footer from '../components/Footer.astro';
-import ContactSection from '../components/ContactSection.astro';
-import Hero from '../components/Hero.astro';
-import ButtonPrimary from '../components/ButtonPrimary.astro';
-import ButtonSecondary from '../components/ButtonSecondary.astro';
+import PageHero from '../components/bf/PageHero.astro';
+import Breadcrumbs from '../components/bf/Breadcrumbs.astro';
+import ProofPanel from '../components/bf/ProofPanel.astro';
+import HeroTrust from '../components/bf/HeroTrust.astro';
+import Section from '../components/bf/Section.astro';
+import SectionHeading from '../components/bf/SectionHeading.astro';
+import Tile from '../components/bf/Tile.astro';
+import Steps from '../components/bf/Steps.astro';
+import Button from '../components/bf/Button.astro';
+import Faq from '../components/bf/Faq.astro';
+import CtaBand from '../components/bf/CtaBand.astro';
+import ProofResults from '../components/bf/ProofResults.astro';
+import EvidenceSection from '../components/bf/EvidenceSection.astro';
+import ContactBand from '../components/bf/ContactBand.astro';
+import { autoGrid, card, eyebrow, eyebrowDark, h2 } from '../components/bf/classes';
+import { serviceProof } from '../lib/bfServiceProof';
+import '../styles/bf-service.css';
 
 const contentFaqs = [
   {
@@ -48,142 +61,80 @@ const contentFaqs = [
 ---
 
 <MainLayout
+  bf
   title="SEO Content Writing Services Philippines | Bright Forge SEO"
   description="SEO content writing from the Philippines: service pages, guides and refreshes planned from keyword research, edited by a person and approved by you first."
   canonical="https://brightforge.com.ph/content-seo-services-philippines/"
   type="service"
   faqs={contentFaqs}
 >
+
   <LegacyHeader slot="header" />
 
-  <Hero
-    badgeIcon="fas fa-pen-nib"
-    badgeText="SEO Content Writing"
-    title="SEO Content Writing <span>Services Philippines</span>"
-    breadcrumbCurrent="SEO Content Writing Services"
-  >
-    <Fragment slot="story">
+  <PageHero eyebrow="SEO Content Writing">
+    <Breadcrumbs slot="above" items={[{ label: 'Home', href: '/' }, { label: 'SEO Content Writing Services' }]} />
+    <Fragment slot="title">SEO Content Writing <span>Services Philippines</span></Fragment>
+    <Fragment slot="body">
       <p>We plan and write the pages your website needs to be found and chosen: service pages, landing pages, buying guides and refreshes of articles that have slipped. Your sales team answers the same buyer questions every week. We put those answers, with your approved evidence, on the pages people reach from search.</p>
 
       <p>For each page you receive a written brief, the draft copy, a proposed title and meta description, and the internal links. Where a fact still needs confirming, you get a question for your subject specialist. Nothing is published until you approve it.</p>
     </Fragment>
-
     <Fragment slot="actions">
-      <ButtonPrimary href="/contact/" text="Get a Content SEO Proposal" />
-      <ButtonSecondary href="#approach" text="See How We Work" />
+      <Button href="/contact/">Get a Content SEO Proposal</Button>
+      <Button href="#approach" variant="ghost">See How We Work</Button>
     </Fragment>
-
-    <Fragment slot="visual">
-      <div class="hero-image-container strategy-panel">
-        <p class="panel-kicker">How each page gets written</p>
-        <div class="strategy-flow">
-          <div><span>01</span><strong>Search intent</strong><small>The question behind the search</small></div>
-          <div><span>02</span><strong>Page mapping</strong><small>One page for each topic, with no overlap</small></div>
-          <div><span>03</span><strong>Content outline</strong><small>Headings, proof, links and the next step</small></div>
-          <div><span>04</span><strong>Performance refresh</strong><small>Reviewed against rankings, clicks and inquiries</small></div>
-        </div>
-      </div>
+    <Fragment slot="note">
+      <HeroTrust context="SEO Content Writing Services Philippines" />
+      <p class="m-0 mt-2">Based in the Philippines. Working across the world. British-led SEO. Clear priorities, experienced people and work you can see. <a href="/case-studies/" class="font-semibold text-ink underline hover:text-ember">Explore our work</a></p>
     </Fragment>
-  </Hero>
-
-  <section class="proof-strip-section">
-    <div class="max-w-7xl mx-auto px-4">
-      <div class="proof-strip">
-        <div>
-          <strong>Mapped to commercial searches</strong>
-          <span>Service pages, blogs, location pages, guides and refreshes, each tied to a group of searches and a business aim.</span>
-        </div>
-        <div>
-          <strong>Search and inquiry in one brief</strong>
-          <span>Every brief sets the target queries, the internal links, the proof the page needs and the next step for the reader.</span>
-        </div>
-        <div>
-          <strong>Claims checked against sources</strong>
-          <span>We check public references and flag every business claim that needs your approval before publication.</span>
-        </div>
-      </div>
+    <div class="flex flex-col gap-3 rounded-[18px] border border-tint-line bg-tint p-6">
+      <p class:list={['m-0 pb-1', eyebrow]}>How each page gets written</p>
+      <div class="flex gap-4 rounded-xl border border-tint-line bg-white px-4 py-3"><span class="font-display text-sm font-bold text-ember">01</span><div class="flex flex-col"><strong class="font-display text-[17px] font-bold text-ink">Search intent</strong><small class="text-[13px] text-ink-mute">The question behind the search</small></div></div>
+      <div class="flex gap-4 rounded-xl border border-tint-line bg-white px-4 py-3"><span class="font-display text-sm font-bold text-ember">02</span><div class="flex flex-col"><strong class="font-display text-[17px] font-bold text-ink">Page mapping</strong><small class="text-[13px] text-ink-mute">One page for each topic, with no overlap</small></div></div>
+      <div class="flex gap-4 rounded-xl border border-tint-line bg-white px-4 py-3"><span class="font-display text-sm font-bold text-ember">03</span><div class="flex flex-col"><strong class="font-display text-[17px] font-bold text-ink">Content outline</strong><small class="text-[13px] text-ink-mute">Headings, proof, links and the next step</small></div></div>
+      <div class="flex gap-4 rounded-xl border border-tint-line bg-white px-4 py-3"><span class="font-display text-sm font-bold text-ember">04</span><div class="flex flex-col"><strong class="font-display text-[17px] font-bold text-ink">Performance refresh</strong><small class="text-[13px] text-ink-mute">Reviewed against rankings, clicks and inquiries</small></div></div>
     </div>
-  </section>
-
-  <section class="why-content-section">
-    <div class="max-w-7xl mx-auto px-4">
-      <div class="editorial-layout">
-        <div class="editorial-copy">
-          <p class="eyebrow">What a page has to answer</p>
-          <h2>Give buyers the detail they need to <span>choose your service</span></h2>
+  </PageHero>
+  <Section pad="pt-4 pb-14" tone="tint">
+    <div class="grid gap-4" style={autoGrid(280)}>
+      <Tile title="Mapped to commercial searches" text="Service pages, blogs, location pages, guides and refreshes, each tied to a group of searches and a business aim." />
+      <Tile title="Search and inquiry in one brief" text="Every brief sets the target queries, the internal links, the proof the page needs and the next step for the reader." />
+      <Tile title="Claims checked against sources" text="We check public references and flag every business claim that needs your approval before publication." />
+    </div>
+  </Section>
+  <Section tone="white">
+    <div class="flex flex-wrap items-start gap-x-14 gap-y-10">
+      <div class="flex min-w-0 flex-[1_1_520px] flex-col gap-4">
+        <p class:list={["m-0", eyebrow]}>What a page has to answer</p>
+        <h2 class:list={[h2, 'text-ink [&_span]:text-forge-deep [&_em]:text-forge-deep']}>Give buyers the detail they need to <span>choose your service</span></h2>
+        <div class="bf-prose">
           <p>Our Philippine team writes from Quezon City for local businesses, for brands selling internationally, and alongside in-house marketers who want the SEO layer handled. If you manage content for clients, our <a href="/white-label-seo-services-philippines/">white label SEO service</a> lets us agree your agency brief, branding and approval route before drafting.</p>
           <p>A facilities buyer wants to know whether installation includes commissioning, staff training and removal of the old equipment. A paragraph about quality and experience tells them none of that, and it gives a search engine nothing to match to the question either. We ask you for the actual inclusions, then give each one a clear place on the page.</p>
           <p>Before anyone writes, we use keyword research, a review of the search results, competitor checks and page-level performance data to decide what to write, what to improve and what to leave alone. You see that decision as a page list with three columns: new drafts, revisions, and pages that need no change.</p>
         </div>
-        <div class="editorial-panel">
-          <h3>What we look for first</h3>
-          <ul>
-            <li>Pages that rank but earn few clicks</li>
-            <li>Topics where the search shows commercial intent and you have no page</li>
-            <li>Thin service pages with no supporting content behind them</li>
-            <li>Older articles losing impressions or relevance</li>
-            <li>Blogs that never link to the money pages they should support</li>
-            <li>FAQs and answer blocks that can support AI search readiness</li>
-          </ul>
-        </div>
       </div>
+      <div class="flex min-w-0 flex-[0_1_400px] flex-col gap-3 rounded-[18px] bg-ink p-7"><h3 class:list={["m-0", eyebrowDark]}>What we look for first</h3><ul class="m-0 flex list-none flex-col gap-3 p-0"><li class="flex gap-3 text-[15px] leading-[1.55] text-white"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" class="mt-0.5 flex-none"><rect width="20" height="20" rx="6" fill="#F26522"/><path d="M5.5 10.5l3 3 6-7" stroke="#1A1F2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Pages that rank but earn few clicks</span></li><li class="flex gap-3 text-[15px] leading-[1.55] text-white"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" class="mt-0.5 flex-none"><rect width="20" height="20" rx="6" fill="#F26522"/><path d="M5.5 10.5l3 3 6-7" stroke="#1A1F2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Topics where the search shows commercial intent and you have no page</span></li><li class="flex gap-3 text-[15px] leading-[1.55] text-white"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" class="mt-0.5 flex-none"><rect width="20" height="20" rx="6" fill="#F26522"/><path d="M5.5 10.5l3 3 6-7" stroke="#1A1F2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Thin service pages with no supporting content behind them</span></li><li class="flex gap-3 text-[15px] leading-[1.55] text-white"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" class="mt-0.5 flex-none"><rect width="20" height="20" rx="6" fill="#F26522"/><path d="M5.5 10.5l3 3 6-7" stroke="#1A1F2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Older articles losing impressions or relevance</span></li><li class="flex gap-3 text-[15px] leading-[1.55] text-white"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" class="mt-0.5 flex-none"><rect width="20" height="20" rx="6" fill="#F26522"/><path d="M5.5 10.5l3 3 6-7" stroke="#1A1F2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Blogs that never link to the money pages they should support</span></li><li class="flex gap-3 text-[15px] leading-[1.55] text-white"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" class="mt-0.5 flex-none"><rect width="20" height="20" rx="6" fill="#F26522"/><path d="M5.5 10.5l3 3 6-7" stroke="#1A1F2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>FAQs and answer blocks that can support AI search readiness</span></li></ul></div>
     </div>
-  </section>
-
-  <section id="services" class="services-section-new">
-    <div class="max-w-7xl mx-auto px-4">
-      <div class="services-layout">
-        <div class="services-content">
-          <p class="eyebrow">What is included</p>
-          <h2>Five SEO content services, each with <span>a deliverable you can check</span></h2>
-
-          <div class="service-list">
-            <div class="service-item">
-              <h3>SEO Content Strategy</h3>
-              <p>You receive a content plan: the pages to write or update, in order, each tied to a group of searches, a buyer stage and the priority page it supports. Behind it sit the keyword grouping, the search intent review, the topic clusters and a content calendar your team can hold us to.</p>
-            </div>
-
-            <div class="service-item">
-              <h3>SEO Content Writing</h3>
-              <p>We write service pages, blog posts, landing pages, local pages, FAQs and supporting guides. Each draft arrives with its headings, proposed title and meta description, internal links and call to action in place, and with every factual claim traced to a source or marked as a question for your specialist.</p>
-            </div>
-
-            <div class="service-item">
-              <h3>Content Optimization</h3>
-              <p>We revise existing pages using ranking data, Google Search Console signals and on-page checks. A revision can include rewritten sections, new metadata, H1 and H2 changes, answer blocks, internal links, updated facts and stronger proof. You see what changed and why, so the next review has a baseline.</p>
-            </div>
-
-            <div class="service-item">
-              <h3>Content Outlines and Editorial QA</h3>
-              <p>If your team writes in-house, we handle the SEO layer. We supply the outline, review the draft against search intent, tighten the headings and set the internal links. The review comes back as comments your writer can act on, including a plain statement of what the finished page is for.</p>
-            </div>
-
-            <div class="service-item">
-              <h3>AI Search Ready Content</h3>
-              <p>We state services, locations, proof and FAQs in plain, checkable terms, so search engines and AI answer systems can read what you offer without guessing. The fundamentals of SEO come first. <a href="/ai-search-optimization-services-philippines/">AI search readiness</a> is an extra layer of checks on top of them.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="services-visual">
-          <div class="visual-card evidence-card">
-            <div class="visual-icon">
-              <i class="fas fa-route"></i>
-            </div>
-            <h3>From keyword to inquiry</h3>
-            <p class="visual-description">We build the content plan from three things: the pages that need more visibility, the questions buyers ask before they inquire, and the internal links that carry authority to those pages. Article titles are the last thing we decide.</p>
-            <a href="/keyword-research-services/">See our keyword research approach</a>
-          </div>
-        </div>
-      </div>
+  </Section>
+  <Section id="services" tone="dark">
+    <SectionHeading dark eyebrow="What is included" title="Five SEO content services, each with <span>a deliverable you can check</span>" wide />
+    <div class="grid gap-4" style={autoGrid(300)}>
+      <Tile tone="dark" kicker="01" title="SEO Content Strategy" text="You receive a content plan: the pages to write or update, in order, each tied to a group of searches, a buyer stage and the priority page it supports. Behind it sit the keyword grouping, the search intent review, the topic clusters and a content calendar your team can hold us to." />
+      <Tile tone="dark" kicker="02" title="SEO Content Writing" text="We write service pages, blog posts, landing pages, local pages, FAQs and supporting guides. Each draft arrives with its headings, proposed title and meta description, internal links and call to action in place, and with every factual claim traced to a source or marked as a question for your specialist." />
+      <Tile tone="dark" kicker="03" title="Content Optimization" text="We revise existing pages using ranking data, Google Search Console signals and on-page checks. A revision can include rewritten sections, new metadata, H1 and H2 changes, answer blocks, internal links, updated facts and stronger proof. You see what changed and why, so the next review has a baseline." />
+      <Tile tone="dark" kicker="04" title="Content Outlines and Editorial QA" text="If your team writes in-house, we handle the SEO layer. We supply the outline, review the draft against search intent, tighten the headings and set the internal links. The review comes back as comments your writer can act on, including a plain statement of what the finished page is for." />
+      <Tile tone="dark" kicker="05" title="AI Search Ready Content" text="We state services, locations, proof and FAQs in plain, checkable terms, so search engines and AI answer systems can read what you offer without guessing. The fundamentals of SEO come first. <a href=&quot;/ai-search-optimization-services-philippines/&quot;>AI search readiness</a> is an extra layer of checks on top of them." />
     </div>
-  </section>
-
-  <section class="pf-section" id="content-formats">
-    <div class="pf-wrap">
-      <p class="eyebrow">Formats and people</p>
-      <h2>The <span>content formats we write</span>, and the ones we turn down</h2>
-      <p class="pf-lede">Every format below is written to a brief and edited by a person. Public pages and client recommendations are written by the people named on our <a href="/about-us/">about page</a>: strategy sits with <a href="/authors/ben-lowe/">Ben Lowe</a>, and delivery is run by the in-house team in Quezon City, with senior review before anything is treated as ready.</p>
+    <div class="flex flex-wrap items-center justify-between gap-6 rounded-[18px] bg-ink p-7">
+      <div class="flex min-w-0 flex-[1_1_480px] flex-col gap-2"><h3 class="m-0 font-display text-2xl font-bold text-white">From keyword to inquiry</h3><p class="m-0 text-[15px] leading-[1.55] text-mist">We build the content plan from three things: the pages that need more visibility, the questions buyers ask before they inquire, and the internal links that carry authority to those pages. Article titles are the last thing we decide.</p></div>
+      <Button href="/keyword-research-services/" variant="ghost-dark">See our keyword research approach</Button>
+    </div>
+  </Section>
+  <Section tone="white" id="content-formats">
+    <SectionHeading eyebrow="Formats and people" title="The <span>content formats we write</span>, and the ones we turn down">
+      <p>Every format below is written to a brief and edited by a person. Public pages and client recommendations are written by the people named on our <a href="/about-us/">about page</a>: strategy sits with <a href="/authors/ben-lowe/">Ben Lowe</a>, and delivery is run by the in-house team in Quezon City, with senior review before anything is treated as ready.</p>
+    </SectionHeading>
+    <div class="flex flex-col gap-6">
       <ul class="pf-ticks">
         <li><strong>Service and landing pages.</strong> The pages closest to an inquiry, built from your inclusions, exclusions and approved proof.</li>
         <li><strong>Blog articles and guides.</strong> Planned in topic clusters, each linking to the commercial page it supports.</li>
@@ -196,134 +147,72 @@ const contentFaqs = [
       </ul>
       <p class="pf-note">What we turn down: recycled AI content with no editor, invented quotes, clients or results, and thin location pages that add nothing specific to the place they name.</p>
     </div>
-  </section>
-
-  <section class="buyer-fit-section">
-    <div class="max-w-7xl mx-auto px-4">
-      <div class="buyer-fit-layout">
-        <div>
-          <p class="eyebrow">Who this suits</p>
-          <h2>For teams that need <span>writing, briefs or page revisions</span></h2>
-        </div>
-        <div class="buyer-fit-list">
-          <p><strong>Service businesses</strong> whose pages describe the company well and the service badly, and who need local visibility and more inquiries from search.</p>
-          <p><strong>Ecommerce and product-led brands</strong> that need category copy, buying guides and comparison content to help a shopper decide.</p>
-          <p><strong>In-house marketing teams</strong> that already write and want SEO outlines, page structure and a second editor before publication.</p>
-          <p><strong>Agencies and partners</strong> that need white-label SEO content written to their client's brief, with the sources checked and no filler.</p>
-        </div>
-      </div>
+  </Section>
+  <Section tone="dark">
+    <SectionHeading eyebrow="Who this suits" title="For teams that need <span>writing, briefs or page revisions</span>" dark />
+    <div class="grid gap-4" style={autoGrid(260)}>
+      <p class="m-0 rounded-[14px] border border-white/15 bg-white/5 p-[22px] text-[15px] leading-[1.55] text-mist"><strong class="block pb-1 font-display text-lg text-white">Service businesses</strong> whose pages describe the company well and the service badly, and who need local visibility and more inquiries from search.</p>
+      <p class="m-0 rounded-[14px] border border-white/15 bg-white/5 p-[22px] text-[15px] leading-[1.55] text-mist"><strong class="block pb-1 font-display text-lg text-white">Ecommerce and product-led brands</strong> that need category copy, buying guides and comparison content to help a shopper decide.</p>
+      <p class="m-0 rounded-[14px] border border-white/15 bg-white/5 p-[22px] text-[15px] leading-[1.55] text-mist"><strong class="block pb-1 font-display text-lg text-white">In-house marketing teams</strong> that already write and want SEO outlines, page structure and a second editor before publication.</p>
+      <p class="m-0 rounded-[14px] border border-white/15 bg-white/5 p-[22px] text-[15px] leading-[1.55] text-mist"><strong class="block pb-1 font-display text-lg text-white">Agencies and partners</strong> that need white-label SEO content written to their client's brief, with the sources checked and no filler.</p>
     </div>
-  </section>
-
-  <section class="international-content-section" id="international-content">
-    <div class="max-w-7xl mx-auto px-4 international-content-layout">
-      <div class="international-content-intro">
-        <p class="eyebrow">Content across markets</p>
-        <h2>Written in the Philippines, <span>shaped around the buyer's market</span></h2>
-        <p>The same buying guide can need different product specifications, delivery information or seasonal advice in each country. We check those differences against your offer and the local search results, then decide what can be reused and what needs its own brief.</p>
-        <p>Your brief records the target country, the English variant and the person who can confirm market-specific facts.</p>
-      </div>
-
-      <div class="editorial-markets">
-        <article>
-          <p class="market-kicker">Spelling and usage</p>
-          <h3>The English your buyers actually use</h3>
-          <p>We confirm the spelling, terminology, units and examples your market expects before drafting, then check the search results a buyer there sees. A spelling switch on its own does not make a page fit a market.</p>
-          <a href="/international-seo-services/">International SEO for multi-market sites →</a>
-        </article>
-        <article>
-          <p class="market-kicker">Claims and availability</p>
-          <h3>A review brief your approver can work through</h3>
-          <p>Your reviewer confirms product availability, service terms and regulated claims for each market, because a spelling change settles none of those. The brief lists exactly what they need to check.</p>
-          <a href="/editorial-standards/">How we write, check and source content →</a>
-        </article>
-        <article>
-          <p class="market-kicker">Search intent</p>
-          <h3>Content matched to the results that matter</h3>
-          <p>We start from the results your buyers see, whether the target is a whole country, a region or one city, and check terminology, examples and claims as well as the spelling.</p>
-          <a href="/keyword-research-services/">The keyword research behind each brief →</a>
-        </article>
-        <article>
-          <p class="market-kicker">Agency partners</p>
-          <h3>White label briefs, writing and editorial QA</h3>
-          <p>Agencies use us for outlines, full drafts, page refreshes or a final SEO and editorial pass. The scope states whose brand guide, approval path and reporting format apply.</p>
-          <a href="/white-label-seo-services-philippines/">White label content fulfillment →</a>
-        </article>
-        <article>
-          <p class="market-kicker">Online stores</p>
-          <h3>Category, product and buying-guide content</h3>
-          <p>We map ecommerce content to the category architecture and the stages of a purchase, so every guide links to a category or product page and strengthens it. A blog calendar with no route to a revenue page is not part of the plan.</p>
-          <a href="/ecommerce-seo-services/">Ecommerce SEO and content →</a>
-        </article>
-      </div>
+  </Section>
+  <Section id="international-content">
+    <SectionHeading eyebrow="Content across markets" title="Written in the Philippines, <span>shaped around the buyer's market</span>" wide>
+      <p>The same buying guide can need different product specifications, delivery information or seasonal advice in each country. We check those differences against your offer and the local search results, then decide what can be reused and what needs its own brief.</p>
+      <p>Your brief records the target country, the English variant and the person who can confirm market-specific facts.</p>
+    </SectionHeading>
+    <div class="grid gap-4" style={autoGrid(300)}>
+      <article class="flex flex-col gap-2.5 rounded-[14px] border border-line bg-white p-[22px]">
+        <p class="m-0 text-xs font-semibold uppercase tracking-[0.14em] text-ember">Spelling and usage</p>
+        <h3 class="m-0 font-display text-xl font-bold leading-tight text-ink">The English your buyers actually use</h3>
+        <p class="m-0 text-[15px] leading-[1.55] text-ink-soft">We confirm the spelling, terminology, units and examples your market expects before drafting, then check the search results a buyer there sees. A spelling switch on its own does not make a page fit a market.</p>
+        <a href="/international-seo-services/" class="mt-auto inline-flex min-h-11 items-center gap-2 text-[15px] font-semibold text-ink underline underline-offset-4 hover:text-ember">International SEO for multi-market sites<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M6 4h6v6" /></svg></a>
+      </article>
+      <article class="flex flex-col gap-2.5 rounded-[14px] border border-line bg-white p-[22px]">
+        <p class="m-0 text-xs font-semibold uppercase tracking-[0.14em] text-ember">Claims and availability</p>
+        <h3 class="m-0 font-display text-xl font-bold leading-tight text-ink">A review brief your approver can work through</h3>
+        <p class="m-0 text-[15px] leading-[1.55] text-ink-soft">Your reviewer confirms product availability, service terms and regulated claims for each market, because a spelling change settles none of those. The brief lists exactly what they need to check.</p>
+        <a href="/editorial-standards/" class="mt-auto inline-flex min-h-11 items-center gap-2 text-[15px] font-semibold text-ink underline underline-offset-4 hover:text-ember">How we write, check and source content<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M6 4h6v6" /></svg></a>
+      </article>
+      <article class="flex flex-col gap-2.5 rounded-[14px] border border-line bg-white p-[22px]">
+        <p class="m-0 text-xs font-semibold uppercase tracking-[0.14em] text-ember">Search intent</p>
+        <h3 class="m-0 font-display text-xl font-bold leading-tight text-ink">Content matched to the results that matter</h3>
+        <p class="m-0 text-[15px] leading-[1.55] text-ink-soft">We start from the results your buyers see, whether the target is a whole country, a region or one city, and check terminology, examples and claims as well as the spelling.</p>
+        <a href="/keyword-research-services/" class="mt-auto inline-flex min-h-11 items-center gap-2 text-[15px] font-semibold text-ink underline underline-offset-4 hover:text-ember">The keyword research behind each brief<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M6 4h6v6" /></svg></a>
+      </article>
+      <article class="flex flex-col gap-2.5 rounded-[14px] border border-line bg-white p-[22px]">
+        <p class="m-0 text-xs font-semibold uppercase tracking-[0.14em] text-ember">Agency partners</p>
+        <h3 class="m-0 font-display text-xl font-bold leading-tight text-ink">White label briefs, writing and editorial QA</h3>
+        <p class="m-0 text-[15px] leading-[1.55] text-ink-soft">Agencies use us for outlines, full drafts, page refreshes or a final SEO and editorial pass. The scope states whose brand guide, approval path and reporting format apply.</p>
+        <a href="/white-label-seo-services-philippines/" class="mt-auto inline-flex min-h-11 items-center gap-2 text-[15px] font-semibold text-ink underline underline-offset-4 hover:text-ember">White label content fulfillment<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M6 4h6v6" /></svg></a>
+      </article>
+      <article class="flex flex-col gap-2.5 rounded-[14px] border border-line bg-white p-[22px]">
+        <p class="m-0 text-xs font-semibold uppercase tracking-[0.14em] text-ember">Online stores</p>
+        <h3 class="m-0 font-display text-xl font-bold leading-tight text-ink">Category, product and buying-guide content</h3>
+        <p class="m-0 text-[15px] leading-[1.55] text-ink-soft">We map ecommerce content to the category architecture and the stages of a purchase, so every guide links to a category or product page and strengthens it. A blog calendar with no route to a revenue page is not part of the plan.</p>
+        <a href="/ecommerce-seo-services/" class="mt-auto inline-flex min-h-11 items-center gap-2 text-[15px] font-semibold text-ink underline underline-offset-4 hover:text-ember">Ecommerce SEO and content<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M6 4h6v6" /></svg></a>
+      </article>
     </div>
-  </section>
-
-  <section id="approach" class="process-section">
-    <div class="max-w-7xl mx-auto px-4">
-      <div class="section-header">
-        <p class="eyebrow">Our process</p>
-        <h2>From your source material to <span>approved copy</span></h2>
-        <p>The scope sets the page list, format, revision rounds, review owner and publishing responsibility. Your team does not need to write the page first. We do need the facts that only your business can confirm.</p>
-      </div>
-
-      <div class="process-grid">
-        <div class="process-box orange-bg">
-          <div class="process-box-icon">
-            <i class="fas fa-search"></i>
-          </div>
-          <h3>What we need from you</h3>
-          <p>Send what you already have: service inclusions and exclusions, product specifications, brochures and proposals, the questions customers ask, your brand guide and approved proof. Name the person who can answer factual queries and confirm which markets the offer serves.</p>
-        </div>
-
-        <div class="process-box white-bg">
-          <div class="process-box-icon">
-            <i class="fas fa-map-signs"></i>
-          </div>
-          <h3>Page brief</h3>
-          <p>The brief names the reader, the search the page serves, the existing page if there is one and the next action. It lists the questions to answer, the supporting sources, the internal links and the topics the page should leave to another page. You approve it before drafting starts.</p>
-        </div>
-
-        <div class="process-box white-bg">
-          <div class="process-box-icon">
-            <i class="fas fa-clipboard-list"></i>
-          </div>
-          <h3>Claim and source review</h3>
-          <p>We check that a source supports the exact statement, including its date and market. Your specialist confirms technical accuracy, eligibility, prices and regulated claims. Where evidence is missing, the draft carries a question in place of a confident sentence.</p>
-        </div>
-
-        <div class="process-box orange-bg">
-          <div class="process-box-icon">
-            <i class="fas fa-pen-fancy"></i>
-          </div>
-          <h3>Draft and revisions</h3>
-          <p>A person edits every draft before you see it. It arrives with headings, metadata, link destinations and outstanding questions. We ask the agreed reviewer for consolidated feedback, then revise within the approved brief. A changed offer or an extra page needs a scope decision first.</p>
-        </div>
-
-        <div class="process-box orange-bg">
-          <div class="process-box-icon">
-            <i class="fas fa-link"></i>
-          </div>
-          <h3>Publishing responsibility</h3>
-          <p>We hand approved copy to your publisher, or publish it ourselves where that is agreed. CMS entry and live-page QA are included only when the scope says so. Where we handle publication, we check formatting, links, metadata and mobile reading after release.</p>
-        </div>
-
-        <div class="process-box white-bg">
-          <div class="process-box-icon">
-            <i class="fas fa-chart-line"></i>
-          </div>
-          <h3>Review after release</h3>
-          <p>Where monitoring is included, we record the release date and review the page against its target queries. We report tracked actions separately from qualified inquiries, and we ask your team when product or service facts change so the page stays accurate.</p>
-        </div>
-      </div>
+  </Section>
+  <Section tone="tint" id="approach">
+    <SectionHeading eyebrow="Our process" title="From your source material to <span>approved copy</span>" wide>
+      <p>The scope sets the page list, format, revision rounds, review owner and publishing responsibility. Your team does not need to write the page first. We do need the facts that only your business can confirm.</p>
+    </SectionHeading>
+    <div class="grid gap-4" style={autoGrid(300)}>
+      <Tile kicker="01" title="What we need from you" text="Send what you already have: service inclusions and exclusions, product specifications, brochures and proposals, the questions customers ask, your brand guide and approved proof. Name the person who can answer factual queries and confirm which markets the offer serves." />
+      <Tile kicker="02" title="Page brief" text="The brief names the reader, the search the page serves, the existing page if there is one and the next action. It lists the questions to answer, the supporting sources, the internal links and the topics the page should leave to another page. You approve it before drafting starts." />
+      <Tile kicker="03" title="Claim and source review" text="We check that a source supports the exact statement, including its date and market. Your specialist confirms technical accuracy, eligibility, prices and regulated claims. Where evidence is missing, the draft carries a question in place of a confident sentence." />
+      <Tile kicker="04" title="Draft and revisions" text="A person edits every draft before you see it. It arrives with headings, metadata, link destinations and outstanding questions. We ask the agreed reviewer for consolidated feedback, then revise within the approved brief. A changed offer or an extra page needs a scope decision first." />
+      <Tile kicker="05" title="Publishing responsibility" text="We hand approved copy to your publisher, or publish it ourselves where that is agreed. CMS entry and live-page QA are included only when the scope says so. Where we handle publication, we check formatting, links, metadata and mobile reading after release." />
+      <Tile kicker="06" title="Review after release" text="Where monitoring is included, we record the release date and review the page against its target queries. We report tracked actions separately from qualified inquiries, and we ask your team when product or service facts change so the page stays accurate." />
     </div>
-  </section>
-
-  <section class="pf-section" id="content-audit-refresh">
-    <div class="pf-wrap">
-      <p class="eyebrow">Content audit and refresh</p>
-      <h2>How a <span>content audit and refresh</span> runs</h2>
-      <p class="pf-lede">A refresh is often the quickest content work to justify, because Google already knows the URL. It can be scoped on its own or as the first stage of a wider content plan.</p>
+  </Section>
+  <Section tone="white" id="content-audit-refresh">
+    <SectionHeading eyebrow="Content audit and refresh" title="How a <span>content audit and refresh</span> runs">
+      <p>A refresh is often the quickest content work to justify, because Google already knows the URL. It can be scoped on its own or as the first stage of a wider content plan.</p>
+    </SectionHeading>
+    <div class="flex flex-col gap-6">
       <ol class="pf-steps">
         <li><strong>Audit the existing pages</strong><span>We use ranking and Google Search Console data to find pages that rank but earn few clicks, are losing impressions or carry out-of-date facts.</span></li>
         <li><strong>Sort the page list</strong><span>Every page goes into one of three columns: new draft, revision, or no change needed. You approve the list.</span></li>
@@ -332,896 +221,36 @@ const contentFaqs = [
         <li><strong>Report on the page</strong><span>Where monitoring is included, we report rankings, impressions and clicks for the page and its target queries, with tracked actions kept apart from qualified inquiries.</span></li>
       </ol>
     </div>
-  </section>
-
-  <section class="benefits-section">
-    <div class="max-w-7xl mx-auto px-4">
-      <div class="benefits-layout">
-        <div class="proof-panel">
-          <p class="eyebrow">Why Bright Forge</p>
-          <h2><span>Senior SEO thinking</span> before the first draft</h2>
+  </Section>
+  <Section tone="dark">
+    <div class="flex flex-wrap items-start gap-x-14 gap-y-10">
+      <div class="flex min-w-0 flex-[1_1_520px] flex-col gap-4">
+        <p class:list={["m-0", eyebrowDark]}>Why Bright Forge</p>
+        <h2 class:list={[h2, 'text-white [&_span]:text-glow [&_em]:text-glow']}><span>Senior SEO thinking</span> before the first draft</h2>
+        <div class="bf-prose bf-prose-dark">
           <p>Good grammar is the minimum. Before we draft, we ask four harder questions of every page. Does it answer the query better than the pages ranking now? Does it support the right commercial page? Can every claim be traced? Does the visitor know what to do next?</p>
           <p>Content only earns its keep as part of the wider SEO work, so the brief draws on <a href="/keyword-research-services/">keyword research</a>, <a href="/on-page-seo-services-philippines/">on-page SEO</a>, internal links and <a href="/technical-seo-services-philippines/">technical foundations</a>. Our <a href="/editorial-standards/">editorial standards</a> set out who writes, who checks and what we refuse to publish.</p>
           <p>Emily Bridalwear, a Sheffield bridal shop, recorded 17.6k organic clicks in three months, against 7.41k in the same period a year earlier. The case study also says what that comparison cannot show: which dress searches contributed, or whether the extra clicks became appointments. We report our own content work with the same limits.</p>
-          <div class="proof-links">
-            <a href="/seo-services-philippines/">Explore SEO services</a>
-            <a href="/on-page-seo-services-philippines/">View on-page SEO</a>
-            <a href="/case-studies/">See all 25 case studies</a>
-            <a href="/case-studies/bridal-dress-designer-seo/">Read the Emily Bridalwear case study</a>
-          </div>
-        </div>
-
-        <div class="benefits-grid">
-          <div class="benefit-card">
-            <div class="benefit-icon">
-              <i class="fas fa-layer-group"></i>
-            </div>
-            <h3>Topic clusters</h3>
-            <p>Articles are planned in connected groups, and each group links to the service or product page it exists to support.</p>
-          </div>
-
-          <div class="benefit-card">
-            <div class="benefit-icon">
-              <i class="fas fa-user-check"></i>
-            </div>
-            <h3>Buyer-led copy</h3>
-            <p>Pages are built from the questions, objections and decision points your buyers raise, with proof placed beside the claim it supports.</p>
-          </div>
-
-          <div class="benefit-card">
-            <div class="benefit-icon">
-              <i class="fas fa-sync-alt"></i>
-            </div>
-            <h3>Content refreshes</h3>
-            <p>We revise existing pages when rankings stall, clicks drop, facts age or the search results change.</p>
-          </div>
-
-          <div class="benefit-card">
-            <div class="benefit-icon">
-              <i class="fas fa-chart-pie"></i>
-            </div>
-            <h3>Useful reporting</h3>
-            <p>Reports cover rankings, impressions, clicks, internal links and inquiries for the pages we worked on, and end with the next actions.</p>
-          </div>
+          <div class="flex flex-wrap gap-2 pt-2 [&_a]:no-underline"><a href="/seo-services-philippines/" class="inline-flex min-h-11 items-center rounded-full border border-white/30 px-4 text-sm font-semibold text-white hover:border-forge">Explore SEO services</a><a href="/on-page-seo-services-philippines/" class="inline-flex min-h-11 items-center rounded-full border border-white/30 px-4 text-sm font-semibold text-white hover:border-forge">View on-page SEO</a><a href="/case-studies/" class="inline-flex min-h-11 items-center rounded-full border border-white/30 px-4 text-sm font-semibold text-white hover:border-forge">See all 25 case studies</a><a href="/case-studies/bridal-dress-designer-seo/" class="inline-flex min-h-11 items-center rounded-full border border-white/30 px-4 text-sm font-semibold text-white hover:border-forge">Read the Emily Bridalwear case study</a></div>
         </div>
       </div>
+      <div class="grid min-w-0 flex-[1_1_420px] gap-4 sm:grid-cols-2"><div class="flex flex-col gap-2 rounded-[14px] border border-white/15 bg-white/5 p-[22px]"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" class="mt-0.5 flex-none"><rect width="20" height="20" rx="6" fill="#F26522"/><path d="M5.5 10.5l3 3 6-7" stroke="#1A1F2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><h3 class="m-0 font-display text-lg font-bold text-white">Topic clusters</h3><p class="m-0 text-[15px] leading-[1.55] text-mist">Articles are planned in connected groups, and each group links to the service or product page it exists to support.</p></div><div class="flex flex-col gap-2 rounded-[14px] border border-white/15 bg-white/5 p-[22px]"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" class="mt-0.5 flex-none"><rect width="20" height="20" rx="6" fill="#F26522"/><path d="M5.5 10.5l3 3 6-7" stroke="#1A1F2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><h3 class="m-0 font-display text-lg font-bold text-white">Buyer-led copy</h3><p class="m-0 text-[15px] leading-[1.55] text-mist">Pages are built from the questions, objections and decision points your buyers raise, with proof placed beside the claim it supports.</p></div><div class="flex flex-col gap-2 rounded-[14px] border border-white/15 bg-white/5 p-[22px]"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" class="mt-0.5 flex-none"><rect width="20" height="20" rx="6" fill="#F26522"/><path d="M5.5 10.5l3 3 6-7" stroke="#1A1F2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><h3 class="m-0 font-display text-lg font-bold text-white">Content refreshes</h3><p class="m-0 text-[15px] leading-[1.55] text-mist">We revise existing pages when rankings stall, clicks drop, facts age or the search results change.</p></div><div class="flex flex-col gap-2 rounded-[14px] border border-white/15 bg-white/5 p-[22px]"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" class="mt-0.5 flex-none"><rect width="20" height="20" rx="6" fill="#F26522"/><path d="M5.5 10.5l3 3 6-7" stroke="#1A1F2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><h3 class="m-0 font-display text-lg font-bold text-white">Useful reporting</h3><p class="m-0 text-[15px] leading-[1.55] text-mist">Reports cover rankings, impressions, clicks, internal links and inquiries for the pages we worked on, and end with the next actions.</p></div></div>
     </div>
-  </section>
+  </Section>
+  <Section tone="tint">
+    <SectionHeading eyebrow="What happens after you inquire" title="Send a page and the <span>buyer question it leaves unanswered</span>" wide>
+      <p>We will check whether the missing answer belongs on that page, in a supporting guide or in the inquiry process. Include any source documents and approval constraints, so we can scope the writing and the review work accurately.</p>
+    </SectionHeading>
+    <Steps steps={[{title: "We review the page's current rankings, clicks and copy"}, {title: 'We list the content gaps and the pages underperforming around it'}, {title: 'We map each gap to a commercial priority you confirm'}, {title: 'You receive a written proposal with the page list and review route'}]} />
+  </Section>
+  <Section>
+    <SectionHeading title="Frequently Asked <span>Questions</span>" />
+    <Faq items={contentFaqs.map((f) => ({ q: f.question, a: f.answer }))} />
+  </Section>
+  <ProofResults />
 
-  <section class="next-steps-section">
-    <div class="max-w-7xl mx-auto px-4">
-      <div class="next-steps-card">
-        <div>
-          <p class="eyebrow">What happens after you inquire</p>
-          <h2>Send a page and the <span>buyer question it leaves unanswered</span></h2>
-          <p>We will check whether the missing answer belongs on that page, in a supporting guide or in the inquiry process. Include any source documents and approval constraints, so we can scope the writing and the review work accurately.</p>
-        </div>
-        <ol>
-          <li>We review the page's current rankings, clicks and copy</li>
-          <li>We list the content gaps and the pages underperforming around it</li>
-          <li>We map each gap to a commercial priority you confirm</li>
-          <li>You receive a written proposal with the page list and review route</li>
-        </ol>
-      </div>
-    </div>
-  </section>
+  <CtaBand eyebrow="Ready to improve your content?" title="Get a scoped <span>content SEO proposal</span>" text="Tell us the market, the pages and the commercial goals that matter. We will review what you send and recommend what to create, what to improve and what to consolidate first, set out in a written proposal." primary={{ label: 'Request a Content SEO Proposal', href: '/contact/' }} secondary={{ label: 'View SEO Case Studies', href: '/case-studies/' }} />
 
-  <section class="faq-section">
-    <div class="max-w-4xl mx-auto px-4">
-      <div class="section-header">
-        <h2>Frequently Asked <span>Questions</span></h2>
-      </div>
-
-      <div class="faq-container">
-        {contentFaqs.map((faq) => (
-          <details class="faq-item">
-            <summary class="faq-question">
-              <span>{faq.question}</span>
-              <i class="fas fa-chevron-down"></i>
-            </summary>
-            <div class="faq-answer">
-              <p>{faq.answer}</p>
-            </div>
-          </details>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="content-cta-section">
-    <div class="max-w-5xl mx-auto px-4">
-      <div class="content-cta-card">
-        <p class="eyebrow">Ready to improve your content?</p>
-        <h2>Get a scoped <span>content SEO proposal</span></h2>
-        <p>Tell us the market, the pages and the commercial goals that matter. We will review what you send and recommend what to create, what to improve and what to consolidate first, set out in a written proposal.</p>
-        <div class="cta-actions">
-          <ButtonPrimary href="/contact/" text="Request a Content SEO Proposal" />
-          <ButtonSecondary href="/case-studies/" text="View SEO Case Studies" />
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <ContactSection />
+  <ContactBand />
   <Footer slot="footer" />
 </MainLayout>
-
-<style>
-
-:global(body .hero-visual),
-:global(body .hero-image-container),
-:global(body .strategy-panel) {
-  display: flex !important;
-  visibility: visible !important;
-}
-
-:global(body .hero-visual *),
-:global(body .hero-image-container *),
-:global(body .strategy-panel *) {
-  display: revert !important;
-  visibility: visible !important;
-}
-
-:global(body .hero-image-container.strategy-panel) {
-  display: block !important;
-}
-
-:global(body .strategy-flow),
-:global(body .strategy-flow div) {
-  display: grid !important;
-}
-
-.proof-strip-section,
-.why-content-section,
-.services-section-new,
-.buyer-fit-section,
-.process-section,
-.benefits-section,
-.next-steps-section,
-.faq-section,
-.content-cta-section,
-:global(body .contact-cta-section) {
-  content-visibility: visible !important;
-  contain: none !important;
-}
-
-.service-item a,
-.proof-panel a,
-.content-cta-card a {
-  color: #b83e12;
-  font-weight: 800;
-  text-decoration: underline;
-  text-underline-offset: 5px;
-}
-
-.hero-image-container {
-  position: relative;
-  width: 100%;
-  max-width: 520px;
-}
-
-.strategy-panel {
-  background: rgba(25, 33, 46, 0.09);
-  border: 1px solid rgba(25, 33, 46, 0.09);
-  border-radius: 28px;
-  padding: 32px;
-  box-shadow: 0 24px 80px rgba(25, 33, 46, 0.09);
-  backdrop-filter: blur(18px);
-}
-
-.panel-kicker,
-.eyebrow {
-  color: #b83e12;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  font-size: 0.78rem;
-  font-weight: 800;
-  margin-bottom: 14px;
-}
-
-.strategy-flow {
-  display: grid;
-  gap: 16px;
-}
-
-.strategy-flow div {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  grid-template-rows: auto auto;
-  column-gap: 14px;
-  padding: 18px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(25, 33, 46, 0.09);
-  border-radius: 18px;
-}
-
-.strategy-flow span {
-  grid-row: 1 / span 2;
-  color: #b83e12;
-  font-weight: 900;
-}
-
-.strategy-flow strong {
-  color: #19212e;
-  font-size: 1rem;
-}
-
-.strategy-flow small {
-  color: #465365;
-  line-height: 1.5;
-}
-
-.section-header {
-  text-align: center;
-  margin-bottom: 60px;
-}
-
-.section-header h2,
-.editorial-copy h2,
-.services-content h2,
-.buyer-fit-layout h2,
-.proof-panel h2,
-.next-steps-card h2,
-.content-cta-card h2 {
-  font-size: clamp(2rem, 4vw, 3rem);
-  font-weight: 800;
-  color: #19212e;
-  margin-bottom: 16px;
-  line-height: 1.2;
-}
-
-.section-header h2 span,
-.services-content h2 span {
-  background: linear-gradient(135deg, #f0622a, #ec5a20);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.section-header p {
-  font-size: 1.1rem;
-  color: #465365;
-  max-width: 720px;
-  margin: 0 auto;
-  line-height: 1.7;
-}
-
-.proof-strip-section {
-  padding: 34px 0;
-  background: #ffffff;
-}
-
-.proof-strip {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0;
-  border-top: 1px solid rgba(25, 33, 46, 0.09);
-  border-bottom: 1px solid rgba(25, 33, 46, 0.09);
-}
-
-.proof-strip div {
-  background: transparent;
-  border: 0;
-  border-right: 1px solid rgba(25, 33, 46, 0.09);
-  border-radius: 0;
-  padding: 24px 28px;
-}
-
-.proof-strip div:first-child {
-  padding-left: 0;
-}
-
-.proof-strip div:last-child {
-  border-right: 0;
-  padding-right: 0;
-}
-
-.proof-strip strong {
-  display: block;
-  color: #19212e;
-  font-size: 1.05rem;
-  margin-bottom: 8px;
-}
-
-.proof-strip span {
-  color: #465365;
-  line-height: 1.6;
-}
-
-.why-content-section,
-.benefits-section,
-.next-steps-section {
-  padding: 84px 0;
-  background: linear-gradient(135deg, #ffffff 0%, #f7f8fa 100%);
-}
-
-.editorial-layout,
-.buyer-fit-layout,
-.benefits-layout,
-.next-steps-card {
-  display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: 60px;
-  align-items: start;
-}
-
-.editorial-copy p,
-.proof-panel p,
-.next-steps-card p,
-.content-cta-card p {
-  color: #465365;
-  font-size: 1.08rem;
-  line-height: 1.8;
-  margin-bottom: 18px;
-}
-
-.editorial-panel,
-.proof-panel,
-.next-steps-card,
-.content-cta-card {
-  background: #f7f8fa;
-  border: 1px solid rgba(240, 98, 42, 0.16);
-  border-radius: 24px;
-  padding: 38px;
-  box-shadow: 0 20px 60px rgba(25, 33, 46, 0.09);
-}
-
-.editorial-panel h3 {
-  color: #19212e;
-  font-size: 1.5rem;
-  margin-bottom: 20px;
-}
-
-.editorial-panel ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.editorial-panel li {
-  color: #465365;
-  line-height: 1.7;
-  padding: 12px 0 12px 28px;
-  border-bottom: 1px solid rgba(25, 33, 46, 0.07);
-  position: relative;
-}
-
-.editorial-panel li:before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 22px;
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
-  background: #f0622a;
-}
-
-.services-section-new,
-.process-section,
-.faq-section,
-.content-cta-section {
-  padding: 84px 0;
-  background: #f7f8fa;
-}
-
-.services-layout {
-  display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  gap: 60px;
-  align-items: start;
-}
-
-.service-list {
-  display: flex;
-  flex-direction: column;
-  gap: 30px;
-}
-
-.service-item {
-  padding-left: 30px;
-  border-left: 4px solid #f0622a;
-  transition: all 0.3s ease;
-}
-
-.service-item:hover {
-  border-left-color: #d4510e;
-  transform: translateX(10px);
-}
-
-.service-item h3 {
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: #19212e;
-  margin-bottom: 12px;
-}
-
-.service-item p,
-.buyer-fit-list p,
-.benefit-card p {
-  color: #465365;
-  line-height: 1.7;
-  font-size: 1.02rem;
-}
-
-.services-visual {
-  position: sticky;
-  top: 120px;
-}
-
-.visual-card {
-  background: linear-gradient(135deg, #f0622a 0%, #ec5a20 100%);
-  padding: 40px;
-  border-radius: 24px;
-  color: #19212e;
-  box-shadow: 0 20px 60px rgba(240, 98, 42, 0.3);
-}
-
-.visual-icon {
-  width: 72px;
-  height: 72px;
-  background: rgba(255, 255, 255, 0.09);
-  backdrop-filter: blur(10px);
-  border-radius: 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 20px;
-  font-size: 2.1rem;
-}
-
-.visual-card h3 {
-  font-size: 1.55rem;
-  font-weight: 800;
-  margin-bottom: 16px;
-}
-
-.visual-description {
-  font-size: 1rem;
-  opacity: 0.95;
-  line-height: 1.7;
-  margin-bottom: 20px;
-}
-
-.visual-card a,
-.proof-links a {
-  color: #19212e;
-  font-weight: 800;
-  text-decoration: underline;
-  text-underline-offset: 5px;
-}
-
-.buyer-fit-section {
-  padding: 90px 0;
-  background: #ffffff;
-}
-
-.buyer-fit-list {
-  display: grid;
-  gap: 18px;
-}
-
-.buyer-fit-list p {
-  background: transparent;
-  border: 0;
-  border-bottom: 1px solid rgba(25, 33, 46, 0.09);
-  border-radius: 0;
-  padding: 0 0 18px;
-  margin: 0;
-}
-
-.buyer-fit-list strong {
-  color: #19212e;
-}
-
-.international-content-section {
-  padding: 90px 0;
-  background: #f7f8fa;
-  border-top: 1px solid rgba(25, 33, 46, 0.09);
-  border-bottom: 1px solid rgba(25, 33, 46, 0.09);
-}
-
-.international-content-layout {
-  display: grid;
-  grid-template-columns: minmax(260px, 0.72fr) minmax(0, 1.28fr);
-  gap: clamp(48px, 7vw, 96px);
-  align-items: start;
-}
-
-.international-content-intro {
-  position: sticky;
-  top: 120px;
-}
-
-.international-content-intro h2 {
-  color: #19212e;
-  font-size: clamp(2rem, 4vw, 3rem);
-  line-height: 1.15;
-  margin: 0 0 18px;
-}
-
-.international-content-intro p {
-  color: #465365;
-  font-size: 1.06rem;
-  line-height: 1.8;
-}
-
-.editorial-markets {
-  border-top: 1px solid rgba(25, 33, 46, 0.09);
-}
-
-.editorial-markets article {
-  display: grid;
-  grid-template-columns: minmax(105px, 0.3fr) minmax(190px, 0.8fr) minmax(230px, 1.1fr);
-  column-gap: 22px;
-  align-items: start;
-  padding: 30px 0;
-  border-bottom: 1px solid rgba(25, 33, 46, 0.09);
-}
-
-.editorial-markets .market-kicker {
-  color: #b83e12;
-  font-size: .78rem;
-  font-weight: 900;
-  letter-spacing: .09em;
-  text-transform: uppercase;
-  margin: 0;
-}
-
-.editorial-markets h3 {
-  color: #19212e;
-  font-size: 1.25rem;
-  line-height: 1.35;
-  margin: 0;
-}
-
-.editorial-markets p:not(.market-kicker) {
-  color: #465365;
-  line-height: 1.7;
-  margin: 0;
-}
-
-.editorial-markets a {
-  grid-column: 2 / -1;
-  color: #b83e12;
-  font-weight: 800;
-  text-decoration: none;
-  margin-top: 10px;
-}
-
-.process-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0;
-  margin-top: 20px;
-  background: transparent;
-  border-top: 1px solid rgba(25, 33, 46, 0.09);
-}
-
-.process-box {
-  display: grid;
-  grid-template-columns: 88px 1fr;
-  column-gap: 20px;
-  align-items: start;
-  padding: 24px 0;
-  border-radius: 0;
-  transition: none;
-  text-align: left;
-  border-bottom: 1px solid rgba(25, 33, 46, 0.09);
-}
-
-.process-box.orange-bg {
-  background: transparent;
-  color: #19212e;
-}
-
-.process-box.white-bg {
-  background: transparent;
-  color: #19212e;
-  border: 0;
-  border-bottom: 1px solid rgba(25, 33, 46, 0.09);
-}
-
-.process-box:hover {
-  transform: none;
-  box-shadow: none;
-}
-
-.process-box-icon {
-  width: 64px;
-  height: 40px;
-  margin: 0;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  font-size: 1rem;
-  border-radius: 0;
-  grid-row: 1 / span 2;
-  border-right: 1px solid rgba(240, 98, 42, 0.34);
-}
-
-.orange-bg .process-box-icon {
-  background: transparent;
-  backdrop-filter: none;
-  color: #b83e12;
-}
-
-.white-bg .process-box-icon {
-  background: transparent;
-  color: #b83e12;
-}
-
-.process-box h3 {
-  font-size: 1.3rem;
-  font-weight: 700;
-  margin-bottom: 15px;
-}
-
-.process-box p {
-  line-height: 1.7;
-  font-size: 0.95rem;
-}
-
-.orange-bg p {
-  color: #19212e;
-}
-
-.white-bg p {
-  color: #465365;
-}
-
-.proof-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin-top: 24px;
-}
-
-.benefits-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0;
-  border-top: 1px solid rgba(25, 33, 46, 0.09);
-}
-
-.benefit-card {
-  display: grid;
-  grid-template-columns: 52px 1fr;
-  column-gap: 18px;
-  background: transparent;
-  padding: 24px 0;
-  border-radius: 0;
-  box-shadow: none;
-  transition: none;
-  border: 0;
-  border-bottom: 1px solid rgba(25, 33, 46, 0.09);
-}
-
-.benefit-card:hover {
-  transform: none;
-  box-shadow: none;
-}
-
-.benefit-icon {
-  width: 36px;
-  height: 36px;
-  background: transparent;
-  color: #b83e12;
-  border-radius: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.1rem;
-  margin-bottom: 0;
-  grid-row: 1 / span 2;
-}
-
-.benefit-card h3 {
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: #19212e;
-  margin-bottom: 12px;
-}
-
-.next-steps-card {
-  align-items: center;
-}
-
-.next-steps-card ol {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  counter-reset: steps;
-}
-
-.next-steps-card li {
-  counter-increment: steps;
-  color: #19212e;
-  background: rgba(255, 255, 255, 0.06);
-  border-radius: 16px;
-  padding: 18px 18px 18px 58px;
-  margin-bottom: 14px;
-  position: relative;
-}
-
-.next-steps-card li:before {
-  content: counter(steps);
-  position: absolute;
-  left: 18px;
-  top: 15px;
-  width: 28px;
-  height: 28px;
-  border-radius: 999px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #f0622a;
-  color: #19212e;
-  font-weight: 900;
-}
-
-.faq-container {
-  max-width: 800px;
-  margin: 0 auto;
-}
-
-.faq-item {
-  background: #f7f8fa;
-  margin-bottom: 1rem;
-  border-radius: 12px;
-  border: 1px solid rgba(25, 33, 46, 0.07);
-  overflow: hidden;
-  box-shadow: 0 2px 8px rgba(25, 33, 46, 0.05);
-  transition: all 0.3s ease;
-}
-
-.faq-question {
-  width: 100%;
-  padding: 1.5rem;
-  background: transparent;
-  border: none;
-  list-style: none;
-  text-align: left;
-  font-size: 1rem;
-  font-weight: 600;
-  color: #19212e;
-  cursor: pointer;
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  align-items: center;
-  transition: background 0.3s ease;
-}
-
-.faq-question::-webkit-details-marker {
-  display: none;
-}
-
-.faq-question:hover {
-  background: #ffffff;
-}
-
-.faq-question i {
-  color: #465365;
-  transition: transform 0.3s ease;
-}
-
-.faq-answer {
-  display: none;
-  border-top: 1px solid rgba(25, 33, 46, 0.07);
-}
-
-.faq-item[open] .faq-answer {
-  display: block;
-  padding: 1rem 1.5rem 1.5rem;
-}
-
-.faq-item[open] .faq-question i {
-  transform: rotate(180deg);
-}
-
-.faq-answer p {
-  color: #465365;
-  line-height: 1.6;
-  font-size: 1rem;
-  margin: 0;
-}
-
-.content-cta-section {
-  padding-top: 50px;
-}
-
-.content-cta-card {
-  text-align: center;
-  background: linear-gradient(135deg, #ffffff 0%, #f7f8fa 100%);
-}
-
-.cta-actions {
-  display: flex;
-  justify-content: center;
-  gap: 18px;
-  flex-wrap: wrap;
-  margin-top: 28px;
-}
-
-@media (max-width: 1024px) {
-  .proof-strip,
-  .services-layout,
-  .editorial-layout,
-  .buyer-fit-layout,
-  .benefits-layout,
-  .next-steps-card,
-  .international-content-layout {
-    grid-template-columns: 1fr;
-    gap: 40px;
-  }
-
-  .international-content-intro {
-    position: static;
-  }
-
-  .editorial-markets article {
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-
-  .editorial-markets a {
-    grid-column: 1;
-  }
-
-  .services-visual {
-    position: static;
-  }
-
-  .process-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 768px) {
-  .proof-strip,
-  .process-grid,
-  .benefits-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .section-header {
-    margin-bottom: 40px;
-  }
-
-  .strategy-panel,
-  .editorial-panel,
-  .proof-panel,
-  .next-steps-card,
-  .content-cta-card {
-    padding: 28px;
-  }
-
-  .faq-question {
-    padding: 20px;
-    font-size: 1rem;
-  }
-
-  .faq-item[open] .faq-answer {
-    padding: 1rem 20px 20px;
-  }
-}
-
-@media (max-width: 480px) {
-  .section-header h2,
-  .editorial-copy h2,
-  .services-content h2,
-  .buyer-fit-layout h2,
-  .proof-panel h2,
-  .next-steps-card h2,
-  .content-cta-card h2 {
-    font-size: 2rem;
-  }
-
-  .process-box,
-  .benefit-card {
-    padding: 30px 20px;
-  }
-}
-</style>
-

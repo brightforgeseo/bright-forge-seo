@@ -1,0 +1,18 @@
+---
+// BuyerDecisionSection in the redesign's design language: same props, ids and slot.
+// Rich slot content (p, dl, links) is styled here so pages can pass plain HTML.
+import { container, eyebrow as eb, h2 } from './classes';
+interface Props { id: string; eyebrow: string; title: string; emphasis: string; tone?: 'white' | 'tint' }
+const { id, eyebrow, title, emphasis, tone = 'white' } = Astro.props;
+---
+<section id={id} class:list={[tone === 'tint' ? 'bg-tint' : 'bg-white', 'text-ink']} aria-labelledby={`${id}-heading`}>
+  <div class:list={[container, 'flex flex-wrap items-start gap-x-14 gap-y-8 py-[72px]']}>
+    <header class="flex min-w-0 flex-[0.8_1_340px] flex-col gap-3 border-t-2 border-forge pt-6">
+      <p class:list={['m-0', eb]}>{eyebrow}</p>
+      <h2 id={`${id}-heading`} class:list={[h2, 'text-ink [&_span]:text-forge-deep']}>{title} <span>{emphasis}</span></h2>
+    </header>
+    <div class="flex min-w-0 flex-[1.2_1_520px] flex-col gap-4 text-[17px] leading-[1.6] text-ink-soft [&_a]:font-semibold [&_a]:text-ink [&_a]:underline [&_a]:underline-offset-4 hover:[&_a]:text-ember [&_dd]:m-0 [&_dd]:text-[15px] [&_dd]:leading-[1.55] [&_dl]:m-0 [&_dl]:grid [&_dl]:gap-x-6 [&_dl]:gap-y-2 [&_dl]:rounded-[14px] [&_dl]:border [&_dl]:border-line [&_dl]:bg-white [&_dl]:p-[22px] [&_dt]:mt-2 [&_dt]:font-display [&_dt]:text-lg [&_dt]:font-bold [&_dt]:text-ink [&_p]:m-0">
+      <slot />
+    </div>
+  </div>
+</section>

@@ -1,0 +1,43 @@
+---
+// Home hero, lower part: the bundle's client switcher and wide proof chart (from HomeHero.astro),
+// placed at the foot of the existing hero so the globe, headline, copy and buttons stay as they are.
+// Figures come from src/lib/bfProof.ts (published case studies). The curve is stylised.
+import ProofStage from './ProofStage.astro';
+import { container, eyebrow as eb, label } from './classes';
+import type { ProofItem } from './scripts/proof';
+interface Props {
+  items: ProofItem[];
+}
+const { items } = Astro.props;
+const first = items[0];
+---
+<bf-spotlight class="relative block overflow-hidden bg-white text-ink">
+  <div aria-hidden="true" class="bf-grid pointer-events-none absolute inset-0 opacity-45"></div>
+  <div aria-hidden="true" class="bf-grid bf-spot pointer-events-none absolute inset-0"></div>
+  <div aria-hidden="true" class="bf-glow pointer-events-none absolute inset-0"></div>
+  <bf-proof data-variant="wide" data-items={JSON.stringify(items)} class:list={[container, 'relative flex flex-col gap-4 pb-10 pt-10']} aria-labelledby="home-proof-title">
+    <div class="flex flex-wrap items-start gap-x-10 gap-y-8">
+      <div class="flex min-w-0 flex-[1_1_560px] flex-col gap-3">
+        <p class:list={['m-0', eb]}>Published Search Console results</p>
+        <h2 id="home-proof-title" class="m-0 font-display text-[clamp(28px,2.8vw,38px)] font-bold leading-[1.1] tracking-[-0.02em] text-ink text-balance">Organic clicks before and after, <span class="text-forge-deep">from our own case studies</span></h2>
+        <p class="m-0 max-w-[620px] text-[17px] leading-[1.55] text-ink-soft">Pick a client to see the start and end figures from Google Search Console. The figures and periods are as published in each case study; the line between them is illustrative.</p>
+        <a data-link href={first.href} class="inline-flex min-h-11 items-center self-start text-[15px] font-semibold text-ink underline hover:text-ember">Read the <span data-name class="mx-1">{first.name}</span> case study</a>
+      </div>
+      <div class="flex min-w-60 flex-[0_1_320px] flex-col gap-2">
+        <p class:list={['m-0 pb-1', label]}>Pick a client, see the data</p>
+        {items.map((c, i) => (
+          <button type="button" data-tab aria-pressed={i === 0 ? 'true' : 'false'} class="group flex min-h-14 w-full cursor-pointer items-center justify-between gap-3 rounded-xl border border-ink/15 bg-ink/[0.03] px-4 text-left text-[15px] font-semibold text-ink transition duration-200 hover:-translate-x-1 aria-pressed:border-forge aria-pressed:bg-forge/15">
+            <span>{c.name}</span>
+            <span class="font-display text-base font-bold text-ink-soft group-aria-pressed:text-ember">{c.chip}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+    <ProofStage item={first} />
+  </bf-proof>
+</bf-spotlight>
+
+<script>
+  import './scripts/proof';
+  import './scripts/interactions';
+</script>

@@ -1,19 +1,27 @@
 ---
-import ForgeHero from '../components/ForgeHero.astro';
 import Layout from '../layouts/MainLayout.astro';
 import LegacyHeader from '../components/LegacyHeader.astro';
 import Footer from '../components/Footer.astro';
+import PageHero from '../components/bf/PageHero.astro';
+import Breadcrumbs from '../components/bf/Breadcrumbs.astro';
+import Button from '../components/bf/Button.astro';
+import HeroTrust from '../components/bf/HeroTrust.astro';
 const title = "Thank You | Bright Forge SEO";
 const description = "Contact-form next steps and links to continue browsing Bright Forge SEO.";
 ---
 
-<Layout title={title} description={description} noindex={true}>
+<Layout bf title={title} description={description} noindex={true}>
   <LegacyHeader slot="header" />
 
-  <ForgeHero title="Thank you for <span>getting in touch</span>" eyebrow="Thank you" breadcrumb="Thank you">
-    <p>If you have just submitted our contact form, thank you for sharing the details. We review your website, market and main SEO problem, and usually reply within one business day with a suggested next step.</p>
-    <Fragment slot="actions"><a href="/" class="forge-read-link">Back to Home</a></Fragment>
-  </ForgeHero>
+  <PageHero eyebrow="Thank you">
+    <Breadcrumbs slot="above" items={[{ label: 'Home', href: '/' }, { label: 'Thank you' }]} />
+    <Fragment slot="title">Thank you for <span>getting in touch</span></Fragment>
+    <Fragment slot="body">
+      <p>If you have just submitted our contact form, thank you for sharing the details. We review your website, market and main SEO problem, and usually reply within one business day with a suggested next step.</p>
+    </Fragment>
+    <Fragment slot="actions"><Button href="/">Back to Home</Button></Fragment>
+    <Fragment slot="note"><HeroTrust context="Thank you for getting in touch" /><p class="m-0 mt-2">Based in the Philippines. Working across the world. British-led SEO. Clear priorities, experienced people and work you can see. <a href="/case-studies/" class="font-semibold text-ink underline hover:text-ember">Explore our work</a></p></Fragment>
+  </PageHero>
 
   <Footer slot="footer" />
 </Layout>

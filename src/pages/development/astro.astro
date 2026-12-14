@@ -1,11 +1,25 @@
 ---
-import '../../styles/development-editorial.css';
+import PageHero from "../../components/bf/PageHero.astro";
+import Breadcrumbs from "../../components/bf/Breadcrumbs.astro";
+import Button from "../../components/bf/Button.astro";
+import Section from "../../components/bf/Section.astro";
+import SectionHeading from "../../components/bf/SectionHeading.astro";
+import Tile from "../../components/bf/Tile.astro";
+import Steps from "../../components/bf/Steps.astro";
+import Faq from "../../components/bf/Faq.astro";
+import CtaBand from "../../components/bf/CtaBand.astro";
+import ProofPanel from "../../components/bf/ProofPanel.astro";
+import HeroFacts from "../../components/bf/HeroFacts.astro";
+import HeroTrust from "../../components/bf/HeroTrust.astro";
+import HeroMarketNote from "../../components/bf/HeroMarketNote.astro";
+import ProofResults from "../../components/bf/ProofResults.astro";
+import DecisionSection from "../../components/bf/DecisionSection.astro";
+import { autoGrid, card, eyebrow, h2 } from "../../components/bf/classes";
+import { escapeHtml } from "../../lib/escapeHtml";
+import { pageProof } from "../../lib/bfPageProof";
 import MainLayout from "../../layouts/MainLayout.astro";
 import LegacyHeader from "../../components/LegacyHeader.astro";
 import Footer from "../../components/Footer.astro";
-import Hero from "../../components/Hero.astro";
-import ButtonPrimary from "../../components/ButtonPrimary.astro";
-import ButtonSecondary from "../../components/ButtonSecondary.astro";
 import DevelopmentStackJobs from "../../components/DevelopmentStackJobs.astro";
 const canonical="https://brightforge.com.ph/development/astro/";
 const proof=[
@@ -100,15 +114,48 @@ const faqs=[
     "answer": "No. HTML delivery and selective JavaScript support a usable, crawlable site, but content, competition, links and implementation still matter. We check the actual pages and their performance, and we never treat the framework name as an SEO result."
   }
 ];
+const panel = pageProof['/development/astro/'];
 ---
-<MainLayout title="Astro Development Philippines | Bright Forge" description="Astro website development from the team whose own site runs on it: content-led pages shipped as HTML, a CMS workflow editors can use and checked releases." canonical={canonical} type="service" breadcrumbs={[{name:"Home",url:"https://brightforge.com.ph/"},{name:"Development",url:"https://brightforge.com.ph/development/"},{name:"Astro",url:canonical}]} faqs={faqs}>
+<MainLayout bf title="Astro Development Philippines | Bright Forge" description="Astro website development from the team whose own site runs on it: content-led pages shipped as HTML, a CMS workflow editors can use and checked releases." canonical={canonical} type="service" breadcrumbs={[{name:"Home",url:"https://brightforge.com.ph/"},{name:"Development",url:"https://brightforge.com.ph/development/"},{name:"Astro",url:canonical}]} faqs={faqs}>
 <LegacyHeader slot="header" />
-<Hero title="Astro <span>Development</span>" breadcrumbCurrent="Astro">
-<Fragment slot="story"><p class="hero-subtitle">Astro for content-led sites that need HTML first and JavaScript only where it earns a place.</p><p>This Bright Forge site is Astro, so the page you are reading is the example. Marketing pages ship as HTML, and the blog is fed from a CMS. We use Astro when the business is mostly pages and not an app. The editing and release workflow matters as much as the framework choice.</p><div class="hero-proof">{proof.map((item)=>(<article><strong>{item.title}</strong><span>{item.text}</span></article>))}</div></Fragment>
-<Fragment slot="actions"><ButtonPrimary href="/contact/" text="Request a Site Review" /><ButtonSecondary href="#checks" text="See What We Check" /></Fragment>
-</Hero>
-<main class="dev-page">
-<section id="checks"><div class="page-container two-column"><div><p class="eyebrow">Build focus</p><h2>Astro for SEO: <span>speed, control</span> and content that is already in the HTML</h2><p>Astro fits content-led and service-led websites because pages are generated as HTML and interactive components are added selectively. A crawler receives the copy, links and metadata in the first response, with no rendering step in between. That advantage only counts when the page structure, internal links, schema and launch checks are handled properly.</p><p>The trade-off is editing. A layout change is a code change, and content edits reach the public site through a build. We use Astro where that suits the business, then build around crawlability, performance, the edits your team needs to make and safe migration planning.</p></div><aside class="panel"><h3>What we check first</h3><p>Rendering, crawlability, content structure, metadata, schema, internal links, performance, analytics and launch risk.</p></aside></div></section>
+<PageHero proof={panel} eyebrow={'Astro'}>
+    <Breadcrumbs slot="above" items={[{ label: 'Home', href: '/' }, { label: 'Development', href: '/development/' }, { label: 'Astro' }]} />
+    <Fragment slot="title" set:html={'Astro <span>Development</span>'} />
+    <Fragment slot="body">
+      <p class="font-semibold text-ink">Astro for content-led sites that need HTML first and JavaScript only where it earns a place.</p>
+      <p>This Bright Forge site is Astro, so the page you are reading is the example. Marketing pages ship as HTML, and the blog is fed from a CMS. We use Astro when the business is mostly pages and not an app. The editing and release workflow matters as much as the framework choice.</p>
+    </Fragment>
+    <Fragment slot="actions">
+      <Button href="/contact/">Request a Site Review</Button>
+      <Button href="#checks" variant="ghost">See What We Check</Button>
+    </Fragment>
+    <Fragment slot="note">
+      <HeroTrust context={'Astro Development'} />
+      <HeroMarketNote />
+    </Fragment>
+    {!panel && <HeroFacts items={proof} />}
+  </PageHero>
+  {panel && (
+    <Section tone="tint" pad="py-12">
+      <div class="grid gap-4" style={autoGrid(260)}>
+        {proof.map((item, i) => <Tile tone="white" kicker={String(i + 1).padStart(2, '0')} title={item.title} text={escapeHtml(item.text)} />)}
+      </div>
+    </Section>
+  )}
+
+  <Section tone={panel ? 'white' : 'tint'} id="checks">
+    <div class="flex flex-wrap items-start gap-x-14 gap-y-10">
+      <div class="flex min-w-0 flex-[1.4_1_520px] flex-col gap-4">
+        <p class:list={['m-0', eyebrow]}>Build focus</p>
+        <h2 class:list={[h2, 'text-ink [&_span]:text-forge-deep']}>Astro for SEO: <span>speed, control</span> and content that is already in the HTML</h2>
+        <div class="flex flex-col gap-4 text-[17px] leading-[1.6] text-ink-soft [&_p]:m-0 [&_a]:font-semibold [&_a]:text-ink [&_a]:underline [&_a]:underline-offset-4 hover:[&_a]:text-ember"><p>Astro fits content-led and service-led websites because pages are generated as HTML and interactive components are added selectively. A crawler receives the copy, links and metadata in the first response, with no rendering step in between. That advantage only counts when the page structure, internal links, schema and launch checks are handled properly.</p><p>The trade-off is editing. A layout change is a code change, and content edits reach the public site through a build. We use Astro where that suits the business, then build around crawlability, performance, the edits your team needs to make and safe migration planning.</p></div>
+      </div>
+      <aside class="flex min-w-0 flex-[1_1_340px] flex-col gap-3 rounded-[18px] bg-ink p-7 text-white [&_h3]:text-white [&_p]:text-mist [&_li]:text-mist [&_a]:text-white [&_h3]:m-0 [&_h3]:font-display [&_h3]:text-xl [&_h3]:font-bold [&_p]:m-0 [&_p]:text-[15px] [&_p]:leading-[1.6] [&_a]:font-semibold [&_a]:underline">
+        <h3>What we check first</h3><p>Rendering, crawlability, content structure, metadata, schema, internal links, performance, analytics and launch risk.</p>
+      </aside>
+    </div>
+  </Section>
+
 <DevelopmentStackJobs
   title="What we ship in <span>Astro</span>, starting with this site"
   intro="This marketing site is Astro. Marketing pages stay HTML, and JavaScript loads only where a control needs it."
@@ -119,11 +166,57 @@ const faqs=[
     {title:"Hydrate on purpose", text:"We load JavaScript for the controls that need it and nothing else, and check keyboard use, loading and error states alongside the static page."}
   ]}
 />
-<section id="publishing-workflow"><div class="page-container two-column"><div><p class="eyebrow">From edit to release</p><h2>Test one real <span>content change</span> before handover</h2><p>We use an ordinary edit as the acceptance test: update a heading, replace an image and publish a new entry in a preview environment, then check the required fields, image alternative text, URL and metadata before approval.</p><p>For a static site, we run the build with the approved content, inspect the generated page and deploy it. Then we read the public URL, follow its links and confirm the sitemap contains the intended canonical address. We record the build and release owner, so a failed deployment never leaves editors guessing.</p></div><aside class="panel"><h3>Agree what your team can change</h3><p>We list CMS-managed fields separately from code-managed templates. The handover should identify repository, CMS and hosting access; preview and deployment instructions; and responsibility for updates, integrations and rollback. Third-party subscriptions and ongoing maintenance need an explicit scope.</p></aside></div></section>
-<section><div class="page-container two-column"><div><p class="eyebrow">Who this suits</p><h2>Where <span>Astro fits</span>, and when another stack is the better choice</h2><p>Astro suits service businesses, content sites, lean marketing sites and rebuilds where speed, maintainability and crawlable content come first. There is little to patch on the public side, and what the build generates is what the visitor receives.</p></div><div class="panel"><h3>When another approach may fit</h3><p>If editors need unrestricted page building or the product centers on authenticated application state, compare the alternatives before migrating. Existing integrations, preview needs and the maintenance team can outweigh a smaller front-end payload.</p></div></div></section>
-<section><div class="page-container"><p class="eyebrow">Related development services</p><h2>Compare Astro with <span>editor-led and application stacks</span></h2><div class="link-grid"><a href="/development/astro/"><span>Astro development</span>Content-led pages shipped as HTML. The stack on this page.</a><a href="/development/wordpress/"><span>WordPress development</span>Editors build and publish pages without a code release.</a><a href="/development/nextjs/"><span>Next.js development</span>An application framework for live data and signed-in features.</a></div></div></section>
-<section><div class="page-container faq-layout"><div><p class="eyebrow">FAQ</p><h2><span>Astro development</span> questions on editing, builds and maintenance</h2></div><div class="faq-list">{faqs.map((faq)=>(<details class="faq-item"><summary>{faq.question}</summary><p>{faq.answer}</p></details>))}</div></div></section>
-<section><div class="page-container"><div class="cta-card"><h2>Thinking about an <span>Astro rebuild</span>? Check the fit before the templates.</h2><p>We review your current site, your editing needs and your integrations, and confirm whether Astro is the right option before anyone plans templates or migration work.</p><div class="cta-actions"><ButtonPrimary href="/contact/" text="Request a Site Review" /><ButtonSecondary href="/technical-seo-services-philippines/" text="Technical SEO" /></div></div></div></section>
-</main><Footer slot="footer"/>
+
+  <Section id="publishing-workflow">
+    <div class="flex flex-wrap items-start gap-x-14 gap-y-10">
+      <div class="flex min-w-0 flex-[1.4_1_520px] flex-col gap-4">
+        <p class:list={['m-0', eyebrow]}>From edit to release</p>
+        <h2 class:list={[h2, 'text-ink [&_span]:text-forge-deep']}>Test one real <span>content change</span> before handover</h2>
+        <div class="flex flex-col gap-4 text-[17px] leading-[1.6] text-ink-soft [&_p]:m-0 [&_a]:font-semibold [&_a]:text-ink [&_a]:underline [&_a]:underline-offset-4 hover:[&_a]:text-ember"><p>We use an ordinary edit as the acceptance test: update a heading, replace an image and publish a new entry in a preview environment, then check the required fields, image alternative text, URL and metadata before approval.</p><p>For a static site, we run the build with the approved content, inspect the generated page and deploy it. Then we read the public URL, follow its links and confirm the sitemap contains the intended canonical address. We record the build and release owner, so a failed deployment never leaves editors guessing.</p></div>
+      </div>
+      <aside class="flex min-w-0 flex-[1_1_340px] flex-col gap-3 rounded-[18px] bg-ink p-7 text-white [&_h3]:text-white [&_p]:text-mist [&_li]:text-mist [&_a]:text-white [&_h3]:m-0 [&_h3]:font-display [&_h3]:text-xl [&_h3]:font-bold [&_p]:m-0 [&_p]:text-[15px] [&_p]:leading-[1.6] [&_a]:font-semibold [&_a]:underline">
+        <h3>Agree what your team can change</h3><p>We list CMS-managed fields separately from code-managed templates. The handover should identify repository, CMS and hosting access; preview and deployment instructions; and responsibility for updates, integrations and rollback. Third-party subscriptions and ongoing maintenance need an explicit scope.</p>
+      </aside>
+    </div>
+  </Section>
+
+  <Section tone="tint">
+    <div class="flex flex-wrap items-start gap-x-14 gap-y-10">
+      <div class="flex min-w-0 flex-[1.4_1_520px] flex-col gap-4">
+        <p class:list={['m-0', eyebrow]}>Who this suits</p>
+        <h2 class:list={[h2, 'text-ink [&_span]:text-forge-deep']}>Where <span>Astro fits</span>, and when another stack is the better choice</h2>
+        <div class="flex flex-col gap-4 text-[17px] leading-[1.6] text-ink-soft [&_p]:m-0 [&_a]:font-semibold [&_a]:text-ink [&_a]:underline [&_a]:underline-offset-4 hover:[&_a]:text-ember"><p>Astro suits service businesses, content sites, lean marketing sites and rebuilds where speed, maintainability and crawlable content come first. There is little to patch on the public side, and what the build generates is what the visitor receives.</p></div>
+      </div>
+      <div class="flex min-w-0 flex-[1_1_340px] flex-col gap-3 rounded-[18px] border border-line bg-white p-7 text-ink [&_h3]:text-ink [&_p]:text-ink-soft [&_li]:text-ink-soft [&_a]:text-ink [&_h3]:m-0 [&_h3]:font-display [&_h3]:text-xl [&_h3]:font-bold [&_p]:m-0 [&_p]:text-[15px] [&_p]:leading-[1.6] [&_a]:font-semibold [&_a]:underline">
+        <h3>When another approach may fit</h3><p>If editors need unrestricted page building or the product centers on authenticated application state, compare the alternatives before migrating. Existing integrations, preview needs and the maintenance team can outweigh a smaller front-end payload.</p>
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="dark">
+    <SectionHeading dark eyebrow="Related development services" title={'Compare Astro with <span>editor-led and application stacks</span>'} />
+    <div class="grid gap-4" style={autoGrid(260)}>
+      <a href="/development/astro/" class:list={['flex flex-col gap-2 rounded-[14px] border border-white/15 bg-white/5 p-[22px] text-white no-underline transition duration-200 hover:-translate-y-[3px] hover:border-forge']}><span class="font-display text-lg font-bold text-white">Astro development</span><span class="text-[15px] leading-[1.55] text-mist">Content-led pages shipped as HTML. The stack on this page.</span></a>
+      <a href="/development/wordpress/" class:list={['flex flex-col gap-2 rounded-[14px] border border-white/15 bg-white/5 p-[22px] text-white no-underline transition duration-200 hover:-translate-y-[3px] hover:border-forge']}><span class="font-display text-lg font-bold text-white">WordPress development</span><span class="text-[15px] leading-[1.55] text-mist">Editors build and publish pages without a code release.</span></a>
+      <a href="/development/nextjs/" class:list={['flex flex-col gap-2 rounded-[14px] border border-white/15 bg-white/5 p-[22px] text-white no-underline transition duration-200 hover:-translate-y-[3px] hover:border-forge']}><span class="font-display text-lg font-bold text-white">Next.js development</span><span class="text-[15px] leading-[1.55] text-mist">An application framework for live data and signed-in features.</span></a>
+    </div>
+  </Section>
+
+  <ProofResults />
+
+  <Section>
+    <div class="flex flex-wrap items-start gap-x-14 gap-y-8">
+      <div class="min-w-0 flex-[1_1_320px]"><SectionHeading eyebrow="FAQ" title={'<span>Astro development</span> questions on editing, builds and maintenance'} /></div>
+      <div class="min-w-0 flex-[2_1_560px]"><Faq items={faqs.map((f) => ({ q: f.question, a: escapeHtml(f.answer) }))} /></div>
+    </div>
+  </Section>
+
+  <CtaBand
+    title={'Thinking about an <span>Astro rebuild</span>? Check the fit before the templates.'}
+    text={'We review your current site, your editing needs and your integrations, and confirm whether Astro is the right option before anyone plans templates or migration work.'}
+    primary={{ label: 'Request a Site Review', href: '/contact/' }}
+    secondary={{ label: 'Technical SEO', href: '/technical-seo-services-philippines/' }}
+  />
+<Footer slot="footer"/>
 </MainLayout>
 

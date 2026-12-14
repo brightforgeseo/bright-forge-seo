@@ -1,0 +1,20 @@
+---
+// BuyerDecisionSection in the redesign's design: heading on the left, body copy (paragraphs, lists,
+// definition lists) on the right. Same id and aria-labelledby as the old component.
+import Section from './Section.astro';
+import { eyebrow as eb, h2 } from './classes';
+interface Props { id: string; eyebrow: string; title: string; emphasis: string; tone?: 'white' | 'tint' | 'dark' }
+const { id, eyebrow, title, emphasis, tone = 'white' } = Astro.props;
+const dark = tone === 'dark';
+---
+<Section id={id} tone={tone}>
+  <div class="flex flex-wrap items-start gap-x-14 gap-y-6" aria-labelledby={`${id}-heading`} role="region">
+    <header class="flex min-w-0 flex-[1_1_340px] flex-col gap-3">
+      <p class:list={['m-0', dark ? 'text-xs font-semibold uppercase tracking-[0.14em] text-glow' : eb]}>{eyebrow}</p>
+      <h2 id={`${id}-heading`} class:list={[h2, dark ? 'text-white [&_span]:text-glow' : 'text-ink [&_span]:text-forge-deep']}>{title} <span>{emphasis}</span></h2>
+    </header>
+    <div class:list={['flex min-w-0 flex-[1.4_1_480px] flex-col gap-4 text-[17px] leading-[1.6] [&_p]:m-0 [&_a]:font-semibold [&_a]:underline [&_a]:underline-offset-4 [&_dl]:m-0 [&_dl]:grid [&_dl]:gap-x-6 [&_dl]:gap-y-3 [&_dl]:rounded-[14px] [&_dl]:border [&_dl]:p-[22px] sm:[&_dl]:grid-cols-[minmax(160px,auto)_1fr] [&_dt]:font-display [&_dt]:font-bold [&_dd]:m-0', dark ? 'text-mist [&_a]:text-white [&_dl]:border-white/15 [&_dl]:bg-white/5 [&_dt]:text-white' : 'text-ink-soft [&_a]:text-ink hover:[&_a]:text-ember [&_dl]:border-line [&_dl]:bg-white [&_dt]:text-ink']}>
+      <slot />
+    </div>
+  </div>
+</Section>

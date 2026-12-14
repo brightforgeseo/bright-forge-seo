@@ -1,5 +1,9 @@
+import bfPreset from './tailwind.preset.cjs';
+
 /** @type {import('tailwindcss').Config} */
 export default {
+  // Bright Forge redesign tokens (forge, ink, tint, line, font-display). See src/components/bf/.
+  presets: [bfPreset],
   content: ['./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}'],
   theme: {
     extend: {
