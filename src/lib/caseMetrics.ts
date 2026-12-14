@@ -23,3 +23,17 @@ export function caseProofItems(metrics: CaseMetric[], period: string, fromCaptio
     return { name: m.label, chip: m.change, from: a.n, to: b.n, fromLabel: m.before, toLabel: m.after, kind: b.kind, period, fromCaption };
   });
 }
+
+export interface CaseResultRow { metric: string; before: string; after: string; improvement: string; }
+
+/** Result rows that can be drawn honestly with the always-rising stylised curve: a count or rate
+ *  that went up. Position rows (lower is better) and anything that fell stay in the static table. */
+export function chartableResults(rows: CaseResultRow[]): CaseMetric[] {
+  return rows
+    .filter((r) => !/position/i.test(r.metric))
+    .filter((r) => {
+      const a = parse(r.before); const b = parse(r.after);
+      return a.n > 0 && b.n > a.n && (a.kind === b.kind || (a.kind !== 'pct' && b.kind !== 'pct'));
+    })
+    .map((r) => ({ label: r.metric, before: r.before, after: r.after, change: r.improvement }));
+}
