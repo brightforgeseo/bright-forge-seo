@@ -1,4 +1,8 @@
 ---
+// Redesign design language: a white band (pick your business) and a dark band (pick the symptom).
+import SectionHeading from './bf/SectionHeading.astro';
+import { autoGrid, container, eyebrowDark } from './bf/classes';
+const tab = 'min-h-11 cursor-pointer rounded-full border px-4 text-sm font-semibold transition';
 /**
  * Homepage middle: pick who you are, then pick the search problem.
  * No fake CTR claims. No keyword-target lists.
@@ -77,285 +81,100 @@ const problems = [
   },
 ];
 ---
-
-<section class="lab" id="search-to-lead" data-lab>
-  <div class="lab-inner">
-    <p class="lab-label">How we diagnose</p>
-    <h2>Pick your kind of business. See <span>what we check first</span>.</h2>
-    <p class="lab-lead">A diagnosis for a Manila service company starts in a different place from one for an overseas brand, an agency partner or an online shop. Choose the description closest to you to see the four checks we run before we propose any work. Below that, choose the symptom you recognize to see what usually causes it.</p>
-
-    <div class="fit-switch" role="tablist" aria-label="Who we help">
-      {fits.map((fit, i) => (
-        <button type="button" class:list={["fit-btn", i === 0 && "is-on"]} role="tab" aria-selected={i === 0 ? "true" : "false"} data-fit={fit.id}>{fit.title}</button>
-      ))}
-    </div>
-
-    {fits.map((fit, i) => (
-      <div class:list={["fit-panel", i === 0 && "is-on"]} data-fit-panel={fit.id} hidden={i !== 0}>
-        <p class="fit-blurb">{fit.blurb}</p>
-        {fit.id === 'intl' && (
-          <p class="fit-market-links">Selling in more than one country? See our <a href="/international-seo-services/">international SEO services</a>.</p>
-        )}
-        <ol class="fit-steps">
-          {fit.next.map((step) => (
-            <li><span>{step.n}</span><div><strong>{step.t}</strong><p>{step.d}</p></div></li>
-          ))}
-        </ol>
+<div id="search-to-lead" data-lab>
+  <section class="bg-white text-ink">
+    <div class:list={[container, 'flex flex-col gap-9 py-[72px]']}>
+      <SectionHeading eyebrow="How we diagnose" title="Pick your kind of business. See <span>what we check first</span>." text="A diagnosis for a Manila service company starts in a different place from one for an overseas brand, an agency partner or an online shop. Choose the description closest to you to see the four checks we run before we propose any work. Below that, choose the symptom you recognize to see what usually causes it." wide />
+      <div class="flex flex-wrap gap-2" role="tablist" aria-label="Who we help">
+        {fits.map((fit, i) => (
+          <button type="button" role="tab" aria-selected={i === 0 ? "true" : "false"} data-fit={fit.id} class:list={[tab, 'border-line-strong bg-white text-ink hover:border-forge aria-selected:border-ink aria-selected:bg-ink aria-selected:text-white']}>{fit.title}</button>
+        ))}
       </div>
-    ))}
-  </div>
-
-  <div class="lab-stage">
-    <p class="lab-label">Three symptoms, three causes</p>
-    <h2>Where the route from search to inquiry <span>breaks</span></h2>
-
-    <div class="problem-switch" role="tablist" aria-label="Search problem">
-      {problems.map((problem, i) => (
-        <button type="button" class:list={["problem-btn", i === 0 && "is-on"]} role="tab" aria-selected={i === 0 ? "true" : "false"} data-problem={problem.id}>{problem.label}</button>
-      ))}
-    </div>
-
-    <div class="problem-grid">
-      <div class="board" aria-live="polite">
-        <div class="scene is-on" data-scene="buried">
-          <p class="scene-kicker">What the searcher sees first</p>
-          <ol class="serp">
-            <li class="ghost"><b>A competitor the searcher has already heard of</b><i>Their service page, near the top</i></li>
-            <li class="ghost"><b>A directory listing with star ratings</b><i>Dozens of reviews shown beside it</i></li>
-            <li class="you"><b>Your service page, if it ranks at all</b><i>Several results further down</i><em>Too far down to get the click.</em></li>
+      {fits.map((fit, i) => (
+        <div data-fit-panel={fit.id} hidden={i !== 0} class="[&[hidden]]:hidden flex flex-col gap-5">
+          <p class="m-0 max-w-[780px] font-display text-[22px] font-bold leading-snug text-ink">{fit.blurb}</p>
+          {fit.id === 'intl' && (
+            <p class="m-0 text-[15px] text-ink-soft">Selling in more than one country? See our <a href="/international-seo-services/" class="font-semibold text-ember underline">international SEO services</a>.</p>
+          )}
+          <ol class="m-0 grid list-none gap-4 p-0" style={autoGrid(240)}>
+            {fit.next.map((step) => (
+              <li class="flex flex-col gap-2.5 rounded-[14px] border border-line bg-white p-[22px]">
+                <span class="font-display text-sm font-bold text-ember">{step.n}</span>
+                <div class="flex flex-col gap-2"><strong class="font-display text-lg font-bold leading-tight text-ink">{step.t}</strong><p class="m-0 text-[15px] leading-[1.55] text-ink-soft">{step.d}</p></div>
+              </li>
+            ))}
           </ol>
         </div>
-
-        <div class="scene" data-scene="ignored" hidden>
-          <p class="scene-kicker">Same position. Different reason to click.</p>
-          <article class="result weak">
-            <p class="result-url">A title that could belong to any agency</p>
-            <h3>Home | Growth &amp; Digital Solutions</h3>
-            <p>Welcome to our website. We help brands grow online with a full range of digital services.</p>
-            <span>Vague. Could be anyone, selling anything.</span>
-          </article>
-          <article class="result strong">
-            <p class="result-url">brightforge.com.ph</p>
-            <h3>SEO Agency Philippines | Bright Forge</h3>
-            <p>SEO built around what you sell, not just keyword rankings. We improve how buyers find your website and inquire. Request an SEO review.</p>
-            <span>This page's own title and description. It says what the work is for and what to do next.</span>
-          </article>
-        </div>
-
-        <div class="scene" data-scene="bounce" hidden>
-          <p class="scene-kicker">Build the result one layer at a time.</p>
-          <div class="landing" data-landing>
-            <button type="button" class="layer-btn is-on" data-layer="offer">Offer</button>
-            <button type="button" class="layer-btn" data-layer="proof">Proof</button>
-            <button type="button" class="layer-btn" data-layer="cta">Next step</button>
-            <div class="landing-card">
-              <p class="landing-offer is-on" data-layer-copy="offer">An offer on its own: "We do SEO."</p>
-              <p class="landing-offer" data-layer-copy="proof" hidden>With proof: 25 published case studies, a named team and Search Console figures in the open.</p>
-              <p class="landing-offer" data-layer-copy="cta" hidden>With a next step: request a review, and we will tell you whether there is a fit.</p>
-              <div class="landing-cta" data-cta hidden>Get a review</div>
+      ))}
+    </div>
+  </section>
+  <section class="bg-ink text-white">
+    <div class:list={[container, 'flex flex-col gap-9 py-[72px]']}>
+      <SectionHeading dark eyebrow="Three symptoms, three causes" title="Where the route from search to inquiry <span>breaks</span>" />
+      <div class="flex flex-wrap gap-2" role="tablist" aria-label="Search problem">
+        {problems.map((problem, i) => (
+          <button type="button" role="tab" aria-selected={i === 0 ? "true" : "false"} data-problem={problem.id} class:list={[tab, 'border-white/30 bg-transparent text-white hover:border-forge aria-selected:border-forge aria-selected:bg-forge aria-selected:text-ink']}>{problem.label}</button>
+        ))}
+      </div>
+      <div class="flex flex-wrap items-stretch gap-6">
+        <div class="min-w-0 flex-[1_1_460px] rounded-[18px] bg-white p-6 text-ink sm:p-8" aria-live="polite">
+          <div data-scene="buried" class="[&[hidden]]:hidden flex flex-col gap-4">
+            <p class="m-0 text-xs font-semibold uppercase tracking-[0.14em] text-ink-mute">What the searcher sees first</p>
+            <ol class="m-0 flex list-none flex-col gap-3 p-0">
+              <li class="flex flex-col gap-1 rounded-xl border border-line bg-[#F7F8FA] p-4 opacity-70"><b class="font-display text-base">A competitor the searcher has already heard of</b><i class="text-sm not-italic text-ink-soft">Their service page, near the top</i></li>
+              <li class="flex flex-col gap-1 rounded-xl border border-line bg-[#F7F8FA] p-4 opacity-70"><b class="font-display text-base">A directory listing with star ratings</b><i class="text-sm not-italic text-ink-soft">Dozens of reviews shown beside it</i></li>
+              <li class="mt-4 flex flex-col gap-1 rounded-xl border border-dashed border-forge bg-tint p-4"><b class="font-display text-base">Your service page, if it ranks at all</b><i class="text-sm not-italic text-ink-soft">Several results further down</i><em class="text-sm font-semibold not-italic text-ember">Too far down to get the click.</em></li>
+            </ol>
+          </div>
+          <div data-scene="ignored" hidden class="[&[hidden]]:hidden flex flex-col gap-4">
+            <p class="m-0 text-xs font-semibold uppercase tracking-[0.14em] text-ink-mute">Same position. Different reason to click.</p>
+            <article class="flex flex-col gap-1.5 rounded-xl border border-line bg-[#F7F8FA] p-4">
+              <p class="m-0 text-[13px] text-ink-mute">A title that could belong to any agency</p>
+              <h3 class="m-0 text-lg font-semibold text-[#1a0dab]">Home | Growth &amp; Digital Solutions</h3>
+              <p class="m-0 text-sm text-ink-soft">Welcome to our website. We help brands grow online with a full range of digital services.</p>
+              <span class="text-sm font-semibold text-ink-mute">Vague. Could be anyone, selling anything.</span>
+            </article>
+            <article class="flex flex-col gap-1.5 rounded-xl border border-forge bg-tint p-4">
+              <p class="m-0 text-[13px] text-ink-mute">brightforge.com.ph</p>
+              <h3 class="m-0 text-lg font-semibold text-[#1a0dab]">SEO Agency Philippines | Bright Forge</h3>
+              <p class="m-0 text-sm text-ink-soft">SEO built around what you sell, not just keyword rankings. We improve how buyers find your website and inquire. Request an SEO review.</p>
+              <span class="text-sm font-semibold text-ember">This page's own title and description. It says what the work is for and what to do next.</span>
+            </article>
+          </div>
+          <div data-scene="bounce" hidden class="[&[hidden]]:hidden flex flex-col gap-4">
+            <p class="m-0 text-xs font-semibold uppercase tracking-[0.14em] text-ink-mute">Build the result one layer at a time.</p>
+            <div class="flex flex-col gap-4" data-landing>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" aria-pressed="true" data-layer="offer" class:list={[tab, 'border-line-strong bg-white text-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white']}>Offer</button>
+                <button type="button" aria-pressed="false" data-layer="proof" class:list={[tab, 'border-line-strong bg-white text-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white']}>Proof</button>
+                <button type="button" aria-pressed="false" data-layer="cta" class:list={[tab, 'border-line-strong bg-white text-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white']}>Next step</button>
+              </div>
+              <div class="flex min-h-[150px] flex-col items-start gap-4 rounded-xl border border-line bg-[#F7F8FA] p-5">
+                <p class="m-0 font-display text-xl font-bold leading-snug text-ink" data-layer-copy="offer">An offer on its own: "We do SEO."</p>
+                <p class="m-0 font-display text-xl font-bold leading-snug text-ink" data-layer-copy="proof" hidden>With proof: 25 published case studies, a named team and Search Console figures in the open.</p>
+                <p class="m-0 font-display text-xl font-bold leading-snug text-ink" data-layer-copy="cta" hidden>With a next step: request a review, and we will tell you whether there is a fit.</p>
+                <div class="inline-flex min-h-11 items-center rounded-[10px] bg-forge px-5 font-semibold text-ink" data-cta hidden>Get a review</div>
+              </div>
             </div>
           </div>
         </div>
+        {problems.map((problem, i) => (
+          <div data-explain={problem.id} hidden={i !== 0} class="[&[hidden]]:hidden flex min-w-0 flex-[1_1_380px] flex-col gap-3">
+            <p class:list={['m-0', eyebrowDark]}>{problem.kicker}</p>
+            <h3 class="m-0 font-display text-[28px] font-extrabold leading-[1.1] tracking-[-0.02em] text-white">{problem.title}</h3>
+            <p class="m-0 text-[16px] leading-[1.6] text-mist">{problem.copy}</p>
+            <ul class="m-0 flex list-none flex-col gap-2 p-0">
+              {problem.work.map((item) => (
+                <li class="flex items-start gap-2.5 text-[15px] text-white"><svg aria-hidden="true" class="mt-1 size-4 flex-none text-forge" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5" /></svg><span>{item}</span></li>
+              ))}
+            </ul>
+            <a href="/contact/" class="mt-2 inline-flex min-h-[52px] items-center gap-2.5 self-start rounded-[10px] bg-forge px-6 font-semibold text-ink no-underline transition duration-200 hover:-translate-y-0.5">Request an SEO review</a>
+          </div>
+        ))}
       </div>
-
-      {problems.map((problem, i) => (
-        <div class:list={["explain", i === 0 && "is-on"]} data-explain={problem.id} hidden={i !== 0}>
-          <p class="scene-kicker">{problem.kicker}</p>
-          <h3>{problem.title}</h3>
-          <p>{problem.copy}</p>
-          <ul>
-            {problem.work.map((item) => <li>{item}</li>)}
-          </ul>
-          <a href="/contact/">Request an SEO review</a>
-        </div>
-      ))}
     </div>
-  </div>
-</section>
-
-<style>
-.fit-market-links a {
-  color: #b83e12;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.fit-market-links a:hover { color: #19212e; }
-
-.lab {
-  background: #ffffff;
-  color: #465365;
-  padding: 0 1.25rem 5rem;
-}
-.lab-inner,
-.lab-stage {
-  width: min(100%, 1120px);
-  margin: 0 auto;
-}
-.lab-stage {
-  margin-top: 4.5rem;
-  padding: clamp(1.75rem, 4vw, 2.75rem);
-  border: 1px solid rgba(25, 33, 46, 0.09);
-  border-radius: 28px;
-  background: #ffffff;
-  box-shadow: 0 24px 70px rgba(25, 33, 46, 0.09);
-}
-.lab-label {
-  display: block;
-  color: #b83e12;
-  font-size: .78rem;
-  font-weight: 900;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  margin: 0 0 10px;
-}
-.lab h2 {
-  color: #465365;
-  font-size: clamp(2rem, 4vw, 3.4rem);
-  line-height: 1.02;
-  letter-spacing: -.04em;
-  margin: 0 0 1rem;
-}
-.lab h2 span { color: #b83e12; }
-.lab-lead,
-.fit-blurb,
-.explain p,
-.explain li {
-  color: #596779;
-  font-size: 1.05rem;
-  line-height: 1.7;
-}
-.lab-lead { max-width: 62ch; margin: 0 0 1.75rem; }
-.fit-switch,
-.problem-switch {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin: 0 0 1.5rem;
-}
-.fit-btn,
-.problem-btn,
-.layer-btn {
-  min-height: 44px;
-  padding: .7rem 1rem;
-  border-radius: 999px;
-  border: 1px solid rgba(25, 33, 46, 0.09);
-  background: transparent;
-  color: #465365;
-  font-weight: 800;
-  cursor: pointer;
-}
-.fit-btn.is-on,
-.problem-btn.is-on,
-.layer-btn.is-on {
-  background: #f0622a;
-  border-color: #f0622a;
-  color: #0d0f1a;
-}
-.fit-panel[hidden],
-.scene[hidden],
-.explain[hidden],
-.landing-offer[hidden],
-.landing-cta[hidden] { display: none; }
-.fit-steps {
-  list-style: none;
-  margin: 1.25rem 0 0;
-  padding: 0;
-  display: grid;
-  gap: 12px;
-}
-.fit-steps li {
-  display: grid;
-  grid-template-columns: 48px 1fr;
-  gap: 1rem;
-  padding: 1rem 0 1rem .2rem;
-  border-left: 2px solid rgba(240,98,42,.55);
-  padding-left: 1rem;
-}
-.fit-steps span {
-  color: #b83e12;
-  font-weight: 900;
-  font-size: 1.15rem;
-}
-.fit-steps strong { color: #465365; display: block; margin-bottom: .2rem; }
-.fit-steps p { margin: 0; color: #596779; }
-.problem-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(280px, .9fr);
-  gap: clamp(1.5rem, 4vw, 2.5rem);
-  align-items: start;
-}
-.board {
-  min-height: 280px;
-  border: 1px solid rgba(25, 33, 46, 0.09);
-  border-radius: 22px;
-  padding: 1.25rem;
-  background: #ffffff;
-}
-.scene-kicker {
-  color: #b83e12;
-  font-size: .75rem;
-  font-weight: 800;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  margin: 0 0 1rem;
-}
-.serp { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-.serp li {
-  padding: .85rem 1rem;
-  border-radius: 14px;
-  border: 1px solid rgba(25, 33, 46, 0.08);
-}
-.serp .ghost { opacity: .72; }
-.serp b { display: block; color: #465365; }
-.serp i { color: #596779; font-style: normal; font-size: .85rem; }
-.serp em { display: block; color: #b83e12; font-style: normal; margin-top: .35rem; }
-.serp .you { border-color: rgba(240,98,42,.45); opacity: 1; }
-.result {
-  padding: 1rem;
-  border-radius: 14px;
-  border: 1px solid rgba(25, 33, 46, 0.09);
-  margin-bottom: 12px;
-}
-.result-url { color: #596779; font-size: .82rem; margin: 0 0 .25rem; }
-.result h3 { margin: 0 0 .35rem; font-size: 1.05rem; color: #465365; }
-.result p { margin: 0 0 .5rem; color: #596779; font-size: .95rem; }
-.result span { color: #b83e12; font-size: .82rem; font-weight: 800; }
-.result.weak { opacity: .55; }
-.result.strong { border-color: rgba(240,98,42,.4); }
-.landing { display: flex; flex-wrap: wrap; gap: 8px; }
-.landing-card {
-  flex: 1 1 100%;
-  margin-top: 12px;
-  min-height: 140px;
-  border-radius: 16px;
-  border: 1px dashed rgba(25, 33, 46, 0.09);
-  padding: 1.25rem;
-}
-.landing-offer { margin: 0; color: #465365; font-size: 1.2rem; font-weight: 800; }
-.landing-cta {
-  margin-top: 1rem;
-  display: inline-flex;
-  min-height: 44px;
-  align-items: center;
-  padding: 0 1rem;
-  border-radius: 999px;
-  background: #f0622a;
-  color: #0d0f1a;
-  font-weight: 900;
-}
-.explain h3 { margin: 0 0 .75rem; font-size: 1.35rem; }
-.explain ul { margin: 1rem 0; padding-left: 1.1rem; }
-.explain a {
-  color: #b83e12;
-  font-weight: 800;
-}
-@media (max-width: 900px) {
-  .problem-grid { grid-template-columns: 1fr; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .fit-btn, .problem-btn, .layer-btn { transition: none; }
-}
-</style>
+  </section>
+</div>
 
 <script is:inline>
   (function () {
@@ -418,7 +237,7 @@ const problems = [
       btn.addEventListener("click", function () {
         var id = btn.getAttribute("data-layer");
         root.querySelectorAll("[data-layer]").forEach(function (b) {
-          b.classList.toggle("is-on", b === btn);
+          b.setAttribute("aria-pressed", b === btn ? "true" : "false");
         });
         root.querySelectorAll("[data-layer-copy]").forEach(function (copy) {
           var match = copy.getAttribute("data-layer-copy") === id;
