@@ -1,8 +1,13 @@
 ---
-import ForgeHero from '../../../components/ForgeHero.astro';
 import MainLayout from '../../../layouts/MainLayout.astro';
 import LegacyHeader from '../../../components/LegacyHeader.astro';
 import Footer from '../../../components/Footer.astro';
+import PageHero from '../../../components/bf/PageHero.astro';
+import Breadcrumbs from '../../../components/bf/Breadcrumbs.astro';
+import Button from '../../../components/bf/Button.astro';
+import HeroTrust from '../../../components/bf/HeroTrust.astro';
+import Section from '../../../components/bf/Section.astro';
+import { autoGrid, chip, h2 } from '../../../components/bf/classes';
 import { getAllBlogPosts } from '../../../lib/contentful.js';
 import { topicSections } from '../../../lib/blogDisplay.js';
 
@@ -10,63 +15,47 @@ const topics = topicSections(await getAllBlogPosts(), 3);
 ---
 
 <MainLayout
+  bf
   title="Blog topics | Bright Forge"
   description="Browse Bright Forge articles by topic, from local and technical SEO to AI search and reporting, or explore the full blog archive."
 >
   <LegacyHeader slot="header" />
-<ForgeHero title="Blog topics" eyebrow="Blog" breadcrumb="Blog"><p>Choose a topic to find related reading. These lists follow existing article tags, so they may not include every article on a subject.</p><p><a href="/blog/">Browse all articles</a> for the full archive.</p></ForgeHero>
-  <main class="topic-main">
-    <div class="max-w-7xl mx-auto px-6">
-
+  <PageHero eyebrow="Blog">
+    <Breadcrumbs slot="above" items={[{ label: 'Home', href: '/' }, { label: 'Blog' }]} />
+    <Fragment slot="title"><span>Blog topics</span></Fragment>
+    <Fragment slot="body">
+      <p>Choose a topic to find related reading. These lists follow existing article tags, so they may not include every article on a subject.</p>
+      <p><a href="/blog/">Browse all articles</a> for the full archive.</p>
+    </Fragment>
+    <Fragment slot="note"><HeroTrust context="Blog topics" /><p class="m-0 mt-2">Based in the Philippines. Working across the world. British-led SEO. Clear priorities, experienced people and work you can see. <a href="/case-studies/" class="font-semibold text-ink underline hover:text-ember">Explore our work</a></p></Fragment>
+  </PageHero>
+  <div class="topic-main">
+    <Section tone="tint" pad="py-10">
       <nav class="topic-jump" aria-label="Topics on this page">
-        <ul>
+        <ul class="m-0 flex list-none flex-wrap gap-2 p-0">
           {topics.map((topic) => (
             <li>
-              <a href={`#${topic.slug}`}>{topic.label}</a>
-              <span> {topic.posts.length}</span>
+              <a href={`#${topic.slug}`} class:list={[chip, 'inline-flex items-center gap-2 no-underline']}>{topic.label}<span class="rounded-full bg-tint px-2 text-xs font-bold text-ember"> {topic.posts.length}</span></a>
             </li>
           ))}
         </ul>
       </nav>
+    </Section>
+    <Section>
       {topics.map((topic) => (
-        <section class="topic-section" id={topic.slug}>
-          <h2>{topic.label}</h2>
-          <ul class="topic-articles">
+        <section class="topic-section flex scroll-mt-28 flex-col gap-4 border-t border-line pt-8 first:border-0 first:pt-0" id={topic.slug}>
+          <h2 class:list={[h2, 'text-ink']}>{topic.label}</h2>
+          <ul class="topic-articles m-0 grid list-none gap-3 p-0" style={autoGrid(300)}>
             {topic.posts.map((post) => (
-              <li><a href={`/blog/${post.slug}/`}>{post.title}</a></li>
+              <li><a href={`/blog/${post.slug}/`} class="flex h-full min-h-11 items-center justify-between gap-3 rounded-[14px] border border-line bg-white p-[18px] text-[15px] font-semibold text-ink no-underline transition duration-200 hover:-translate-y-[3px] hover:border-forge">{post.title}<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-ember"><path d="M4 12L12 4M6 4h6v6" /></svg></a></li>
             ))}
           </ul>
         </section>
       ))}
       <nav class="topic-next" aria-label="More articles">
-        <a href="/blog/">Browse all articles</a>
+        <Button href="/blog/" variant="ghost">Browse all articles</Button>
       </nav>
-    </div>
-  </main>
+    </Section>
+  </div>
   <Footer />
 </MainLayout>
-
-<style>
-  .topic-main {
-    background: #ffffff;
-    color: #19212e;
-    padding: 5rem 0 6rem;
-  }
-  .eyebrow, .lede, span { color: #465365; }
-  .eyebrow a, ul a { color: #b83e12; text-decoration: none; }
-  h1 {
-    font-size: clamp(2rem, 4vw, 3rem);
-    font-weight: 800;
-    margin: 0.8rem 0 1rem;
-  }
-  ul { list-style: none; padding: 0; }
-  li { margin: 0 0 0.7rem; }
-  .topic-jump ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1.75rem; margin-bottom: 2.5rem; }
-  .topic-jump a { display: inline-block; padding: 0.5rem 0; }
-  .topic-section { scroll-margin-top: 7rem; margin-bottom: 2.5rem; }
-  h2 { font-size: 1.5rem; font-weight: 800; margin-bottom: 1.25rem; }
-  .topic-articles { columns: 2; gap: 2rem; }
-  .topic-articles li { break-inside: avoid; margin: 0 0 0.6rem; }
-  .topic-next a { color: #b83e12; text-decoration: underline; display: inline-block; padding: 0.75rem 0; }
-  @media (max-width: 700px) { .topic-articles { columns: 1; } }
-</style>
