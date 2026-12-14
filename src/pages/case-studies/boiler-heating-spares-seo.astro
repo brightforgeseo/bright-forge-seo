@@ -2,7 +2,7 @@
 import MainLayout from "../../layouts/MainLayout.astro";
 import LegacyHeader from "../../components/LegacyHeader.astro";
 import Footer from "../../components/Footer.astro";
-import ContactSection from "../../components/ContactSection.astro";
+import ContactBand from "../../components/bf/ContactBand.astro";
 import CaseStudyHero from "../../components/bf/CaseStudyHero.astro";
 import { caseProofItems } from "../../lib/caseMetrics";
 import "../../styles/bf-case-study.css";
@@ -160,16 +160,10 @@ const proofItems = caseProofItems(metrics, 'Search Console, last 6 months versus
       <ButtonSecondary href="/contact/" text="Request an SEO Review" /></Fragment>
   </CaseStudyHero>
 
-  <main class="case-study-page">
+  <main class="case-study-page" data-bf>
 
     <section class="overview-section">
       <div class="case-container overview-grid">
-        <div>
-          <p class="eyebrow">The short version</p>
-          <h2>More <span>organic clicks</span> for a specialist parts catalog</h2>
-          <p>The comparison records 14.1k clicks in the previous six months and 16.6k in the last six months. Impressions increased from 1.06M to 1.17M. These are the rounded totals displayed in Search Console.</p>
-          <p>Average position improved from 18.5 to 18.0 and CTR from 1.3% to 1.4%. The image does not reveal exact calendar dates, country or device filters, or which pages and queries changed.</p>
-        </div>
         <aside class="case-summary-card">
           <h3>Comparison snapshot</h3>
           <dl>
@@ -180,6 +174,12 @@ const proofItems = caseProofItems(metrics, 'Search Console, last 6 months versus
             <div><dt>Recommended review</dt><dd>Part identification, compatibility information, category links and query analysis</dd></div>
           </dl>
         </aside>
+        <div>
+          <p class="eyebrow">The short version</p>
+          <h2>More <span>organic clicks</span> for a specialist parts catalog</h2>
+          <p>The comparison records 14.1k clicks in the previous six months and 16.6k in the last six months. Impressions increased from 1.06M to 1.17M. These are the rounded totals displayed in Search Console.</p>
+          <p>Average position improved from 18.5 to 18.0 and CTR from 1.3% to 1.4%. The image does not reveal exact calendar dates, country or device filters, or which pages and queries changed.</p>
+        </div>
       </div>
     </section>
 
@@ -366,7 +366,7 @@ const proofItems = caseProofItems(metrics, 'Search Console, last 6 months versus
     </section>
   </main>
 
-  <ContactSection />
+  <ContactBand />
   <Footer slot="footer" />
 </MainLayout>
 
