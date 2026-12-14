@@ -1,8 +1,8 @@
 ---
 // Answer-first block placed directly under a page hero (content recovery, December 2026).
 // It states in plain words what the service is, who it is for, how it works, how pricing works
-// and the usual timeline, then names the person who reviewed the page, with Person structured data
-// that links to the author profile. Copy is per page; facts must already be published on the site.
+// and the usual timeline. Person structured data links to the author profile (no visible "reviewed by" claim:
+// owner did not review each page, removed 14 Dec 2026). Copy is per page; facts must already be published on the site.
 import Section from './Section.astro';
 import { eyebrow, h2 } from './classes';
 import { authors } from '../../lib/authors.js';
@@ -23,7 +23,6 @@ interface Props {
 }
 const { title, answer, facts, related = [], relatedLabel = 'Related services', reviewer = 'ben-lowe', reviewed = '2026-12-14', id = 'short-answer', tone = 'white' } = Astro.props;
 const person = authors[reviewer];
-const reviewedLabel = new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }).format(new Date(`${reviewed}T00:00:00Z`));
 const personLd = person && {
   '@context': 'https://schema.org',
   '@type': 'Person',
@@ -51,12 +50,6 @@ const personLd = person && {
             <Fragment><a href={l.href} class="font-semibold text-ink underline underline-offset-4 hover:text-ember">{l.label}</a>{i < related.length - 1 ? ' · ' : ''}</Fragment>
           ))}
         </p>
-      )}
-      {person && (
-        <div class="mt-2 flex items-center gap-3 border-t border-line pt-4 text-[15px] text-ink-soft">
-          <img src={person.avatar} alt="" width="44" height="44" loading="lazy" decoding="async" class="size-11 flex-none rounded-full object-cover" />
-          <p class="m-0">Reviewed by <a href={`/authors/${person.slug}/`} class="font-semibold text-ink underline underline-offset-4 hover:text-ember">{person.name}</a>, {person.role}{person.yearsExperience ? `, ${person.yearsExperience} years in SEO` : ''}. Last reviewed <time datetime={reviewed}>{reviewedLabel}</time>.</p>
-        </div>
       )}
     </div>
     <dl class="m-0 flex min-w-0 flex-[0_1_400px] flex-col rounded-[18px] border border-line bg-tint p-6" aria-label="Key facts">
