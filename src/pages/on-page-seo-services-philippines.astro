@@ -15,7 +15,7 @@ import CtaBand from '../components/bf/CtaBand.astro';
 import ProofResults from '../components/bf/ProofResults.astro';
 import EvidenceSection from '../components/bf/EvidenceSection.astro';
 import ContactBand from '../components/bf/ContactBand.astro';
-import { autoGrid, card, eyebrow, eyebrowDark, h2 } from '../components/bf/classes';
+import { autoGrid, card, eyebrow, eyebrowDark, h2, cardDark } from '../components/bf/classes';
 import { serviceProof } from '../lib/bfServiceProof';
 import '../styles/bf-service.css';
 
@@ -273,7 +273,7 @@ const faqs = [
       <p class="m-0 mt-2">Based in the Philippines. Working across the world. British-led SEO. Clear priorities, experienced people and work you can see. <a href="/case-studies/" class="font-semibold text-ink underline hover:text-ember">Explore our work</a></p>
     </Fragment>
   </PageHero>
-  <Section tone="white">
+  <Section tone="tint">
     <div class="flex flex-wrap items-start gap-x-14 gap-y-10">
       <div class="flex min-w-0 flex-[1_1_520px] flex-col gap-4">
         <p class:list={["m-0", eyebrow]}>What you get</p>
@@ -290,9 +290,9 @@ const faqs = [
       <aside aria-label="On-page SEO diagnosis questions" class="flex min-w-0 flex-[0_1_420px] flex-col gap-3 rounded-[18px] bg-ink p-7"><h3 class:list={["m-0", eyebrowDark]}>Five questions we ask of every page</h3><ul class="m-0 flex list-none flex-col gap-3 p-0"><li class="flex gap-3 text-[15px] leading-[1.55] text-white"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" class="mt-0.5 flex-none"><rect width="20" height="20" rx="6" fill="#F26522"/><path d="M5.5 10.5l3 3 6-7" stroke="#1A1F2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Does the page match what the searcher wanted?</span></li><li class="flex gap-3 text-[15px] leading-[1.55] text-white"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" class="mt-0.5 flex-none"><rect width="20" height="20" rx="6" fill="#F26522"/><path d="M5.5 10.5l3 3 6-7" stroke="#1A1F2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Is the offer clear in the first few seconds?</span></li><li class="flex gap-3 text-[15px] leading-[1.55] text-white"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" class="mt-0.5 flex-none"><rect width="20" height="20" rx="6" fill="#F26522"/><path d="M5.5 10.5l3 3 6-7" stroke="#1A1F2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Do the title, H1 and headings say the same thing?</span></li><li class="flex gap-3 text-[15px] leading-[1.55] text-white"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" class="mt-0.5 flex-none"><rect width="20" height="20" rx="6" fill="#F26522"/><path d="M5.5 10.5l3 3 6-7" stroke="#1A1F2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Does the page show enough proof to earn trust?</span></li><li class="flex gap-3 text-[15px] leading-[1.55] text-white"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" class="mt-0.5 flex-none"><rect width="20" height="20" rx="6" fill="#F26522"/><path d="M5.5 10.5l3 3 6-7" stroke="#1A1F2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Is there one clear route to an inquiry?</span></li></ul></aside>
     </div>
   </Section>
-  <Section tone="tint" pad="py-14">
+  <Section pad="py-14" tone="dark">
     <div class="grid gap-4" style={autoGrid(280)}>
-      {proofItems.map((item) => <Tile title={item.title} text={item.copy} />)}
+      {proofItems.map((item) => <Tile tone="dark" title={item.title} text={item.copy} />)}
     </div>
   </Section>
   <Section id="optimise">
@@ -320,15 +320,15 @@ const faqs = [
       </table></div>
     </div>
   </Section>
-  <Section>
-    <SectionHeading eyebrow="Where it applies" title="Four page types where <span>on-page SEO</span> pays first" wide>
+  <Section tone="dark">
+    <SectionHeading dark eyebrow="Where it applies" title="Four page types where <span>on-page SEO</span> pays first" wide>
       <p>On-page work does most on pages with commercial value, existing search signals or a clear role in the customer journey. In practice that means these four.</p>
     </SectionHeading>
     <div class="grid gap-4" style={autoGrid(260)}>
-      {pageTypes.map((item, i) => <Tile title={item.title} text={item.copy} />)}
+      {pageTypes.map((item, i) => <Tile tone="dark" title={item.title} text={item.copy} />)}
     </div>
   </Section>
-  <Section tone="tint">
+  <Section>
     <div class="flex flex-wrap items-start gap-x-14 gap-y-10">
       <div class="flex min-w-0 flex-[1_1_520px] flex-col gap-4">
         <p class:list={["m-0", eyebrow]}>Page prioritization</p>
@@ -341,7 +341,7 @@ const faqs = [
       <div class="flex min-w-0 flex-[0_1_420px] flex-col gap-3 rounded-[18px] bg-ink p-7"><ul class="m-0 flex list-none flex-col gap-3 p-0">{prioritySignals.map((item) => <li class="flex gap-3 text-[15px] leading-[1.55] text-white"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" class="mt-0.5 flex-none"><rect width="20" height="20" rx="6" fill="#F26522"/><path d="M5.5 10.5l3 3 6-7" stroke="#1A1F2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{item}</span></li>)}</ul></div>
     </div>
   </Section>
-  <Section>
+  <Section tone="tint">
     <SectionHeading eyebrow="Our process" title="Five steps from <span>page audit</span> to measured result" wide>
       <p>We diagnose first, map intent second and change the page third. We record the release date and keep the previous copy available for rollback, so the comparison after release rests on a known change. The page list and reporting are set out in a written proposal.</p>
     </SectionHeading>
@@ -392,18 +392,18 @@ const faqs = [
       </ul>
     </div>
   </Section>
-  <Section>
-    <SectionHeading eyebrow="Connected SEO work" title="Six services that work alongside <span>on-page SEO</span>" wide>
+  <Section tone="dark">
+    <SectionHeading dark eyebrow="Connected SEO work" title="Six services that work alongside <span>on-page SEO</span>" wide>
       <p>A page can carry only so much alone. Technical health, keyword research, content quality, internal linking and authority all decide whether an on-page gain holds, which is why on-page work is planned alongside these six services.</p>
     </SectionHeading>
     <div class="grid gap-4" style={autoGrid(300)}>
       {connectedServices.map((service) => (
-        <a href={service.href} class:list={[card, 'group flex flex-col gap-2']}><h3 class="m-0 font-display text-lg font-bold text-ink group-hover:text-ember">{service.title}</h3><p class="m-0 text-[15px] leading-[1.55] text-ink-soft">{service.copy}</p></a>
+        <a href={service.href} class:list={[cardDark, 'group flex flex-col gap-2']}><h3 class="m-0 font-display text-lg font-bold text-white group-hover:text-glow">{service.title}</h3><p class="m-0 text-[15px] leading-[1.55] text-mist">{service.copy}</p></a>
       ))}
     </div>
     <div class="bf-prose"><p>Need page optimization as part of agency fulfillment? Our <a href="/white-label-seo-services-philippines/">white-label SEO outsourcing</a> supports your delivery while your agency keeps the client relationship.</p></div>
   </Section>
-  <Section tone="tint">
+  <Section>
     <SectionHeading eyebrow="Questions buyers ask" title="<span>On-page SEO</span> FAQs" />
     <Faq items={faqs.map((f) => ({ q: f.question, a: f.answer }))} />
   </Section>

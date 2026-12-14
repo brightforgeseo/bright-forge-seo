@@ -1,4 +1,5 @@
 ---
+import '../styles/bf-service.css';
 import MainLayout from '../layouts/MainLayout.astro';
 import serviceEvidence from '../data/serviceEvidence.json';
 import LegacyHeader from '../components/LegacyHeader.astro';
@@ -17,7 +18,7 @@ import Steps from '../components/bf/Steps.astro';
 import TierPicker from '../components/bf/TierPicker.astro';
 import Faq from '../components/bf/Faq.astro';
 import CtaBand from '../components/bf/CtaBand.astro';
-import { autoGrid, card, eyebrow, h2 } from '../components/bf/classes';
+import { autoGrid, card, cardDark, eyebrow, h2 } from '../components/bf/classes';
 import { ecommerceProof } from '../lib/bfProof';
 import { escapeHtml } from '../lib/escapeHtml';
 
@@ -176,20 +177,20 @@ const phases = [
     </div>
   </PageHero>
 
-  <Section pad="pt-2 pb-12">
+  <Section pad="pt-2 pb-12" tone="tint">
     <div class="grid gap-4" style={autoGrid(240)} aria-label="Ecommerce SEO proof points">
-      {proofPoints.map(([title, text]) => <Tile tone="tint" title={title} text={text} />)}
+      {proofPoints.map(([title, text]) => <Tile title={title} text={text} />)}
     </div>
   </Section>
 
-  <Section id="who-for" pad="py-16">
-    <SectionHeading eyebrow="Who this is for" title="An ecommerce SEO agency for stores that <span>compete on more than ad spend</span>" wide>
+  <Section id="who-for" pad="py-16" tone="dark">
+    <SectionHeading dark eyebrow="Who this is for" title="An ecommerce SEO agency for stores that <span>compete on more than ad spend</span>" wide>
       <p>We fix those catalog problems where it pays, at the template. We review categories, filters, variants, internal links and product information against search demand, then write a proposal that separates template changes from content work and names what needs your developer or your merchandising team.</p>
       <p>You stock products people search for, yet the range has no category page that could rank for it. Or your filters create duplicate URLs while the products you most want to sell stay hidden. Paid traffic covers the gap for as long as you keep paying. We find the page and template changes that close it.</p>
       <p>We work with stores that want category terms, product long-tail searches and buying-intent content pulling in the same direction, whether the competition is a marketplace, a big-box retailer or a well-funded DTC rival.</p>
     </SectionHeading>
     <div class="grid gap-4" style={autoGrid(240)}>
-      {audiences.map(([title, text]) => <Tile tone="tint" title={title} text={text} />)}
+      {audiences.map(([title, text]) => <Tile tone="dark" title={title} text={text} />)}
     </div>
   </Section>
 
@@ -238,12 +239,9 @@ const phases = [
     </div>
   </Section>
 
-  <section class="pf-section" id="seo-or-rebuild">
-    <div class="pf-wrap">
-      <p class="eyebrow">SEO or a new store</p>
-      <h2>Do you need <span>ecommerce SEO or a rebuild</span>?</h2>
-      <p class="pf-lede">We do both, and we keep them apart. Most stores that come to us need better pages on the platform they already have. A few are held back by the store itself.</p>
-      <div class="pf-table-wrap"><table class="pf-table">
+  <Section id="seo-or-rebuild">
+    <SectionHeading eyebrow="SEO or a new store" title="Do you need <span>ecommerce SEO or a rebuild</span>?" text="We do both, and we keep them apart. Most stores that come to us need better pages on the platform they already have. A few are held back by the store itself." />
+    <div class="pf-table-wrap"><table class="pf-table">
         <thead><tr><th scope="col">Question</th><th scope="col">Ecommerce SEO on your current store</th><th scope="col">A store build or rebuild</th></tr></thead>
         <tbody>
           <tr><th scope="row">When it fits</th><td>The store works and takes orders, but categories and products are hard to find in search.</td><td>The catalog, templates or checkout cannot do what the business needs, whatever the SEO.</td></tr>
@@ -252,24 +250,23 @@ const phases = [
           <tr><th scope="row">What protects your rankings</th><td>Changes are approved before release and checked on the live store afterwards.</td><td>Important URLs, redirects and category relationships are mapped before the structure changes.</td></tr>
         </tbody>
       </table></div>
-      <p class="pf-note">The build column summarizes our <a href="/development/#store-build-scope">ecommerce development scope</a>. A platform move is planned through our <a href="/website-migration-services/">migration service</a>.</p>
-    </div>
-  </section>
+    <p class="pf-note">The build column summarizes our <a href="/development/#store-build-scope">ecommerce development scope</a>. A platform move is planned through our <a href="/website-migration-services/">migration service</a>.</p>
+  </Section>
 
-  <Section id="process" pad="py-16">
+  <Section id="process" pad="py-16" tone="tint">
     <SectionHeading eyebrow="How a campaign runs" title="Four phases of <span>an ecommerce SEO campaign</span>" />
     <Steps steps={phases} />
   </Section>
 
-  <Section tone="tint" id="store-results">
-    <SectionHeading eyebrow="Published store results" title="Five stores <span>with published Search Console figures</span>" text="Each comparison states its period and what it cannot show. Three cards report click comparisons for named clients across four storefronts and one covers an unnamed parts retailer; the Speediance UK card sets out project scope, and the last is a review of an AI referral report. Click totals are not orders or revenue." wide />
+  <Section id="store-results" tone="dark">
+    <SectionHeading dark eyebrow="Published store results" title="Five stores <span>with published Search Console figures</span>" text="Each comparison states its period and what it cannot show. Three cards report click comparisons for named clients across four storefronts and one covers an unnamed parts retailer; the Speediance UK card sets out project scope, and the last is a review of an AI referral report. Click totals are not orders or revenue." wide />
     <div class="grid gap-4" style={autoGrid(320)}>
       {storeResults.map((r) => (
-        <article class:list={[card, 'flex flex-col gap-2.5 hover:translate-y-0']}>
-          <p class="m-0 text-xs font-semibold uppercase tracking-[0.1em] text-ember">{r.tag}</p>
-          <h3 class="m-0 font-display text-xl font-bold leading-tight text-ink">{r.title}</h3>
-          <p class="m-0 text-[15px] leading-[1.55] text-ink-soft">{r.copy}</p>
-          <a href={r.href} class="mt-auto inline-flex min-h-11 items-center self-start text-[15px] font-semibold text-ink underline hover:text-ember">{r.link} <span aria-hidden="true" class="ml-1">→</span></a>
+        <article class:list={[cardDark, 'flex flex-col gap-2.5 hover:translate-y-0']}>
+          <p class="m-0 text-xs font-semibold uppercase tracking-[0.1em] text-glow">{r.tag}</p>
+          <h3 class="m-0 font-display text-xl font-bold leading-tight text-white">{r.title}</h3>
+          <p class="m-0 text-[15px] leading-[1.55] text-mist">{r.copy}</p>
+          <a href={r.href} class="mt-auto inline-flex min-h-11 items-center self-start text-[15px] font-semibold text-white underline hover:text-glow">{r.link} <span aria-hidden="true" class="ml-1">→</span></a>
         </article>
       ))}
     </div>

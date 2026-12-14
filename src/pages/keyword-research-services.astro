@@ -16,7 +16,7 @@ import CtaBand from '../components/bf/CtaBand.astro';
 import ProofResults from '../components/bf/ProofResults.astro';
 import EvidenceSection from '../components/bf/EvidenceSection.astro';
 import ContactBand from '../components/bf/ContactBand.astro';
-import { autoGrid, card, eyebrow, eyebrowDark, h2 } from '../components/bf/classes';
+import { autoGrid, card, eyebrow, eyebrowDark, h2, cardDark } from '../components/bf/classes';
 import { serviceProof } from '../lib/bfServiceProof';
 import '../styles/bf-service.css';
 
@@ -275,7 +275,7 @@ const faqs = [
       <div class="flex items-center justify-between gap-4 rounded-xl border border-tint-line bg-white px-4 py-3"><span class="flex items-center gap-3 text-[15px] text-ink"><i aria-hidden="true" class="size-2.5 flex-none rounded-full bg-line-strong"></i>what is SEO</span><strong class="text-right text-sm font-semibold text-ink-soft">Support content</strong></div>
     </div>
   </PageHero>
-  <Section tone="white">
+  <Section tone="tint">
     <div class="flex flex-wrap items-start gap-x-14 gap-y-10">
       <div class="flex min-w-0 flex-[1_1_520px] flex-col gap-4">
         <p class:list={["m-0", eyebrow]}>Search demand into decisions</p>
@@ -291,13 +291,13 @@ const faqs = [
       <aside class="flex min-w-0 flex-[0_1_380px] flex-col gap-3 rounded-[18px] bg-ink p-7"><span class="text-xs font-semibold uppercase tracking-[0.14em] text-glow">Bright Forge approach</span><strong class="font-display text-2xl font-bold leading-tight text-white">Research only matters when it changes the page plan.</strong><p class="m-0 text-[15px] leading-[1.55] text-mist">We connect each keyword group to a URL, a page type, a content action and a way to measure progress.</p></aside>
     </div>
   </Section>
-  <Section tone="tint" id="deliverables">
-    <SectionHeading eyebrow="What you get" title="Six <span>keyword research</span> deliverables, and what each one decides" wide>
+  <Section id="deliverables" tone="dark">
+    <SectionHeading dark eyebrow="What you get" title="Six <span>keyword research</span> deliverables, and what each one decides" wide>
       <p>Together they turn a list of searches into a page strategy, a content plan and an order of work. The keyword map and the roadmap carry all six.</p>
     </SectionHeading>
     <div class="grid gap-4" style={autoGrid(300)}>
       {researchDeliverables.map((item, i) => (
-        <Tile kicker={String(i + 1).padStart(2, '0')} title={item.title} text={item.copy} />
+        <Tile tone="dark" kicker={String(i + 1).padStart(2, '0')} title={item.title} text={item.copy} />
       ))}
     </div>
   </Section>
@@ -328,7 +328,7 @@ const faqs = [
       {siteTypes.map((item) => <Tile tone="dark" title={item.title} text={item.copy} />)}
     </div>
   </Section>
-  <Section>
+  <Section tone="tint">
     <SectionHeading eyebrow="Illustrative keyword-map row" title="One <span>keyword-map row</span>, worked from query to decision" wide>
       <p>This example shows our decision format. It is not measured demand or a completed client recommendation. The URL and query are illustrative, and no search volume or ranking is implied.</p>
       <p>Before approving the action, we would inspect the market-specific search results and check Search Console for the existing page. If the evidence showed that buyers want a separate comparison and not a supplier quote, the recommendation would change.</p>
@@ -337,7 +337,7 @@ const faqs = [
       {avoidItems.map((item, i) => <Tile kicker={String(i + 1).padStart(2, '0')} title={item.title} text={item.copy} />)}
     </div>
   </Section>
-  <Section tone="tint" id="sample-keyword-map">
+  <Section id="sample-keyword-map">
     <SectionHeading eyebrow="Sample keyword map" title="The same row, laid out as it appears in the <span>keyword map</span>">
       <p>This is the illustrative roofing example from the section above, set against the map's ten fields. It shows the format only: no search volume, ranking or client is implied.</p>
     </SectionHeading>
@@ -360,15 +360,15 @@ const faqs = [
       <p class="pf-note">Price ranges would be published only if the contractor supplies and approves them.</p>
     </div>
   </Section>
-  <Section>
+  <Section tone="tint">
     <SectionHeading eyebrow="Process" title="Five steps from <span>keyword data</span> to an SEO roadmap" />
     <Steps steps={processSteps.map((s) => ({ title: s.title, text: s.copy }))} />
   </Section>
-  <Section tone="tint">
+  <Section tone="dark">
     <div class="flex flex-wrap items-start gap-x-14 gap-y-10">
       <div class="flex min-w-0 flex-[1_1_520px] flex-col gap-4">
-        <p class:list={["m-0", eyebrow]}>After the research</p>
-        <h2 class:list={[h2, 'text-ink [&_span]:text-forge-deep [&_em]:text-forge-deep']}>After the <span>keyword map</span>: six ways to put it to work</h2>
+        <p class:list={["m-0", eyebrowDark]}>After the research</p>
+        <h2 class:list={[h2, 'text-white [&_span]:text-glow [&_em]:text-glow']}>After the <span>keyword map</span>: six ways to put it to work</h2>
         <div class="bf-prose">
           <p>Keyword research earns its fee when it feeds straight into implementation. That might mean rewriting a service page, building a new location page, improving internal links, creating supporting articles or fixing the technical issues that block the target pages.</p>
           <p>If you only need the research, we hand over the roadmap and your team takes it from there. If you want execution, we turn the plan into content, on-page improvements, technical fixes and campaign tracking. Either way, the scope is set out in a written proposal.</p>
@@ -376,7 +376,7 @@ const faqs = [
       </div>
       <div class="grid min-w-0 flex-[1_1_440px] gap-3 sm:grid-cols-2">
         {connectedServices.map((service) => (
-          <a href={service.href} class:list={[card, 'group flex flex-col gap-1.5 p-5']}><strong class="font-display text-lg font-bold text-ink group-hover:text-ember">{service.title}</strong><span class="text-[14px] leading-[1.55] text-ink-soft">{service.copy}</span></a>
+          <a href={service.href} class:list={[cardDark, 'group flex flex-col gap-1.5 p-5']}><strong class="font-display text-lg font-bold text-white group-hover:text-glow">{service.title}</strong><span class="text-[14px] leading-[1.55] text-mist">{service.copy}</span></a>
         ))}
       </div>
     </div>
