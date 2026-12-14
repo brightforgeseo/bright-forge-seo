@@ -12,8 +12,10 @@ import SectionHeading from '../components/bf/SectionHeading.astro';
 import BlogPostCard from '../components/bf/BlogPostCard.astro';
 import BlogFeaturedCard from '../components/bf/BlogFeaturedCard.astro';
 import BlogHeroNote from '../components/bf/BlogHeroNote.astro';
-import { autoGrid, chip, label as labelCls } from '../components/bf/classes';
-import '../styles/bf-blog-guard.css';
+import CtaBand from '../components/bf/CtaBand.astro';
+import { autoGrid, chip as chipBase, label as labelCls } from '../components/bf/classes';
+// global.css forces .bg-white to grey with !important, which would hide the pressed state; same grey, no !important.
+const chip = chipBase.replace('bg-white', 'bg-[#f7f8fa]');
 import { getAllBlogPosts } from '../lib/contentful';
 import { displayAuthorName } from '../lib/authors.js';
 import { topicSections, topicSlug, topicLabel } from '../lib/blogDisplay.js';
@@ -93,7 +95,6 @@ const recentPosts = [...blogPosts]
 >
   <LegacyHeader slot="header" />
 
-  <div class="bf-blog">
   <!-- Hero: the bundle's PageHero with the featured article as its panel -->
   <PageHero eyebrow="Blog">
     <Breadcrumbs slot="above" items={[{ label: 'Home', href: '/' }, { label: 'Blog' }]} />
@@ -195,24 +196,13 @@ const recentPosts = [...blogPosts]
     </div>
   </Section>
 
-  <!-- Closing call to action, in the bundle's CtaBand style with the page's own copy -->
-  <div class="bg-white">
-    <div class="mx-auto w-full max-w-[1200px] px-6 pb-[72px] pt-6">
-      <div class="relative flex flex-wrap items-center justify-between gap-x-12 gap-y-7 overflow-hidden rounded-[20px] bg-ink p-8 sm:p-12">
-        <div aria-hidden="true" class="pointer-events-none absolute -right-20 -top-20 size-[360px] rounded-full bg-[radial-gradient(circle,rgba(242,101,34,0.45)_0%,rgba(242,101,34,0)_70%)]"></div>
-        <div class="relative flex min-w-0 flex-[1_1_420px] flex-col gap-3">
-          <h2 class="m-0 font-display text-[clamp(28px,3vw,42px)] font-extrabold leading-[1.05] tracking-[-0.02em] text-white">Seeing One of These <span class="text-glow">Problems on Your Site</span>?</h2>
-          <p class="m-0 text-[17px] leading-[1.55] text-mist">Send us the URL and what you have already tried. We will review the site and suggest a next step.</p>
-        </div>
-        <div class="relative flex flex-wrap gap-3">
-          <Button href="/contact/">Request an SEO Review</Button>
-          <Button href="/" variant="ghost-dark">Back to Home</Button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  </div>
+  <!-- Closing call to action: the bundle's CtaBand with the page's own copy -->
+  <CtaBand
+    title="Seeing One of These <span>Problems on Your Site</span>?"
+    text="Send us the URL and what you have already tried. We will review the site and suggest a next step."
+    primary={{ label: 'Request an SEO Review', href: '/contact/' }}
+    secondary={{ label: 'Back to Home', href: '/' }}
+  />
 
   <ContactSection />
   <Footer slot="footer" />

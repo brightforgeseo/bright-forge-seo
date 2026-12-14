@@ -1,6 +1,9 @@
 ---
 import '../styles/global.css';
 import '../styles/light-theme.css';
+// This template renders its own document rather than MainLayout, so it loads the redesign stylesheets itself.
+import '../styles/bf-effects.css';
+import '../styles/bf-compat.css';
 import AnalyticsScope from './AnalyticsScope.astro';
 import ForgeProofCards from './ForgeProofCards.astro';
 import Breadcrumbs from './bf/Breadcrumbs.astro';
@@ -8,7 +11,8 @@ import Button from './bf/Button.astro';
 import BlogToc from './bf/BlogToc.astro';
 import BlogPostCard from './bf/BlogPostCard.astro';
 import BlogHeroNote from './bf/BlogHeroNote.astro';
-import '../styles/bf-blog-guard.css';
+import Section from './bf/Section.astro';
+import SectionHeading from './bf/SectionHeading.astro';
 import { autoGrid, container, eyebrow as eyebrowCls, h1 as h1Cls, h2 as h2Cls } from './bf/classes';
 import ActionBar from './ActionBar.astro';
 
@@ -225,9 +229,9 @@ if (content && midCtaBeforeId) {
   
   <main>
 
-  <article class="blog-article bf-blog">
+  <article class="blog-article">
   <!-- Article header: the bundle's blog-post header with the article's real data -->
-  <header class="relative overflow-hidden bg-white text-ink">
+  <header class="relative overflow-hidden text-ink">
     <div aria-hidden="true" class="bf-grid bf-grid-fade pointer-events-none absolute inset-0"></div>
     <div class:list={[container, 'relative flex flex-col gap-[18px] pb-10 pt-11']}>
       <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Blog', href: '/blog/' }, { label: category }]} />
@@ -256,13 +260,14 @@ if (content && midCtaBeforeId) {
 
   <!-- Article Content: navigation beside the article on wide screens, above it on phones -->
   <section class="article-content">
-    <div class:list={[container, 'flex flex-wrap items-start gap-x-14 gap-y-8 pb-16 pt-10']}>
+    <!-- Not the shared .bf-c container: the Contentful body must keep the site's own max-w rules. No max-w class here for the same reason. -->
+    <div class="mx-auto flex w-full flex-wrap items-start gap-x-14 gap-y-8 px-6 pb-16 pt-10" style="max-width:1356px">
       {tableOfContents && tableOfContents.length > 0 && (
         <aside class="table-of-contents-bf w-full min-w-0 rounded-[14px] border border-line bg-white p-5 lg:w-auto lg:flex-[0_1_300px] lg:border-0 lg:p-0">
           <BlogToc headings={tableOfContents} />
         </aside>
       )}
-      <div class="main-content min-w-0 max-w-[780px] flex-[1_1_560px]">
+      <div class="main-content min-w-0 flex-[1_1_560px]" style="max-width:800px">
         <div class="content-body max-w-none">
           {content ? (
             <>
@@ -375,12 +380,8 @@ if (content && midCtaBeforeId) {
 
   <!-- Related Articles -->
   {relatedArticles && relatedArticles.length > 0 && (
-    <section class="bg-tint text-ink">
-      <div class:list={[container, 'flex flex-col gap-9 py-16']}>
-        <div class="flex max-w-[780px] flex-col gap-3">
-          <p class:list={['m-0', eyebrowCls]}>Keep reading</p>
-          <h2 class:list={[h2Cls, 'text-ink']}>Related <span class="text-forge-deep">Articles</span></h2>
-        </div>
+    <Section tone="tint" class="related-articles-bf">
+        <SectionHeading eyebrow="Keep reading" title="Related <span>Articles</span>" />
         <div class="grid gap-4" style={autoGrid(250)}>
           {relatedArticles.map((article) => (
             <BlogPostCard
@@ -393,8 +394,7 @@ if (content && midCtaBeforeId) {
             />
           ))}
         </div>
-      </div>
-    </section>
+    </Section>
   )}
 
   <!-- Newsletter CTA -->
