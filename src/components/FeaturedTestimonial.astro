@@ -1,51 +1,28 @@
 ---
-// Featured testimonial with a public Google source
+// Featured testimonial with a public Google source, as a dark band in the redesign's design language.
+import Section from './bf/Section.astro';
+import SectionHeading from './bf/SectionHeading.astro';
+const star = 'M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z';
 ---
-
-<section class="featured-testimonial-section py-16 bg-[#ffffff]">
-  <div class="max-w-7xl mx-auto px-4">
-    <div class="text-center mb-12">
-      <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-widest mb-3 md:mb-4 text-[#b83e12] border border-[rgba(240,98,42,0.15)]" style="background:linear-gradient(135deg,rgba(240,98,42,0.1),rgba(240,98,42,0.05))">
-        A NAMED CLIENT REVIEW
+<Section tone="dark">
+  <SectionHeading dark eyebrow="A named client review" title="TeamStats, <span>in the Client's Own Words</span>" />
+  <figure class="relative m-0 flex flex-col gap-6 overflow-hidden rounded-[20px] border border-white/15 bg-white/5 p-8 sm:p-12">
+    <div aria-hidden="true" class="pointer-events-none absolute -right-24 -top-24 size-[360px] rounded-full bg-[radial-gradient(circle,rgba(242,101,34,0.35)_0%,rgba(242,101,34,0)_70%)]"></div>
+    <div class="relative flex gap-1 text-glow" role="img" aria-label="5 out of 5 stars">
+      {[0, 1, 2, 3, 4].map(() => <svg aria-hidden="true" class="size-5" viewBox="0 0 20 20" fill="currentColor"><path d={star} /></svg>)}
+    </div>
+    <blockquote class="relative m-0">
+      <p class="m-0 max-w-[900px] font-display text-[clamp(22px,2.4vw,32px)] font-bold leading-[1.25] tracking-[-0.01em] text-white">"Working with Bright Forge SEO has been a huge benefit for TeamStats. They understand our needs and deliver consistently."</p>
+    </blockquote>
+    <figcaption class="relative flex flex-wrap items-center gap-4">
+      <span aria-hidden="true" class="flex size-12 items-center justify-center rounded-full bg-forge font-display text-xl font-bold text-ink">T</span>
+      <span class="flex flex-col">
+        <h4 class="m-0 font-display text-lg font-bold text-white">
+          <a href="https://www.google.com/maps/contrib/116331598386131030776/place/ChIJE2gAZiKxlzMRs_CdsvEp-4I/@33.1283139,60.4938897,3z/data=!4m6!1m5!8m4!1e1!2s116331598386131030776!3m1!1e1?hl=en&entry=ttu" target="_blank" rel="noopener noreferrer" class="text-white no-underline hover:text-glow" data-analytics-event="featured_review_source">Tom Stanbury</a>
+        </h4>
+        <span class="text-sm font-semibold text-glow">View the public Google source</span>
       </span>
-      <h2 class="text-2xl md:text-4xl font-bold text-slate-900 mb-3 md:mb-4 leading-tight" style="font-family: 'Outfit', sans-serif; font-weight: 800;">
-        TeamStats, <span class="text-[#b83e12]">in the Client's Own Words</span>
-      </h2>
-    </div>
-
-    <div class="max-w-4xl mx-auto">
-      <div class="bg-[#f7f8fa] rounded-2xl md:rounded-3xl p-6 md:p-12 shadow-xl border border-[rgba(240,98,42,0.15)]">
-        <div class="flex justify-center mb-4 md:mb-6">
-          <div class="flex gap-1.5 md:gap-2 text-yellow-400 text-xl md:text-2xl">
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-          </div>
-        </div>
-
-        <blockquote class="text-base md:text-2xl text-[#19212e] text-center leading-relaxed mb-6 md:mb-8 font-medium italic">
-          "Working with Bright Forge SEO has been a huge benefit for TeamStats. They understand our needs and deliver consistently."
-        </blockquote>
-
-        <div class="flex items-center justify-center gap-3 md:gap-4">
-          <div class="w-12 h-12 md:w-16 md:h-16 bg-gradient-to-br from-[#f0622a] to-[#ff9a62] rounded-full flex items-center justify-center text-slate-900 font-bold text-lg md:text-2xl">
-            T
-          </div>
-          <div class="text-left">
-            <h4 class="text-base md:text-xl font-bold text-[#19212e]">
-              <a href="https://www.google.com/maps/contrib/116331598386131030776/place/ChIJE2gAZiKxlzMRs_CdsvEp-4I/@33.1283139,60.4938897,3z/data=!4m6!1m5!8m4!1e1!2s116331598386131030776!3m1!1e1?hl=en&entry=ttu" target="_blank" rel="noopener noreferrer" class="hover:text-[#b83e12] transition-colors" data-analytics-event="featured_review_source">
-                Tom Stanbury
-              </a>
-            </h4>
-            <p class="text-[#b83e12] font-medium text-sm md:text-base">View the public Google source</p>
-          </div>
-        </div>
-
-        <p class="text-sm md:text-base text-[#465365] text-center leading-relaxed mt-6 md:mt-8">TeamStats is a UK football team management app, and the review sits beside a published figure. In our <a href="/case-studies/football-app-seo/" class="text-[#b83e12] font-medium">TeamStats case study</a>, Search Console shows organic clicks rising from 200k to 268k across three months, compared with the same period a year earlier.</p>
-
-      </div>
-    </div>
-  </div>
-</section>
+    </figcaption>
+    <p class="relative m-0 max-w-[760px] border-t border-white/15 pt-5 text-[15px] leading-[1.6] text-mist">TeamStats is a UK football team management app, and the review sits beside a published figure. In our <a href="/case-studies/football-app-seo/" class="font-semibold text-white underline">TeamStats case study</a>, Search Console shows organic clicks rising from 200k to 268k across three months, compared with the same period a year earlier.</p>
+  </figure>
+</Section>

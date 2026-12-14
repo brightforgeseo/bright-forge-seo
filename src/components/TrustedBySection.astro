@@ -1,11 +1,13 @@
 ---
+// Client logos in the redesign's design language: a tint band, heading left, logo tiles right.
+import SectionHeading from './bf/SectionHeading.astro';
+import { autoGrid } from './bf/classes';
 const {
   badge = 'Trusted by',
   title = "Companies we have",
   titleHighlight = 'worked with',
   description = 'ThermoPest, Phoenix Eco Spa, Matthew Jeffery, WeForest and SO ECO are among the businesses we have worked with. ThermoPest\'s six-month Search Console comparison is published as a named case study, and every review further down this page links to its public Google source.'
 } = Astro.props;
-
 const clients = [
   { name: 'ThermoPest', logo: '/images/clients/Ai-1.webp' },
   { name: 'Phoenix Eco Spa', logo: '/images/clients/EcoSpa1080x700px6-640w.webp' },
@@ -14,113 +16,17 @@ const clients = [
   { name: 'SO ECO', logo: '/images/clients/cropped-apple-touch-icon (1).webp' }
 ];
 ---
-
-<section class="trusted-by-section" aria-label="Companies we have worked with">
-  <div class="trusted-inner">
-    <div class="trusted-copy">
-      <p class="trusted-badge">{badge}</p>
-      <h2>{title} <span>{titleHighlight}</span></h2>
-      <p class="trusted-lead">{description}</p>
+<section class="bg-tint text-ink" aria-label="Companies we have worked with">
+  <div class="mx-auto flex w-full max-w-[1200px] flex-wrap items-center gap-x-14 gap-y-9 px-6 py-[72px]">
+    <div class="min-w-0 flex-[1_1_420px]">
+      <SectionHeading eyebrow={badge} title={`${title} <span>${titleHighlight}</span>`} text={description} />
     </div>
-
-    <ul class="logo-grid">
+    <ul class="m-0 grid min-w-0 flex-[1_1_480px] list-none gap-3 p-0" style={autoGrid(140)}>
       {clients.map((client) => (
-        <li class="logo-item">
-          <img
-            src={client.logo}
-            alt={client.name}
-            width="160"
-            height="64"
-            loading="lazy"
-            decoding="async"
-          />
+        <li class="flex h-24 items-center justify-center rounded-[14px] border border-tint-line bg-white p-4">
+          <img src={client.logo} alt={client.name} width="160" height="64" loading="lazy" decoding="async" class="max-h-14 w-auto max-w-full object-contain" />
         </li>
       ))}
     </ul>
   </div>
 </section>
-
-<style>
-  .trusted-by-section {
-    background: #ffffff;
-    padding: 4rem 1.25rem 4.5rem;
-  }
-  .trusted-inner {
-    max-width: 72rem;
-    margin: 0 auto;
-  }
-  .trusted-copy {
-    text-align: center;
-    margin-bottom: 2rem;
-  }
-  .trusted-badge {
-    display: inline-flex;
-    margin: 0 0 1rem;
-    padding: 0.45rem 0.9rem;
-    border-radius: 999px;
-    border: 1px solid rgba(240, 98, 42, 0.22);
-    background: rgba(240, 98, 42, 0.08);
-    color: #b83e12;
-    font-size: 0.7rem;
-    font-weight: 800;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-  }
-  .trusted-copy h2 {
-    margin: 0;
-    color: #465365;
-    font-size: clamp(1.85rem, 4vw, 2.6rem);
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    line-height: 1.15;
-  }
-  .trusted-copy h2 span {
-    color: #b83e12;
-  }
-  .trusted-lead {
-    margin: 0.85rem auto 0;
-    max-width: 36rem;
-    color: #596779;
-    font-size: 1.05rem;
-    line-height: 1.55;
-  }
-  .logo-grid {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 0.85rem;
-  }
-  .logo-item {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 5.5rem;
-    padding: 0.85rem 1rem;
-    border-radius: 0;
-    background: transparent;
-    border: none;
-  }
-  .logo-item img {
-    max-width: 100%;
-    max-height: 3.25rem;
-    width: auto;
-    height: auto;
-    object-fit: contain;
-    filter: brightness(0) invert(1);
-  }
-  @media (max-width: 900px) {
-    .logo-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-  @media (max-width: 560px) {
-    .logo-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .logo-item {
-      min-height: 4.75rem;
-    }
-  }
-</style>
