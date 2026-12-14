@@ -144,14 +144,14 @@ const panel = pageProof['/real-estate-seo-services/'];
     {!panel && <HeroFacts items={proof} />}
   </PageHero>
   {panel && (
-    <Section pad="pt-2 pb-12">
+    <Section tone="tint" pad="py-12">
       <div class="grid gap-4" style={autoGrid(260)}>
-        {proof.map((item, i) => <Tile tone="tint" kicker={String(i + 1).padStart(2, '0')} title={item.title} text={escapeHtml(item.text)} />)}
+        {proof.map((item, i) => <Tile tone="white" kicker={String(i + 1).padStart(2, '0')} title={item.title} text={escapeHtml(item.text)} />)}
       </div>
     </Section>
   )}
 
-    <Section>
+  <Section tone={panel ? 'white' : 'tint'}>
     <div class="flex flex-wrap items-start gap-x-14 gap-y-10">
       <div class="flex min-w-0 flex-[1.4_1_520px] flex-col gap-4">
         <p class:list={['m-0', eyebrow]}>SEO focus</p>
@@ -164,10 +164,10 @@ const panel = pageProof['/real-estate-seo-services/'];
     </div>
   </Section>
 
-  <Section tone="tint" id="included">
-    <SectionHeading eyebrow="What we focus on" title={'What <span>real estate SEO</span> should cover'} />
+  <Section tone="dark" id="included">
+    <SectionHeading dark eyebrow="What we focus on" title={'What <span>real estate SEO</span> should cover'} />
     <div class="grid gap-4" style={autoGrid(300)}>
-      {fit.map((item) => <Tile tone="white" title={item.title} text={escapeHtml(item.text)} />)}
+      {fit.map((item) => <Tile tone="dark" title={item.title} text={escapeHtml(item.text)} />)}
     </div>
   </Section>
 
@@ -184,7 +184,7 @@ const panel = pageProof['/real-estate-seo-services/'];
     </div>
   </Section>
 
-  <Section>
+  <Section tone="tint">
     <SectionHeading eyebrow="Process" title={'From changing inventory to <span>useful search pages</span>'} />
     <Steps steps={process} />
   </Section>
