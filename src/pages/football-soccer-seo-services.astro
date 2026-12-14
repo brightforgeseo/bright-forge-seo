@@ -1,10 +1,25 @@
 ---
+import PageHero from "../components/bf/PageHero.astro";
+import Breadcrumbs from "../components/bf/Breadcrumbs.astro";
+import Button from "../components/bf/Button.astro";
+import Section from "../components/bf/Section.astro";
+import SectionHeading from "../components/bf/SectionHeading.astro";
+import Tile from "../components/bf/Tile.astro";
+import Steps from "../components/bf/Steps.astro";
+import Faq from "../components/bf/Faq.astro";
+import CtaBand from "../components/bf/CtaBand.astro";
+import ProofPanel from "../components/bf/ProofPanel.astro";
+import HeroFacts from "../components/bf/HeroFacts.astro";
+import HeroTrust from "../components/bf/HeroTrust.astro";
+import HeroMarketNote from "../components/bf/HeroMarketNote.astro";
+import ProofResults from "../components/bf/ProofResults.astro";
+import DecisionSection from "../components/bf/DecisionSection.astro";
+import { autoGrid, card, eyebrow, h2 } from "../components/bf/classes";
+import { escapeHtml } from "../lib/escapeHtml";
+import { pageProof } from "../lib/bfPageProof";
 import MainLayout from "../layouts/MainLayout.astro";
 import LegacyHeader from "../components/LegacyHeader.astro";
 import Footer from "../components/Footer.astro";
-import Hero from "../components/Hero.astro";
-import ButtonPrimary from "../components/ButtonPrimary.astro";
-import ButtonSecondary from "../components/ButtonSecondary.astro";
 const canonical = "https://brightforge.com.ph/football-soccer-seo-services/";
 const proof = [
   {
@@ -107,41 +122,105 @@ const faqs = [
     "answer": "No. We can improve the pages people find in search and test the inquiry route. Availability, pricing, follow-up and the product itself decide whether a search visitor becomes a player or subscriber."
   }
 ];
+const panel = pageProof['/football-soccer-seo-services/'];
 ---
-<MainLayout title="Football SEO Services Philippines | Bright Forge" description="SEO for football clubs, academies and apps: program pages, season updates, software comparisons and booking or signup paths." canonical={canonical} type="service" breadcrumbs={[{ name: "Home", url: "https://brightforge.com.ph/" }, { name: "Football SEO", url: canonical }]} faqs={faqs}>
+<MainLayout bf title="Football SEO Services Philippines | Bright Forge" description="SEO for football clubs, academies and apps: program pages, season updates, software comparisons and booking or signup paths." canonical={canonical} type="service" breadcrumbs={[{ name: "Home", url: "https://brightforge.com.ph/" }, { name: "Football SEO", url: canonical }]} faqs={faqs}>
   <LegacyHeader slot="header" />
-  <Hero title="Football <span>SEO Services</span>" breadcrumbCurrent="Football SEO">
-    <Fragment slot="story"><p class="hero-subtitle">SEO for football clubs, academies and apps that need the right people to find a program, product or team tool.</p><p>A parent looking for a coaching session and a manager comparing team software are making different decisions, and football audiences search by age group, by season and by problem. We review the pages, seasonal information and booking or signup routes that support your particular offer. Our published work in the sport is with TeamStats, a team management app for grassroots football.</p><div class="hero-proof">{proof.map((item) => (<article><strong>{item.title}</strong><span>{item.text}</span></article>))}</div></Fragment>
-    <Fragment slot="actions"><ButtonPrimary href="/contact/" text="Request an SEO Review" /><ButtonSecondary href="#included" text="See What We Check" /></Fragment>
-  </Hero>
-  <main class="service-page">
-    <section><div class="page-container intro-grid"><div><p class="eyebrow">SEO focus</p><h2><span>Football SEO</span> starts with the decision your visitor needs to make</h2><p>A club may need its current program found before the season starts. An app may need a clearer explanation of fixtures, player availability and plan limits. Those are different briefs, even when both appear in football searches. We identify the missing information, map the appropriate page and specify the changes your team can review. Technical checks cover crawlable content, mobile use and links to the intended next step.</p><p>Our football evidence is <a href="/case-studies/football-app-seo/">TeamStats</a> (teamstats.net): organic clicks rose from 200k to 268k over three months against the same months a year earlier, and average position improved from 11.4 to 9.1. The client's public Google review says we "understand our needs and deliver consistently". We have also published a <a href="/case-studies/ai-sports-saas-geo/">review of its AI referral report</a>. If your product is software, our <a href="/saas-seo-services/">SaaS SEO service</a> covers that journey in more depth.</p></div><aside class="panel"><h3>What we check first</h3><ul>{inclusions.map((item) => <li>{item}</li>)}</ul></aside></div></section>
-    <section id="included"><div class="page-container"><p class="eyebrow">What we focus on</p><h2>What <span>football SEO</span> should cover</h2><div class="fit-grid">{fit.map((item) => (<article class="fit-card"><h3>{item.title}</h3><p>{item.text}</p></article>))}</div></div></section>
-    <section><div class="page-container two-column"><div><p class="eyebrow">Who this suits</p><h2>For <span>football businesses</span> planning the next season or product campaign</h2><p>This suits football clubs, academies, coaching businesses, apps, fan platforms, ecommerce brands and sports services with real search demand around teams, training, fixtures or products. The best time to start is before the season you want to fill, while there is still time to publish and be indexed.</p></div><div class="panel"><h3>Bring the current offer</h3><p>Program dates, eligibility and available places matter as much as the keyword list. For an app, bring the feature list, pricing and trial requirements instead.</p></div></div></section>
-    <section><div class="page-container"><p class="eyebrow">Process</p><h2>Plan the pages around <span>your season or product</span></h2><div class="process-grid">{process.map((item, index) => (<article class="process-card"><span>{String(index + 1).padStart(2, "0")}</span><h3>{item.title}</h3><p>{item.text}</p></article>))}</div></div></section>
-    <section><div class="page-container"><p class="eyebrow">Quality control</p><h2>How we keep <span>football SEO</span> grounded</h2><div class="qa-grid">{qa.map((item) => (<article class="qa-card"><h3>{item.title}</h3><p>{item.text}</p></article>))}</div></div></section>
-    <section><div class="page-container"><p class="eyebrow">Related work</p><h2><span>Useful next steps</span> from here</h2><div class="link-grid"><a href="/seo-services-philippines/"><span>SEO services</span>Plan program or product pages within the wider search campaign.</a><a href="/technical-seo-services-philippines/"><span>Technical SEO</span>Check recurring season URLs, archives and mobile page delivery.</a><a href="/content-seo-services-philippines/"><span>SEO content</span>Brief program information, feature pages and useful supporting guides.</a></div></div></section>
-    <section><div class="page-container faq-layout"><div><p class="eyebrow">FAQ</p><h2><span>Football SEO</span> questions worth answering</h2></div><div class="faq-list">{faqs.map((faq) => (<details class="faq-item"><summary>{faq.question}</summary><p>{faq.answer}</p></details>))}</div></div></section>
-    <section><div class="page-container"><div class="cta-card"><h2>Want to see where football search can actually <span>support growth</span>?</h2><p>Send the site, your season calendar or product priorities and the name of whoever approves changes. We will audit your current pages, rankings, content gaps and technical foundations against them before recommending the next changes, and scope the work in a written proposal.</p><div class="cta-actions"><ButtonPrimary href="/contact/" text="Request an SEO Review" /><ButtonSecondary href="/case-studies/" text="View Case Studies" /></div></div></div></section>
-  </main><Footer slot="footer" />
+  <PageHero eyebrow={'Football SEO'}>
+    <Breadcrumbs slot="above" items={[{ label: 'Home', href: '/' }, { label: 'Football SEO' }]} />
+    <Fragment slot="title" set:html={'Football <span>SEO Services</span>'} />
+    <Fragment slot="body">
+      <p class="font-semibold text-ink">SEO for football clubs, academies and apps that need the right people to find a program, product or team tool.</p>
+      <p>A parent looking for a coaching session and a manager comparing team software are making different decisions, and football audiences search by age group, by season and by problem. We review the pages, seasonal information and booking or signup routes that support your particular offer. Our published work in the sport is with TeamStats, a team management app for grassroots football.</p>
+    </Fragment>
+    <Fragment slot="actions">
+      <Button href="/contact/">Request an SEO Review</Button>
+      <Button href="#included" variant="ghost">See What We Check</Button>
+    </Fragment>
+    <Fragment slot="note">
+      <HeroTrust context={'Football SEO Services'} />
+      <HeroMarketNote />
+    </Fragment>
+    {panel ? <ProofPanel items={panel} /> : <HeroFacts items={proof} />}
+  </PageHero>
+  {panel && (
+    <Section pad="pt-2 pb-12">
+      <div class="grid gap-4" style={autoGrid(260)}>
+        {proof.map((item, i) => <Tile tone="tint" kicker={String(i + 1).padStart(2, '0')} title={item.title} text={escapeHtml(item.text)} />)}
+      </div>
+    </Section>
+  )}
+
+    <Section>
+    <div class="flex flex-wrap items-start gap-x-14 gap-y-10">
+      <div class="flex min-w-0 flex-[1.4_1_520px] flex-col gap-4">
+        <p class:list={['m-0', eyebrow]}>SEO focus</p>
+        <h2 class:list={[h2, 'text-ink [&_span]:text-forge-deep']}><span>Football SEO</span> starts with the decision your visitor needs to make</h2>
+        <div class="flex flex-col gap-4 text-[17px] leading-[1.6] text-ink-soft [&_p]:m-0 [&_a]:font-semibold [&_a]:text-ink [&_a]:underline [&_a]:underline-offset-4 hover:[&_a]:text-ember"><p>A club may need its current program found before the season starts. An app may need a clearer explanation of fixtures, player availability and plan limits. Those are different briefs, even when both appear in football searches. We identify the missing information, map the appropriate page and specify the changes your team can review. Technical checks cover crawlable content, mobile use and links to the intended next step.</p><p>Our football evidence is <a href="/case-studies/football-app-seo/">TeamStats</a> (teamstats.net): organic clicks rose from 200k to 268k over three months against the same months a year earlier, and average position improved from 11.4 to 9.1. The client's public Google review says we "understand our needs and deliver consistently". We have also published a <a href="/case-studies/ai-sports-saas-geo/">review of its AI referral report</a>. If your product is software, our <a href="/saas-seo-services/">SaaS SEO service</a> covers that journey in more depth.</p></div>
+      </div>
+      <aside class="flex min-w-0 flex-[1_1_340px] flex-col gap-3 rounded-[18px] bg-ink p-7 text-white [&_h3]:text-white [&_p]:text-mist [&_li]:text-mist [&_a]:text-white [&_h3]:m-0 [&_h3]:font-display [&_h3]:text-xl [&_h3]:font-bold [&_p]:m-0 [&_p]:text-[15px] [&_p]:leading-[1.6] [&_a]:font-semibold [&_a]:underline">
+        <h3>What we check first</h3><ul class="m-0 flex flex-col gap-2.5 pl-5 marker:text-forge">{inclusions.map((item) => <li class="text-[15px] leading-[1.55]">{item}</li>)}</ul>
+      </aside>
+    </div>
+  </Section>
+
+  <Section tone="tint" id="included">
+    <SectionHeading eyebrow="What we focus on" title={'What <span>football SEO</span> should cover'} />
+    <div class="grid gap-4" style={autoGrid(300)}>
+      {fit.map((item) => <Tile tone="white" title={item.title} text={escapeHtml(item.text)} />)}
+    </div>
+  </Section>
+
+  <Section>
+    <div class="flex flex-wrap items-start gap-x-14 gap-y-10">
+      <div class="flex min-w-0 flex-[1.4_1_520px] flex-col gap-4">
+        <p class:list={['m-0', eyebrow]}>Who this suits</p>
+        <h2 class:list={[h2, 'text-ink [&_span]:text-forge-deep']}>For <span>football businesses</span> planning the next season or product campaign</h2>
+        <div class="flex flex-col gap-4 text-[17px] leading-[1.6] text-ink-soft [&_p]:m-0 [&_a]:font-semibold [&_a]:text-ink [&_a]:underline [&_a]:underline-offset-4 hover:[&_a]:text-ember"><p>This suits football clubs, academies, coaching businesses, apps, fan platforms, ecommerce brands and sports services with real search demand around teams, training, fixtures or products. The best time to start is before the season you want to fill, while there is still time to publish and be indexed.</p></div>
+      </div>
+      <div class="flex min-w-0 flex-[1_1_340px] flex-col gap-3 rounded-[18px] border border-tint-line bg-tint p-7 text-ink [&_h3]:text-ink [&_p]:text-ink-soft [&_li]:text-ink-soft [&_a]:text-ink [&_h3]:m-0 [&_h3]:font-display [&_h3]:text-xl [&_h3]:font-bold [&_p]:m-0 [&_p]:text-[15px] [&_p]:leading-[1.6] [&_a]:font-semibold [&_a]:underline">
+        <h3>Bring the current offer</h3><p>Program dates, eligibility and available places matter as much as the keyword list. For an app, bring the feature list, pricing and trial requirements instead.</p>
+      </div>
+    </div>
+  </Section>
+
+  <Section>
+    <SectionHeading eyebrow="Process" title={'Plan the pages around <span>your season or product</span>'} />
+    <Steps steps={process} />
+  </Section>
+
+  <Section tone="dark">
+    <SectionHeading dark eyebrow="Quality control" title={'How we keep <span>football SEO</span> grounded'} />
+    <div class="grid gap-4" style={autoGrid(300)}>
+      {qa.map((item) => <Tile tone="dark" title={item.title} text={escapeHtml(item.text)} />)}
+    </div>
+  </Section>
+
+  <Section>
+    <SectionHeading eyebrow="Related work" title={'<span>Useful next steps</span> from here'} />
+    <div class="grid gap-4" style={autoGrid(260)}>
+      <a href="/seo-services-philippines/" class:list={[card, 'flex flex-col gap-2']}><span class="font-display text-lg font-bold text-ink">SEO services</span><span class="text-[15px] leading-[1.55] text-ink-soft">Plan program or product pages within the wider search campaign.</span></a>
+      <a href="/technical-seo-services-philippines/" class:list={[card, 'flex flex-col gap-2']}><span class="font-display text-lg font-bold text-ink">Technical SEO</span><span class="text-[15px] leading-[1.55] text-ink-soft">Check recurring season URLs, archives and mobile page delivery.</span></a>
+      <a href="/content-seo-services-philippines/" class:list={[card, 'flex flex-col gap-2']}><span class="font-display text-lg font-bold text-ink">SEO content</span><span class="text-[15px] leading-[1.55] text-ink-soft">Brief program information, feature pages and useful supporting guides.</span></a>
+    </div>
+  </Section>
+
+  <ProofResults />
+
+  <Section>
+    <div class="flex flex-wrap items-start gap-x-14 gap-y-8">
+      <div class="min-w-0 flex-[1_1_320px]"><SectionHeading eyebrow="FAQ" title={'<span>Football SEO</span> questions worth answering'} /></div>
+      <div class="min-w-0 flex-[2_1_560px]"><Faq items={faqs.map((f) => ({ q: f.question, a: escapeHtml(f.answer) }))} /></div>
+    </div>
+  </Section>
+
+  <CtaBand
+    title={'Want to see where football search can actually <span>support growth</span>?'}
+    text={'Send the site, your season calendar or product priorities and the name of whoever approves changes. We will audit your current pages, rankings, content gaps and technical foundations against them before recommending the next changes, and scope the work in a written proposal.'}
+    primary={{ label: 'Request an SEO Review', href: '/contact/' }}
+    secondary={{ label: 'View Case Studies', href: '/case-studies/' }}
+  />
+<Footer slot="footer" />
 </MainLayout>
 
-<style>
-.service-page { background:#ffffff; color:#19212e; }
-.page-container { width:min(100% - 40px,1120px); margin:0 auto; }
-.hero-proof { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:26px; }
-.hero-proof article, .panel, .fit-card, .process-card, .qa-card, .faq-item, .cta-card { border:1px solid rgba(25, 33, 46, 0.09); background:rgba(255, 255, 255, 0.045); border-radius:24px; box-shadow:0 18px 48px rgba(25, 33, 46, 0.09); }
-.hero-proof article { padding:18px; } .hero-proof strong { display:block; color:#19212e; font-size:1.05rem; margin-bottom:6px; } .hero-proof span { color:#465365; font-size:.92rem; line-height:1.5; }
-.service-page section { padding:78px 0; content-visibility:visible !important; } .service-page section:nth-child(even) { background:#ffffff; }
-.eyebrow { display:block; color:#b83e12; font-size:.78rem; font-weight:900; letter-spacing:.12em; text-transform:uppercase; margin-bottom:10px; }
-h2 { color:#19212e; font-size:clamp(2rem,4vw,3rem); line-height:1.05; margin:0 0 22px; } h3 { color:#19212e; font-size:1.16rem; margin:0 0 10px; } p, li { color:#465365; font-size:1.02rem; line-height:1.72; } a { color:#b83e12; }
-.intro-grid, .two-column, .faq-layout { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr); gap:clamp(30px,5vw,60px); align-items:start; } .panel { padding:28px; } .panel ul { margin:0; padding-left:20px; }
-.fit-grid, .process-grid, .qa-grid, .link-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; } .fit-card, .process-card, .qa-card, .link-grid a { padding:24px; }
-.process-card span { display:inline-grid; place-items:center; width:42px; height:42px; border-radius:14px; color:#19212e; background:rgba(240,98,42,.25); font-weight:900; margin-bottom:18px; }
-.link-grid a { color:inherit; text-decoration:none; border:1px solid rgba(25, 33, 46, 0.09); background:rgba(255, 255, 255, 0.045); border-radius:24px; } .link-grid span { display:block; color:#19212e; font-weight:900; margin-bottom:8px; }
-.faq-list { display:grid; gap:14px; } .faq-item { overflow:hidden; } .faq-item summary { cursor:pointer; padding:22px 24px; color:#19212e; font-weight:900; list-style:none; } .faq-item summary::-webkit-details-marker { display:none; } .faq-item p { padding:0 24px 24px; margin:0; }
-.cta-card { text-align:center; padding:clamp(36px,6vw,68px); background:radial-gradient(circle at top left,rgba(240,98,42,.22),rgba(255, 255, 255, 0.045)); } .cta-actions { display:flex; justify-content:center; flex-wrap:wrap; gap:14px; margin-top:28px; }
-:global(.service-page .btn-primary), :global(.service-page .btn-secondary) { min-height:48px; }
-@media (max-width:920px){ .hero-proof,.intro-grid,.two-column,.fit-grid,.process-grid,.qa-grid,.link-grid,.faq-layout{grid-template-columns:1fr;} }
-</style>
 

@@ -1,45 +1,16 @@
 ---
+// Stack-specific jobs on the development pages, in the redesign's design (tint band, numbered tiles).
+import Section from './bf/Section.astro';
+import SectionHeading from './bf/SectionHeading.astro';
+import Tile from './bf/Tile.astro';
+import { autoGrid } from './bf/classes';
+import { escapeHtml } from '../lib/escapeHtml';
+interface Props { eyebrow?: string; title: string; intro?: string; jobs: { title: string; text: string }[] }
 const { eyebrow = 'In this stack', title, intro, jobs } = Astro.props;
 ---
-
-<section class="stack-work">
-  <div class="page-container">
-    <p class="eyebrow">{eyebrow}</p>
-    <h2 set:html={title} />
-    {intro && <p class="stack-intro">{intro}</p>}
-    <div class="stack-jobs">
-      {jobs.map((job) => (
-        <article>
-          <h3>{job.title}</h3>
-          <p>{job.text}</p>
-        </article>
-      ))}
-    </div>
+<Section tone="tint" class="stack-work">
+  <SectionHeading eyebrow={eyebrow} title={title} text={intro} />
+  <div class="grid gap-4" style={autoGrid(250)}>
+    {jobs.map((job, i) => <Tile kicker={String(i + 1).padStart(2, '0')} title={job.title} text={escapeHtml(job.text)} />)}
   </div>
-</section>
-
-<style>
-  .stack-work { padding: 78px 0; background: #ffffff; }
-  .stack-work .page-container {
-    width: min(100% - 40px, 1120px);
-    margin: 0 auto;
-  }
-  .stack-intro { max-width: 46rem; margin: 0 0 28px; }
-  .stack-jobs {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0;
-  }
-  .stack-jobs article {
-    padding: 1.4rem 1.2rem 1.4rem 0;
-    border-top: 1px solid rgba(25, 33, 46, 0.09);
-    background: transparent;
-  }
-  .stack-jobs article:nth-child(2n) { border-right: 0; }
-  .stack-jobs h3 { margin: 0 0 8px; font-size: 1.05rem; color: #19212e; }
-  .stack-jobs p { margin: 0; color: #465365; line-height: 1.6; }
-  @media (max-width: 800px) {
-    .stack-jobs { grid-template-columns: 1fr; }
-    .stack-jobs article { border-right: 0; }
-  }
-</style>
+</Section>
