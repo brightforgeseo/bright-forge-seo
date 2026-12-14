@@ -38,6 +38,7 @@ const PAGES: Record<string, [string[], string]> = {
   '/on-page-seo-services-philippines': [['bridal', 'leather', 'conscient'], 'rj'],
   '/keyword-research-services': [['leather', 'bridal', 'nz'], 'auction'],
   '/content-seo-services-philippines': [['bridal', 'teamstats', 'conscient'], 'tom'],
+  '/blog': [['bridal', 'leather', 'pest'], 'rich'],
   '/backlink-seo-services-philippines': [['teamstats', 'pest', 'bridal'], 'tom'],
   '/website-migration-services': [['boiler', 'pest', 'au'], 'auction'],
   '/white-label-seo-services-philippines': [['conscient', 'bridal', 'teamstats'], 'auction'],
