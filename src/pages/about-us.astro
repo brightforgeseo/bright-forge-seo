@@ -2,15 +2,16 @@
 import MainLayout from '../layouts/MainLayout.astro';
 import LegacyHeader from '../components/LegacyHeader.astro';
 import Footer from '../components/Footer.astro';
-import ContactSection from '../components/ContactSection.astro';
-import ForgeProofCards from '../components/ForgeProofCards.astro';
+import ContactBand from '../components/bf/ContactBand.astro';
+import HeroTrust from '../components/bf/HeroTrust.astro';
+import Tile from '../components/bf/Tile.astro';
 import PageHero from '../components/bf/PageHero.astro';
 import Breadcrumbs from '../components/bf/Breadcrumbs.astro';
 import Button from '../components/bf/Button.astro';
 import Section from '../components/bf/Section.astro';
 import SectionHeading from '../components/bf/SectionHeading.astro';
 import Faq from '../components/bf/Faq.astro';
-import { autoGrid, container, h2 } from '../components/bf/classes';
+import { autoGrid, container, eyebrow, h2 } from '../components/bf/classes';
 
 const features = [
   ['fas fa-trophy', 'Published case studies'],
@@ -73,9 +74,10 @@ const heroTitle = 'About <span>Bright Forge SEO Agency</span>';
     <Fragment slot="title" set:html={heroTitle} />
     <Fragment slot="body"><p>Meet the team behind the work and see our approach to checking pages, planning content and reviewing search performance.</p></Fragment>
     <Fragment slot="actions">
-      <Button href="#our-story">Our Story</Button>
-      <Button href="/contact/" variant="ghost">Get Started Today</Button>
+      <Button href="/contact/">Get Started Today</Button>
+      <Button href="#our-story" variant="ghost">Our Story</Button>
     </Fragment>
+    <HeroTrust slot="note" context="About Bright Forge SEO Agency" />
     <div class="relative flex flex-col gap-[18px] overflow-hidden rounded-[18px] bg-ink p-9">
       <div aria-hidden="true" class="pointer-events-none absolute -bottom-24 -right-24 size-80 rounded-full bg-[radial-gradient(circle,rgba(242,101,34,0.5)_0%,rgba(242,101,34,0)_70%)]"></div>
       <p class="relative m-0 font-display text-[clamp(28px,2.8vw,40px)] font-extrabold leading-[1.05] tracking-[-0.02em] text-white">
@@ -86,8 +88,8 @@ const heroTitle = 'About <span>Bright Forge SEO Agency</span>';
       <a href="/case-studies/" class="relative inline-flex min-h-11 items-center gap-2 self-start font-semibold text-white underline underline-offset-4 hover:text-glow">Explore our work <span aria-hidden="true">↗</span></a>
     </div>
   </PageHero>
-  <ForgeProofCards context="About Bright Forge SEO Agency" />
 
+  <!-- Our story: no slot in the example, so it sits as a tint band in the same design -->
   <Section id="our-story" tone="tint" pad="py-16">
     <div class="flex flex-wrap items-start gap-x-14 gap-y-9">
       <div class="min-w-0 flex-[1.5_1_460px]">
@@ -110,29 +112,7 @@ const heroTitle = 'About <span>Bright Forge SEO Agency</span>';
   <Section pad="py-16">
     <SectionHeading eyebrow="Our approach" title="Why Choose <span>Us?</span>" text="You get senior SEO judgment, practical implementation and reporting tied to your commercial priorities." />
     <div class="grid gap-4" style={autoGrid(300)}>
-      {why.map(([icon, title, text], i) => (
-        <div class="flex flex-col gap-2.5 rounded-[14px] border border-tint-line bg-tint p-[22px] transition duration-200 hover:-translate-y-[3px] hover:border-forge hover:shadow-[0_14px_34px_rgba(26,31,43,0.10)]">
-          <div class="flex items-center justify-between">
-            <p class="m-0 font-display text-sm font-bold text-ember">{String(i + 1).padStart(2, '0')}</p>
-            <i class:list={[icon, 'text-lg text-ember']} aria-hidden="true"></i>
-          </div>
-          <h3 class="m-0 font-display text-xl font-bold leading-tight text-ink">{title}</h3>
-          <p class="m-0 text-[15px] leading-[1.55] text-ink-soft">{text}</p>
-        </div>
-      ))}
-    </div>
-  </Section>
-
-  <Section tone="dark" pad="py-16">
-    <SectionHeading dark eyebrow="What the team works on" title="Our <span>Services</span>" />
-    <div class="grid gap-4" style={autoGrid(210)}>
-      {services.map(([icon, title, text]) => (
-        <div class="flex flex-col gap-2.5 rounded-[14px] border border-white/15 bg-white/5 p-[22px]">
-          <i class:list={[icon, 'text-lg text-glow']} aria-hidden="true"></i>
-          <h3 class="m-0 font-display text-xl font-bold leading-tight text-white">{title}</h3>
-          <p class="m-0 text-[15px] leading-[1.55] text-mist">{text}</p>
-        </div>
-      ))}
+      {why.map(([, title, text], i) => <Tile tone="tint" kicker={String(i + 1).padStart(2, '0')} title={title} text={text} />)}
     </div>
   </Section>
 
@@ -152,24 +132,37 @@ const heroTitle = 'About <span>Bright Forge SEO Agency</span>';
     <p class="m-0 [max-width:760px] text-base leading-[1.6] text-ink-soft">Our <a href="/editorial-standards/" class="font-semibold text-ember underline underline-offset-2">editorial standards</a> explain how we check work, what we will not claim and how written permission governs the client examples we name.</p>
   </Section>
 
-  <section class="text-ink">
-    <div class:list={[container, 'flex flex-wrap items-start gap-x-16 gap-y-10 py-[72px]']}>
-      <div class="flex min-w-0 flex-[1_1_440px] flex-wrap items-start gap-x-10 gap-y-6">
-        <img src="/images/About us/ben-lowe-owner.webp" alt="Ben Lowe - SEO Director" width="200" height="200" loading="lazy" decoding="async" class="size-[200px] flex-none rounded-[18px] bg-tint-line object-cover" />
-        <div class="flex min-w-0 flex-[1_1_300px] flex-col gap-4">
-          <h2 class:list={[h2, 'text-ink [&_span]:text-forge-deep']}><span>Meet Ben</span></h2>
-          <h3 class="m-0 font-display text-2xl font-bold text-ink">Ben Lowe, SEO Director</h3>
+  <!-- Meet Ben: the example's photo and bio row, with the FAQ about Ben beside it -->
+  <section class="bg-white text-ink">
+    <div class:list={[container, 'flex flex-col gap-12 py-[72px]']}>
+      <div class="flex flex-wrap items-center gap-x-16 gap-y-10">
+        <img src="/images/About us/ben-lowe-owner.webp" alt="Ben Lowe - SEO Director" width="200" height="200" loading="lazy" decoding="async" class="aspect-square w-full max-w-[280px] flex-none rounded-[18px] bg-tint-line object-cover" />
+        <div class="flex min-w-0 flex-[1_1_440px] flex-col gap-4">
+          <h2 class:list={['m-0', eyebrow]}>Meet Ben</h2>
+          <h3 class:list={[h2, 'text-ink']}>Ben Lowe, SEO Director</h3>
           <p class="m-0 [max-width:680px] text-[17px] leading-[1.55] text-ink-soft">Ben is our SEO Director, with more than fifteen years working across technical SEO, content, local search and international campaigns. He holds a marketing degree from London Metropolitan University and leads the strategy, commercial judgment and quality standards behind client work.</p>
           <a href="/authors/ben-lowe/" class="inline-flex min-h-11 items-center self-start text-[15px] font-semibold text-ink underline hover:text-ember">View full profile</a>
         </div>
       </div>
-      <div class="flex min-w-0 flex-[1_1_420px] flex-col gap-4">
-        <h3 class="m-0 font-display text-2xl font-bold text-ink">Frequently Asked Questions About Ben</h3>
-        <Faq items={benFaqs} />
+      <div class="flex flex-wrap items-start gap-x-16 gap-y-6 border-t border-line pt-10">
+        <h3 class="m-0 min-w-0 flex-[0_1_340px] font-display text-2xl font-bold text-ink">Frequently Asked Questions About Ben</h3>
+        <div class="min-w-0 flex-[1_1_480px]"><Faq items={benFaqs} /></div>
       </div>
     </div>
   </section>
 
-  <ContactSection />
+  <Section tone="dark" pad="py-16">
+    <SectionHeading dark eyebrow="What the team works on" title="Our <span>Services</span>" />
+    <div class="grid gap-4" style={autoGrid(200)}>
+      {services.map(([, title, text]) => <Tile tone="dark" title={title} text={text} />)}
+    </div>
+    <div class="flex flex-wrap gap-x-12 gap-y-3 border-t border-white/15 pt-3 text-[15px] leading-[1.55] text-mist">
+      <p class="m-0 flex-[1_1_320px]"><strong class="text-white">Office.</strong> Kathleen Place 4, Block 16, Lot 37, Armani Street, 75 S Francisco, Novaliches, Quezon City, 1116 Metro Manila</p>
+      <p class="m-0 flex-[0_1_260px]"><strong class="text-white">Hours.</strong> Mon - Fri: 9AM - 6PM</p>
+    </div>
+  </Section>
+
+  <div class="h-12 bg-white"></div>
+  <ContactBand />
   <Footer slot="footer" />
 </MainLayout>
