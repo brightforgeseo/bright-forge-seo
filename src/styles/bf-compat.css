@@ -1,0 +1,16 @@
+/* Site compatibility for the redesign components (src/components/bf). Every rule is scoped to .bf-c,
+   the shared container class, so pages and sections not built with the components look exactly as before.
+   - global.css gives every [class*="max-w-"] auto margins (!important), side padding and width:100%.
+   - global.css and light-theme.css style every section h2 and the paragraph after it with !important.
+   - light-theme.css colours every h1/h2 span orange; on dark panels the bundle uses the lighter glow. */
+html body .bf-c { padding-left: 24px; padding-right: 24px; }
+html body .bf-c [class*="max-w-"] { margin-left: 0 !important; margin-right: 0 !important; padding-left: 0; padding-right: 0; width: auto; }
+html body .bf-c h2.text-ink { color: #1a1f2b !important; }
+html body .bf-c h2.text-white { color: #ffffff !important; }
+html body .bf-c h2.font-bold { font-weight: 700 !important; }
+html body .bf-c h2.font-extrabold { font-weight: 800 !important; }
+html body .bf-c h2 { letter-spacing: -0.02em !important; line-height: 1.1 !important; }
+html body .bf-c h2.text-white span, html body .bf-c .bg-ink :is(h1, h2) span { color: #ffb36b !important; -webkit-text-fill-color: #ffb36b; }
+html body .bf-c h2 + p { font-size: 17px !important; line-height: 1.55 !important; }
+html body .bf-c h2 + p.text-ink-soft { color: #4b5563 !important; }
+html body .bf-c h2 + p.text-mist { color: #c9cfd9 !important; }
