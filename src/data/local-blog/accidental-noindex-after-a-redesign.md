@@ -3,12 +3,15 @@ title: Accidental noindex After a Redesign
 slug: accidental-noindex-after-a-redesign
 excerpt: Redesigns still ship with staging noindex, theme defaults, and X-Robots-Tag leftovers. How to find the accidental noindex and get money pages crawlable again.
 date: 2026-09-17
+updated: 2026-12-14
 author: Ben Lowe
 tags: [seo, technical-seo]
 image: /images/blog/accidental-noindex-after-a-redesign.webp
 metaTitle: Accidental noindex After a Redesign
 metaDescription: Find accidental noindex after a redesign: staging flags, X-Robots-Tag, plugin defaults, and the Search Console checks that prove money pages can return.
 ---
+
+**Short answer:** if organic traffic fell within days of a redesign, check for a leftover noindex before anything else. Fetch the live HTML and response headers of your money pages, look for a robots meta noindex or an X-Robots-Tag header, remove it at the source, then ask Search Console to recrawl the affected URLs.
 
 The most common ranking outage we see after a redesign is not a mysterious algorithm. It is a noindex that someone left on. Staging sites need noindex. Production sites that still carry the staging robots meta, the HTTP X-Robots-Tag, or a CMS "discourage search engines" tick do not. Google then does what you asked: it drops or refuses the pages. Traffic falls. The new theme gets the blame.
 
@@ -30,7 +33,7 @@ X-Robots-Tag is the one developers forget because it does not show in "view sour
 
 Pagination, filtered collections, and parameter pages may have been noindexed on purpose. After a redesign, that rule sometimes lands on the main collection template because the new theme reused the same header partial. Check the money templates as HTML, not as a screenshot of the homepage in an incognito window. Homepages sometimes stay indexable while category templates do not.
 
-Canonicals can look like noindex in the reporting. A new template that canonicalises every child to a thin parent will make the children drop. That is not noindex, but Search Console users mix the two. Inspect the live tag. If rel canonical points at another URL, you have an information-architecture bug. If robots says noindex, you have an indexing bug. Fix the one you have.
+Canonicals can look like noindex in the reporting. A new template that canonicalizes every child to a thin parent will make the children drop. That is not noindex, but Search Console users mix the two. Inspect the live tag. If rel canonical points at another URL, you have an information-architecture bug. If robots says noindex, you have an indexing bug. Fix the one you have.
 
 ## The Redesign Path That Creates The Bug
 
@@ -82,12 +85,26 @@ After swap, same day: fetch the ten URL sample from an external network. Run URL
 
 After swap, week one: page indexing report daily. Logs or CDN metrics for Googlebot 200s on the money paths. A named owner for any new noindex that appears.
 
-This is also where [technical SEO](/technical-seo-services-philippines/) and migration work overlap. Titles and content cannot recover a page Google is instructed to exclude.
+This is also where [technical SEO](/technical-seo-services-philippines/) and migration work overlap. If the redesign also touched robots.txt, read [the robots.txt mistakes that block Google](/blog/robots-txt-mistakes-that-block-google/) next, because a Disallow can hide the noindex you are trying to find. Titles and content cannot recover a page Google is instructed to exclude.
 
 ## How We Handle It When The Drop Already Happened
 
-We take the date of the deploy, the Search Console coverage split, and a header/html sample of the money URLs. If noindex is live, we remove it and document the source so it cannot be redeployed from the same config. If noindex is already gone, we look at remaining blockers: robots, canonicals, 404s, soft 404s, and internal links that still point at the old excluded URL.
+We take the date of the deploy, the Search Console coverage split, and a header/html sample of the money URLs. If noindex is live, we remove it and document the source so it cannot be redeployed from the same config. The fix goes to the developer as a brief with the affected URLs, the change required and the test that proves it worked, and the change is logged with its owner in the shared SEO Management Sheet we keep for every client. That record is what lets anyone answer, months later, which release reintroduced the tag. Our guide to [keeping an SEO change log](/blog/how-to-keep-an-seo-change-log-for-ranking-changes/) sets out the fields we use. If noindex is already gone, we look at remaining blockers: robots, canonicals, 404s, soft 404s, and internal links that still point at the old excluded URL.
 
 We do not promise a date for the previous rank positions to return. We can promise that we will not leave the instruction that caused the exclusion in place, and that we will keep the money URLs crawlable, indexable, and in the sitemap while Google recrawls.
 
 If you launched in the last fortnight and organic fell off a cliff, do not wait for a monthly report. [Send the live URLs and the deploy date](/contact/). Include Search Console access if you can. The first question is whether you asked Google not to index the new site. It is a yes or no you can answer with a fetch, and it should be answered before anyone debates content quality.
+
+## Frequently asked questions
+
+### How do I stop Google indexing a staging site without risking the live site?
+
+Put the staging site behind a password (HTTP authentication) and, as a second layer, a noindex. A password keeps every crawler out. The noindex is the layer that gets copied by accident, so the go-live checklist must include a fetch of the production HTML and headers to confirm it is gone.
+
+### Is noindex the same as a robots.txt Disallow?
+
+No. noindex is an indexing instruction that Google can only read if it is allowed to crawl the page. Disallow in robots.txt stops the crawl. If you block a page in robots.txt, Google cannot see its noindex, and the URL can stay in results as a bare link.
+
+### How long does recovery take after removing an accidental noindex?
+
+It depends on how often Google recrawls the affected URLs. Well-linked money pages that are in the sitemap usually return first. We do not promise a date for previous positions to come back; we confirm the live pages are indexable, request indexing on a representative set and watch the Page Indexing report until "Excluded by noindex" falls.

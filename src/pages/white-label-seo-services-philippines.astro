@@ -15,6 +15,8 @@ import HeroTrust from '../components/bf/HeroTrust.astro';
 import ProofResults from '../components/bf/ProofResults.astro';
 import EvidenceSection from '../components/bf/EvidenceSection.astro';
 import ContactBand from '../components/bf/ContactBand.astro';
+import AnswerFirst from '../components/bf/AnswerFirst.astro';
+import PricingGuide from '../components/bf/PricingGuide.astro';
 import { escapeHtml } from '../lib/escapeHtml';
 import type { ProofItem } from '../components/bf/scripts/proof';
 
@@ -54,7 +56,10 @@ const faqs = [
   {
     question: 'How is white label SEO priced for agencies outside the Philippines?',
     answer: 'We quote after reviewing the client mix, deliverables, turnaround and reporting requirements. We scope the work in the currency you bill in, so exchange-rate surprises do not blur the delivery cost. We can price a defined audit, an agreed block of overflow work or ongoing per-client fulfillment. The proposal states what is included before work begins.'
-  }
+  },
+  { question: "Do you offer SEO reseller services in the Philippines?", answer: "Yes. Agencies resell our SEO delivery under their own brand: audits, technical fixes, content, link quality review and monthly reports. You set the price to your client and own the relationship; we deliver the work behind you, and client contact stays with your agency unless you agree otherwise." },
+  { question: "What is the difference between white label SEO and SEO reselling?", answer: "In practice they describe the same arrangement from two sides. White label means the work and reports carry your agency brand; reselling means you sell that work to your client at your own price. Our service covers both: branded delivery and reporting, priced to you so you can set your own margin." },
+  { question: "Can you provide white label SEO for agencies in Australia, the UK or the US?", answer: "Yes. The delivery team is in Quezon City and works for agencies overseas. Reports, spelling and page architecture are adapted to your client's market, and we quote in the currency you bill in." }
 ];
 // Hero proof: the published Conscient case (Search Console, six months against the previous six). Curve stylised.
 const heroProof: ProofItem[] = [
@@ -101,6 +106,13 @@ const heroProof: ProofItem[] = [
       </div>
     </div>
   </PageHero>
+
+  <AnswerFirst
+    title="White label SEO and <span>SEO reseller services</span>, in short"
+    answer="Our white label SEO service lets agencies sell SEO without hiring an in-house team. We deliver audits, technical work, content, link quality review and client reports under your brand, with senior review, and we never contact your clients. It suits web studios, paid media agencies and consultants. Pricing is quoted per deliverable or per client, in the currency you bill in."
+    facts={[{"label": "What we deliver", "value": "SEO audits, keyword research, technical and on-page SEO, content briefs and optimization, local SEO, link quality review, AI search readiness and monthly reports."}, {"label": "Who it is for", "value": "Web design studios, paid media agencies, consultants and SEO teams with more work than capacity, in the Philippines and overseas."}, {"label": "How it works", "value": "Six steps from agency brief to delivery, with reporting format, communication route and responsibilities settled at onboarding."}, {"label": "How pricing works", "value": "A defined audit, a block of overflow work or per-client monthly fulfillment, quoted in your billing currency. <a href=\"#pricing\">See the pricing guide</a>."}, {"label": "Start time", "value": "A single audit can be scoped quickly; monthly work starts after a short onboarding."}, {"label": "Client safety", "value": "Your brand on reports, client contact stays with your agency by default, and no client poaching."}]}
+    related={[{"label": "Technical SEO", "href": "/technical-seo-services-philippines/"}, {"label": "SEO audits", "href": "/seo-audit-services/"}, {"label": "Content SEO", "href": "/content-seo-services-philippines/"}, {"label": "Link building", "href": "/backlink-seo-services-philippines/"}]}
+  />
 
   <section class="bg-white text-ink" aria-label="White label SEO proof points">
     <div class="mx-auto w-full max-w-[1200px] px-6 pb-12">
@@ -363,7 +375,16 @@ const heroProof: ProofItem[] = [
     <Faq items={faqs.map((faq) => ({ q: faq.question, a: `<p>${escapeHtml(faq.answer)}</p>` }))} />
   </Section>
 
-  <ProofResults />
+  <PricingGuide
+    eyebrow="Wholesale pricing"
+    title="How <span>white label SEO</span> is priced for agencies"
+    intro="We quote after reviewing your client mix, the deliverables, the turnaround and the reporting you need. Every quote is in the currency you bill your clients in, so exchange rates do not blur your margin."
+    tiers={[{"name": "Single white label audit", "bestFor": "Agencies testing a partner, or with one client who needs a diagnosis.", "includes": ["Audit delivered under your brand", "Findings register and roadmap", "Notes for your account manager", "Optional walkthrough with your team"], "drivers": "Size of the client site and the depth of review."}, {"name": "Overflow block", "bestFor": "Agencies with a backlog of SEO tasks across several clients.", "includes": ["An agreed block of technical, on-page or content work", "Senior review before handover", "Change log per client", "Branded summaries"], "drivers": "Volume of work, mix of tasks and turnaround."}, {"name": "Per-client monthly fulfillment", "bestFor": "Agencies that sell SEO retainers and need them delivered every month.", "includes": ["Monthly work agreed per client", "White label monthly report", "SEO Management Sheet per client", "Quarterly priority review"], "drivers": "Number of clients, site sizes, markets and reporting format."}]}
+    notes={["Scope is agreed per client, so nothing is bundled in to fill a retainer.", "Read how we compare <a href=\"/blog/outsource-seo-to-the-philippines-vs-hire-in-house/\">outsourcing SEO to the Philippines with hiring in house</a>."]}
+    ctaHref="/contact/?service=white-label-seo#contactForm"
+  />
+
+  <ProofResults title="Direct client results from <span>the same delivery team</span>" intro="White label work is confidential, so we do not name the agency clients behind it. These published cases are direct client campaigns, delivered by the team that would work under your brand." />
 
   <CtaBand
     eyebrow="Ready to talk?"

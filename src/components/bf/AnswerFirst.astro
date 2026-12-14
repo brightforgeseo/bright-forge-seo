@@ -1,0 +1,72 @@
+---
+// Answer-first block placed directly under a page hero (content recovery, December 2026).
+// It states in plain words what the service is, who it is for, how it works, how pricing works
+// and the usual timeline, then names the person who reviewed the page, with Person structured data
+// that links to the author profile. Copy is per page; facts must already be published on the site.
+import Section from './Section.astro';
+import { eyebrow, h2 } from './classes';
+import { authors } from '../../lib/authors.js';
+interface Fact { label: string; value: string }
+interface Link { label: string; href: string }
+interface Props {
+  title: string;
+  /** 40 to 60 word plain answer. May contain inline HTML links. */
+  answer: string;
+  facts: Fact[];
+  related?: Link[];
+  relatedLabel?: string;
+  /** Author slug of the reviewer (defaults to Ben Lowe) */
+  reviewer?: string;
+  reviewed?: string;
+  id?: string;
+  tone?: 'white' | 'tint';
+}
+const { title, answer, facts, related = [], relatedLabel = 'Related services', reviewer = 'ben-lowe', reviewed = '2026-12-14', id = 'short-answer', tone = 'white' } = Astro.props;
+const person = authors[reviewer];
+const reviewedLabel = new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }).format(new Date(`${reviewed}T00:00:00Z`));
+const personLd = person && {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': `https://brightforge.com.ph/authors/${person.slug}/#person`,
+  name: person.name,
+  jobTitle: person.role,
+  url: `https://brightforge.com.ph/authors/${person.slug}/`,
+  image: `https://brightforge.com.ph${encodeURI(person.avatar)}`,
+  worksFor: { '@type': 'Organization', name: 'Bright Forge SEO', url: 'https://brightforge.com.ph/' },
+  ...(person.education ? { alumniOf: { '@type': 'CollegeOrUniversity', name: 'London Metropolitan University' } } : {}),
+  ...(person.expertise?.length ? { knowsAbout: person.expertise } : {}),
+  workLocation: { '@type': 'Place', name: person.location },
+};
+---
+<Section tone={tone} id={id} pad="py-14">
+  <div class="flex flex-wrap items-start gap-x-14 gap-y-8">
+    <div class="flex min-w-0 flex-[1_1_520px] flex-col gap-4">
+      <p class:list={['m-0', eyebrow]}>The short answer</p>
+      <h2 class:list={[h2, 'text-ink [&_span]:text-forge-deep']} set:html={title} />
+      <p class="m-0 text-[19px] leading-[1.6] text-ink [&_a]:font-semibold [&_a]:underline [&_a]:underline-offset-4 hover:[&_a]:text-ember" set:html={answer} />
+      {related.length > 0 && (
+        <p class="m-0 text-[15px] leading-[1.7] text-ink-soft">
+          <span class="font-semibold text-ink">{relatedLabel}:</span>{' '}
+          {related.map((l, i) => (
+            <Fragment><a href={l.href} class="font-semibold text-ink underline underline-offset-4 hover:text-ember">{l.label}</a>{i < related.length - 1 ? ' · ' : ''}</Fragment>
+          ))}
+        </p>
+      )}
+      {person && (
+        <div class="mt-2 flex items-center gap-3 border-t border-line pt-4 text-[15px] text-ink-soft">
+          <img src={person.avatar} alt="" width="44" height="44" loading="lazy" decoding="async" class="size-11 flex-none rounded-full object-cover" />
+          <p class="m-0">Reviewed by <a href={`/authors/${person.slug}/`} class="font-semibold text-ink underline underline-offset-4 hover:text-ember">{person.name}</a>, {person.role}{person.yearsExperience ? `, ${person.yearsExperience} years in SEO` : ''}. Last reviewed <time datetime={reviewed}>{reviewedLabel}</time>.</p>
+        </div>
+      )}
+    </div>
+    <dl class="m-0 flex min-w-0 flex-[0_1_400px] flex-col rounded-[18px] border border-line bg-tint p-6" aria-label="Key facts">
+      {facts.map((f, i) => (
+        <div class:list={['flex flex-col gap-1 py-3', i > 0 && 'border-t border-tint-line']}>
+          <dt class="text-xs font-semibold uppercase tracking-[0.14em] text-ember">{f.label}</dt>
+          <dd class="m-0 text-[15px] leading-[1.5] text-ink [&_a]:font-semibold [&_a]:underline" set:html={f.value} />
+        </div>
+      ))}
+    </dl>
+  </div>
+  {personLd && <script type="application/ld+json" set:html={JSON.stringify(personLd)} />}
+</Section>

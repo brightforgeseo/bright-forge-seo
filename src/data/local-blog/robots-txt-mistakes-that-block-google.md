@@ -3,12 +3,15 @@ title: robots.txt Mistakes That Block Google
 slug: robots-txt-mistakes-that-block-google
 excerpt: The robots.txt mistakes that hide money pages from Googlebot, including sitewide Disallow leftovers, blocked CSS, and using crawl rules as a substitute for noindex.
 date: 2026-09-17
+updated: 2026-12-14
 author: Ben Lowe
 tags: [seo, technical-seo]
 image: /images/blog/robots-txt-mistakes-that-block-google.webp
 metaTitle: robots.txt Mistakes That Block Google
 metaDescription: Fix robots.txt mistakes that block Googlebot: leftover Disallow, blocked CSS and JS, wildcards, and using crawl rules when you needed noindex.
 ---
+
+**Short answer:** the robots.txt mistakes that block Google are a leftover `Disallow: /` from staging, wildcard rules that match money pages, blocked CSS and JavaScript that Google needs to render the page, and using Disallow when you meant noindex. Fetch the live file on the public host, test your key URLs against it and check Search Console's "Blocked by robots.txt" report.
 
 robots.txt looks like a small text file, so teams treat it like a comment. Googlebot treats it as the first permission check on the host. A leftover Disallow from staging, a wildcard that matches more than you think, or a rule that blocks the CSS Google needs to render the page will do more damage than a missing meta description. We still find these on otherwise expensive rebuilds.
 
@@ -49,7 +52,7 @@ Allow rules exist to punch holes in a wider Disallow. WordPress often needs admi
 
 This is the conceptual error. You have thin search-result pages, cart URLs, thank-you pages, or internal search. You do not want them in Google. Someone adds Disallow: /search and Disallow: /cart.
 
-Google may stop crawling those URLs. It may still list a URL it already knows, with little or no snippet. It will not see a noindex tag on a URL it is not allowed to crawl. Google's robots refresher on page-level controls makes the split explicit: robots.txt is for crawling; meta robots and X-Robots-Tag are for indexing and snippet behaviour, and those page-level rules only work if the crawler is allowed to request the URL.
+Google may stop crawling those URLs. It may still list a URL it already knows, with little or no snippet. It will not see a noindex tag on a URL it is not allowed to crawl. Google's robots refresher on page-level controls makes the split explicit: robots.txt is for crawling; meta robots and X-Robots-Tag are for indexing and snippet behavior, and those page-level rules only work if the crawler is allowed to request the URL.
 
 The usual pattern we recommend: allow Googlebot to crawl the thin URL if you need it gone from the index, put noindex on it (meta or header), and keep it out of sitemaps and internal links. Use robots.txt Disallow for infinite spaces that waste crawl and do not need to be indexed because they should not be discovered in volume: faceted hell, infinite calendars, staging parameters you cannot noindex fast enough. Those are crawl-management problems. Money pages never belong on that list.
 
@@ -57,9 +60,9 @@ If you both Disallow and noindex, you have asked Google not to read the noindex.
 
 ## Wildcards, Trailing Slashes, And Rules That Match Too Much
 
-Google supports * and $ in ways teams forget. Disallow: /*.pdf$ is a file-type rule. Disallow: /*? is a blunt instrument that can catch every URL with a query string, including pagination, tracking, and sometimes the only URL a CMS can serve. Disallow: /en catches /enquiry and /energy if you are sloppy about path prefixes. Disallow: /http and Disallow: /https do nothing useful unless those path segments exist on the site; they do not block the protocol.
+Google supports * and $ in ways teams forget. Disallow: /*.pdf$ is a file-type rule. Disallow: /*? is a blunt instrument that can catch every URL with a query string, including pagination, tracking, and sometimes the only URL a CMS can serve. Disallow: /en catches /inquiry and /energy if you are sloppy about path prefixes. Disallow: /http and Disallow: /https do nothing useful unless those path segments exist on the site; they do not block the protocol.
 
-Directory rules should end with a slash when you mean the directory and everything under it. A missing slash can fail to match what you intended, or match a prefix you did not intend, depending on the path. Test the rules against Google's documented matching behaviour and, more importantly, with a crawl of the live file plus a list of money URLs. Do not test only on staging if CDN rules differ.
+Directory rules should end with a slash when you mean the directory and everything under it. A missing slash can fail to match what you intended, or match a prefix you did not intend, depending on the path. Test the rules against Google's documented matching behavior and, more importantly, with a crawl of the live file plus a list of money URLs. Do not test only on staging if CDN rules differ.
 
 User-agent groups are matched by longest bot name, not by stacking every mythic bot you found on a forum. A group for Googlebot and a group for * are different. AdsBot is not covered by * in Google's documentation the way other crawlers are; if you must address ads crawlers, name them. Copy-pasting a 200-line "block AI bots" file onto a marketing site has started to block more than the author could explain. If you block a crawler, know which one and why.
 
@@ -83,10 +86,28 @@ After deploy, watch "Blocked by robots.txt" and "Crawled - currently not indexed
 
 If you are in a redesign or host move, put this file on the same checklist as redirects and canonicals. Our [website migration SEO checklist](/blog/website-migration-seo-checklist/) is the companion for that sequence. robots.txt is the first fetch. It should not be the last thing anyone opens.
 
+## How We Record A robots.txt Change
+
+Because one line can take a site out of the crawl, we treat robots.txt as a release item, not a text edit. Every change gets a brief with the rule being added or removed, the URL patterns it is meant to match, a list of money URLs that must stay allowed, and the test we will run after release. The previous version is saved and the change is logged with its owner and live date. If you are about to launch a redesign, also check the page-level instruction covered in [accidental noindex after a redesign](/blog/accidental-noindex-after-a-redesign/). This is standard in our [technical SEO](/technical-seo-services-philippines/) and [website migration](/website-migration-services/) work.
+
 ## What We Do When A Site Is Already Dark
 
-We take the live robots.txt, the previous version from git or hosting history if it exists, and the Search Console coverage numbers. We restore crawl permission for the templates that earn. We do not "open everything" if the catalogue has infinite facets; we open what should rank and keep crawl waste fenced. We submit sitemaps that match. We inspect the money URLs rather than waiting for a blog post to age.
+We take the live robots.txt, the previous version from git or hosting history if it exists, and the Search Console coverage numbers. We restore crawl permission for the templates that earn. We do not "open everything" if the catalog has infinite facets; we open what should rank and keep crawl waste fenced. We submit sitemaps that match. We inspect the money URLs rather than waiting for a blog post to age.
 
 Then we add a monitor: a scheduled fetch of /robots.txt and a diff against the last known good file. Most disasters are a one-line change from a plugin or a clone. A weekly ranking report will see it late. A file diff sees it the day it ships.
 
 If you suspect Googlebot is being polite because you asked it not to come in, [send the live robots.txt URL and the money pages](/contact/). We can tell you whether the file is the block, whether noindex is the block, or whether the crawler never reaches the host at all.
+
+## Frequently asked questions
+
+### What does "Googlebot blocked by robots.txt" mean?
+
+It means a Disallow rule in your robots.txt matches that URL, so Googlebot will not crawl it. If the URL is a page you want in search, find the rule that matches (often a wildcard or a leftover staging line), narrow or remove it, and use URL Inspection's live test to confirm crawling is allowed.
+
+### Should I use robots.txt or noindex to keep a page out of Google?
+
+Use noindex. robots.txt controls crawling, not indexing, and a blocked URL can still appear in results if other pages link to it. Google has to be allowed to crawl a page to see its noindex, so do not Disallow a URL you are trying to remove from the index.
+
+### Should I disallow pagination in robots.txt?
+
+Usually not. Paginated pages are how Google reaches products and posts deeper in a list. Blocking them can cut off discovery of those items. Block only parameters that create endless duplicates, such as sort orders or session IDs, and keep the main paginated series crawlable.

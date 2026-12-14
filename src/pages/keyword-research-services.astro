@@ -16,6 +16,8 @@ import CtaBand from '../components/bf/CtaBand.astro';
 import ProofResults from '../components/bf/ProofResults.astro';
 import EvidenceSection from '../components/bf/EvidenceSection.astro';
 import ContactBand from '../components/bf/ContactBand.astro';
+import AnswerFirst from '../components/bf/AnswerFirst.astro';
+import PricingGuide from '../components/bf/PricingGuide.astro';
 import { autoGrid, card, eyebrow, eyebrowDark, h2, cardDark } from '../components/bf/classes';
 import { serviceProof } from '../lib/bfServiceProof';
 import '../styles/bf-service.css';
@@ -182,7 +184,10 @@ const faqs = [
   { question: 'How do you prioritize keywords?', answer: 'We weigh search intent, volume context, keyword difficulty signals, current rankings, Search Console visibility, commercial value, page fit, competitor strength and the amount of work needed to compete. Each priority in the map carries its reason.' },
   { question: 'Do you include a content plan?', answer: 'Yes, when content is the right action. Some keywords need new articles. Others need stronger service pages, category pages, location pages, FAQs or internal links. The map labels each action separately, so an article is not commissioned where a page edit would do.' },
   { question: 'Can our content team use the keyword map directly?', answer: 'Yes. The keyword map is built for implementation. It gives page targets, priority terms, intent notes, page actions and supporting topics, so writers, SEOs and developers know what to do next.' },
-  { question: 'Do you help implement the keyword research?', answer: 'Yes. Keyword research feeds into our SEO services, content SEO, on-page SEO, local SEO and technical SEO work. Where you want the research alone, your own team receives the roadmap with every action already set out.' }
+  { question: 'Do you help implement the keyword research?', answer: 'Yes. Keyword research feeds into our SEO services, content SEO, on-page SEO, local SEO and technical SEO work. Where you want the research alone, your own team receives the roadmap with every action already set out.' },
+  { question: "Are you a keyword research agency in the Philippines?", answer: "Yes. Keyword research and mapping are done by our team in Quezon City for Philippine and overseas markets. The deliverable is a keyword map that assigns every group of searches to one page, not a spreadsheet of keywords." },
+  { question: "How should you use keyword data when creating a content roadmap?", answer: "Group the searches by what the person wants, check the live results to see what kind of page Google already rewards, then assign each group to one page: an existing URL or a proposed new one. Order the work by commercial value and effort, fix existing pages before writing new ones, and give each brief the searches it owns so two pages never chase the same query." },
+  { question: "How much does keyword research cost?", answer: "We quote each project after a preliminary review. The price depends on the number of services, pages and markets the map has to cover. The <a href=\"#pricing\">pricing guide</a> shows the three usual shapes of the project." }
 ];
 ---
 
@@ -275,6 +280,13 @@ const faqs = [
       <div class="flex items-center justify-between gap-4 rounded-xl border border-tint-line bg-white px-4 py-3"><span class="flex items-center gap-3 text-[15px] text-ink"><i aria-hidden="true" class="size-2.5 flex-none rounded-full bg-line-strong"></i>what is SEO</span><strong class="text-right text-sm font-semibold text-ink-soft">Support content</strong></div>
     </div>
   </PageHero>
+
+  <AnswerFirst
+    title="Keyword research services, <span>in short</span>"
+    answer="Our keyword research service tells you which searches deserve a page and which page should answer each one. We group searches by intent, check the live results in your market, and assign every group to an existing or proposed URL with a reason and a priority. You receive a keyword map your writers and developers can use. Pricing is quoted per project."
+    facts={[{"label": "What you receive", "value": "A keyword map, competitor gap review, page mapping, priority scores, FAQ ideas and an SEO roadmap."}, {"label": "Who it is for", "value": "Businesses planning a new site, a content plan or a service expansion, in the Philippines or overseas markets."}, {"label": "How it works", "value": "Five steps from keyword data to roadmap. Tool exports are the start, not the deliverable."}, {"label": "How pricing works", "value": "Quoted per project by the number of services, markets and pages. <a href=\"#pricing\">See the pricing guide</a>."}, {"label": "Timeline", "value": "Agreed in the proposal; it depends on the number of services, markets and languages."}, {"label": "Who uses it", "value": "Your writers, developers and our own team: each row says which page to create, change or leave alone."}]}
+    related={[{"label": "Content SEO", "href": "/content-seo-services-philippines/"}, {"label": "On-page SEO", "href": "/on-page-seo-services-philippines/"}, {"label": "SEO audit", "href": "/seo-audit-services/"}, {"label": "International SEO", "href": "/international-seo-services/"}]}
+  />
   <Section tone="tint">
     <div class="flex flex-wrap items-start gap-x-14 gap-y-10">
       <div class="flex min-w-0 flex-[1_1_520px] flex-col gap-4">
@@ -385,10 +397,19 @@ const faqs = [
     <SectionHeading eyebrow="FAQ" title="<span>Keyword research</span> questions, answered plainly" />
     <Faq items={faqs.map((f) => ({ q: f.question, a: f.answer }))} />
   </Section>
-  <ProofResults />
+  <PricingGuide
+    eyebrow="Keyword research pricing"
+    title="How <span>keyword research</span> is priced"
+    intro="Keyword research is a fixed project, quoted after a preliminary review. The price depends on how many services, markets and pages the map has to cover."
+    tiers={[{"name": "Keyword map for an existing site", "bestFor": "Sites with pages that compete with each other, or that rank for the wrong searches.", "includes": ["Current rankings and Search Console queries mapped to pages", "Cannibalization check", "Existing-page and new-page recommendations", "Priority roadmap"], "drivers": "Number of pages and services, and the size of the Search Console data."}, {"name": "Research for a new site or service", "bestFor": "Launches, rebuilds and new service lines that need a page plan before writing starts.", "includes": ["Keyword discovery and intent grouping", "Live results checked in the target market", "Proposed URL structure", "Briefing notes for writers"], "drivers": "Number of services and how competitive the market is."}, {"name": "Multi-market research", "bestFor": "Businesses selling in more than one country or language.", "includes": ["Market-by-market keyword groups", "Local spelling and terminology", "Page mapping per market", "Priority roadmap per market"], "drivers": "Number of markets and languages."}]}
+    notes={["The map is yours to keep and use with any writer or agency.", "Want the pages written as well? See <a href=\"/content-seo-services-philippines/\">content SEO services</a>."]}
+    ctaHref="/contact/?service=keyword-research#contactForm"
+  />
+
+  <ProofResults title="Results where <span>the right page met the search</span>" intro="Lost Dutchman Leather's clicks rose from 15.2k to 22.7k year on year while impressions barely moved, from 485k to 500k: more of the people who saw the listings chose them. That is the kind of result a good page-to-query match supports, though the case study does not credit a single change." />
 
   <CtaBand eyebrow="Start with the map" title="Need a clearer <span>SEO content plan</span>?" text="Send us the site, the market and the main services you want to grow. We will review whether keyword research, an SEO audit or page-level optimization is the right first step." primary={{ label: 'Request a Keyword Map', href: '/contact/?service=keyword-research#contactForm' }} />
 
-  <ContactBand href="/contact/?service=keyword-research#contactForm" />
+  <ContactBand href="/contact/?service=keyword-research#contactForm" title="Planning new pages?" highlight="Map the searches first." text="Send the site, the market and the services you want to rank for. We will tell you how big the keyword map needs to be." />
   <Footer slot="footer" />
 </MainLayout>

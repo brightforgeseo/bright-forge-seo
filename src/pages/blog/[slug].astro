@@ -904,6 +904,7 @@ const templateProps = {
     return { ...base, slug: getAuthorSlug(base.name) };
   })(),
   publishDate: formattedDate,
+  modifiedDate: post.updatedDate ? new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'long', day: 'numeric' }).format(post.updatedDate) : undefined,
   readTime: `${Math.max(1, Math.round(String(htmlContent || '').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length / 220))} min read`,
   category: 'SEO & Marketing',
   tags: post.tags || [],

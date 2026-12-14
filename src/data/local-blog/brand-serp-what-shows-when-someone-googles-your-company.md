@@ -3,6 +3,7 @@ title: Brand SERP: What Shows When Someone Googles Your Company
 slug: brand-serp-what-shows-when-someone-googles-your-company
 excerpt: A brand search is a trust check. Here is what Google actually shows, what you can influence, and what a messy result costs you before a sales call starts.
 date: 2026-09-17
+updated: 2026-12-14
 author: Ben Lowe
 tags: [seo, trust]
 image: /images/blog/brand-serp-what-shows-when-someone-googles-your-company.webp
@@ -13,6 +14,8 @@ metaDescription: See what appears when someone googles your company, what you ca
 A brand search is rarely idle curiosity. A buyer types your company name after a referral, a sales call, a LinkedIn message, or an ad. A journalist checks you before quoting you. A hire googles you after an offer. What they see is not "position one for your own name." It is a trust page assembled from your site, other people's sites, reviews, news, maps, social profiles, and whatever Google decides belongs in the knowledge panel.
 
 We treat that result as a commercial surface. Rankings for non-brand terms still matter. The brand SERP decides whether the rest of the work is allowed to convert.
+
+**The short answer:** a brand SERP is the Google results page for your company name: your site and sitelinks, a knowledge panel, reviews, maps, social profiles, news and People Also Ask. You cannot control it directly, but you can make your own site the clear official result, keep identity details consistent, claim the profiles that rank and answer the questions already attached to your name.
 
 ## What A Brand Search Is For
 
@@ -54,7 +57,7 @@ You cannot stop every bidder on your name. You can monitor brand CPC, add negati
 
 ## How We Diagnose A Brand SERP
 
-We start logged out, in the country the buyer is in, on mobile and desktop. A logged-in result from the founder's Chrome profile is not the SERP. Incognito still personalises. The honest method is a clean location, the right language, and a screenshot archive so the layout can be compared month to month.
+We start logged out, in the country the buyer is in, on mobile and desktop. A logged-in result from the founder's Chrome profile is not the SERP. Incognito still personalizes. The honest method is a clean location, the right language, and a screenshot archive so the layout can be compared month to month.
 
 Then we inventory every URL in the top ten plus the panel, ads, and map pack. For each URL we ask who owns it, whether it is current, and whether it helps or hurts a first-time visitor. Official site, careers, contact, and a current case or services page are helpful. Expired press, scraped directory pages with the wrong address, and forum threads with no staff reply are not.
 
@@ -108,10 +111,24 @@ We do not treat a number-one organic listing for the exact brand as a finished j
 
 We do not invent press. An "as seen in" row of logos you never earned is one of the fastest ways to make a brand SERP look worse once someone clicks through.
 
+## Frequently Asked Questions
+
+### What is a brand SERP?
+
+It is the search results page Google shows when someone types your company or brand name. It usually combines your official site, sitelinks, a knowledge panel, review sites, a map pack for local firms, social profiles and related questions. It is what a buyer, journalist or job candidate sees when they check you.
+
+### How does branding show up in Google search results?
+
+Google pulls your brand from many sources: your homepage title and description, Organization schema with your logo and sameAs profiles, your Google Business Profile, review platforms, directories and news. Consistent name, logo, address and description across those sources is what lets Google show a clean panel and the right sitelinks.
+
+### How long does it take to improve a brand SERP?
+
+Fixes to your own site, such as titles, redirects from old domains and schema, can show within a few weeks of being crawled. Third-party results such as directories, review sites and knowledge panel fields move on their own schedule, which is why we screenshot the layout every quarter and compare.
+
 ## How To Brief This Work
 
 Send the trading names, old domains, office addresses, and the markets where buyers search. Note any legal name changes. List the review platforms you actually use. If a competitor is bidding on the brand, say so.
 
-Then look at the SERP with us as if you were a stranger. If the page would not survive a sceptical buyer, that is the brief. Rankings for "best [service] [city]" can wait one sprint.
+Then look at the SERP with us as if you were a stranger. If the page would not survive a skeptical buyer, that is the brief. Rankings for "best [service] [city]" can wait one sprint.
 
 If you want that review done on a live account, [contact us](/contact/) with the brand strings you care about and the countries they are searched from. We will tell you what the current layout is doing, what is ours to change, and what belongs to operations or legal rather than SEO.

@@ -17,6 +17,7 @@ import Section from '../components/bf/Section.astro';
 import SectionHeading from '../components/bf/SectionHeading.astro';
 import Button from '../components/bf/Button.astro';
 import Faq from '../components/bf/Faq.astro';
+import AnswerFirst from '../components/bf/AnswerFirst.astro';
 import { autoGrid, eyebrow, eyebrowDark, h2, label } from '../components/bf/classes';
 import { homeProof } from '../lib/bfProof';
 import { getAllBlogPosts } from '../lib/contentful.js';
@@ -100,6 +101,42 @@ const team = [
   { img: '/images/About us/Janin-seo-manager-600.webp', name: 'Jani A. Cañonero', href: '/authors/jani-a-canonero/', role: 'Head of Team', bio: 'Manages campaign execution, including tasking and quality checks, and checks implementation against the brief.' },
   { img: '/images/About us/jewe-seo-expert-600.webp', name: 'Jewe O. Manalo', href: '/authors/jewe-o-manalo/', role: 'SEO Expert', bio: 'Handles the specialist work inside campaigns: keyword mapping, technical checks and on-page changes.' },
 ];
+// Content recovery, December 2026: the home page is the agency page. Service-specific searches
+// ("technical seo agency philippines", "backlink seo agency philippines") are linked to their own pages.
+const serviceFinder = [
+  { anchor: 'Technical SEO agency', href: '/technical-seo-services-philippines/', text: 'Indexation, redirects, canonicals, speed and structured data, delivered as fix briefs your developer can test.' },
+  { anchor: 'SEO audit agency', href: '/seo-audit-services/', text: 'A findings register and a 90-day roadmap, usually within one to two weeks for a small or mid-sized site.' },
+  { anchor: 'Backlink SEO agency', href: '/backlink-seo-services-philippines/', text: 'A backlink audit first, then approved outreach and a placement report that records every link and its terms.' },
+  { anchor: 'Local SEO company', href: '/local-seo-for-google-maps-and-gbp/', text: 'Google Business Profile, Maps, reviews, citations and location pages for businesses that serve nearby customers.' },
+  { anchor: 'Content SEO agency', href: '/content-seo-services-philippines/', text: 'Briefs, service pages, guides and refreshes, written from approved source material and approved before publishing.' },
+  { anchor: 'On-page SEO agency', href: '/on-page-seo-services-philippines/', text: 'Titles, headings, copy and internal links on your money pages, shown before and after for your approval.' },
+  { anchor: 'Keyword research agency', href: '/keyword-research-services/', text: 'A keyword map that assigns each group of searches to one existing or proposed page, with the reason and priority.' },
+  { anchor: 'Website migration agency', href: '/website-migration-services/', text: 'Baseline, redirect map, launch tests and post-launch monitoring for redesigns, CMS changes and domain moves.' },
+  { anchor: 'SEO reseller and white label services', href: '/white-label-seo-services-philippines/', text: 'Audits, technical work, content and reporting delivered under your agency brand, with senior review.' },
+  { anchor: 'AI search agency', href: '/ai-search-optimization-services-philippines/', text: 'Checks on what Google AI answers, ChatGPT and similar tools say about you, and the page fixes that follow.' },
+  { anchor: 'Ecommerce SEO', href: '/ecommerce-seo-services/', text: 'Category architecture, product detail, faceted navigation and internal links for online stores.' },
+  { anchor: 'SEO packages and pricing', href: '/seo-services-philippines/', text: 'The nine parts of a managed campaign, the four engagement shapes and how a proposal is priced.' },
+];
+const orgLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': 'https://brightforge.com.ph/#agency',
+  name: 'Bright Forge SEO',
+  url: 'https://brightforge.com.ph/',
+  logo: 'https://brightforge.com.ph/images/logo-bright-forge.png',
+  image: 'https://brightforge.com.ph/images/og-image.jpg',
+  description: 'SEO agency in Quezon City, Metro Manila, working for businesses in the Philippines and internationally.',
+  telephone: '+63-969-620-6182',
+  email: 'seo@brightforgeseo.com',
+  address: { '@type': 'PostalAddress', streetAddress: 'Kathleen Place 4, Block 16, Lot 37, Armani Street, 75 S Francisco, Novaliches', addressLocality: 'Quezon City', addressRegion: 'Metro Manila', postalCode: '1116', addressCountry: 'PH' },
+  openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '18:00' }],
+  areaServed: [{ '@type': 'Country', name: 'Philippines' }, { '@type': 'Place', name: 'Worldwide' }],
+  founder: { '@type': 'Person', '@id': 'https://brightforge.com.ph/authors/sassin-lowe/#person', name: 'Sassin Lowe', jobTitle: 'Owner & Founder', url: 'https://brightforge.com.ph/authors/sassin-lowe/' },
+  employee: [{ '@type': 'Person', '@id': 'https://brightforge.com.ph/authors/ben-lowe/#person', name: 'Ben Lowe', jobTitle: 'SEO Director', url: 'https://brightforge.com.ph/authors/ben-lowe/' }],
+  sameAs: ['https://www.linkedin.com/company/bright-forge-seo/', 'https://www.facebook.com/profile.php?id=61572104414148'],
+  knowsAbout: ['Search engine optimization', 'Technical SEO', 'Local SEO', 'Link building', 'Content SEO', 'Website migration SEO', 'White label SEO', 'AI search optimization'],
+};
+
 const terms = [
   ['The work.', 'The scope and the deliverables, defined for your site.'],
   ['The reporting.', 'What is reported and when it is reviewed with you.'],
@@ -122,6 +159,9 @@ const terms = [
   ]}
   faqs={homepageFaqs}
 >
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(orgLd)} />
+  </Fragment>
   <LegacyHeader slot="header" />
   
   <!-- Hero: the redesign's HomeHero (client switcher and wide proof chart: published figures, stylised curve) -->
@@ -146,6 +186,28 @@ const terms = [
       <span class="bf-hollow block">Not Vanity Traffic</span>
     </Fragment>
   </HomeHero>
+
+  <!-- Answer first (content recovery, December 2026) -->
+  <AnswerFirst
+    title="What Bright Forge does, <span>for whom, and what it costs</span>"
+    answer="Bright Forge is an SEO agency in Quezon City, Metro Manila, led by SEO Director Ben Lowe, who has more than 15 years in SEO. We help businesses in the Philippines and abroad turn Google search, Maps and AI answers into inquiries. Work starts with a preliminary review and a written, quoted proposal, and most campaigns need 3 to 6 months to show clear change."
+    facts={[
+      { label: 'Who we are', value: 'An SEO agency in Novaliches, Quezon City, owned and founded by Sassin Lowe, with strategy led by Ben Lowe.' },
+      { label: 'Who it is for', value: 'Businesses in the Philippines and overseas whose website has to bring in inquiries or sales, and agencies that need <a href="/white-label-seo-services-philippines/">white label SEO</a>.' },
+      { label: 'How it works', value: 'Preliminary review, written proposal, a diagnostic with a 90-day roadmap, then monthly delivery logged in a shared SEO Management Sheet.' },
+      { label: 'What it costs', value: 'No public rate card. Each proposal is quoted for your site and states the scope, reporting, billing currency and term. The diagnostic can be bought on its own. <a href="/seo-services-philippines/#pricing">How SEO pricing works</a>.' },
+      { label: 'Timeline', value: 'Technical and page fixes can move within weeks. Most campaigns need 3 to 6 months; competitive markets 6 to 12.' },
+      { label: 'Proof', value: '<a href="/case-studies/">25 case studies</a> with Search Console figures. Clutch Top SEO Company, Philippines and Manila 2025. 5.0 on Google.' },
+    ]}
+    related={[
+      { label: 'SEO services and packages', href: '/seo-services-philippines/' },
+      { label: 'Technical SEO agency', href: '/technical-seo-services-philippines/' },
+      { label: 'SEO audit agency', href: '/seo-audit-services/' },
+      { label: 'Backlink SEO agency', href: '/backlink-seo-services-philippines/' },
+      { label: 'Local SEO company', href: '/local-seo-for-google-maps-and-gbp/' },
+    ]}
+    relatedLabel="Looking for one service"
+  />
 
   <!-- The agency -->
   <Section tone="tint" pad="py-[72px]">
@@ -179,6 +241,21 @@ const terms = [
         ))}
       </dl>
     </div>
+  </Section>
+
+  <!-- Service finder: exact-match routes to each service page -->
+  <Section id="find-a-service" pad="py-[72px]">
+    <SectionHeading eyebrow="Find the right service" title="Looking for a <span>specific kind of SEO agency?</span>" wide>
+      <p>This page describes the agency as a whole. If you already know the job, each of these has its own page with the scope, the deliverables, how it is priced and the questions buyers ask us before they start.</p>
+    </SectionHeading>
+    <ul class="m-0 grid list-none gap-4 p-0" style={autoGrid(280)}>
+      {serviceFinder.map((s) => (
+        <li class="flex flex-col gap-2 rounded-[14px] border border-line bg-white p-[22px]">
+          <a href={s.href} class="font-display text-lg font-bold text-ink underline underline-offset-4 hover:text-ember">{s.anchor}</a>
+          <p class="m-0 text-[15px] leading-[1.55] text-ink-soft">{s.text}</p>
+        </li>
+      ))}
+    </ul>
   </Section>
 
   <HomepageSearchLab />

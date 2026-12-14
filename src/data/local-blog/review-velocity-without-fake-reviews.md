@@ -14,6 +14,8 @@ Local businesses want new Google reviews on a regular rhythm. That rhythm is rev
 
 We help clients build a request habit after real jobs. We do not write reviews, we do not pay for them, we do not filter by star rating, and we do not run devices or emulators to look like many customers. If a vendor offers a package of Google reviews, the answer is no.
 
+**The short answer:** review velocity is the steady pace of new, genuine Google reviews. Build it by asking every customer after a completed job, with a direct review link, no reward, no mention of stars and no filtering by mood. Respond to every review, report only policy violations, and never buy, script or gate reviews.
+
 ## Why A Steady Flow Beats A One-Off Dump
 
 A profile that jumps from 4 reviews to 80 in a week, all written in similar English, all five stars, all from accounts with no photos, does not look like a busy shop. It looks like a project. Unusual volumes and patterns are exactly the kind of thing Google lists under rating manipulation.
@@ -30,11 +32,11 @@ Google’s prohibited and restricted content policies say contributions should r
 
 Merchants are not allowed to solicit or encourage content that does not represent a genuine experience. They are not allowed to offer incentives such as payment, discounts, free goods, or services in exchange for a review, or for changing or removing a negative review. They are not allowed to post on a competitor’s listing to undermine it.
 
-Rating manipulation also covers incentivised or biased reviews, conflict of interest (staff, family, contractors, competitors), unusual volumes or patterns, and selectively soliciting positive reviews or discouraging negative ones. When asking, merchants should not require or pressure people to leave ratings while on the premises, and should not request that specific content be included.
+Rating manipulation also covers incentivized or biased reviews, conflict of interest (staff, family, contractors, competitors), unusual volumes or patterns, and selectively soliciting positive reviews or discouraging negative ones. When asking, merchants should not require or pressure people to leave ratings while on the premises, and should not request that specific content be included.
 
 Google may restrict a profile that violates Fake Engagement: blocking new reviews for a time, unpublishing existing ones, or showing a warning that fake reviews were removed. Appeals exist. Prevention is cheaper.
 
-We treat those paragraphs as the brief. A “free dessert for a Google review” is an incentive. A QR code at the till that says “leave us 5 stars” is selective solicitation. A staff group chat that says everyone must review from a second Gmail is multi-account fake engagement. None of that is a grey area we will “test.”
+We treat those paragraphs as the brief. A “free dessert for a Google review” is an incentive. A QR code at the till that says “leave us 5 stars” is selective solicitation. A staff group chat that says everyone must review from a second Gmail is multi-account fake engagement. None of that is a gray area we will “test.”
 
 ## What Google Does Allow
 
@@ -76,15 +78,17 @@ If velocity is zero, the cause is usually that nobody asks, the link is wrong, o
 
 ## Attacks, Fakes Aimed At You, And Restrictions
 
-Competitors and angry people sometimes leave false reviews. Google’s process is to report policy-violating reviews, not to hire a retaliation farm. We document the pattern, report each qualifying review, and appeal restrictions if Google applies them in error. We do not post on the competitor’s profile to “even it out.” That is the undermining behaviour Google already forbids.
+Competitors and angry people sometimes leave false reviews. Google’s process is to report policy-violating reviews, not to hire a retaliation farm. We document the pattern, report each qualifying review, and appeal restrictions if Google applies them in error. We do not post on the competitor’s profile to “even it out.” That is the undermining behavior Google already forbids.
 
-If Google restricts the profile, follow their email and the appeal path. Do not create a second listing to escape the restriction. Do not keep buying reviews during an appeal. Stop the behaviour, then appeal.
+If Google restricts the profile, follow their email and the appeal path. Do not create a second listing to escape the restriction. Do not keep buying reviews during an appeal. Stop the behavior, then appeal.
 
 Extortion scams that threaten negative reviews have a separate reporting path in Google’s Help. Pay the scammer and you teach them the business works. We will not negotiate that for you.
 
-## How We Run This Without Theatre
+## How We Run This Without Theater
 
 We set a simple process: after a completed job, send a neutral Google review invitation, no reward, no star mention, no required phrases. We train who is allowed to send it. We watch the live review feed for genuine new posts, not for a quota chart. We reply. We report only policy violations. We align the rest of [local SEO services](/local-seo-for-google-maps-and-gbp/) so the profile, NAP, and landing pages match the business those reviews describe.
+
+We hold our own profile to the same rule. The Google reviews linked from our home page come from named reviewers who worked with us, and we ask clients the same neutral way we recommend here.
 
 We will not install a tablet at the counter that routes unhappy people to a private form and happy people to Google. That is selective solicitation, even when the software vendor calls it “feedback management.”
 

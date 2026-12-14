@@ -92,7 +92,8 @@ const articleSchema = {
   "author": {
     "@type": isSearchInvestment ? "Organization" : "Person",
     "name": author.name,
-    "url": author.linkedin
+    "url": author.linkedin || (author.slug ? `https://brightforge.com.ph/authors/${author.slug}/` : undefined),
+    ...(author.slug === 'ben-lowe' ? { "jobTitle": "SEO Director", "worksFor": { "@type": "Organization", "name": "Bright Forge SEO", "url": "https://brightforge.com.ph/" } } : {})
   },
   "publisher": {
     "@type": "Organization",
@@ -155,6 +156,7 @@ const titleWords = title.trim().split(/\s+/);
 const titleHead = titleWords.slice(0, Math.max(0, titleWords.length - 2)).join(' ');
 const titleTail = titleWords.slice(Math.max(0, titleWords.length - 2)).join(' ');
 const isoDate = (() => { const d = new Date(publishDate); return isNaN(d.getTime()) ? undefined : d.toISOString().slice(0, 10); })();
+const isoModified = (() => { if (!modifiedDate || modifiedDate === publishDate) return undefined; const d = new Date(modifiedDate); return isNaN(d.getTime()) ? undefined : d.toISOString().slice(0, 10); })();
 // The article body is rendered unchanged; the review prompt is placed between two top-level sections.
 let bodyBefore = content || '';
 let bodyAfter = '';
@@ -259,6 +261,7 @@ if (content && midCtaBeforeId) {
     <div class="article-meta-row flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[15px] text-ink-soft">
         <span>By {author.slug ? <a href={`/authors/${author.slug}/`} class="font-semibold text-ink underline underline-offset-4 hover:text-ember">{author.name}</a> : <strong class="text-ink">{author.name}</strong>}</span>
         {publishDate && <time datetime={isoDate}>{formatDate(publishDate)}</time>}
+        {isoModified && <span>Updated <time datetime={isoModified}>{formatDate(modifiedDate)}</time></span>}
         <span>{readTime}</span>
       </div>
     </Fragment>
