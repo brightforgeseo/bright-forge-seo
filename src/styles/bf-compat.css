@@ -14,3 +14,8 @@ html body .bf-c h2.text-white span, html body .bf-c .bg-ink :is(h1, h2) span { c
 html body .bf-c h2 + p { font-size: 17px !important; line-height: 1.55 !important; }
 html body .bf-c h2 + p.text-ink-soft { color: #4b5563 !important; }
 html body .bf-c h2 + p.text-mist { color: #c9cfd9 !important; }
+/* global.css forces .bg-white to #f7f8fa with !important, which would also win over the selected states. */
+html body .bf-c .bg-white[aria-pressed="true"][class*="aria-pressed:bg-ink"] { background-color: #1a1f2b !important; }
+html body .bf-c .bg-white[aria-pressed="true"][class*="aria-pressed:bg-tint"] { background-color: #fff6f0 !important; }
+html body .bf-c input:checked + .bg-white[class*="peer-checked:bg-ink"] { background-color: #1a1f2b !important; }
+html body .bf-c [data-active="true"] .bg-white[class*="group-data-[active=true]:bg-forge"] { background-color: #f26522 !important; }
