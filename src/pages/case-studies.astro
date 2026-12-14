@@ -12,7 +12,7 @@ import Section from '../components/bf/Section.astro';
 import SectionHeading from '../components/bf/SectionHeading.astro';
 import Tile from '../components/bf/Tile.astro';
 import CasesFilterChips from '../components/bf/CasesFilterChips.astro';
-import { autoGrid } from '../components/bf/classes';
+import { autoGrid, container, h2, label as labelCls } from '../components/bf/classes';
 import type { ProofItem } from '../components/bf/scripts/proof';
 
 // Hero proof: figures copied from src/lib/proofBand.ts and the case studies they link to.
@@ -71,15 +71,25 @@ const proofPoints = [
     </Fragment>
   </PageHero>
 
-  <Section pad="py-16" class="case-studies-section">
-    <SectionHeading title="Explore Our SEO <span>Case Studies</span>" text="Filter by type or industry, then check each card's source, comparison window and metric. Search clicks, AI referrals and confirmed customer outcomes answer different questions, so every card names the measure behind its figures. Each AI review page states the referral sessions its report recorded." />
-    <bf-filter class="flex flex-col gap-8">
-      <div class="flex flex-col gap-5">
-        <CasesFilterChips group="type" label="Type" allLabel="All types" options={typeOptions} ariaLabel="Filter case studies by type" />
-        <CasesFilterChips group="category" label="Industry" allLabel="All Industries" options={industryOptions} ariaLabel="Filter case studies by industry" />
+  <!-- One filter across the bands: the chips (dark band) filter every card below; empty groups hide. -->
+  <bf-filter class="block">
+  <Section tone="dark" pad="py-16" class="case-studies-section">
+    <SectionHeading dark title="Explore Our SEO <span>Case Studies</span>" text="Filter by type or industry, then check each card's source, comparison window and metric. Search clicks, AI referrals and confirmed customer outcomes answer different questions, so every card names the measure behind its figures. Each AI review page states the referral sessions its report recorded." />
+    <div id="case-studies-grid" class="flex scroll-mt-28 flex-col gap-5">
+      <CasesFilterChips dark group="type" label="Type" allLabel="All types" options={typeOptions} ariaLabel="Filter case studies by type" />
+      <CasesFilterChips dark group="category" label="Industry" allLabel="All Industries" options={industryOptions} ariaLabel="Filter case studies by industry" />
+    </div>
+    <p class="m-0 font-display text-xl font-bold text-white"><span data-count aria-live="polite">Showing {caseCount} of {caseCount}</span> case studies</p>
+      <p data-empty role="status" hidden class="m-0 text-base text-mist">No case studies match both filters. Choose All types or All Industries to see more.</p>
+  </Section>
+
+  <section data-case-group class="bg-tint text-ink" aria-labelledby="case-group-named">
+    <div class:list={[container, 'flex flex-col gap-6 py-[72px]']}>
+      <div class="flex flex-wrap items-baseline justify-between gap-3">
+        <h2 id="case-group-named" class:list={[h2, 'text-ink']}>Named clients</h2>
+        <p class:list={['m-0', labelCls]}><span data-group-count>9</span> of 9 shown</p>
       </div>
-      <p class="m-0 font-display text-xl font-bold text-ink"><span data-count aria-live="polite">Showing {caseCount} of {caseCount}</span> case studies</p>
-      <div id="case-studies-grid" class="grid scroll-mt-28 gap-4" style={autoGrid(320)}>
+      <div class="grid gap-4" style={autoGrid(320)}>
         <article class="modern-case-card bridal flex min-w-0 flex-col gap-2 rounded-[14px] border border-line bg-white p-[22px] text-ink transition duration-200 hover:-translate-y-[3px] hover:border-forge hover:shadow-[0_14px_34px_rgba(26,31,43,0.10)]" data-item data-type="named" data-category="bridal">
           <div class="flex flex-wrap justify-between gap-x-2 gap-y-1 text-[11px] font-semibold uppercase tracking-[0.12em]"><span class="text-ember">Bridal Fashion</span><span class="text-ink-mute">Named client</span></div>
           <h3 class="card-title">Emily Bridalwear</h3>
@@ -161,6 +171,26 @@ const proofPoints = [
           <a href="/case-studies/speediance-uk-fitness-seo/" tabindex="-1" aria-hidden="true" class="mt-1 block overflow-hidden rounded-[10px] border border-line bg-tint"><img src="/images/case-studies/speediance-uk-storefront-20261013.webp" alt="Speediance UK public storefront, not a results chart" width="970" height="525" loading="lazy" decoding="async" class="block aspect-[16/4] w-full object-cover object-left-top" /></a>
           <a href="/case-studies/speediance-uk-fitness-seo/" class="mt-auto inline-flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-ink underline hover:text-ember">Read Case Study<span aria-hidden="true">↗</span></a>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <Section tone="dark" class="case-study-proof-section">
+    <SectionHeading dark eyebrow="Proof with context" title="How to read these <span>case studies</span>">
+      <p>A search comparison can show more clicks alongside a lower CTR or a worse average position, and several of ours do. We print the weaker figure next to the stronger one. An AI referral report can identify useful pages to review without proving a sale. Read those trade-offs before deciding which questions apply to your own website.</p>
+    </SectionHeading>
+    <div class="grid gap-4" style={autoGrid(280)}>
+      {proofPoints.map((p) => <Tile tone="dark" title={p.title} text={p.text} />)}
+    </div>
+  </Section>
+
+  <section data-case-group class="bg-white text-ink" aria-labelledby="case-group-anonymised">
+    <div class:list={[container, 'flex flex-col gap-6 py-[72px]']}>
+      <div class="flex flex-wrap items-baseline justify-between gap-3">
+        <h2 id="case-group-anonymised" class:list={[h2, 'text-ink']}>Anonymized comparisons</h2>
+        <p class:list={['m-0', labelCls]}><span data-group-count>11</span> of 11 shown</p>
+      </div>
+      <div class="grid gap-4" style={autoGrid(320)}>
         <article class="modern-case-card industrial flex min-w-0 flex-col gap-2 rounded-[14px] border border-line bg-white p-[22px] text-ink transition duration-200 hover:-translate-y-[3px] hover:border-forge hover:shadow-[0_14px_34px_rgba(26,31,43,0.10)]" data-item data-type="anonymised" data-category="industrial">
           <div class="flex flex-wrap justify-between gap-x-2 gap-y-1 text-[11px] font-semibold uppercase tracking-[0.12em]"><span class="text-ember">Industrial</span><span class="text-ink-mute">Anonymized comparison</span></div>
           <h3 class="card-title">Building-Products Supplier</h3>
@@ -260,6 +290,17 @@ const proofPoints = [
           <a href="/case-studies/car-auction-seo/" tabindex="-1" aria-hidden="true" class="mt-1 block overflow-hidden rounded-[10px] border border-line bg-tint"><img src="/images/case-studies/SEO Case Study- Expanding Organic Reach for a Car Auction Platform .webp" alt="Car Auction Platform SEO Case Study" loading="lazy" decoding="async" class="block aspect-[16/4] w-full object-cover object-left-top" /></a>
           <a href="/case-studies/car-auction-seo/" class="mt-auto inline-flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-ink underline hover:text-ember">Read Case Study<span aria-hidden="true">↗</span></a>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <section data-case-group class="bg-tint text-ink" aria-labelledby="case-group-ai">
+    <div class:list={[container, 'flex flex-col gap-6 py-[72px]']}>
+      <div class="flex flex-wrap items-baseline justify-between gap-3">
+        <h2 id="case-group-ai" class:list={[h2, 'text-ink']}>AI referral reviews</h2>
+        <p class:list={['m-0', labelCls]}><span data-group-count>5</span> of 5 shown</p>
+      </div>
+      <div class="grid gap-4" style={autoGrid(320)}>
         <article class="modern-case-card ai-search flex min-w-0 flex-col gap-2 rounded-[14px] border border-line bg-white p-[22px] text-ink transition duration-200 hover:-translate-y-[3px] hover:border-forge hover:shadow-[0_14px_34px_rgba(26,31,43,0.10)]" data-item data-type="ai-review" data-category="ai-search">
           <div class="flex flex-wrap justify-between gap-x-2 gap-y-1 text-[11px] font-semibold uppercase tracking-[0.12em]"><span class="text-ember">AI Search</span><span class="text-ink-mute">AI referral review</span></div>
           <h3 class="card-title">TeamStats: AI referral review</h3>
@@ -306,18 +347,9 @@ const proofPoints = [
           <a href="/case-studies/ai-self-storage-geo/" class="mt-auto inline-flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-ink underline hover:text-ember">Read Report Review<span aria-hidden="true">↗</span></a>
         </article>
       </div>
-      <p data-empty role="status" hidden class="m-0 text-center text-base text-ink-soft">No case studies match both filters. Choose All types or All Industries to see more.</p>
-    </bf-filter>
-  </Section>
-
-  <Section tone="tint" class="case-study-proof-section">
-    <SectionHeading eyebrow="Proof with context" title="How to read these <span>case studies</span>">
-      <p>A search comparison can show more clicks alongside a lower CTR or a worse average position, and several of ours do. We print the weaker figure next to the stronger one. An AI referral report can identify useful pages to review without proving a sale. Read those trade-offs before deciding which questions apply to your own website.</p>
-    </SectionHeading>
-    <div class="grid gap-4" style={autoGrid(280)}>
-      {proofPoints.map((p) => <Tile title={p.title} text={p.text} />)}
     </div>
-  </Section>
+  </section>
+  </bf-filter>
 
   <!-- Contact CTA -->
   <ContactBand />
@@ -327,6 +359,15 @@ const proofPoints = [
 
 <script>
   import '../components/bf/scripts/interactions';
+  // Hide a group band when the filters leave it empty, and keep its count in step.
+  const syncGroups = () => document.querySelectorAll<HTMLElement>('[data-case-group]').forEach((g) => {
+    const shown = g.querySelectorAll('[data-item]:not([hidden])').length;
+    g.hidden = shown === 0;
+    const c = g.querySelector('[data-group-count]');
+    if (c) c.textContent = String(shown);
+  });
+  document.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('[data-filter]')) requestAnimationFrame(syncGroups); });
+  syncGroups();
 </script>
 
 <style>
