@@ -140,14 +140,14 @@ const panel = pageProof['/development/wordpress/'];
     {!panel && <HeroFacts items={proof} />}
   </PageHero>
   {panel && (
-    <Section pad="pt-2 pb-12">
+    <Section tone="tint" pad="py-12">
       <div class="grid gap-4" style={autoGrid(260)}>
-        {proof.map((item, i) => <Tile tone="tint" kicker={String(i + 1).padStart(2, '0')} title={item.title} text={escapeHtml(item.text)} />)}
+        {proof.map((item, i) => <Tile tone="white" kicker={String(i + 1).padStart(2, '0')} title={item.title} text={escapeHtml(item.text)} />)}
       </div>
     </Section>
   )}
 
-  <Section id="checks">
+  <Section tone={panel ? 'white' : 'tint'} id="checks">
     <div class="flex flex-wrap items-start gap-x-14 gap-y-10">
       <div class="flex min-w-0 flex-[1.4_1_520px] flex-col gap-4">
         <p class:list={['m-0', eyebrow]}>Build focus</p>
@@ -184,12 +184,12 @@ const panel = pageProof['/development/wordpress/'];
     </div>
   </Section>
 
-  <Section>
-    <SectionHeading eyebrow="Related development services" title={'Compare <span>editor-led and code-led builds</span>'} />
+  <Section tone="dark">
+    <SectionHeading dark eyebrow="Related development services" title={'Compare <span>editor-led and code-led builds</span>'} />
     <div class="grid gap-4" style={autoGrid(260)}>
-      <a href="/development/astro/" class:list={[card, 'flex flex-col gap-2']}><span class="font-display text-lg font-bold text-ink">Astro development</span><span class="text-[15px] leading-[1.55] text-ink-soft">Code-led pages shipped as HTML, with content from a headless CMS.</span></a>
-      <a href="/development/wordpress/" class:list={[card, 'flex flex-col gap-2']}><span class="font-display text-lg font-bold text-ink">WordPress development</span><span class="text-[15px] leading-[1.55] text-ink-soft">Editors publish without a deploy. The stack on this page.</span></a>
-      <a href="/development/nextjs/" class:list={[card, 'flex flex-col gap-2']}><span class="font-display text-lg font-bold text-ink">Next.js development</span><span class="text-[15px] leading-[1.55] text-ink-soft">An application framework for live data and signed-in features.</span></a>
+      <a href="/development/astro/" class:list={['flex flex-col gap-2 rounded-[14px] border border-white/15 bg-white/5 p-[22px] text-white no-underline transition duration-200 hover:-translate-y-[3px] hover:border-forge']}><span class="font-display text-lg font-bold text-white">Astro development</span><span class="text-[15px] leading-[1.55] text-mist">Code-led pages shipped as HTML, with content from a headless CMS.</span></a>
+      <a href="/development/wordpress/" class:list={['flex flex-col gap-2 rounded-[14px] border border-white/15 bg-white/5 p-[22px] text-white no-underline transition duration-200 hover:-translate-y-[3px] hover:border-forge']}><span class="font-display text-lg font-bold text-white">WordPress development</span><span class="text-[15px] leading-[1.55] text-mist">Editors publish without a deploy. The stack on this page.</span></a>
+      <a href="/development/nextjs/" class:list={['flex flex-col gap-2 rounded-[14px] border border-white/15 bg-white/5 p-[22px] text-white no-underline transition duration-200 hover:-translate-y-[3px] hover:border-forge']}><span class="font-display text-lg font-bold text-white">Next.js development</span><span class="text-[15px] leading-[1.55] text-mist">An application framework for live data and signed-in features.</span></a>
     </div>
   </Section>
 

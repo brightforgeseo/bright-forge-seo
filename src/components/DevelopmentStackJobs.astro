@@ -1,5 +1,5 @@
 ---
-// Stack-specific jobs on the development pages, in the redesign's design (tint band, numbered tiles).
+// Stack-specific jobs on the development pages, in the redesign's design (dark band, numbered tiles).
 import Section from './bf/Section.astro';
 import SectionHeading from './bf/SectionHeading.astro';
 import Tile from './bf/Tile.astro';
@@ -8,9 +8,9 @@ import { escapeHtml } from '../lib/escapeHtml';
 interface Props { eyebrow?: string; title: string; intro?: string; jobs: { title: string; text: string }[] }
 const { eyebrow = 'In this stack', title, intro, jobs } = Astro.props;
 ---
-<Section tone="tint" class="stack-work">
-  <SectionHeading eyebrow={eyebrow} title={title} text={intro} />
+<Section tone="dark" class="stack-work">
+  <SectionHeading dark eyebrow={eyebrow} title={title} text={intro} />
   <div class="grid gap-4" style={autoGrid(250)}>
-    {jobs.map((job, i) => <Tile kicker={String(i + 1).padStart(2, '0')} title={job.title} text={escapeHtml(job.text)} />)}
+    {jobs.map((job, i) => <Tile tone="dark" kicker={String(i + 1).padStart(2, '0')} title={job.title} text={escapeHtml(job.text)} />)}
   </div>
 </Section>
