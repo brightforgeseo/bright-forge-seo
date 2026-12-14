@@ -1,12 +1,12 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
-import ServiceEvidencePanel from '../components/ServiceEvidencePanel.astro';
 import serviceEvidence from '../data/serviceEvidence.json';
 import LegacyHeader from '../components/LegacyHeader.astro';
 import Footer from '../components/Footer.astro';
-import ContactSection from '../components/ContactSection.astro';
-import ProofBand from '../components/ProofBand.astro';
-import ForgeProofCards from '../components/ForgeProofCards.astro';
+import HeroTrust from '../components/bf/HeroTrust.astro';
+import ProofResults from '../components/bf/ProofResults.astro';
+import EvidenceSection from '../components/bf/EvidenceSection.astro';
+import ContactBand from '../components/bf/ContactBand.astro';
 import PageHero from '../components/bf/PageHero.astro';
 import Breadcrumbs from '../components/bf/Breadcrumbs.astro';
 import ProofPanel from '../components/bf/ProofPanel.astro';
@@ -163,6 +163,7 @@ const deliveryNotes = [
 ---
 
 <MainLayout
+  bf
   title="Technical SEO Services Philippines | Bright Forge"
   description="Pages missing from Google? Traffic down after a rebuild? We investigate indexing, speed and redirects, with fixes your developer can test."
   faqs={faqs}
@@ -223,20 +224,18 @@ const deliveryNotes = [
       <Button href="#checks" variant="ghost">See What We Check</Button>
     </Fragment>
     <Fragment slot="note">
-      <p class="m-0">Based in the Philippines. Working across the world. British-led SEO. Clear priorities, experienced people and work you can see. <a href="/case-studies/" class="font-semibold text-ink underline hover:text-ember">Explore our work</a></p>
+      <HeroTrust context="Technical SEO Services Philippines for Site Health, Indexation and Growth" />
+      <p class="m-0 mt-2">Based in the Philippines. Working across the world. British-led SEO. Clear priorities, experienced people and work you can see. <a href="/case-studies/" class="font-semibold text-ink underline hover:text-ember">Explore our work</a></p>
     </Fragment>
     <ProofPanel items={technicalProof} />
   </PageHero>
 
-  <ForgeProofCards context="Technical SEO Services Philippines for Site Health, Indexation and Growth" />
-
-  <Section pad="pt-4 pb-14">
+  <Section pad="py-16">
+    <SectionHeading eyebrow="Three core capabilities" title="Indexation, performance and release safety" />
     <div class="grid gap-4" style={autoGrid(280)}>
       {heroStats.map(([title, text], i) => <Tile tone="tint" kicker={String(i + 1).padStart(2, '0')} title={title} text={text} />)}
     </div>
   </Section>
-
-  <ProofBand />
 
   <Section tone="tint">
     <SectionHeading eyebrow="What you get" title="Every technical SEO fault comes back as <span>a brief your developer can test</span>" wide>
@@ -259,6 +258,13 @@ const deliveryNotes = [
     </div>
   </Section>
 
+  <Section pad="py-16">
+    <SectionHeading eyebrow="How we work" title="Reproduce the fault, agree the change, <span>test the release</span>" wide>
+      <p>Take one example. A category page loads normally while its canonical points to a different category. We record the returned HTML and the affected template, confirm which URL should be indexed, then check the approved canonical on staging and on the live site. We also check the sibling categories, so one fix does not break another.</p>
+    </SectionHeading>
+    <Steps steps={processSteps.map((step) => ({ title: step.title, text: step.copy }))} />
+  </Section>
+
   <Section tone="dark">
     <SectionHeading dark eyebrow="Who it is for" title="Four situations where technical SEO comes <span>before more content or links</span>" wide>
       <p>Technical work earns its place when something outside the copy is limiting results: before a major release, on a large site, or when rankings and indexation behave in ways the content cannot explain. We work on WordPress, Shopify and WooCommerce sites and on JavaScript framework builds. Our own site runs on Astro, and our <a href="/development/">web development team</a> builds with the same checks in mind.</p>
@@ -266,13 +272,6 @@ const deliveryNotes = [
     <div class="grid gap-4" style={autoGrid(260)}>
       {fitBlocks.map((block) => <Tile tone="dark" title={block.title} text={block.copy} />)}
     </div>
-  </Section>
-
-  <Section pad="py-16">
-    <SectionHeading eyebrow="How we work" title="Reproduce the fault, agree the change, <span>test the release</span>" wide>
-      <p>Take one example. A category page loads normally while its canonical points to a different category. We record the returned HTML and the affected template, confirm which URL should be indexed, then check the approved canonical on staging and on the live site. We also check the sibling categories, so one fix does not break another.</p>
-    </SectionHeading>
-    <Steps steps={processSteps.map((step) => ({ title: step.title, text: step.copy }))} />
   </Section>
 
   <Section tone="tint">
@@ -299,7 +298,7 @@ const deliveryNotes = [
     </div>
   </Section>
 
-  <Section tone="tint" id="international-delivery">
+  <Section id="international-delivery">
     <SectionHeading eyebrow="International delivery" title="Philippines-based technical SEO for <span>overseas sites and agency teams</span>" wide>
       <p>A multi-country site may use separate domains, regional folders or one shared catalog. We check the intended audience of each version alongside its canonicals, regional tags and internal links, then brief the team responsible for that platform.</p>
       <p>We work directly with businesses and behind the scenes for agencies. Each engagement defines who owns implementation, how staging is reviewed, which market is affected and what evidence will prove the release worked.</p>
@@ -316,10 +315,9 @@ const deliveryNotes = [
     </div>
   </Section>
 
-  <Section pad="py-16">
-    <SectionHeading eyebrow="Technical SEO FAQs" title="<span>Technical SEO questions</span> we answer before the work is scoped" text="Short answers on scope, developers, timing and what technical work can and cannot do for rankings." />
-    <Faq items={faqs.map((faq) => ({ q: faq.question, a: `<p>${escapeHtml(faq.answer)}</p>` }))} />
-  </Section>
+  <ProofResults />
+
+  <EvidenceSection panel={serviceEvidence['technical-seo-services-philippines']} />
 
   <CtaBand
     eyebrow="Start with the crawl"
@@ -329,9 +327,12 @@ const deliveryNotes = [
     secondary={{ label: 'View SEO Case Studies', href: '/case-studies/' }}
   />
 
-  <ServiceEvidencePanel panel={serviceEvidence['technical-seo-services-philippines']} />
+  <Section pad="py-16">
+    <SectionHeading eyebrow="Technical SEO FAQs" title="<span>Technical SEO questions</span> we answer before the work is scoped" text="Short answers on scope, developers, timing and what technical work can and cannot do for rankings." />
+    <Faq items={faqs.map((faq) => ({ q: faq.question, a: `<p>${escapeHtml(faq.answer)}</p>` }))} />
+  </Section>
 
-  <ContactSection href="/contact/?service=technical-seo#contactForm" />
+  <ContactBand href="/contact/?service=technical-seo#contactForm" />
   <Footer slot="footer" />
 </MainLayout>
 

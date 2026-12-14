@@ -3,7 +3,6 @@ import '../styles/global.css';
 import '../styles/light-theme.css';
 // This template renders its own document rather than MainLayout, so it loads the redesign stylesheets itself.
 import '../styles/bf-effects.css';
-import '../styles/bf-compat.css';
 import AnalyticsScope from './AnalyticsScope.astro';
 import ForgeProofCards from './ForgeProofCards.astro';
 import Breadcrumbs from './bf/Breadcrumbs.astro';
@@ -231,7 +230,7 @@ if (content && midCtaBeforeId) {
 
   <article class="blog-article">
   <!-- Article header: the bundle's blog-post header with the article's real data -->
-  <header class="relative overflow-hidden text-ink">
+  <header data-bf class="relative overflow-hidden bg-white text-ink">
     <div aria-hidden="true" class="bf-grid bf-grid-fade pointer-events-none absolute inset-0"></div>
     <div class:list={[container, 'relative flex flex-col gap-[18px] pb-10 pt-11']}>
       <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Blog', href: '/blog/' }, { label: category }]} />
@@ -260,10 +259,10 @@ if (content && midCtaBeforeId) {
 
   <!-- Article Content: navigation beside the article on wide screens, above it on phones -->
   <section class="article-content">
-    <!-- Not the shared .bf-c container: the Contentful body must keep the site's own max-w rules. No max-w class here for the same reason. -->
+    <!-- The Contentful body keeps the site's own global rules, so only the redesign parts carry data-bf. -->
     <div class="mx-auto flex w-full flex-wrap items-start gap-x-14 gap-y-8 px-6 pb-16 pt-10" style="max-width:1356px">
       {tableOfContents && tableOfContents.length > 0 && (
-        <aside class="table-of-contents-bf w-full min-w-0 rounded-[14px] border border-line bg-white p-5 lg:w-auto lg:flex-[0_1_300px] lg:border-0 lg:p-0">
+        <aside data-bf class="table-of-contents-bf w-full min-w-0 rounded-[14px] border border-line bg-white p-5 lg:w-auto lg:flex-[0_1_300px] lg:border-0 lg:p-0">
           <BlogToc headings={tableOfContents} />
         </aside>
       )}
@@ -273,7 +272,7 @@ if (content && midCtaBeforeId) {
             <>
               <Fragment set:html={bodyBefore} />
               {bodyAfter && (
-                <aside class="not-prose my-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-4 rounded-2xl border border-tint-line bg-tint p-7" aria-label="Your next move">
+                <aside data-bf class="not-prose my-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-4 rounded-2xl border border-tint-line bg-tint p-7" aria-label="Your next move">
                   <div class="flex flex-col gap-1.5">
                     <p class:list={['m-0', eyebrowCls]}>Your next move</p>
                     <p class="m-0 font-display text-[26px] font-bold leading-[1.15] text-ink">Find the gaps. Make a plan.</p>
@@ -380,6 +379,7 @@ if (content && midCtaBeforeId) {
 
   <!-- Related Articles -->
   {relatedArticles && relatedArticles.length > 0 && (
+    <div data-bf>
     <Section tone="tint" class="related-articles-bf">
         <SectionHeading eyebrow="Keep reading" title="Related <span>Articles</span>" />
         <div class="grid gap-4" style={autoGrid(250)}>
@@ -395,6 +395,7 @@ if (content && midCtaBeforeId) {
           ))}
         </div>
     </Section>
+    </div>
   )}
 
   <!-- Newsletter CTA -->

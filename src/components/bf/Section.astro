@@ -1,6 +1,4 @@
 ---
-// Page section. The site keeps white page backgrounds (owner rule, enforced in light-theme.css), so the
-// bundle's 'tint' and 'dark' tones render as a rounded panel on the white page instead of a full-width band.
 import { container } from './classes';
 interface Props {
   tone?: 'white' | 'tint' | 'dark';
@@ -10,22 +8,10 @@ interface Props {
   class?: string;
 }
 const { tone = 'white', id, pad = 'py-[72px]', class: extra = '' } = Astro.props;
-const panels = {
-  white: '',
-  tint: 'rounded-[20px] border border-tint-line bg-tint p-6 text-ink sm:p-10 lg:p-12',
-  dark: 'relative overflow-hidden rounded-[20px] bg-ink p-6 text-white sm:p-10 lg:p-12',
-};
-const panelPad = tone === 'white' ? pad : 'py-6 sm:py-8';
+const tones = { white: 'bg-white text-ink', tint: 'bg-tint text-ink', dark: 'bg-ink text-white' };
 ---
-<section id={id} class="text-ink">
-  <div class:list={[container, panelPad]}>
-    {tone === 'white' ? (
-      <div class:list={['flex flex-col gap-9', extra]}><slot /></div>
-    ) : (
-      <div class:list={[panels[tone], 'flex flex-col gap-9', extra]}>
-        {tone === 'dark' && <div aria-hidden="true" class="pointer-events-none absolute -right-24 -top-24 size-[380px] rounded-full bg-[radial-gradient(circle,rgba(242,101,34,0.28)_0%,rgba(242,101,34,0)_70%)]"></div>}
-        <slot />
-      </div>
-    )}
+<section id={id} class={tones[tone]}>
+  <div class:list={[container, pad, 'flex flex-col gap-9', extra]}>
+    <slot />
   </div>
 </section>
