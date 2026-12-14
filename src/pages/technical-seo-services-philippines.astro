@@ -18,7 +18,7 @@ import Steps from '../components/bf/Steps.astro';
 import ProblemChecklist from '../components/bf/ProblemChecklist.astro';
 import Faq from '../components/bf/Faq.astro';
 import CtaBand from '../components/bf/CtaBand.astro';
-import { autoGrid, card } from '../components/bf/classes';
+import { autoGrid, card, cardDark } from '../components/bf/classes';
 import { technicalProof } from '../lib/bfProof';
 import { escapeHtml } from '../lib/escapeHtml';
 
@@ -229,14 +229,14 @@ const deliveryNotes = [
     </Fragment>
   </PageHero>
 
-  <Section pad="py-16">
+  <Section pad="py-16" tone="tint">
     <SectionHeading eyebrow="Three core capabilities" title="Indexation, performance and release safety" />
     <div class="grid gap-4" style={autoGrid(280)}>
-      {heroStats.map(([title, text], i) => <Tile tone="tint" kicker={String(i + 1).padStart(2, '0')} title={title} text={text} />)}
+      {heroStats.map(([title, text], i) => <Tile kicker={String(i + 1).padStart(2, '0')} title={title} text={text} />)}
     </div>
   </Section>
 
-  <Section tone="tint">
+  <Section>
     <SectionHeading eyebrow="What you get" title="Every technical SEO fault comes back as <span>a brief your developer can test</span>" wide>
       <p>You receive one short brief per fault: the affected URLs with the evidence, the change written for a developer, and the acceptance check we will run once it is live. Briefs arrive in priority order, so the first one your team opens is the one that matters most to search.</p>
       <p>These faults rarely announce themselves. A service page has disappeared from search after a release. Product filters keep generating new URLs. The mobile page loads, but its inquiry button shifts while someone is trying to tap it. In each case the page looks normal to the person who owns it, and the homepage looks fine. The problem surfaces later as stalled rankings, pages that refuse to index, or a site that slows a little more with each new plugin, script or template change.</p>
@@ -250,14 +250,14 @@ const deliveryNotes = [
     </div>
   </Section>
 
-  <Section id="checks">
-    <SectionHeading eyebrow="What we check" title="The six areas a <span>technical SEO</span> review covers, and what we record in each" text="A crawler will report thousands of warnings on almost any site. We read each area for the faults that hold back search visibility, damage the visitor's experience or make the next release risky, and we record them against real URLs." />
+  <Section id="checks" tone="dark">
+    <SectionHeading dark eyebrow="What we check" title="The six areas a <span>technical SEO</span> review covers, and what we record in each" text="A crawler will report thousands of warnings on almost any site. We read each area for the faults that hold back search visibility, damage the visitor's experience or make the next release risky, and we record them against real URLs." />
     <div class="grid gap-4" style={autoGrid(320)}>
-      {technicalChecks.map((check, index) => <Tile kicker={String(index + 1).padStart(2, '0')} title={check.title} text={check.copy} />)}
+      {technicalChecks.map((check, index) => <Tile tone="dark" kicker={String(index + 1).padStart(2, '0')} title={check.title} text={check.copy} />)}
     </div>
   </Section>
 
-  <Section pad="py-16">
+  <Section pad="py-16" tone="tint">
     <SectionHeading eyebrow="How we work" title="Reproduce the fault, agree the change, <span>test the release</span>" wide>
       <p>Take one example. A category page loads normally while its canonical points to a different category. We record the returned HTML and the affected template, confirm which URL should be indexed, then check the approved canonical on staging and on the live site. We also check the sibling categories, so one fix does not break another.</p>
     </SectionHeading>
@@ -273,7 +273,7 @@ const deliveryNotes = [
     </div>
   </Section>
 
-  <Section tone="tint">
+  <Section>
     <SectionHeading eyebrow="Commercial impact" title="What <span>technical SEO</span> protects: the organic traffic a release can quietly break" wide>
       <p>Organic growth rests on a site that is accessible, fast, internally coherent and safe to change. Most losses in this area are silent: a template edit, a plugin update or a hurried launch removes pages from search and nobody notices until the monthly report. Technical SEO shortens the time between the fault and the fix.</p>
     </SectionHeading>
@@ -287,28 +287,28 @@ const deliveryNotes = [
     </div>
   </Section>
 
-  <Section>
+  <Section tone="tint">
     <SectionHeading eyebrow="Developer friendly" title="The handoff <span>your developer</span> receives: one row per fault, ready to test" wide>
       <p>Each row carries seven fields: review date, review scope, page URL, observed issue, recommended action, the reason for it, and the acceptance check. A developer can reproduce the issue from the row alone, because it states the request URL, the device or rendering conditions, the observed output and the expected behavior. We attach the approval the change depends on and a check your team can repeat without us.</p>
       <p>One row from the sample reads: two Service definitions described the same canonical URL; keep the country-specific definition and remove the generic duplicate; accept when the rendered JSON-LD parses with exactly one Service definition for that URL. <a href="/samples/technical-review-handoff.csv">View our technical review handoff sample</a>, a pre-repair review of our own website showing findings and acceptance checks, not client results.</p>
     </SectionHeading>
     <div class="grid gap-4" style={autoGrid(260)}>
-      {audienceNotes.map(([title, text]) => <Tile tone="tint" title={title} text={text} />)}
+      {audienceNotes.map(([title, text]) => <Tile title={title} text={text} />)}
     </div>
   </Section>
 
-  <Section id="international-delivery">
-    <SectionHeading eyebrow="International delivery" title="Philippines-based technical SEO for <span>overseas sites and agency teams</span>" wide>
+  <Section id="international-delivery" tone="dark">
+    <SectionHeading dark eyebrow="International delivery" title="Philippines-based technical SEO for <span>overseas sites and agency teams</span>" wide>
       <p>A multi-country site may use separate domains, regional folders or one shared catalog. We check the intended audience of each version alongside its canonicals, regional tags and internal links, then brief the team responsible for that platform.</p>
       <p>We work directly with businesses and behind the scenes for agencies. Each engagement defines who owns implementation, how staging is reviewed, which market is affected and what evidence will prove the release worked.</p>
     </SectionHeading>
     <div class="grid gap-4" style={autoGrid(300)}>
       {deliveryNotes.map((note) => (
-        <article class:list={[card, 'flex flex-col gap-2.5 hover:translate-y-0']}>
-          <p class="m-0 font-display text-sm font-bold text-ember">{note.kicker}</p>
-          <h3 class="m-0 font-display text-xl font-bold leading-tight text-ink">{note.title}</h3>
-          <p class="m-0 text-[15px] leading-[1.55] text-ink-soft">{note.copy}</p>
-          <a href={note.href} class="mt-auto inline-flex min-h-11 items-center self-start text-[15px] font-semibold text-ink underline hover:text-ember">{note.link} <span aria-hidden="true" class="ml-1">→</span></a>
+        <article class:list={[cardDark, 'flex flex-col gap-2.5 hover:translate-y-0']}>
+          <p class="m-0 font-display text-sm font-bold text-glow">{note.kicker}</p>
+          <h3 class="m-0 font-display text-xl font-bold leading-tight text-white">{note.title}</h3>
+          <p class="m-0 text-[15px] leading-[1.55] text-mist">{note.copy}</p>
+          <a href={note.href} class="mt-auto inline-flex min-h-11 items-center self-start text-[15px] font-semibold text-white underline hover:text-glow">{note.link} <span aria-hidden="true" class="ml-1">→</span></a>
         </article>
       ))}
     </div>
@@ -326,7 +326,7 @@ const deliveryNotes = [
     secondary={{ label: 'View SEO Case Studies', href: '/case-studies/' }}
   />
 
-  <Section pad="py-16">
+  <Section pad="py-16" tone="tint">
     <SectionHeading eyebrow="Technical SEO FAQs" title="<span>Technical SEO questions</span> we answer before the work is scoped" text="Short answers on scope, developers, timing and what technical work can and cannot do for rankings." />
     <Faq items={faqs.map((faq) => ({ q: faq.question, a: `<p>${escapeHtml(faq.answer)}</p>` }))} />
   </Section>

@@ -10,3 +10,5 @@ export const card = 'rounded-[14px] border border-line bg-white p-[22px] text-in
 export const chip = 'min-h-11 cursor-pointer rounded-full border border-line-strong bg-white px-4 text-sm font-semibold text-ink transition aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white';
 /** Inline style for a responsive grid: as many columns of at least `min` px as fit. Pair with `grid gap-4`. */
 export const autoGrid = (min: number) => `grid-template-columns:repeat(auto-fit,minmax(min(${min}px,100%),1fr))`;
+/** `card` for full-width dark bands (bg-ink), as on the homepage services band. */
+export const cardDark = 'rounded-[14px] border border-white/15 bg-white/5 p-[22px] text-white no-underline transition duration-200 hover:-translate-y-[3px] hover:border-forge';
