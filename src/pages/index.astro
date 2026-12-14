@@ -13,6 +13,8 @@ import TrustedBySection from '../components/TrustedBySection.astro';
 import FeaturedTestimonial from '../components/FeaturedTestimonial.astro';
 import HomepageHero from '../components/HomepageHero.astro';
 import HomepageSearchLab from '../components/HomepageSearchLab.astro';
+import HomeProofStage from '../components/bf/HomeProofStage.astro';
+import { homeProof } from '../lib/bfProof';
 import { getAllBlogPosts } from '../lib/contentful.js';
  
 
@@ -71,6 +73,9 @@ const breadcrumbs = [
       <p>British-led delivery from the Philippines by people you can name: Ben Lowe (SEO Director) leads the strategy on client work, alongside Sassin Lowe (Owner &amp; Founder), Jani A. Cañonero (Head of Team) and Jewe O. Manalo (SEO Expert). Scope, reporting and billing currency are written into your proposal before any work starts.</p>
     </Fragment>
   </HomepageHero>
+
+  <!-- Redesign: client switcher and proof chart at the foot of the hero (published figures, stylised curve) -->
+  <HomeProofStage items={homeProof} />
 
   <!-- Commercial Proof Section -->
   <section class="commercial-intro bg-[#ffffff] px-4 py-16 md:py-20">

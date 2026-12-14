@@ -1,14 +1,26 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
-import BuyerDecisionSection from "../components/BuyerDecisionSection.astro";
 import ServiceEvidencePanel from '../components/ServiceEvidencePanel.astro';
 import serviceEvidence from '../data/serviceEvidence.json';
 import LegacyHeader from '../components/LegacyHeader.astro';
 import Footer from '../components/Footer.astro';
 import ContactSection from '../components/ContactSection.astro';
-import Hero from '../components/Hero.astro';
-import ButtonPrimary from '../components/ButtonPrimary.astro';
-import ButtonSecondary from '../components/ButtonSecondary.astro';
+import ProofBand from '../components/ProofBand.astro';
+import ForgeProofCards from '../components/ForgeProofCards.astro';
+import PageHero from '../components/bf/PageHero.astro';
+import Breadcrumbs from '../components/bf/Breadcrumbs.astro';
+import ProofPanel from '../components/bf/ProofPanel.astro';
+import Button from '../components/bf/Button.astro';
+import Section from '../components/bf/Section.astro';
+import SectionHeading from '../components/bf/SectionHeading.astro';
+import Tile from '../components/bf/Tile.astro';
+import Steps from '../components/bf/Steps.astro';
+import TierPicker from '../components/bf/TierPicker.astro';
+import Faq from '../components/bf/Faq.astro';
+import CtaBand from '../components/bf/CtaBand.astro';
+import { autoGrid, card, eyebrow, h2 } from '../components/bf/classes';
+import { ecommerceProof } from '../lib/bfProof';
+import { escapeHtml } from '../lib/escapeHtml';
 
 const faqs = [
   {
@@ -60,6 +72,68 @@ const faqs = [
     answer: "Yes. We agree who implements each change and give your developers the affected URLs or templates, the priority and the acceptance checks for each item. Whether we implement directly depends on the platform and access. Either way, changes are approved before release and checked on the live store afterwards."
   }
 ];
+
+const proofPoints = [
+  ['Five stores with published figures', 'Search Console comparisons, periods stated'],
+  ['Regional storefronts', 'Speediance Australia and New Zealand, measured separately'],
+  ['AI referral reviews', 'Emily Bridalwear and Lost Dutchman Leather'],
+  ['Platform-specific review', 'Shopify, WooCommerce and WordPress']
+];
+
+const audiences = [
+  ['DTC brands', 'Category selection, product information and buying guides for shoppers weighing your range against marketplace alternatives. Lost Dutchman Leather, an Arizona-based wallet brand, is our published example.'],
+  ['Multi-country stores', 'Regional page targeting based on actual stock, delivery coverage, currency and search demand, with each market measured separately, as the Speediance Australia and New Zealand storefronts are.'],
+  ['Technical catalogs', 'Spares, parts and specification-heavy stores, where buyers search by model number and compatibility and an accurate page wins the order.'],
+  ['Replatforming stores', 'Moving platforms? Our <a href="/website-migration-services/">migration service</a> plans the redirects, checks the new templates and monitors the move, so the rankings you have earned travel with you.']
+];
+
+const storeResults = [
+  { tag: 'Bridal Fashion · UK', title: 'Emily Bridalwear: +137.5% clicks, three-month year-on-year comparison', copy: 'Search Console shows 17.6k clicks against 7.41k for the last three months versus the same period a year earlier, with impressions up from 342k to 746k and average position from 24.8 to 14.9. It records search performance, not the cause of the change or the number of dresses sold.', href: '/case-studies/bridal-dress-designer-seo/', link: 'Read the case study' },
+  { tag: 'Leather Goods · DTC', title: 'Lost Dutchman Leather: +49.3% clicks, CTR 3.1% → 4.5%', copy: 'Clicks rose from 15.2k to 22.7k on almost the same impressions (485k to 500k), because click-through rate climbed from 3.1% to 4.5%. The comparison is the last three months against the same period a year earlier. These are period totals, not a monthly uplift.', href: '/case-studies/leather-wallet-ecommerce-seo/', link: 'Read the case study' },
+  { tag: 'Fitness Equipment · AU + NZ', title: 'Speediance: +66% and +177% clicks, six-month comparisons', copy: 'The Australian storefront rose from 6,550 to 10,900 clicks even though its average position slipped from 24.9 to 28.1. The New Zealand storefront rose from 927 to 2,570. Both are separate site-wide comparisons. They are not country-filtered and do not prove the storefronts never compete for the same search.', href: '/case-studies/speediance-au-fitness-seo/', link: 'Read the case study' },
+  { tag: 'Technical Parts Ecommerce', title: 'Heating spares retailer: +18% clicks on a 1M+ impression store', copy: 'Clicks rose from 14.1k to 16.6k and impressions from 1.06M to 1.17M across successive six-month windows. The catalog is specification-heavy, where model numbers and compatibility decide the click. The figures are period totals, not monthly ones.', href: '/case-studies/boiler-heating-spares-seo/', link: 'Read the case study' },
+  { tag: 'Fitness Equipment · UK', title: 'Speediance UK fitness ecommerce', copy: 'Technical, product-intent and content work for a UK home-gym storefront. This one is a project review: it sets out the scope and the campaign approach and publishes no traffic figures.', href: '/case-studies/speediance-uk-fitness-seo/', link: 'Read the case study' },
+  { tag: 'Review focus · AI search', title: 'Bridal retail: support the appointment decision', copy: "Our review of Emily Bridalwear's AI referral report found category, product and fabric pages among the landing pages. Design ranges, sizing, stockists and appointment information answer different questions, so we check where each belongs and how a shopper moves from a dress to an inquiry.", href: '/case-studies/ai-bridal-ecommerce-geo/', link: 'Related AI-search review' }
+];
+
+const deliver = [
+  { icon: 'fa-sitemap', title: 'Catalog architecture', copy: 'Which categories should exist and what they are called, plus faceted navigation control, internal linking and pagination, so commercial pages can rank and shoppers can reach them.' },
+  { icon: 'fa-cogs', title: 'Technical SEO', copy: 'Index bloat, duplicate variants, canonical logic, Core Web Vitals and crawl efficiency across thousands of URLs. See our <a href="/technical-seo-services-philippines/">technical SEO service</a>.' },
+  { icon: 'fa-tags', title: 'Product page SEO', copy: 'Titles, descriptions, specifications, product schema and images checked against the actual item and its variants, with review markup where eligible. We do not mark up what a shopper cannot verify on the page.' },
+  { icon: 'fa-pen-nib', title: 'Commerce content', copy: 'Category copy, buying guides and comparison content mapped to real search demand via our <a href="/content-seo-services-philippines/">content SEO service</a>. Every guide links to the categories it discusses.' },
+  { icon: 'fa-key', title: 'Keyword &amp; demand mapping', copy: 'Commercial head terms, long-tail product demand and research-stage queries, each assigned to the page type that should answer it, so two pages never chase the same search.' },
+  { icon: 'fa-link', title: 'Authority building', copy: 'Relevance-led <a href="/backlink-seo-services-philippines/">link building</a>: digital PR angles and industry placements, never bulk packages.' },
+  { icon: 'fa-robot', title: 'AI search optimization', copy: 'Product specifications, availability, shipping and returns information that buyers and assistants can check. We separate observed AI citations from referral visits and orders. See <a href="/ai-search-optimization-services-philippines/">AI search optimization</a>.' },
+  { icon: 'fa-chart-line', title: 'Revenue reporting', copy: 'Monthly reports tied to GA4 ecommerce data: rankings, clicks, revenue movement, the work completed and the next priorities, with search clicks kept distinct from recorded orders.' }
+];
+
+// The page-role diagram: one homepage, a handful of categories, many products (cells are illustrative counts).
+const levels = [
+  { title: 'Homepage', role: 'Brand and range', tierLabel: 'Homepage', cells: 1 },
+  { title: 'Categories', role: 'Selection and comparison', tierLabel: 'Category pages', cells: 4 },
+  { title: 'Products', role: 'The purchase decision', tierLabel: 'Product pages', cells: 8 }
+];
+
+const pageRoles = [
+  ['Homepage: brand and range', 'The homepage should show the core offer, the buying conditions and clear paths into priority categories. Internal links should help a shopper choose a range. They are not a place to repeat every keyword the business wants to rank for.'],
+  ['Categories: selection and comparison', 'Each commercially distinct range needs one clear owner. We review filters, product availability and supporting information so the category page can answer a category search without creating an indexable URL for every possible combination. Our article on <a href="/blog/ecommerce-category-pages-that-can-rank/">category pages that can rank</a> goes into the detail.'],
+  ['Products: the purchase decision', 'Each product page should match the actual item, variant and specification. We agree what happens to out-of-stock and discontinued products, preserve useful URLs and avoid repeating category copy where a buyer needs product detail.']
+];
+
+const platforms = [
+  ['Shopify & Shopify Plus', 'Collection architecture, tag duplication, app bloat control'],
+  ['WooCommerce', 'Crawl budget, filtered URLs, performance on WordPress hosting'],
+  ['WordPress content', 'Editorial pages that support the catalog, with headings, canonicals and structured data kept consistent after template changes'],
+  ['Magento, BigCommerce & headless', 'Assessed first. We review the output and confirm the fit before agreeing any scope']
+];
+
+const phases = [
+  { label: 'Diagnose', title: 'Store diagnosis', text: 'A full crawl, an indexation audit, a GA4 and Search Console review by page type and a competitor gap analysis. The output is a priority list mapped to the ranges that earn your revenue.' },
+  { label: 'Implement', title: 'Template-level fixes', text: 'Prioritized changes to canonicals, structured data, internal links and category templates, tested on a sample before wider rollout and checked on the live store afterwards.' },
+  { label: 'Publish', title: 'Content and authority', text: 'Category copy for the highest-value ranges first, then products, buying guides and link acquisition for the terms your revenue depends on.' },
+  { label: 'Review', title: 'Review and prioritize', text: 'We compare the released changes with search data and recorded orders over matching periods, then choose the next priorities with your merchandising team.' }
+];
+
 ---
 
 <MainLayout
@@ -82,170 +156,105 @@ const faqs = [
 
   <LegacyHeader slot="header" />
 
-  <Hero
-    badgeIcon="fas fa-shopping-cart"
-    badgeText="Ecommerce SEO Specialists"
-    title="Ecommerce SEO Services for <span>Categories, Products and Store Templates</span>"
-    breadcrumbCurrent="Ecommerce SEO Services"
-  >
-    <Fragment slot="story">
+  <PageHero eyebrow="Ecommerce SEO Specialists">
+    <Breadcrumbs slot="above" items={[{ label: 'Home', href: '/' }, { label: 'Ecommerce SEO Services' }]} />
+    <Fragment slot="title">Ecommerce SEO Services for <span>Categories, Products and Store Templates</span></Fragment>
+    <Fragment slot="body">
       <p>Most of an online shop's search traffic should land on category and product pages. On many stores it cannot: the range has no category page worth ranking, filters spin out near-identical URLs by the thousand, and the products that sell best are buried deep in the navigation.</p>
       <p>Our store results are published case by case. <a href="/case-studies/bridal-dress-designer-seo/">Emily Bridalwear</a> rose from 7.41k to 17.6k organic clicks over three months against the same period a year earlier, and the <a href="/case-studies/speediance-nz-fitness-seo/">Speediance New Zealand storefront</a> from 927 to 2,570 over six months. Those are Search Console clicks, not orders. A separate case sets out the scope and campaign approach of our <a href="/case-studies/speediance-uk-fitness-seo/">UK fitness ecommerce work</a>.</p>
     </Fragment>
-
     <Fragment slot="actions">
-      <ButtonPrimary href="/contact/" text="Get an Ecommerce SEO Proposal" />
-      <ButtonSecondary href="#store-results" text="See Store Results" />
+      <Button href="/contact/">Get an Ecommerce SEO Proposal</Button>
+      <Button href="#store-results" variant="ghost">See Store Results</Button>
     </Fragment>
-
-    <Fragment slot="visual">
-      <div class="market-visual" aria-label="Published organic click comparisons for three online stores">
-        <div class="market-node">
-          <span>Emily Bridalwear</span>
-          <strong>7.41k to 17.6k clicks, three months year on year</strong>
-        </div>
-        <div class="market-line"></div>
-        <div class="market-node forge">
-          <span>Lost Dutchman Leather</span>
-          <strong>15.2k to 22.7k clicks, three months year on year</strong>
-        </div>
-        <div class="market-line"></div>
-        <div class="market-node">
-          <span>Speediance NZ</span>
-          <strong>927 to 2,570 site-wide clicks, six-month comparison</strong>
-        </div>
-      </div>
+    <Fragment slot="note">
+      <p class="m-0">Based in the Philippines. Working across the world. British-led SEO. Clear priorities, experienced people and work you can see. <a href="/case-studies/" class="font-semibold text-ink underline hover:text-ember">Explore our work</a></p>
     </Fragment>
-  </Hero>
-
-  <section class="proof-strip" aria-label="Ecommerce SEO proof points">
-    <div class="container">
-      <div class="proof-grid">
-        <div><strong>Five stores with published figures</strong><span>Search Console comparisons, periods stated</span></div>
-        <div><strong>Regional storefronts</strong><span>Speediance Australia and New Zealand, measured separately</span></div>
-        <div><strong>AI referral reviews</strong><span>Emily Bridalwear and Lost Dutchman Leather</span></div>
-        <div><strong>Platform-specific review</strong><span>Shopify, WooCommerce and WordPress</span></div>
-      </div>
+    <div class="flex flex-col gap-3" aria-label="Published organic click comparisons for online stores">
+      <ProofPanel items={ecommerceProof} />
+      <p class="m-0 text-[13px] leading-normal text-ink-mute">Search Console clicks as published in each case study; the line between the two figures is illustrative. Speediance New Zealand is a site-wide comparison.</p>
     </div>
-  </section>
+  </PageHero>
 
-  <section class="section dark" id="who-for">
-    <div class="container two-col">
-      <div>
-        <p class="eyebrow">Who this is for</p>
-        <h2>An ecommerce SEO agency for stores that <span>compete on more than ad spend</span></h2>
-        <p>We fix those catalog problems where it pays, at the template. We review categories, filters, variants, internal links and product information against search demand, then write a proposal that separates template changes from content work and names what needs your developer or your merchandising team.</p>
-        <p class="lead">You stock products people search for, yet the range has no category page that could rank for it. Or your filters create duplicate URLs while the products you most want to sell stay hidden. Paid traffic covers the gap for as long as you keep paying. We find the page and template changes that close it.</p>
-        <p>We work with stores that want category terms, product long-tail searches and buying-intent content pulling in the same direction, whether the competition is a marketplace, a big-box retailer or a well-funded DTC rival.</p>
-      </div>
-      <div class="card-grid small">
-        <article class="card"><h3>DTC brands</h3><p>Category selection, product information and buying guides for shoppers weighing your range against marketplace alternatives. Lost Dutchman Leather, an Arizona-based wallet brand, is our published example.</p></article>
-        <article class="card"><h3>Multi-country stores</h3><p>Regional page targeting based on actual stock, delivery coverage, currency and search demand, with each market measured separately, as the Speediance Australia and New Zealand storefronts are.</p></article>
-        <article class="card"><h3>Technical catalogs</h3><p>Spares, parts and specification-heavy stores, where buyers search by model number and compatibility and an accurate page wins the order.</p></article>
-        <article class="card"><h3>Replatforming stores</h3><p>Moving platforms? Our <a href="/website-migration-services/">migration service</a> plans the redirects, checks the new templates and monitors the move, so the rankings you have earned travel with you.</p></article>
-      </div>
+  <ForgeProofCards context="Ecommerce SEO Services for Categories, Products and Store Templates" />
+
+  <Section pad="pt-4 pb-14">
+    <div class="grid gap-4" style={autoGrid(240)} aria-label="Ecommerce SEO proof points">
+      {proofPoints.map(([title, text]) => <Tile tone="tint" title={title} text={text} />)}
     </div>
-  </section>
+  </Section>
 
-  <section class="section darker" id="store-results">
-    <div class="container">
-      <div class="section-head centered">
-        <p class="eyebrow">Published store results</p>
-        <h2>Five stores <span>with published Search Console figures</span></h2>
-        <p>Each comparison states its period and what it cannot show. Three cards report click comparisons for named clients across four storefronts and one covers an unnamed parts retailer; the Speediance UK card sets out project scope, and the last is a review of an AI referral report. Click totals are not orders or revenue.</p>
-      </div>
+  <ProofBand />
 
-      <div class="results-grid">
-        <article class="result-card">
-          <p class="result-tag">Bridal Fashion · UK</p>
-          <h3>Emily Bridalwear: +137.5% clicks, three-month year-on-year comparison</h3>
-          <p>Search Console shows 17.6k clicks against 7.41k for the last three months versus the same period a year earlier, with impressions up from 342k to 746k and average position from 24.8 to 14.9. It records search performance, not the cause of the change or the number of dresses sold.</p>
-          <a href="/case-studies/bridal-dress-designer-seo/">Read the case study →</a>
-        </article>
-        <article class="result-card">
-          <p class="result-tag">Leather Goods · DTC</p>
-          <h3>Lost Dutchman Leather: +49.3% clicks, CTR 3.1% → 4.5%</h3>
-          <p>Clicks rose from 15.2k to 22.7k on almost the same impressions (485k to 500k), because click-through rate climbed from 3.1% to 4.5%. The comparison is the last three months against the same period a year earlier. These are period totals, not a monthly uplift.</p>
-          <a href="/case-studies/leather-wallet-ecommerce-seo/">Read the case study →</a>
-        </article>
-        <article class="result-card">
-          <p class="result-tag">Fitness Equipment · AU + NZ</p>
-          <h3>Speediance: +66% and +177% clicks, six-month comparisons</h3>
-          <p>The Australian storefront rose from 6,550 to 10,900 clicks even though its average position slipped from 24.9 to 28.1. The New Zealand storefront rose from 927 to 2,570. Both are separate site-wide comparisons. They are not country-filtered and do not prove the storefronts never compete for the same search.</p>
-          <a href="/case-studies/speediance-au-fitness-seo/">Read the case study →</a>
-        </article>
-        <article class="result-card">
-          <p class="result-tag">Technical Parts Ecommerce</p>
-          <h3>Heating spares retailer: +18% clicks on a 1M+ impression store</h3>
-          <p>Clicks rose from 14.1k to 16.6k and impressions from 1.06M to 1.17M across successive six-month windows. The catalog is specification-heavy, where model numbers and compatibility decide the click. The figures are period totals, not monthly ones.</p>
-          <a href="/case-studies/boiler-heating-spares-seo/">Read the case study →</a>
-        </article>
-        <article class="result-card">
-          <p class="result-tag">Fitness Equipment · UK</p>
-          <h3>Speediance UK fitness ecommerce</h3>
-          <p>Technical, product-intent and content work for a UK home-gym storefront. This one is a project review: it sets out the scope and the campaign approach and publishes no traffic figures.</p>
-          <a href="/case-studies/speediance-uk-fitness-seo/">Read the case study →</a>
-        </article>
-        <article class="result-card">
-          <p class="result-tag">Review focus · AI search</p>
-          <h3>Bridal retail: support the appointment decision</h3>
-          <p>Our review of Emily Bridalwear's AI referral report found category, product and fabric pages among the landing pages. Design ranges, sizing, stockists and appointment information answer different questions, so we check where each belongs and how a shopper moves from a dress to an inquiry.</p>
-          <a href="/case-studies/ai-bridal-ecommerce-geo/">Related AI-search review →</a>
-        </article>
-      </div>
+  <Section tone="dark" id="who-for">
+    <SectionHeading dark eyebrow="Who this is for" title="An ecommerce SEO agency for stores that <span>compete on more than ad spend</span>" wide>
+      <p>We fix those catalog problems where it pays, at the template. We review categories, filters, variants, internal links and product information against search demand, then write a proposal that separates template changes from content work and names what needs your developer or your merchandising team.</p>
+      <p class="text-white">You stock products people search for, yet the range has no category page that could rank for it. Or your filters create duplicate URLs while the products you most want to sell stay hidden. Paid traffic covers the gap for as long as you keep paying. We find the page and template changes that close it.</p>
+      <p>We work with stores that want category terms, product long-tail searches and buying-intent content pulling in the same direction, whether the competition is a marketplace, a big-box retailer or a well-funded DTC rival.</p>
+    </SectionHeading>
+    <div class="grid gap-4" style={autoGrid(240)}>
+      {audiences.map(([title, text]) => <Tile tone="dark" title={title} text={text} />)}
     </div>
-  </section>
+  </Section>
 
-  <section class="section dark" id="services">
-    <div class="container">
-      <div class="section-head centered">
-        <p class="eyebrow">What we deliver</p>
-        <h2>Technical and content <span>SEO for online stores</span></h2>
-        <p>An ecommerce campaign combines technical, content, authority and measurement work. We sequence it by what it could earn on your ranges, which rarely matches a fixed monthly task list.</p>
-      </div>
-
-      <div class="service-grid">
-        <article class="service-card"><i class="fas fa-sitemap"></i><h3>Catalog architecture</h3><p>Which categories should exist and what they are called, plus faceted navigation control, internal linking and pagination, so commercial pages can rank and shoppers can reach them.</p></article>
-        <article class="service-card"><i class="fas fa-cogs"></i><h3>Technical SEO</h3><p>Index bloat, duplicate variants, canonical logic, Core Web Vitals and crawl efficiency across thousands of URLs. See our <a href="/technical-seo-services-philippines/">technical SEO service</a>.</p></article>
-        <article class="service-card"><i class="fas fa-tags"></i><h3>Product page SEO</h3><p>Titles, descriptions, specifications, product schema and images checked against the actual item and its variants, with review markup where eligible. We do not mark up what a shopper cannot verify on the page.</p></article>
-        <article class="service-card"><i class="fas fa-pen-nib"></i><h3>Commerce content</h3><p>Category copy, buying guides and comparison content mapped to real search demand via our <a href="/content-seo-services-philippines/">content SEO service</a>. Every guide links to the categories it discusses.</p></article>
-        <article class="service-card"><i class="fas fa-key"></i><h3>Keyword &amp; demand mapping</h3><p>Commercial head terms, long-tail product demand and research-stage queries, each assigned to the page type that should answer it, so two pages never chase the same search.</p></article>
-        <article class="service-card"><i class="fas fa-link"></i><h3>Authority building</h3><p>Relevance-led <a href="/backlink-seo-services-philippines/">link building</a>: digital PR angles and industry placements, never bulk packages.</p></article>
-        <article class="service-card"><i class="fas fa-robot"></i><h3>AI search optimization</h3><p>Product specifications, availability, shipping and returns information that buyers and assistants can check. We separate observed AI citations from referral visits and orders. See <a href="/ai-search-optimization-services-philippines/">AI search optimization</a>.</p></article>
-        <article class="service-card"><i class="fas fa-chart-line"></i><h3>Revenue reporting</h3><p>Monthly reports tied to GA4 ecommerce data: rankings, clicks, revenue movement, the work completed and the next priorities, with search clicks kept distinct from recorded orders.</p></article>
-      </div>
+  <Section tone="tint" id="store-results">
+    <SectionHeading eyebrow="Published store results" title="Five stores <span>with published Search Console figures</span>" text="Each comparison states its period and what it cannot show. Three cards report click comparisons for named clients across four storefronts and one covers an unnamed parts retailer; the Speediance UK card sets out project scope, and the last is a review of an AI referral report. Click totals are not orders or revenue." wide />
+    <div class="grid gap-4" style={autoGrid(320)}>
+      {storeResults.map((r) => (
+        <article class:list={[card, 'flex flex-col gap-2.5 hover:translate-y-0']}>
+          <p class="m-0 text-xs font-semibold uppercase tracking-[0.1em] text-ember">{r.tag}</p>
+          <h3 class="m-0 font-display text-xl font-bold leading-tight text-ink">{r.title}</h3>
+          <p class="m-0 text-[15px] leading-[1.55] text-ink-soft">{r.copy}</p>
+          <a href={r.href} class="mt-auto inline-flex min-h-11 items-center self-start text-[15px] font-semibold text-ink underline hover:text-ember">{r.link} <span aria-hidden="true" class="ml-1">→</span></a>
+        </article>
+      ))}
     </div>
-  </section>
+  </Section>
 
-  <BuyerDecisionSection id="store-page-roles" eyebrow="Give each page a commercial job" title="The homepage cannot target" emphasis="the whole catalog.">
-    <p>Ecommerce homepage SEO has three jobs: say what the store sells, establish trust and send shoppers towards the main ranges. Ask the homepage to rank for every product category as well and it does all three badly.</p>
-    <dl>
-      <dt>Homepage: brand and range</dt><dd>The homepage should show the core offer, the buying conditions and clear paths into priority categories. Internal links should help a shopper choose a range. They are not a place to repeat every keyword the business wants to rank for.</dd>
-      <dt>Categories: selection and comparison</dt><dd>Each commercially distinct range needs one clear owner. We review filters, product availability and supporting information so the category page can answer a category search without creating an indexable URL for every possible combination. Our article on <a href="/blog/ecommerce-category-pages-that-can-rank/">category pages that can rank</a> goes into the detail.</dd>
-      <dt>Products: the purchase decision</dt><dd>Each product page should match the actual item, variant and specification. We agree what happens to out-of-stock and discontinued products, preserve useful URLs and avoid repeating category copy where a buyer needs product detail.</dd>
+  <Section id="services">
+    <SectionHeading eyebrow="What we deliver" title="Technical and content <span>SEO for online stores</span>" text="An ecommerce campaign combines technical, content, authority and measurement work. We sequence it by what it could earn on your ranges, which rarely matches a fixed monthly task list." wide />
+    <div class="grid gap-4" style={autoGrid(250)}>
+      {deliver.map((d, i) => (
+        <article class="flex flex-col gap-2.5 rounded-[14px] border border-line bg-white p-[22px] text-ink">
+          <p class="m-0 flex items-center gap-2.5 font-display text-sm font-bold text-ember"><i class:list={['fas', d.icon]} aria-hidden="true"></i>{String(i + 1).padStart(2, '0')}</p>
+          <h3 class="m-0 font-display text-xl font-bold leading-tight text-ink" set:html={d.title} />
+          <p class="m-0 text-[15px] leading-[1.55] text-ink-soft [&_a]:font-semibold [&_a]:text-ember [&_a]:underline" set:html={d.copy} />
+        </article>
+      ))}
+    </div>
+  </Section>
+
+  <Section id="store-page-roles" pad="pt-10 pb-[72px]">
+    <TierPicker levels={levels}>
+      <div class="flex flex-col gap-3">
+        <p class:list={['m-0', eyebrow]}>Give each page a commercial job</p>
+        <h2 id="store-page-roles-heading" class:list={[h2, 'text-ink']}>The homepage cannot target <span>the whole catalog.</span></h2>
+        <p class="m-0 text-[17px] leading-[1.6] text-ink-soft">Ecommerce homepage SEO has three jobs: say what the store sells, establish trust and send shoppers towards the main ranges. Ask the homepage to rank for every product category as well and it does all three badly.</p>
+      </div>
+    </TierPicker>
+    <dl class="m-0 grid gap-4" style={autoGrid(300)}>
+      {pageRoles.map(([term, detail]) => (
+        <div class="flex flex-col gap-2 border-t-2 border-ink pt-3.5">
+          <dt class="m-0 font-display text-lg font-bold text-ink">{term}</dt>
+          <dd class="m-0 text-[15px] leading-[1.6] text-ink-soft [&_a]:font-semibold [&_a]:text-ember [&_a]:underline" set:html={detail} />
+        </div>
+      ))}
     </dl>
-    <p>We map those roles before changing a single title or expanding any content. When the constraint is the store itself and search visibility is not the problem, <a href="/development/#store-build-scope">review the ecommerce development scope</a> before committing to more SEO activity.</p>
-  </BuyerDecisionSection>
+    <p class="m-0 max-w-[860px] text-base leading-[1.6] text-ink-soft">We map those roles before changing a single title or expanding any content. When the constraint is the store itself and search visibility is not the problem, <a href="/development/#store-build-scope" class="font-semibold text-ember underline">review the ecommerce development scope</a> before committing to more SEO activity.</p>
+  </Section>
 
-  <section class="section darker" id="platforms">
-    <div class="container two-col">
-      <div>
-        <p class="eyebrow">Platforms</p>
-        <h2>Check what the platform outputs <span>before blaming the platform</span></h2>
-        <p class="lead">Stores are often told the platform is the problem. Usually it is a setting, a theme or an app. Our first technical review reads what your platform actually outputs: the links, canonicals, structured data and HTML that shoppers and crawlers receive.</p>
-        <p>Shopify SEO includes checking the duplicate product paths created through collections. WooCommerce SEO includes reviewing the filters and plugins that can create competing archives. Our store work is built on those platforms. Layered navigation on Magento and rendering on a headless build raise different questions, and we would assess such a store before agreeing to take it on. Either way, we confirm the real fault before asking a developer to change a template.</p>
-      </div>
-      <div class="timezone-card">
-        <h3>Platform coverage</h3>
-        <ul>
-          <li><strong>Shopify &amp; Shopify Plus</strong>: collection architecture, tag duplication, app bloat control</li>
-          <li><strong>WooCommerce</strong>: crawl budget, filtered URLs, performance on WordPress hosting</li>
-          <li><strong>WordPress content</strong>: editorial pages that support the catalog, with headings, canonicals and structured data kept consistent after template changes</li>
-          <li><strong>Magento, BigCommerce &amp; headless</strong>: assessed first. We review the output and confirm the fit before agreeing any scope</li>
-        </ul>
+  <Section tone="dark" id="platforms">
+    <SectionHeading dark eyebrow="Platforms" title="Check what the platform outputs <span>before blaming the platform</span>" wide>
+      <p class="text-white">Stores are often told the platform is the problem. Usually it is a setting, a theme or an app. Our first technical review reads what your platform actually outputs: the links, canonicals, structured data and HTML that shoppers and crawlers receive.</p>
+      <p>Shopify SEO includes checking the duplicate product paths created through collections. WooCommerce SEO includes reviewing the filters and plugins that can create competing archives. Our store work is built on those platforms. Layered navigation on Magento and rendering on a headless build raise different questions, and we would assess such a store before agreeing to take it on. Either way, we confirm the real fault before asking a developer to change a template.</p>
+    </SectionHeading>
+    <div class="flex flex-col gap-4">
+      <h3 class="m-0 font-display text-xl font-bold text-white">Platform coverage</h3>
+      <div class="grid gap-4" style={autoGrid(250)}>
+        {platforms.map(([title, text]) => <Tile tone="dark" title={title} text={text} />)}
       </div>
     </div>
-  </section>
+  </Section>
 
   <section class="pf-section" id="seo-or-rebuild">
     <div class="pf-wrap">
@@ -265,51 +274,23 @@ const faqs = [
     </div>
   </section>
 
-  <section class="section dark" id="process">
-    <div class="container">
-      <div class="section-head centered">
-        <p class="eyebrow">How a campaign runs</p>
-        <h2>Four phases of <span>an ecommerce SEO campaign</span></h2>
-      </div>
+  <Section id="process" pad="py-16">
+    <SectionHeading eyebrow="How a campaign runs" title="Four phases of <span>an ecommerce SEO campaign</span>" />
+    <Steps steps={phases} />
+  </Section>
 
-      <div class="timeline">
-        <article><span>Diagnose</span><h3>Store diagnosis</h3><p>A full crawl, an indexation audit, a GA4 and Search Console review by page type and a competitor gap analysis. The output is a priority list mapped to the ranges that earn your revenue.</p></article>
-        <article><span>Implement</span><h3>Template-level fixes</h3><p>Prioritized changes to canonicals, structured data, internal links and category templates, tested on a sample before wider rollout and checked on the live store afterwards.</p></article>
-        <article><span>Publish</span><h3>Content and authority</h3><p>Category copy for the highest-value ranges first, then products, buying guides and link acquisition for the terms your revenue depends on.</p></article>
-        <article><span>Review</span><h3>Review and prioritize</h3><p>We compare the released changes with search data and recorded orders over matching periods, then choose the next priorities with your merchandising team.</p></article>
-      </div>
-    </div>
-  </section>
+  <Section pad="py-16">
+    <SectionHeading eyebrow="Ecommerce SEO FAQs" title="<span>Questions store owners ask</span> before working with us" />
+    <Faq items={faqs.map((faq) => ({ q: faq.question, a: `<p>${escapeHtml(faq.answer)}</p>` }))} />
+  </Section>
 
-  <section class="section faq-section">
-    <div class="container narrow">
-      <div class="section-head centered">
-        <p class="eyebrow">Ecommerce SEO FAQs</p>
-        <h2><span>Questions store owners ask</span> before working with us</h2>
-      </div>
-
-      <div class="faq-list">
-        {faqs.map((faq) => (
-          <details class="faq-item">
-            <summary>{faq.question}</summary>
-            <p>{faq.answer}</p>
-          </details>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="cta-section">
-    <div class="container narrow cta-box">
-      <p class="eyebrow">Ready to talk?</p>
-      <h2>Get a straight answer about <span>SEO for your store</span></h2>
-      <p>Send us your platform, the ranges you most want to sell, your target markets and how much developer time you have. We will tell you whether the first piece of work should be a catalog review, a template repair or a content brief, and we usually reply within one business day.</p>
-      <div class="cta-actions">
-        <a href="/contact/" class="cta-primary">Get an Ecommerce SEO Proposal</a>
-        <a href="/case-studies/" class="cta-secondary">View All Case Studies</a>
-      </div>
-    </div>
-  </section>
+  <CtaBand
+    eyebrow="Ready to talk?"
+    title="Get a straight answer about <span>SEO for your store</span>"
+    text="Send us your platform, the ranges you most want to sell, your target markets and how much developer time you have. We will tell you whether the first piece of work should be a catalog review, a template repair or a content brief, and we usually reply within one business day."
+    primary={{ label: 'Get an Ecommerce SEO Proposal', href: '/contact/' }}
+    secondary={{ label: 'View All Case Studies', href: '/case-studies/' }}
+  />
 
   <ServiceEvidencePanel panel={serviceEvidence['ecommerce-seo-services']} />
 
@@ -436,29 +417,9 @@ const faqs = [
   margin-bottom: 0.85rem;
 }
 
-h2 {
-  color: #19212e;
-  font-size: clamp(2rem, 4vw, 3.2rem);
-  line-height: 1.05;
-  margin-bottom: 1.25rem;
-}
 
-h3 {
-  color: #19212e;
-  font-size: 1.2rem;
-  margin-bottom: 0.75rem;
-}
 
-p,
-li {
-  color: #465365;
-  line-height: 1.75;
-}
 
-.lead {
-  font-size: 1.15rem;
-  color: #465365;
-}
 
 .section-head {
   max-width: 820px;
