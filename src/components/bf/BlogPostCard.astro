@@ -1,0 +1,35 @@
+---
+// Blog archive and related-article card: the bundle's PostCard, extended with the
+// article's real featured image and excerpt. `topics` (space-separated topic slugs)
+// lets <bf-topic-filter> show or hide the card.
+import { card } from './classes';
+interface Props {
+  title: string;
+  href: string;
+  date: string;
+  topic?: string;
+  topics?: string;
+  image?: string;
+  excerpt?: string;
+  linkLabel?: string;
+  headingLevel?: 'h2' | 'h3';
+}
+const { title, href, date, topic, topics, image, excerpt, linkLabel = 'Read Article', headingLevel = 'h3' } = Astro.props;
+const H = headingLevel;
+---
+<a href={href} data-item data-topics={topics} class:list={[card, 'group flex flex-col gap-3 overflow-hidden !p-0']}>
+  {image && (
+    <span class="block aspect-[16/9] w-full overflow-hidden bg-tint">
+      <img src={image} alt={title} width="400" height="225" loading="lazy" decoding="async" class="block size-full object-cover transition duration-300 group-hover:scale-[1.03]" />
+    </span>
+  )}
+  <span class="flex flex-1 flex-col gap-3 px-[22px] pb-[22px] pt-1.5">
+    <span class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold uppercase tracking-[0.1em]">
+      {topic && <span class="text-ember">{topic}</span>}
+      <span class="font-medium normal-case tracking-normal text-ink-mute">{date}</span>
+    </span>
+    <H class="m-0 font-display text-xl font-bold leading-tight text-ink">{title}</H>
+    {excerpt && <span class="block text-[15px] leading-[1.55] text-ink-soft">{excerpt}</span>}
+    <span class="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-ink underline decoration-line-strong underline-offset-4 group-hover:text-ember group-hover:decoration-current">{linkLabel}<span aria-hidden="true">↗</span></span>
+  </span>
+</a>
