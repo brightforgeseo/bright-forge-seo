@@ -7,6 +7,8 @@ import Breadcrumbs from '../components/bf/Breadcrumbs.astro';
 import Button from '../components/bf/Button.astro';
 import Section from '../components/bf/Section.astro';
 import SectionHeading from '../components/bf/SectionHeading.astro';
+import AnswerFirst from '../components/bf/AnswerFirst.astro';
+import Faq from '../components/bf/Faq.astro';
 import { autoGrid, container, eyebrow, h1, h2, label } from '../components/bf/classes';
 
 const title = "Request an SEO Review | Contact Bright Forge";
@@ -47,9 +49,16 @@ const nextSteps = [
 const input = 'min-h-12 w-full rounded-[10px] border border-[#8A93A1] !bg-white px-3.5 text-base text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember';
 const lab = 'text-sm font-semibold text-ink';
 const heroTitle = 'Request an SEO Review That <span>Gets to the Point</span>';
+// Content recovery, December 2026: plain answers to what people ask before they inquire.
+const faqs = [
+  { question: 'How do I contact Bright Forge SEO?', answer: 'Use the form on this page, email seo@brightforgeseo.com or call (+63) 969 620 6182, Monday to Friday, 9:00 AM to 6:00 PM Asia/Manila time. Our office is in Novaliches, Quezon City, Metro Manila.' },
+  { question: 'What should I include in my inquiry?', answer: 'Your website address, the market you sell in, what you want search to fix and what a good inquiry or sale looks like. If a page has lost traffic or a release went wrong, include the URL and the date. If one of our case studies matches your situation, mention it.' },
+  { question: 'What happens after I send the form?', answer: 'We look at the main search and conversion signals on your site first, separate real blockers from clean-up, and then recommend a sensible next step: an audit, monthly SEO, technical fixes, content work, migration support or AI search work. If more SEO is not the answer yet, we say so. We usually reply within one business day.' },
+  { question: 'Do you work with businesses outside the Philippines?', answer: 'Yes. We work with Philippine and international businesses, and with agencies under their own brand. Delivery is from our Philippines-based team, and proposals state the billing currency.' },
+];
 ---
 
-<Layout bf title={title} description={description} disableContactPopup={true}>
+<Layout bf title={title} description={description} disableContactPopup={true} faqs={faqs}>
   <LegacyHeader slot="header" />
   <Footer slot="footer" />
 
@@ -225,6 +234,32 @@ const heroTitle = 'Request an SEO Review That <span>Gets to the Point</span>';
         </ul>
       </div>
     </div>
+  </Section>
+
+  <AnswerFirst
+    title="Contacting Bright Forge, <span>in short</span>"
+    answer="Send us your website, your market and what you want search to fix, using the form, email or phone. We review your site's main search and conversion signals before replying, then recommend one next step, or tell you if SEO is not the right one. We usually reply within one business day. Any work is quoted in a written proposal."
+    facts={[
+      { label: 'Email', value: '<a href="mailto:seo@brightforgeseo.com">seo@brightforgeseo.com</a>' },
+      { label: 'Phone', value: '<a href="tel:+639696206182">(+63) 969 620 6182</a>' },
+      { label: 'Office', value: 'Kathleen Place 4, Block 16, Lot 37, Armani Street, 75 S Francisco, Novaliches, Quezon City, 1116 Metro Manila' },
+      { label: 'Hours', value: 'Monday to Friday, 9:00 AM to 6:00 PM, Asia/Manila (UTC+08:00)' },
+      { label: 'Who replies', value: 'Our team in Quezon City; strategy is led by Ben Lowe, SEO Director.' },
+      { label: 'Next step', value: 'A recommended next step for your site. Any work is set out in a written proposal before it starts.' },
+    ]}
+    related={[
+      { label: 'SEO services and packages', href: '/seo-services-philippines/' },
+      { label: 'SEO audits', href: '/seo-audit-services/' },
+      { label: 'About the team', href: '/about-us/' },
+      { label: 'Case studies', href: '/case-studies/' },
+    ]}
+    relatedLabel="Before you write"
+    tone="tint"
+  />
+
+  <Section pad="py-14">
+    <SectionHeading eyebrow="Before you inquire" title="Questions people ask <span>before contacting us</span>" />
+    <Faq items={faqs.map((f) => ({ q: f.question, a: `<p>${f.answer}</p>` }))} />
   </Section>
 
   <Section pad="py-14">

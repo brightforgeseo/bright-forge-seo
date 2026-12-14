@@ -10,7 +10,7 @@ import HeroTrust from '../../components/bf/HeroTrust.astro';
 import Section from '../../components/bf/Section.astro';
 import SectionHeading from '../../components/bf/SectionHeading.astro';
 import Faq from '../../components/bf/Faq.astro';
-import { autoGrid, label } from '../../components/bf/classes';
+import { autoGrid, eyebrow, h2, label } from '../../components/bf/classes';
 import { authors, getAuthorBySlug, displayAuthorName } from '../../lib/authors.js';
 import { getAllBlogPosts } from '../../lib/contentful.js';
 
@@ -38,25 +38,56 @@ const formatDate = (d) =>
 const pageTitle = `${author.name} | Bright Forge SEO`;
 const pageDescription = `${author.name} is ${author.role} at Bright Forge. Read the work, then talk to us if you want that on your site.`;
 
-// Person schema for richer search results
+// Person schema for richer search results. The @id matches the reviewer markup on service pages
+// (AnswerFirst), so search systems can join the profile and the pages this person reviewed.
+const profileUrl = `https://brightforge.com.ph/authors/${author.slug}/`;
 const personSchema = {
   '@context': 'https://schema.org',
   '@type': 'Person',
+  '@id': `${profileUrl}#person`,
   name: author.name,
   jobTitle: author.role,
   description: author.shortBio,
-  image: `https://brightforge.com.ph${author.avatar}`,
-  url: `https://brightforge.com.ph/authors/${author.slug}/`,
+  image: `https://brightforge.com.ph${encodeURI(author.avatar)}`,
+  url: profileUrl,
+  mainEntityOfPage: profileUrl,
   worksFor: {
     '@type': 'Organization',
     name: 'Bright Forge SEO',
     url: 'https://brightforge.com.ph/'
   },
+  workLocation: { '@type': 'Place', name: author.location },
   knowsAbout: author.expertise,
-  alumniOf: author.education
-    ? { '@type': 'EducationalOrganization', name: author.education.split(',').pop().trim() }
-    : undefined
+  ...(author.email ? { email: author.email } : {}),
+  ...(author.linkedin ? { sameAs: [author.linkedin] } : {}),
+  ...(author.education
+    ? { alumniOf: { '@type': 'CollegeOrUniversity', name: author.education.split(',').pop().trim() } }
+    : {})
 };
+
+// Answer-first summary, built only from src/lib/authors.js (content recovery, December 2026).
+const firstName = author.name.split(' ')[0];
+const joinList = (l) => (l.length > 1 ? `${l.slice(0, -1).join(', ')} and ${l[l.length - 1]}` : l.join(''));
+const summary = [
+  `${author.name} is ${author.role} at Bright Forge SEO, based in ${author.location}.`,
+  author.yearsExperience ? `${firstName} has more than ${author.yearsExperience.replace('+', '')} years in SEO.` : '',
+  author.education ? `Education: ${author.education}.` : '',
+  `Areas of work: ${joinList(author.expertise)}.`,
+  author.industries.length ? `Industries: ${joinList(author.industries)}.` : '',
+].filter(Boolean).join(' ');
+// Service pages that match this person's listed expertise (no service is added that is not in their profile).
+const serviceMap = [
+  [/technical/i, 'Technical SEO', '/technical-seo-services-philippines/'],
+  [/on-page/i, 'On-page SEO', '/on-page-seo-services-philippines/'],
+  [/off-page/i, 'Link building', '/backlink-seo-services-philippines/'],
+  [/ai/i, 'AI search optimization', '/ai-search-optimization-services-philippines/'],
+  [/e-?commerce/i, 'Ecommerce SEO', '/ecommerce-seo-services/'],
+  [/local/i, 'Local SEO', '/local-seo-for-google-maps-and-gbp/'],
+  [/content/i, 'Content SEO', '/content-seo-services-philippines/'],
+  [/keyword/i, 'Keyword research', '/keyword-research-services/'],
+  [/reporting|operations|campaign|delivery/i, 'Monthly SEO services', '/seo-services-philippines/'],
+];
+const services = serviceMap.filter(([re]) => author.expertise.some((e) => re.test(e))).map(([, t, h]) => [t, h]);
 ---
 
 <MainLayout
@@ -101,6 +132,24 @@ const personSchema = {
       <img src={author.avatar} alt={`${author.name}, ${author.role} at Bright Forge SEO`} width="420" height="480" loading="eager" decoding="async" class="block h-auto w-full object-cover" />
     </div>
   </PageHero>
+
+  <!-- Answer-first summary -->
+  <section id="short-answer" class="bg-white text-ink">
+    <div class="mx-auto flex w-full max-w-[1200px] flex-col gap-4 px-6 py-14">
+      <p class:list={['m-0', eyebrow]}>In short</p>
+      <h2 class:list={[h2, 'text-ink [&_span]:text-forge-deep']}>Who is <span>{author.name}</span>?</h2>
+      <p class="author-summary m-0 [max-width:820px] text-[19px] leading-[1.6] text-ink">{summary}</p>
+      {services.length > 0 && (
+        <p class="m-0 text-[15px] leading-[1.7] text-ink-soft">
+          <span class="font-semibold text-ink">Services {firstName} works on:</span>{' '}
+          {services.map(([t, h], i) => (
+            <Fragment><a href={h} class="font-semibold text-ink underline underline-offset-4 hover:text-ember">{t}</a>{i < services.length - 1 ? ' · ' : ''}</Fragment>
+          ))}
+        </p>
+      )}
+      <p class="m-0 text-[15px] leading-[1.7] text-ink-soft">See the <a href="/about-us/" class="font-semibold text-ink underline underline-offset-4 hover:text-ember">full team</a>, our <a href="/editorial-standards/" class="font-semibold text-ink underline underline-offset-4 hover:text-ember">editorial standards</a> and <a href="/case-studies/" class="font-semibold text-ink underline underline-offset-4 hover:text-ember">case studies</a>.</p>
+    </div>
+  </section>
 
   <!-- About / Long Bio -->
   <Section tone="tint" class="about-author">

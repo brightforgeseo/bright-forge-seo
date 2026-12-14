@@ -1,4 +1,5 @@
 ---
+import AnswerFirst from "../../components/bf/AnswerFirst.astro";
 import PageHero from "../../components/bf/PageHero.astro";
 import Breadcrumbs from "../../components/bf/Breadcrumbs.astro";
 import Button from "../../components/bf/Button.astro";
@@ -116,6 +117,18 @@ const faqs=[
   {
     "question": "Can you work with our developer during a migration?",
     "answer": "Yes. We can handle SEO direction, QA and implementation guidance while your developer carries out the build. We map existing URLs, redirects, content and metadata, then check the released pages and inquiry paths. No rebuild guarantees higher rankings."
+  },
+  {
+    "question": "Do you offer custom WordPress development in the Philippines?",
+    "answer": "Yes. We build custom WordPress templates and editing controls from our office in Quezon City for businesses in the Philippines and overseas. Custom work is scoped around what your editors need to change, which sections stay fixed, and which plugins are genuinely needed, so the site stays maintainable after handover."
+  },
+  {
+    "question": "Do you handle WordPress site security and speed optimization?",
+    "answer": "We check the security and speed issues that affect search and inquiries as part of technical SEO: HTTPS and mixed content, injected spam pages, outdated or abandoned plugins, oversized images, unused scripts and layout shifts. Fixes come with the affected URLs and a test. Ongoing security monitoring, hosting and update schedules are agreed separately in the proposal, because a one-off fix is not maintenance."
+  },
+  {
+    "question": "How much does WordPress development cost?",
+    "answer": "We quote each project after reviewing the current site, the number of templates, plugins and integrations, content readiness and whether a migration is involved. The proposal states what is built, what your editors can change and who owns updates and backups afterward. We do not publish fixed packages."
   }
 ];
 const panel = pageProof['/development/wordpress/'];
@@ -139,6 +152,12 @@ const panel = pageProof['/development/wordpress/'];
     </Fragment>
     {!panel && <HeroFacts items={proof} />}
   </PageHero>
+  <AnswerFirst
+    title="WordPress development in the Philippines, <span>in short</span>"
+    answer="We build and repair WordPress sites for teams that want to publish their own content. Our WordPress developers plan the templates, editing controls, plugins, backups and SEO together, inspect the live HTML rather than the editor screen, and agree who owns updates after launch. Repairs come before rebuilds where they meet the brief. Each project is quoted after review."
+    facts={[{"label": "What we do", "value": "Custom WordPress builds, theme and template repairs, WordPress SEO fixes, performance work and WordPress migrations."}, {"label": "Who it is for", "value": "Philippine and overseas businesses whose editors need to update pages without waiting for a developer."}, {"label": "How it works", "value": "Audit, plan, build, QA, launch with Search Console monitoring, then improve from ranking, crawl and conversion data."}, {"label": "How pricing works", "value": "Quoted in a private proposal after we review the current site, plugins, hosting and the editing workflow you need."}, {"label": "Before any change", "value": "We confirm the backup owner and restore procedure before touching production."}, {"label": "Upkeep", "value": "Core, theme and plugin updates, backups and hosting ownership are agreed in writing at handover."}]}
+    related={[{"label": "Web design and development", "href": "/development/"}, {"label": "Technical SEO", "href": "/technical-seo-services-philippines/"}, {"label": "Website migration SEO", "href": "/website-migration-services/"}, {"label": "Astro development", "href": "/development/astro/"}]}
+  />
   {panel && (
     <Section tone="tint" pad="py-12">
       <div class="grid gap-4" style={autoGrid(260)}>
