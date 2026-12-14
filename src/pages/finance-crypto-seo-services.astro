@@ -126,7 +126,7 @@ const panel = pageProof['/finance-crypto-seo-services/'];
 ---
 <MainLayout bf title="Finance and Crypto SEO Services Philippines | Bright Forge" description="SEO for finance, fintech and crypto businesses: sourced product pages, a claim register your reviewer approves, technical checks and clear application paths." canonical={canonical} type="service" breadcrumbs={[{ name: "Home", url: "https://brightforge.com.ph/" }, { name: "Finance and Crypto SEO", url: canonical }]} faqs={faqs}>
   <LegacyHeader slot="header" />
-  <PageHero eyebrow={'Finance and Crypto SEO'}>
+  <PageHero proof={panel} eyebrow={'Finance and Crypto SEO'}>
     <Breadcrumbs slot="above" items={[{ label: 'Home', href: '/' }, { label: 'Finance and Crypto SEO' }]} />
     <Fragment slot="title" set:html={'Finance and Crypto <span>SEO Services</span>'} />
     <Fragment slot="body">
@@ -141,7 +141,7 @@ const panel = pageProof['/finance-crypto-seo-services/'];
       <HeroTrust context={'Finance and Crypto SEO Services'} />
       <HeroMarketNote />
     </Fragment>
-    {panel ? <ProofPanel items={panel} /> : <HeroFacts items={proof} />}
+    {!panel && <HeroFacts items={proof} />}
   </PageHero>
   {panel && (
     <Section pad="pt-2 pb-12">

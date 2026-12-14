@@ -118,7 +118,7 @@ const panel = pageProof['/development/astro/'];
 ---
 <MainLayout bf title="Astro Development Philippines | Bright Forge" description="Astro website development from the team whose own site runs on it: content-led pages shipped as HTML, a CMS workflow editors can use and checked releases." canonical={canonical} type="service" breadcrumbs={[{name:"Home",url:"https://brightforge.com.ph/"},{name:"Development",url:"https://brightforge.com.ph/development/"},{name:"Astro",url:canonical}]} faqs={faqs}>
 <LegacyHeader slot="header" />
-<PageHero eyebrow={'Astro'}>
+<PageHero proof={panel} eyebrow={'Astro'}>
     <Breadcrumbs slot="above" items={[{ label: 'Home', href: '/' }, { label: 'Development', href: '/development/' }, { label: 'Astro' }]} />
     <Fragment slot="title" set:html={'Astro <span>Development</span>'} />
     <Fragment slot="body">
@@ -133,7 +133,7 @@ const panel = pageProof['/development/astro/'];
       <HeroTrust context={'Astro Development'} />
       <HeroMarketNote />
     </Fragment>
-    {panel ? <ProofPanel items={panel} /> : <HeroFacts items={proof} />}
+    {!panel && <HeroFacts items={proof} />}
   </PageHero>
   {panel && (
     <Section pad="pt-2 pb-12">

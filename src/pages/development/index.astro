@@ -126,7 +126,7 @@ const panel = pageProof['/development/'];
   <link rel="preconnect" href="https://shinobiseo.com" crossorigin="anonymous" />
 </Fragment>
 <LegacyHeader slot="header" />
-<PageHero eyebrow={'Development'}>
+<PageHero proof={panel} eyebrow={'Development'}>
     <Breadcrumbs slot="above" items={[{ label: 'Home', href: '/' }, { label: 'Development' }]} />
     <Fragment slot="title" set:html={'Web Design and <span>Development</span>'} />
     <Fragment slot="body">
@@ -141,7 +141,7 @@ const panel = pageProof['/development/'];
       <HeroTrust context={'Web Design and Development'} />
       <HeroMarketNote />
     </Fragment>
-    {panel ? <ProofPanel items={panel} /> : <HeroFacts items={proof} />}
+    {!panel && <HeroFacts items={proof} />}
   </PageHero>
   {panel && (
     <Section pad="pt-2 pb-12">

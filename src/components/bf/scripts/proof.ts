@@ -72,11 +72,13 @@ class BfProof extends HTMLElement {
       }),
     );
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    this.play(0, reduce);
+    // First paint and auto-rotation keep the published end figure as rendered (no count-up from the start value),
+    // so screenshots, crawlers and slow devices never see an in-between number. Tab switches still count.
+    this.play(0, reduce, false);
     if (!reduce && this.items.length > 1 && this.dataset.rotate !== 'false') {
       this.timer = window.setInterval(() => {
         if (!this.touched && document.visibilityState === 'visible') {
-          this.play((this.active + 1) % this.items.length);
+          this.play((this.active + 1) % this.items.length, false, false);
         }
       }, 6000);
     }
@@ -92,7 +94,7 @@ class BfProof extends HTMLElement {
     this.querySelectorAll(sel).forEach((el) => (el.textContent = value));
   }
 
-  play(i: number, instant = false) {
+  play(i: number, instant = false, count = true) {
     cancelAnimationFrame(this.raf);
     this.active = i;
     const d = this.items[i];
@@ -104,7 +106,7 @@ class BfProof extends HTMLElement {
     this.text('[data-chip]', d.chip);
     this.text('[data-period]', d.period);
     this.text('[data-from]', d.fromLabel);
-    this.text('[data-from-caption]', d.fromCaption);
+    this.text('[data-from-caption]', d.fromCaption ?? 'Start of the comparison');
     if (d.href) this.querySelector('[data-link]')?.setAttribute('href', d.href);
     this.querySelector('[data-line]')?.setAttribute('d', line);
     this.querySelector('[data-area]')?.setAttribute('d', `${line} L${shape.w},${shape.h} L0,${shape.h} Z`);
@@ -117,7 +119,7 @@ class BfProof extends HTMLElement {
     const draw = (t: number) => {
       const e = 1 - Math.pow(1 - t, 3);
       if (svg) svg.style.clipPath = `inset(-20px ${((1 - e) * 100).toFixed(1)}% -20px 0)`;
-      if (to) to.textContent = t >= 1 ? d.toLabel : fmt(d.from + (d.to - d.from) * e, d.kind);
+      if (to) to.textContent = t >= 1 || !count ? d.toLabel : fmt(d.from + (d.to - d.from) * e, d.kind);
       if (dot) dot.style.opacity = t >= 0.97 ? '1' : '0';
     };
     if (instant) return draw(1);

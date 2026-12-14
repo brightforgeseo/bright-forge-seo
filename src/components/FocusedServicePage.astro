@@ -27,7 +27,7 @@ const plainTitle = data.heroTitle.replace(/<[^>]*>/g, '');
 <MainLayout bf title={data.metaTitle} description={data.description} canonical={canonical} type="service" faqs={data.faqs}>
   <Fragment slot="head"><script type="application/ld+json" set:html={JSON.stringify(schema)} /></Fragment>
   <LegacyHeader slot="header" />
-  <PageHero eyebrow={data.name}>
+  <PageHero proof={panel} eyebrow={data.name}>
     <Breadcrumbs slot="above" items={[{ label: 'Home', href: '/' }, { label: data.name }]} />
     <Fragment slot="title" set:html={data.heroTitle} />
     <Fragment slot="body">{data.intro.map((p) => <p>{p}</p>)}</Fragment>
@@ -39,7 +39,6 @@ const plainTitle = data.heroTitle.replace(/<[^>]*>/g, '');
       <HeroTrust context={plainTitle} />
       <HeroMarketNote />
     </Fragment>
-    {panel && <ProofPanel items={panel} />}
   </PageHero>
 
   <Section tone="dark" id="published-work">

@@ -126,7 +126,7 @@ const panel = pageProof['/gaming-seo-services/'];
 ---
 <MainLayout bf title="Gaming SEO Services Philippines | Bright Forge" description="Website SEO for game studios, publishers and gaming stores: game pages, version-accurate guides, product compatibility and store-click tracking." canonical={canonical} type="service" breadcrumbs={[{ name: "Home", url: "https://brightforge.com.ph/" }, { name: "Gaming SEO", url: canonical }]} faqs={faqs}>
   <LegacyHeader slot="header" />
-  <PageHero eyebrow={'Gaming SEO'}>
+  <PageHero proof={panel} eyebrow={'Gaming SEO'}>
     <Breadcrumbs slot="above" items={[{ label: 'Home', href: '/' }, { label: 'Gaming SEO' }]} />
     <Fragment slot="title" set:html={'Gaming <span>SEO Services</span>'} />
     <Fragment slot="body">
@@ -141,7 +141,7 @@ const panel = pageProof['/gaming-seo-services/'];
       <HeroTrust context={'Gaming SEO Services'} />
       <HeroMarketNote />
     </Fragment>
-    {panel ? <ProofPanel items={panel} /> : <HeroFacts items={proof} />}
+    {!panel && <HeroFacts items={proof} />}
   </PageHero>
   {panel && (
     <Section pad="pt-2 pb-12">

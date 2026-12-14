@@ -122,7 +122,7 @@ const panel = pageProof['/development/wordpress/'];
 ---
 <MainLayout bf title="WordPress Development Philippines | Bright Forge" description="WordPress development in the Philippines for teams that publish their own content: cleaner templates, tested plugins, SEO fields and a documented handover." canonical={canonical} type="service" breadcrumbs={[{name:"Home",url:"https://brightforge.com.ph/"},{name:"Development",url:"https://brightforge.com.ph/development/"},{name:"WordPress",url:canonical}]} faqs={faqs}>
 <LegacyHeader slot="header" />
-<PageHero eyebrow={'WordPress'}>
+<PageHero proof={panel} eyebrow={'WordPress'}>
     <Breadcrumbs slot="above" items={[{ label: 'Home', href: '/' }, { label: 'Development', href: '/development/' }, { label: 'WordPress' }]} />
     <Fragment slot="title" set:html={'WordPress <span>Development</span>'} />
     <Fragment slot="body">
@@ -137,7 +137,7 @@ const panel = pageProof['/development/wordpress/'];
       <HeroTrust context={'WordPress Development'} />
       <HeroMarketNote />
     </Fragment>
-    {panel ? <ProofPanel items={panel} /> : <HeroFacts items={proof} />}
+    {!panel && <HeroFacts items={proof} />}
   </PageHero>
   {panel && (
     <Section pad="pt-2 pb-12">
