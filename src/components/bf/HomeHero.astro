@@ -1,0 +1,59 @@
+---
+// Homepage hero: headline, CTAs, a client switcher and the wide proof chart,
+// over a grid that lights up under the cursor.
+import Button from './Button.astro';
+import ProofStage from './ProofStage.astro';
+import { container, eyebrow as eb, label } from './classes';
+import type { ProofItem } from './scripts/proof';
+interface Props {
+  eyebrow: string;
+  sub: string;
+  items: ProofItem[];
+  primary: { label: string; href: string };
+  secondary?: { label: string; href: string };
+  /** Short proof points under the buttons. HTML allowed, e.g. "<strong>5.0</strong> on Google" */
+  trust?: string[];
+  pickerLabel?: string;
+}
+const { eyebrow, sub, items, primary, secondary, trust = [], pickerLabel = 'Pick a client, see the data' } = Astro.props;
+---
+<bf-spotlight class="relative overflow-hidden bg-white text-ink">
+  <div aria-hidden="true" class="bf-grid pointer-events-none absolute inset-0 opacity-45"></div>
+  <div aria-hidden="true" class="bf-grid bf-spot pointer-events-none absolute inset-0"></div>
+  <div aria-hidden="true" class="bf-glow pointer-events-none absolute inset-0"></div>
+  <bf-proof data-variant="wide" data-items={JSON.stringify(items)} class:list={[container, 'relative flex flex-col gap-4 pb-7 pt-9']}>
+    <div class="flex flex-wrap items-start gap-x-10 gap-y-8">
+      <div class="flex min-w-0 flex-[1_1_640px] flex-col gap-[18px]">
+        <p class:list={['m-0', eb]}>{eyebrow}</p>
+        <h1 class="m-0 font-display text-[clamp(38px,4.45vw,64px)] font-extrabold leading-[1.02] tracking-[-0.025em] text-ink">
+          <slot name="headline" />
+        </h1>
+        <p class="m-0 max-w-[620px] text-[17px] leading-[1.55] text-ink-soft">{sub}</p>
+        <div class="mt-1.5 flex flex-wrap gap-3">
+          <Button href={primary.href}>{primary.label}</Button>
+          {secondary && <Button href={secondary.href} variant="ghost">{secondary.label}</Button>}
+        </div>
+        {trust.length > 0 && (
+          <ul class="m-0 flex list-none flex-wrap gap-x-5 gap-y-1.5 p-0 text-sm text-ink-soft [&_strong]:text-ink">
+            {trust.map((t) => <li set:html={t} />)}
+          </ul>
+        )}
+      </div>
+      <div class="flex min-w-60 flex-[0_1_300px] flex-col gap-2">
+        <p class:list={['m-0 pb-1', label]}>{pickerLabel}</p>
+        {items.map((c, i) => (
+          <button type="button" data-tab aria-pressed={i === 0 ? 'true' : 'false'} class="group flex min-h-14 w-full cursor-pointer items-center justify-between gap-3 rounded-xl border border-ink/15 bg-ink/[0.03] px-4 text-left text-[15px] font-semibold text-ink transition duration-200 hover:-translate-x-1 aria-pressed:border-forge aria-pressed:bg-forge/15">
+            <span>{c.name}</span>
+            <span class="font-display text-base font-bold text-ink-soft group-aria-pressed:text-ember">{c.chip}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+    <ProofStage item={items[0]} />
+  </bf-proof>
+</bf-spotlight>
+
+<script>
+  import './scripts/proof';
+  import './scripts/interactions';
+</script>

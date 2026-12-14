@@ -1,0 +1,41 @@
+---
+// "Give each page a commercial job": pick a page level and the matching row
+// of the site diagram lights up. Slot: the heading block above the buttons.
+interface Props {
+  levels: { title: string; role: string; tierLabel: string; cells: number }[];
+  /** Index of the level selected on load */
+  initial?: number;
+}
+const { levels, initial = 1 } = Astro.props;
+const job = (l: (typeof levels)[number]) => `${l.title}: ${l.role.charAt(0).toLowerCase()}${l.role.slice(1)}`;
+---
+<bf-tiers class="flex flex-wrap items-center gap-x-14 gap-y-10">
+  <div class="flex min-w-0 flex-[1_1_440px] flex-col gap-6">
+    <slot />
+    <div class="flex flex-col gap-2.5">
+      {levels.map((l, i) => (
+        <button type="button" data-level data-job={job(l)} aria-pressed={i === initial ? 'true' : 'false'} class="flex min-h-[60px] cursor-pointer flex-wrap items-baseline gap-x-3.5 gap-y-1 rounded-xl border border-line-strong bg-white px-[18px] py-3 text-left text-ink transition aria-pressed:border-forge aria-pressed:bg-tint">
+          <span class="font-display text-xl font-bold">{l.title}</span>
+          <span class="text-[15px] text-ink-soft">{l.role}</span>
+        </button>
+      ))}
+    </div>
+  </div>
+  <div class="flex min-w-0 flex-[1_1_420px] flex-col gap-4 rounded-[18px] border border-tint-line bg-tint p-7">
+    {levels.map((l, i) => (
+      <div data-tier data-active={i === initial ? 'true' : 'false'} class="group flex flex-col gap-1.5">
+        <p class="m-0 text-xs font-semibold uppercase tracking-[0.14em] text-ink-mute">{l.tierLabel}</p>
+        <div class="flex gap-2" aria-hidden="true">
+          {Array.from({ length: l.cells }).map(() => (
+            <div class="h-[46px] flex-1 rounded-lg border border-[#E9CFC0] bg-white transition duration-200 group-data-[active=true]:border-forge group-data-[active=true]:bg-forge"></div>
+          ))}
+        </div>
+      </div>
+    ))}
+    <p data-job aria-live="polite" class="m-0 border-t border-[#F0D9CB] pt-4 font-display text-[22px] font-bold leading-tight text-ink">{job(levels[initial])}</p>
+  </div>
+</bf-tiers>
+
+<script>
+  import './scripts/interactions';
+</script>

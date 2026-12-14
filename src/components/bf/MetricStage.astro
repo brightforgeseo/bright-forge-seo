@@ -1,0 +1,25 @@
+---
+// Case study metric switcher: one tab per metric, driving the wide chart.
+import ProofStage from './ProofStage.astro';
+import type { ProofItem } from './scripts/proof';
+interface Props {
+  /** One item per metric. `name` is the metric label, `chip` its change. */
+  items: ProofItem[];
+}
+const { items } = Astro.props;
+---
+<bf-proof data-variant="wide" data-rotate="false" data-items={JSON.stringify(items)} class="flex flex-col gap-5">
+  <div class="flex flex-wrap gap-2 pt-2">
+    {items.map((m, i) => (
+      <button type="button" data-tab aria-pressed={i === 0 ? 'true' : 'false'} class="flex min-h-[60px] cursor-pointer flex-col items-start gap-0.5 rounded-xl border border-line-strong bg-white px-[18px] py-2.5 text-left text-ink transition aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white">
+        <span class="text-[13px] font-medium">{m.name}</span>
+        <span class="font-display text-lg font-bold">{m.chip}</span>
+      </button>
+    ))}
+  </div>
+  <ProofStage item={items[0]} />
+</bf-proof>
+
+<script>
+  import './scripts/proof';
+</script>

@@ -1,0 +1,21 @@
+---
+interface Props {
+  href: string;
+  variant?: 'primary' | 'ghost' | 'ghost-dark';
+  arrow?: boolean;
+  class?: string;
+}
+const { href, variant = 'primary', arrow = true, class: extra = '' } = Astro.props;
+const base = 'inline-flex min-h-[52px] items-center gap-2.5 rounded-[10px] px-6 text-base font-semibold no-underline transition duration-200';
+const variants = {
+  primary: 'bg-forge text-ink hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(242,101,34,0.35)]',
+  ghost: 'border border-line-strong text-ink hover:border-forge hover:bg-forge/10',
+  'ghost-dark': 'border border-white/30 text-white hover:border-forge hover:bg-forge/10',
+};
+---
+<a href={href} class:list={[base, variants[variant], extra]}>
+  <slot />
+  {arrow && (
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M6 4h6v6" /></svg>
+  )}
+</a>
