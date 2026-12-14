@@ -2,10 +2,23 @@
 import MainLayout from '../layouts/MainLayout.astro';
 import LegacyHeader from '../components/LegacyHeader.astro';
 import Footer from '../components/Footer.astro';
-import ContactSection from '../components/ContactSection.astro';
-import Hero from '../components/Hero.astro';
-import ButtonPrimary from '../components/ButtonPrimary.astro';
-import ButtonSecondary from '../components/ButtonSecondary.astro';
+import PageHero from '../components/bf/PageHero.astro';
+import Breadcrumbs from '../components/bf/Breadcrumbs.astro';
+import ProofPanel from '../components/bf/ProofPanel.astro';
+import HeroTrust from '../components/bf/HeroTrust.astro';
+import Section from '../components/bf/Section.astro';
+import SectionHeading from '../components/bf/SectionHeading.astro';
+import Tile from '../components/bf/Tile.astro';
+import Steps from '../components/bf/Steps.astro';
+import Button from '../components/bf/Button.astro';
+import Faq from '../components/bf/Faq.astro';
+import CtaBand from '../components/bf/CtaBand.astro';
+import ProofResults from '../components/bf/ProofResults.astro';
+import EvidenceSection from '../components/bf/EvidenceSection.astro';
+import ContactBand from '../components/bf/ContactBand.astro';
+import { autoGrid, card, eyebrow, eyebrowDark, h2 } from '../components/bf/classes';
+import { serviceProof } from '../lib/bfServiceProof';
+import '../styles/bf-service.css';
 
 const proofItems = [
   {
@@ -174,6 +187,7 @@ const faqs = [
 ---
 
 <MainLayout
+  bf
   title="Keyword Research Services Philippines | SEO Keyword Mapping"
   description="Keyword research from our Philippines team: we find what your customers search for and map each group of searches to one page, with priorities and next steps."
   keywords="keyword research services Philippines, SEO keyword research services, keyword mapping services, keyword analysis services, SEO content planning"
@@ -233,156 +247,101 @@ const faqs = [
 
   <LegacyHeader slot="header" />
 
-  <Hero
-    badgeIcon="fas fa-map-signs"
-    badgeText="SEO Keyword Mapping"
-    title="Keyword Research Services Philippines for <span>SEO Roadmaps That Get Used</span>"
-    breadcrumbCurrent="Keyword Research Services"
-  >
-    <Fragment slot="story">
+  <PageHero eyebrow="SEO Keyword Mapping">
+    <Breadcrumbs slot="above" items={[{ label: 'Home', href: '/' }, { label: 'Keyword Research Services' }]} />
+    <Fragment slot="title">Keyword Research Services Philippines for <span>SEO Roadmaps That Get Used</span></Fragment>
+    <Fragment slot="body">
       <p>Do you need a new service page, a better category page or an answer on a page you already have? We find out what your customers type into Google and settle that question before you spend on writing or development.</p>
       <p>We group related searches by what the person wants, inspect the search results in the target market and assign each useful group to one page: an existing URL or a proposed new one. You receive a keyword map your writers and developers can work from, with the reason for each recommendation, its priority and the next content or technical action.</p>
     </Fragment>
-
     <Fragment slot="actions">
-      <ButtonPrimary href="/contact/?service=keyword-research#contactForm" text="Request a Keyword Map" />
-      <ButtonSecondary href="#deliverables" text="See What You Get" />
+      <Button href="/contact/?service=keyword-research#contactForm">Request a Keyword Map</Button>
+      <Button href="#deliverables" variant="ghost">See What You Get</Button>
     </Fragment>
-
-    <Fragment slot="stats">
-      <div class="keyword-hero-proof">
+    <Fragment slot="note">
+      <ul class="m-0 mb-4 grid max-w-[620px] list-none gap-3 border-b border-line p-0 pb-4" style={autoGrid(170)}>
         {proofItems.map((item) => (
-          <article>
-            <strong>{item.title}</strong>
-            <span>{item.copy}</span>
-          </article>
+          <li class="flex flex-col gap-1"><strong class="font-display text-[15px] font-bold text-ink">{item.title}</strong><span class="text-xs leading-snug text-ink-mute">{item.copy}</span></li>
         ))}
-      </div>
+      </ul>
+      <HeroTrust context="Keyword Research Services Philippines for SEO Roadmaps That Get Used" />
+      <p class="m-0 mt-2">Based in the Philippines. Working across the world. British-led SEO. Clear priorities, experienced people and work you can see. <a href="/case-studies/" class="font-semibold text-ink underline hover:text-ember">Explore our work</a></p>
     </Fragment>
-
-    <Fragment slot="visual">
-      <div class="keyword-map-panel" aria-label="Keyword map example">
-        <div class="panel-header">
-          <span>Keyword map</span>
-          <strong>Priority view</strong>
-        </div>
-        <div class="map-row high">
-          <span>SEO services Philippines</span>
-          <strong>Service page</strong>
-        </div>
-        <div class="map-row medium">
-          <span>SEO pricing Philippines</span>
-          <strong>Guide or sales page</strong>
-        </div>
-        <div class="map-row medium">
-          <span>local SEO consultant Manila</span>
-          <strong>Local service page</strong>
-        </div>
-        <div class="map-row low">
-          <span>what is SEO</span>
-          <strong>Support content</strong>
+    <div class="flex flex-col gap-3 rounded-[18px] border border-tint-line bg-tint p-6" aria-label="Keyword map example">
+      <div class="flex items-center justify-between border-b border-tint-line pb-3"><span class="text-xs font-semibold uppercase tracking-[0.14em] text-ember">Keyword map</span><strong class="font-display text-sm font-bold text-ink">Priority view</strong></div>
+      <div class="flex items-center justify-between gap-4 rounded-xl border border-tint-line bg-white px-4 py-3"><span class="flex items-center gap-3 text-[15px] text-ink"><i aria-hidden="true" class="size-2.5 flex-none rounded-full bg-forge"></i>SEO services Philippines</span><strong class="text-right text-sm font-semibold text-ink-soft">Service page</strong></div>
+      <div class="flex items-center justify-between gap-4 rounded-xl border border-tint-line bg-white px-4 py-3"><span class="flex items-center gap-3 text-[15px] text-ink"><i aria-hidden="true" class="size-2.5 flex-none rounded-full bg-glow"></i>SEO pricing Philippines</span><strong class="text-right text-sm font-semibold text-ink-soft">Guide or sales page</strong></div>
+      <div class="flex items-center justify-between gap-4 rounded-xl border border-tint-line bg-white px-4 py-3"><span class="flex items-center gap-3 text-[15px] text-ink"><i aria-hidden="true" class="size-2.5 flex-none rounded-full bg-glow"></i>local SEO consultant Manila</span><strong class="text-right text-sm font-semibold text-ink-soft">Local service page</strong></div>
+      <div class="flex items-center justify-between gap-4 rounded-xl border border-tint-line bg-white px-4 py-3"><span class="flex items-center gap-3 text-[15px] text-ink"><i aria-hidden="true" class="size-2.5 flex-none rounded-full bg-line-strong"></i>what is SEO</span><strong class="text-right text-sm font-semibold text-ink-soft">Support content</strong></div>
+    </div>
+  </PageHero>
+  <Section tone="white">
+    <div class="flex flex-wrap items-start gap-x-14 gap-y-10">
+      <div class="flex min-w-0 flex-[1_1_520px] flex-col gap-4">
+        <p class:list={["m-0", eyebrow]}>Search demand into decisions</p>
+        <h2 class:list={[h2, 'text-ink [&_span]:text-forge-deep [&_em]:text-forge-deep']}>What our <span>keyword research</span> settles before you write or build</h2>
+        <div class="bf-prose">
+          <p>Our Philippines-based team supports campaigns in the Philippines and internationally. Tell us what you sell, where you can deliver it and which inquiries you do not want. Those details let us reject attractive-looking searches that would bring the wrong customer.</p>
+          <p>This service is for a business about to commission pages, plan content or restructure a site, and for an in-house team holding a keyword export with no agreement on what to do with it. It answers practical questions. Do we need a new service page or a better existing one? Which searches bring buyers and which bring students? Where are competitors visible while we are absent?</p>
+          <p>A pricing question may belong on the service page where a buyer is choosing a supplier. A comparison may need its own page if it serves a different decision. We inspect the current results and your existing coverage before treating either as a new writing brief.</p>
+          <p>For each query group, we compare the current page with the information buyers need. The recommendation may be a new landing page, an expanded section or a useful FAQ. We also record the terms to leave out when the business cannot serve the search.</p>
+          <p>The map records the research date, country, data source and any missing evidence. Search volumes are estimates, not forecasts of visits or sales.</p>
         </div>
       </div>
-    </Fragment>
-  </Hero>
-
-  <section class="intro-section visible-section">
-    <div class="content-wrap split-layout">
-      <div>
-        <p class="eyebrow">Search demand into decisions</p>
-        <h2>What our <span>keyword research</span> settles before you write or build</h2>
-        <p>Our Philippines-based team supports campaigns in the Philippines and internationally. Tell us what you sell, where you can deliver it and which inquiries you do not want. Those details let us reject attractive-looking searches that would bring the wrong customer.</p>
-        <p>This service is for a business about to commission pages, plan content or restructure a site, and for an in-house team holding a keyword export with no agreement on what to do with it. It answers practical questions. Do we need a new service page or a better existing one? Which searches bring buyers and which bring students? Where are competitors visible while we are absent?</p>
-        <p>A pricing question may belong on the service page where a buyer is choosing a supplier. A comparison may need its own page if it serves a different decision. We inspect the current results and your existing coverage before treating either as a new writing brief.</p>
-        <p>For each query group, we compare the current page with the information buyers need. The recommendation may be a new landing page, an expanded section or a useful FAQ. We also record the terms to leave out when the business cannot serve the search.</p>
-        <p>The map records the research date, country, data source and any missing evidence. Search volumes are estimates, not forecasts of visits or sales.</p>
-      </div>
-      <aside class="statement-card">
-        <span>Bright Forge approach</span>
-        <strong>Research only matters when it changes the page plan.</strong>
-        <p>We connect each keyword group to a URL, a page type, a content action and a way to measure progress.</p>
-      </aside>
+      <aside class="flex min-w-0 flex-[0_1_380px] flex-col gap-3 rounded-[18px] bg-ink p-7"><span class="text-xs font-semibold uppercase tracking-[0.14em] text-glow">Bright Forge approach</span><strong class="font-display text-2xl font-bold leading-tight text-white">Research only matters when it changes the page plan.</strong><p class="m-0 text-[15px] leading-[1.55] text-mist">We connect each keyword group to a URL, a page type, a content action and a way to measure progress.</p></aside>
     </div>
-  </section>
-
-  <section id="deliverables" class="deliverables-section visible-section">
-    <div class="content-wrap">
-      <div class="section-heading">
-        <p class="eyebrow">What you get</p>
-        <h2>Six <span>keyword research</span> deliverables, and what each one decides</h2>
-        <p>Together they turn a list of searches into a page strategy, a content plan and an order of work. The keyword map and the roadmap carry all six.</p>
+  </Section>
+  <Section tone="tint" id="deliverables">
+    <SectionHeading eyebrow="What you get" title="Six <span>keyword research</span> deliverables, and what each one decides" wide>
+      <p>Together they turn a list of searches into a page strategy, a content plan and an order of work. The keyword map and the roadmap carry all six.</p>
+    </SectionHeading>
+    <div class="grid gap-4" style={autoGrid(300)}>
+      {researchDeliverables.map((item, i) => (
+        <Tile kicker={String(i + 1).padStart(2, '0')} title={item.title} text={item.copy} />
+      ))}
+    </div>
+  </Section>
+  <Section tone="white">
+    <div class="flex flex-wrap items-start gap-x-14 gap-y-10">
+      <div class="flex min-w-0 flex-[1_1_520px] flex-col gap-4">
+        <p class:list={["m-0", eyebrow]}>Keyword mapping</p>
+        <h2 class:list={[h2, 'text-ink [&_span]:text-forge-deep [&_em]:text-forge-deep']}>The <span>keyword map</span>: ten fields for every group of searches</h2>
+        <div class="bf-prose">
+          <p>The map gives writers, SEOs and developers the page targets, priority terms, intent notes and page actions they need. It shows where each search opportunity belongs. Without it, content teams build pages that overlap, miss the intent or chase the wrong terms.</p>
+          <p>We map keywords to the structure of the site, then order the work by commercial value, ranking potential and what the business can realistically implement. Repeating a phrase more often is no part of the plan: our article on <a href="/blog/keyword-density-in-2026-dead-metric-or-misunderstood-signal/">keyword density in 2026</a> explains why.</p>
+          <p><a href="/on-page-seo-services-philippines/">See how this connects to on-page SEO</a></p>
+        </div>
       </div>
-      <div class="deliverable-grid">
-        {researchDeliverables.map((item) => (
-          <article class="deliverable-card">
-            <h3>{item.title}</h3>
-            <p>{item.copy}</p>
-          </article>
-        ))}
+      <div class="flex min-w-0 flex-[0_1_400px] flex-col gap-3 rounded-[18px] border border-line bg-white p-7">
+        <h3 class:list={['m-0', eyebrow]}>Fields in a typical keyword map</h3>
+        <ol class="m-0 flex list-none flex-col p-0">
+          {mappingFields.map((item, i) => <li class="flex gap-4 border-t border-line py-3 text-[15px] text-ink first:border-t-0"><span class="w-6 flex-none font-display text-sm font-bold text-ember">{String(i + 1).padStart(2, '0')}</span>{item}</li>)}
+        </ol>
       </div>
     </div>
-  </section>
-
-  <section class="mapping-section visible-section">
-    <div class="content-wrap mapping-layout">
-      <div>
-        <p class="eyebrow">Keyword mapping</p>
-        <h2>The <span>keyword map</span>: ten fields for every group of searches</h2>
-        <p>The map gives writers, SEOs and developers the page targets, priority terms, intent notes and page actions they need. It shows where each search opportunity belongs. Without it, content teams build pages that overlap, miss the intent or chase the wrong terms.</p>
-        <p>We map keywords to the structure of the site, then order the work by commercial value, ranking potential and what the business can realistically implement. Repeating a phrase more often is no part of the plan: our article on <a href="/blog/keyword-density-in-2026-dead-metric-or-misunderstood-signal/">keyword density in 2026</a> explains why.</p>
-        <a class="text-link" href="/on-page-seo-services-philippines/">See how this connects to on-page SEO</a>
-      </div>
-      <div class="field-panel">
-        <h3>Fields in a typical keyword map</h3>
-        <ul>
-          {mappingFields.map((item) => <li>{item}</li>)}
-        </ul>
-      </div>
+  </Section>
+  <Section tone="dark">
+    <SectionHeading eyebrow="Market inputs" title="<span>Keyword research</span> by market: the Philippines and beyond" dark wide>
+      <p>Search habits differ from country to country, so we research each one separately. We keep the country datasets apart and record the location used for search-result checks. A searcher abroad may still want a Philippine service, so the country of the search does not settle intent.</p>
+    </SectionHeading>
+    <div class="grid gap-4" style={autoGrid(260)}>
+      {siteTypes.map((item) => <Tile tone="dark" title={item.title} text={item.copy} />)}
     </div>
-  </section>
-
-  <section class="site-types-section visible-section">
-    <div class="content-wrap">
-      <div class="section-heading narrow">
-        <p class="eyebrow">Market inputs</p>
-        <h2><span>Keyword research</span> by market: the Philippines and beyond</h2>
-        <p>Search habits differ from country to country, so we research each one separately. We keep the country datasets apart and record the location used for search-result checks. A searcher abroad may still want a Philippine service, so the country of the search does not settle intent.</p>
-      </div>
-      <div class="type-list">
-        {siteTypes.map((item) => (
-          <article>
-            <h3>{item.title}</h3>
-            <p>{item.copy}</p>
-          </article>
-        ))}
-      </div>
+  </Section>
+  <Section>
+    <SectionHeading eyebrow="Illustrative keyword-map row" title="One <span>keyword-map row</span>, worked from query to decision" wide>
+      <p>This example shows our decision format. It is not measured demand or a completed client recommendation. The URL and query are illustrative, and no search volume or ranking is implied.</p>
+      <p>Before approving the action, we would inspect the market-specific search results and check Search Console for the existing page. If the evidence showed that buyers want a separate comparison and not a supplier quote, the recommendation would change.</p>
+    </SectionHeading>
+    <div class="grid gap-4" style={autoGrid(260)}>
+      {avoidItems.map((item, i) => <Tile kicker={String(i + 1).padStart(2, '0')} title={item.title} text={item.copy} />)}
     </div>
-  </section>
-
-  <section class="avoid-section visible-section">
-    <div class="content-wrap split-layout reverse">
-      <div class="avoid-list">
-        {avoidItems.map((item) => (
-          <article>
-            <h3>{item.title}</h3>
-            <p>{item.copy}</p>
-          </article>
-        ))}
-      </div>
-      <div>
-        <p class="eyebrow">Illustrative keyword-map row</p>
-        <h2>One <span>keyword-map row</span>, worked from query to decision</h2>
-        <p>This example shows our decision format. It is not measured demand or a completed client recommendation. The URL and query are illustrative, and no search volume or ranking is implied.</p>
-        <p>Before approving the action, we would inspect the market-specific search results and check Search Console for the existing page. If the evidence showed that buyers want a separate comparison and not a supplier quote, the recommendation would change.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="pf-section" id="sample-keyword-map">
-    <div class="pf-wrap">
-      <p class="eyebrow">Sample keyword map</p>
-      <h2>The same row, laid out as it appears in the <span>keyword map</span></h2>
-      <p class="pf-lede">This is the illustrative roofing example from the section above, set against the map's ten fields. It shows the format only: no search volume, ranking or client is implied.</p>
+  </Section>
+  <Section tone="tint" id="sample-keyword-map">
+    <SectionHeading eyebrow="Sample keyword map" title="The same row, laid out as it appears in the <span>keyword map</span>">
+      <p>This is the illustrative roofing example from the section above, set against the map's ten fields. It shows the format only: no search volume, ranking or client is implied.</p>
+    </SectionHeading>
+    <div class="flex flex-col gap-6">
       <div class="pf-table-wrap"><table class="pf-table">
         <thead><tr><th scope="col">Map field</th><th scope="col" class="pf-us">Illustrative entry</th></tr></thead>
         <tbody>
@@ -400,522 +359,36 @@ const faqs = [
       </table></div>
       <p class="pf-note">Price ranges would be published only if the contractor supplies and approves them.</p>
     </div>
-  </section>
-
-  <section class="process-section visible-section">
-    <div class="content-wrap">
-      <div class="section-heading narrow">
-        <p class="eyebrow">Process</p>
-        <h2>Five steps from <span>keyword data</span> to an SEO roadmap</h2>
+  </Section>
+  <Section>
+    <SectionHeading eyebrow="Process" title="Five steps from <span>keyword data</span> to an SEO roadmap" />
+    <Steps steps={processSteps.map((s) => ({ title: s.title, text: s.copy }))} />
+  </Section>
+  <Section tone="tint">
+    <div class="flex flex-wrap items-start gap-x-14 gap-y-10">
+      <div class="flex min-w-0 flex-[1_1_520px] flex-col gap-4">
+        <p class:list={["m-0", eyebrow]}>After the research</p>
+        <h2 class:list={[h2, 'text-ink [&_span]:text-forge-deep [&_em]:text-forge-deep']}>After the <span>keyword map</span>: six ways to put it to work</h2>
+        <div class="bf-prose">
+          <p>Keyword research earns its fee when it feeds straight into implementation. That might mean rewriting a service page, building a new location page, improving internal links, creating supporting articles or fixing the technical issues that block the target pages.</p>
+          <p>If you only need the research, we hand over the roadmap and your team takes it from there. If you want execution, we turn the plan into content, on-page improvements, technical fixes and campaign tracking. Either way, the scope is set out in a written proposal.</p>
+        </div>
       </div>
-      <div class="process-list">
-        {processSteps.map((step) => (
-          <article>
-            <span>{step.label}</span>
-            <div>
-              <h3>{step.title}</h3>
-              <p>{step.copy}</p>
-            </div>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="implementation-section visible-section">
-    <div class="content-wrap split-layout">
-      <div>
-        <p class="eyebrow">After the research</p>
-        <h2>After the <span>keyword map</span>: six ways to put it to work</h2>
-        <p>Keyword research earns its fee when it feeds straight into implementation. That might mean rewriting a service page, building a new location page, improving internal links, creating supporting articles or fixing the technical issues that block the target pages.</p>
-        <p>If you only need the research, we hand over the roadmap and your team takes it from there. If you want execution, we turn the plan into content, on-page improvements, technical fixes and campaign tracking. Either way, the scope is set out in a written proposal.</p>
-      </div>
-      <div class="implementation-links">
+      <div class="grid min-w-0 flex-[1_1_440px] gap-3 sm:grid-cols-2">
         {connectedServices.map((service) => (
-          <a href={service.href}>
-            <strong>{service.title}</strong>
-            <span>{service.copy}</span>
-          </a>
+          <a href={service.href} class:list={[card, 'group flex flex-col gap-1.5 p-5']}><strong class="font-display text-lg font-bold text-ink group-hover:text-ember">{service.title}</strong><span class="text-[14px] leading-[1.55] text-ink-soft">{service.copy}</span></a>
         ))}
       </div>
     </div>
-  </section>
+  </Section>
+  <Section>
+    <SectionHeading eyebrow="FAQ" title="<span>Keyword research</span> questions, answered plainly" />
+    <Faq items={faqs.map((f) => ({ q: f.question, a: f.answer }))} />
+  </Section>
+  <ProofResults />
 
-  <section class="cta-band visible-section">
-    <div class="content-wrap cta-inner">
-      <div>
-        <p class="eyebrow">Start with the map</p>
-        <h2>Need a clearer <span>SEO content plan</span>?</h2>
-        <p>Send us the site, the market and the main services you want to grow. We will review whether keyword research, an SEO audit or page-level optimization is the right first step.</p>
-      </div>
-      <ButtonPrimary href="/contact/?service=keyword-research#contactForm" text="Request a Keyword Map" />
-    </div>
-  </section>
+  <CtaBand eyebrow="Start with the map" title="Need a clearer <span>SEO content plan</span>?" text="Send us the site, the market and the main services you want to grow. We will review whether keyword research, an SEO audit or page-level optimization is the right first step." primary={{ label: 'Request a Keyword Map', href: '/contact/?service=keyword-research#contactForm' }} />
 
-  <section class="faq-section visible-section">
-    <div class="content-wrap narrow">
-      <div class="section-heading">
-        <p class="eyebrow">FAQ</p>
-        <h2><span>Keyword research</span> questions, answered plainly</h2>
-      </div>
-      <div class="faq-list">
-        {faqs.map((faq) => (
-          <details class="faq-item">
-            <summary>{faq.question}</summary>
-            <p>{faq.answer}</p>
-          </details>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <ContactSection href="/contact/?service=keyword-research#contactForm" id="contact" />
+  <ContactBand href="/contact/?service=keyword-research#contactForm" />
   <Footer slot="footer" />
 </MainLayout>
-
-<style>
-  :global(html) {
-    scroll-behavior: smooth;
-  }
-
-  :global(body) {
-    background: #ffffff;
-    color: #19212e;
-  }
-
-  .visible-section,
-  .intro-section,
-  .deliverables-section,
-  .mapping-section,
-  .site-types-section,
-  .avoid-section,
-  .process-section,
-  .implementation-section,
-  .cta-band,
-  .faq-section {
-    content-visibility: visible !important;
-    contain-intrinsic-size: auto !important;
-    padding: 5.5rem 0;
-    background: #ffffff;
-    color: #19212e;
-  }
-
-  .deliverables-section,
-  .site-types-section,
-  .implementation-section,
-  .faq-section {
-    background: #f7f8fa;
-  }
-
-  .content-wrap {
-    width: min(1120px, calc(100% - 2rem));
-    margin: 0 auto;
-  }
-
-  .content-wrap.narrow,
-  .section-heading.narrow {
-    max-width: 860px;
-  }
-
-  .split-layout,
-  .mapping-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
-    gap: 3rem;
-    align-items: center;
-  }
-
-  .split-layout.reverse {
-    grid-template-columns: minmax(320px, 0.95fr) minmax(0, 1.05fr);
-  }
-
-  .eyebrow {
-    color: #b83e12;
-    font-size: 0.8rem;
-    font-weight: 800;
-    letter-spacing: 0.12em;
-    margin: 0 0 0.9rem;
-    text-transform: uppercase;
-  }
-
-  h2 {
-    color: #19212e;
-    font-size: clamp(2rem, 4vw, 3.15rem);
-    line-height: 1.08;
-    letter-spacing: -0.03em;
-    margin: 0 0 1.2rem;
-  }
-
-  h3 {
-    color: #19212e;
-    font-size: 1.12rem;
-    line-height: 1.25;
-    margin: 0 0 0.65rem;
-  }
-
-  p {
-    color: #465365;
-    font-size: 1.02rem;
-    line-height: 1.75;
-    margin: 0 0 1rem;
-  }
-
-  .keyword-hero-proof {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0.85rem;
-    margin-top: 1.5rem;
-  }
-
-  .keyword-hero-proof article {
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(25, 33, 46, 0.09);
-    border-radius: 18px;
-    padding: 1rem;
-  }
-
-  .keyword-hero-proof strong,
-  .keyword-hero-proof span {
-    display: block;
-  }
-
-  .keyword-hero-proof strong {
-    color: #19212e;
-    font-size: 0.92rem;
-    margin-bottom: 0.45rem;
-  }
-
-  .keyword-hero-proof span {
-    color: #465365;
-    font-size: 0.82rem;
-    line-height: 1.45;
-  }
-
-  .keyword-map-panel {
-    background: linear-gradient(145deg, rgba(25, 33, 46, 0.09), rgba(25, 33, 46, 0.09));
-    border: 1px solid rgba(240, 98, 42, 0.28);
-    border-radius: 26px;
-    box-shadow: 0 28px 90px rgba(25, 33, 46, 0.09);
-    padding: 1.4rem;
-    width: min(100%, 460px);
-  }
-
-  .panel-header {
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    color: #19212e;
-    margin-bottom: 1rem;
-  }
-
-  .panel-header span {
-    color: #b83e12;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    font-size: 0.76rem;
-  }
-
-  .map-row {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 1rem;
-    align-items: center;
-    background: rgba(255, 255, 255, 0.055);
-    border: 1px solid rgba(25, 33, 46, 0.09);
-    border-left: 4px solid #f0622a;
-    border-radius: 16px;
-    color: #19212e;
-    margin-top: 0.75rem;
-    padding: 0.95rem;
-  }
-
-  .map-row strong {
-    background: rgba(240, 98, 42, 0.15);
-    border-radius: 999px;
-    color: #9a330f;
-    font-size: 0.75rem;
-    padding: 0.35rem 0.65rem;
-    white-space: nowrap;
-  }
-
-  .map-row.medium {
-    border-left-color: #f59e0b;
-  }
-
-  .map-row.low {
-    border-left-color: #64748b;
-  }
-
-  .statement-card,
-  .field-panel {
-    background: linear-gradient(145deg, rgba(240, 98, 42, 0.13), rgba(255, 255, 255, 0.04));
-    border: 1px solid rgba(240, 98, 42, 0.24);
-    border-radius: 26px;
-    padding: 2rem;
-  }
-
-  .statement-card span {
-    color: #b83e12;
-    display: block;
-    font-weight: 800;
-    letter-spacing: 0.1em;
-    margin-bottom: 1rem;
-    text-transform: uppercase;
-  }
-
-  .statement-card strong {
-    color: #19212e;
-    display: block;
-    font-size: clamp(1.7rem, 3vw, 2.4rem);
-    line-height: 1.12;
-    margin-bottom: 1rem;
-  }
-
-  .section-heading {
-    margin: 0 auto 3rem;
-    max-width: 860px;
-    text-align: center;
-  }
-
-  .section-heading p:last-child {
-    margin-left: auto;
-    margin-right: auto;
-    max-width: 680px;
-  }
-
-  .deliverable-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1rem;
-  }
-
-  .deliverable-card,
-  .type-list article,
-  .avoid-list article {
-    background: rgba(255, 255, 255, 0.045);
-    border: 1px solid rgba(25, 33, 46, 0.09);
-    border-radius: 22px;
-    padding: 1.5rem;
-  }
-
-  .deliverable-card p,
-  .type-list p,
-  .avoid-list p {
-    font-size: 0.96rem;
-    margin-bottom: 0;
-  }
-
-  .field-panel ul {
-    display: grid;
-    gap: 0.75rem;
-    list-style: none;
-    margin: 1.25rem 0 0;
-    padding: 0;
-  }
-
-  .field-panel li {
-    color: #19212e;
-    padding-left: 1.4rem;
-    position: relative;
-  }
-
-  .field-panel li::before {
-    color: #b83e12;
-    content: '•';
-    font-weight: 900;
-    left: 0;
-    position: absolute;
-  }
-
-  .text-link {
-    color: #b83e12;
-    display: inline-flex;
-    font-weight: 800;
-    margin-top: 0.5rem;
-    text-decoration: none;
-  }
-
-  .text-link:hover {
-    color: #19212e;
-  }
-
-  .type-list {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 1rem;
-  }
-
-  .avoid-list {
-    display: grid;
-    gap: 1rem;
-  }
-
-  .process-list {
-    display: grid;
-    gap: 1rem;
-    max-width: 900px;
-    margin: 0 auto;
-  }
-
-  .process-list article {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 1.25rem;
-    background: rgba(255, 255, 255, 0.045);
-    border: 1px solid rgba(25, 33, 46, 0.09);
-    border-radius: 22px;
-    padding: 1.35rem;
-  }
-
-  .process-list span {
-    align-items: center;
-    background: #f0622a;
-    border-radius: 999px;
-    color: #19212e;
-    display: inline-flex;
-    font-weight: 900;
-    height: 48px;
-    justify-content: center;
-    width: 48px;
-  }
-
-  .process-list p {
-    margin-bottom: 0;
-  }
-
-  .implementation-links {
-    display: grid;
-    gap: 0.85rem;
-  }
-
-  .implementation-links a {
-    background: rgba(255, 255, 255, 0.045);
-    border: 1px solid rgba(25, 33, 46, 0.09);
-    border-radius: 18px;
-    display: block;
-    padding: 1rem;
-    text-decoration: none;
-    transition: transform 0.2s ease, border-color 0.2s ease;
-  }
-
-  .implementation-links a:hover {
-    border-color: rgba(240, 98, 42, 0.5);
-    transform: translateY(-2px);
-  }
-
-  .implementation-links strong,
-  .implementation-links span {
-    display: block;
-  }
-
-  .implementation-links strong {
-    color: #19212e;
-    margin-bottom: 0.3rem;
-  }
-
-  .implementation-links span {
-    color: #465365;
-    font-size: 0.9rem;
-    line-height: 1.55;
-  }
-
-  .cta-band {
-    background: linear-gradient(135deg, #f0622a, #ec5a20);
-  }
-
-  .cta-inner {
-    align-items: center;
-    display: flex;
-    gap: 2rem;
-    justify-content: space-between;
-  }
-
-  .cta-band .eyebrow,
-  .cta-band p,
-  .cta-band h2 {
-    color: #19212e;
-  }
-
-  .cta-band p {
-    max-width: 700px;
-  }
-
-  .faq-list {
-    display: grid;
-    gap: 0.8rem;
-  }
-
-  .faq-item {
-    background: rgba(255, 255, 255, 0.045);
-    border: 1px solid rgba(25, 33, 46, 0.09);
-    border-radius: 18px;
-    overflow: hidden;
-  }
-
-  .faq-item summary {
-    color: #19212e;
-    cursor: pointer;
-    font-weight: 800;
-    list-style: none;
-    padding: 1.2rem 1.35rem;
-  }
-
-  .faq-item summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .faq-item p {
-    border-top: 1px solid rgba(25, 33, 46, 0.08);
-    margin: 0;
-    padding: 1.2rem 1.35rem;
-  }
-
-  @media (max-width: 980px) {
-    .split-layout,
-    .split-layout.reverse,
-    .mapping-layout {
-      grid-template-columns: 1fr;
-    }
-
-    .keyword-hero-proof,
-    .deliverable-grid,
-    .type-list {
-      grid-template-columns: 1fr 1fr;
-    }
-
-    .cta-inner {
-      align-items: flex-start;
-      flex-direction: column;
-    }
-  }
-
-  @media (max-width: 640px) {
-    .visible-section,
-    .intro-section,
-    .deliverables-section,
-    .mapping-section,
-    .site-types-section,
-    .avoid-section,
-    .process-section,
-    .implementation-section,
-    .cta-band,
-    .faq-section {
-      padding: 4rem 0;
-    }
-
-    .keyword-hero-proof,
-    .deliverable-grid,
-    .type-list {
-      grid-template-columns: 1fr;
-    }
-
-    .map-row {
-      grid-template-columns: 1fr;
-    }
-
-    .map-row strong {
-      width: fit-content;
-    }
-  }
-</style>
