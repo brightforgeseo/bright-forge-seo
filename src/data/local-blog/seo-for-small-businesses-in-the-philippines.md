@@ -15,7 +15,7 @@ A small firm in the Philippines does not lose at search because it lacks a conte
 
 Owner-led teams also have a constraint agencies forget: someone still has to run the shop. Hours spent rewriting every blog idea are hours not spent answering the phone that SEO is supposed to make ring. The work has to respect that.
 
-**The short answer:** for a small Philippine business, SEO means a complete and accurate Google Business Profile, a few strong service pages that name the job and the area, a phone number that is easy to tap, honest reviews and tracking that shows calls from search. Fix those first. Content programs and link building come later, if at all.
+For a small business that means five things, and none of them is a blog. A complete, accurate Google Business Profile. A few strong service pages that name the job and the area. A phone number people can tap. Honest reviews. Tracking that shows which calls came from search. Get those right first. Content programs and link building come later, if they come at all.
 
 ## What Small Business Search Actually Looks Like
 
@@ -79,7 +79,7 @@ Bring in help when you cannot see why a page with impressions does not get click
 
 Stay in house when the listing is incomplete, the phone number is wrong, and nobody has written a real service page. Paying a retainer to skip those basics is how small firms become cynical about SEO.
 
-[Twenty-five published case studies](/case-studies/) show the same pattern at different scales: pages and measurement first, theater later. Small businesses do not need to copy the scale. They need to copy the order.
+[Twenty-five published case studies](/case-studies/) show the same pattern at different scales: pages and measurement first, everything else later. Small businesses do not need to copy the scale. They need to copy the order.
 
 One of the smaller ones is a [regional scaffolding contractor](/case-studies/regional-scaffolding-growth/): a local trade business, not a national brand. Across two 90-day periods its organic clicks rose from 1,016 to 1,216 while average position improved from 18.1 to 14.7, even though impressions fell by 10.6%. Fewer appearances, better placed, produced more clicks. That is the kind of gain a small firm can expect when the right pages get stronger, and the case study is clear that it does not prove the quality of the extra traffic.
 

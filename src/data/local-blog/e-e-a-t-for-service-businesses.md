@@ -14,7 +14,7 @@ Service businesses keep asking for an E-E-A-T score. There is not one. Google us
 
 That is the whole job for a plumber, a law firm, an HVAC company, a clinic, or an SEO agency. The searcher is buying a job they cannot inspect before they hire. The site either looks like a firm that has done the job, or it looks like a brochure that could sit on any domain.
 
-**The short answer:** E-E-A-T is not a score you can buy or mark up. For a service business it means showing who did the work, with names and real roles; proving it with first-hand methods, photos or data; keeping contact, legal and business details consistent; and never inventing reviews, credentials or results. Trust matters most of the four.
+There is no E-E-A-T score, and nobody can sell you one or add it with markup. For a service business it comes down to four habits. Show who did the work, by name and real role. Back it up with first-hand methods, photos or data. Keep your contact, legal and business details consistent. Never invent a review, a credential or a result. Of the four letters, trust carries the most weight.
 
 ## What E-E-A-T Actually Means
 
@@ -131,7 +131,7 @@ Privacy policies fail when they are pasted from a generator and still mention to
 - The editorial or claims policy does not exist, so sales and delivery contradict each other.
 - The contact URL is noindexed by accident.
 
-## Case Studies Without Theater
+## Case Studies That Admit Their Limits
 
 Case studies are the service-business version of first-hand experience. They fail when they become a press release.
 
@@ -187,7 +187,7 @@ Then maintain it. A trust record that goes stale is worse than a short, current 
 
 ## How We Apply This To Our Own Work
 
-We run a Philippines SEO agency, so we are a service business making the same claims we ask clients to make. Strategy sits with Ben Lowe, our SEO Director, who has more than 15 years in SEO. Delivery sits with the in-house team in Quezon City. Public pages carry named authors. Recommendations go through senior review before they are treated as ready to implement. Reporting uses Search Console, crawls, ranking tools with the engine and location stated, and inquiry events the business already tracks.
+We run a Philippines SEO agency, so we are a service business making the same claims we ask clients to make. Ben Lowe, our SEO Director, sets strategy; he has been in SEO for more than 15 years. The in-house team in Quezon City does the delivery. Public pages carry named authors. Recommendations go through senior review before they are treated as ready to implement. Reporting uses Search Console, crawls, ranking tools with the engine and location stated, and inquiry events the business already tracks.
 
 Our [published case studies](/case-studies/) follow the same rule: each states its comparison period, its data source and what it cannot show. The [Emily Bridalwear case](/case-studies/bridal-dress-designer-seo/), for example, reports organic clicks rising from 7.41k to 17.6k across three months against the same three months a year earlier, and says plainly that it measures search clicks, not appointments or sales.
 
