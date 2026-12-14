@@ -1,65 +1,26 @@
 ---
+// Clutch recognition as bundle-style cards on a white band.
+import Section from './bf/Section.astro';
+import SectionHeading from './bf/SectionHeading.astro';
+import { autoGrid, card } from './bf/classes';
 const awards = [
-  {
-    img: '/images/awards/top-clutch-seo-company-philippines-2025-288.webp',
-    title: 'Top SEO Company',
-    by: 'Clutch Philippines 2025',
-    href: 'https://clutch.co/ph/seo-firms/international'
-  },
-  {
-    img: '/images/awards/top-clutch-seo-company-manila-2025-288.webp',
-    title: 'Top SEO Company Manila',
-    by: 'Clutch 2025',
-    href: 'https://clutch.co/ph/seo-firms/manila'
-  },
-  {
-    img: '/images/awards/top-clutch-seo-company-ecommerce-philippines-288.webp',
-    title: 'Top E-commerce SEO Company',
-    by: 'Clutch Philippines',
-    href: 'https://clutch.co/ph/seo-firms/ecommerce-industry/manila'
-  }
+  { img: '/images/awards/top-clutch-seo-company-philippines-2025-288.webp', title: 'Top SEO Company', by: 'Clutch Philippines 2025', href: 'https://clutch.co/ph/seo-firms/international' },
+  { img: '/images/awards/top-clutch-seo-company-manila-2025-288.webp', title: 'Top SEO Company Manila', by: 'Clutch 2025', href: 'https://clutch.co/ph/seo-firms/manila' },
+  { img: '/images/awards/top-clutch-seo-company-ecommerce-philippines-288.webp', title: 'Top E-commerce SEO Company', by: 'Clutch Philippines', href: 'https://clutch.co/ph/seo-firms/ecommerce-industry/manila' }
 ];
 ---
-
-<section class="awards-new-section py-20 bg-[#ffffff]">
-  <div class="container max-w-7xl mx-auto px-4">
-    <div class="text-center mb-12">
-      <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-widest mb-4 text-[#b83e12] border border-[rgba(240,98,42,0.15)]" style="background:linear-gradient(135deg,rgba(240,98,42,0.1),rgba(240,98,42,0.05))">RECOGNITION</span>
-      <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-4" style="font-family: 'Outfit', sans-serif; font-weight: 800;">Clutch Listings You Can <span class="text-[#b83e12]">Check for Yourself</span></h2>
-      <p class="text-lg text-[#465365] max-w-2xl mx-auto">Clutch names Bright Forge a top SEO company in the Philippines and in Manila for 2025, and a top e-commerce SEO company in the Philippines. Each badge links to the Clutch directory page it comes from, so you can check the listing at source.</p>
-    </div>
-
-    <div class="flex justify-center items-center gap-8 flex-wrap">
-      {awards.map((a) => (
-        <a href={a.href} target="_blank" rel="noopener noreferrer" class="award-card group block bg-[#f7f8fa] rounded-2xl p-6 shadow-sm hover:shadow-lg transition-shadow duration-300 w-full sm:w-80 border border-[rgba(255,255,255,0.07)]" data-analytics-event="clutch_evidence_click">
-          <div class="flex items-center justify-center mb-4">
-            <img
-              src={a.img}
-              alt={a.title}
-              class="w-36 h-36 object-contain transition-transform duration-300 group-hover:scale-105"
-              width="144"
-              height="144"
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-          <h3 class="text-lg font-semibold text-[#19212e] text-center mb-1 leading-snug">{a.title}</h3>
-          <p class="text-sm text-[#b83e12] text-center font-medium">{a.by}</p>
-          <span class="mt-4 inline-flex w-full items-center justify-center gap-2 text-sm font-semibold text-[#b83e12]">View Clutch evidence</span>
-        </a>
-      ))}
-    </div>
+<Section>
+  <SectionHeading eyebrow="Recognition" title="Clutch Listings You Can <span>Check for Yourself</span>" text="Clutch names Bright Forge a top SEO company in the Philippines and in Manila for 2025, and a top e-commerce SEO company in the Philippines. Each badge links to the Clutch directory page it comes from, so you can check the listing at source." />
+  <div class="grid gap-4" style={autoGrid(260)}>
+    {awards.map((a) => (
+      <a href={a.href} target="_blank" rel="noopener noreferrer" data-analytics-event="clutch_evidence_click" class:list={[card, 'group flex items-center gap-5']}>
+        <img src={a.img} alt={a.title} width="144" height="144" loading="lazy" decoding="async" class="size-24 flex-none object-contain transition duration-200 group-hover:scale-105" />
+        <span class="flex flex-col gap-1">
+          <h3 class="m-0 font-display text-xl font-bold leading-tight text-ink">{a.title}</h3>
+          <span class="text-sm font-semibold text-ember">{a.by}</span>
+          <span class="mt-1 text-[15px] font-semibold text-ink underline">View Clutch evidence</span>
+        </span>
+      </a>
+    ))}
   </div>
-</section>
-
-<style>
-  .awards-new-section {
-    background: #ffffff;
-  }
-  .award-card { background: #f7f8fa; box-shadow: 0 1px 2px rgba(25, 33, 46, 0.09); }
-  .awards-new-section h2 { color: #19212e; }
-  .awards-new-section h2 span { color: #b83e12; }
-  .awards-new-section p { color: #19212e; }
-  .award-card h3 { color: #19212e; }
-  .award-card p { color: #b83e12; }
-</style>
+</Section>
