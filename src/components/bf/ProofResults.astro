@@ -5,7 +5,9 @@ import { proofBand } from '../../lib/proofBand';
 import Section from './Section.astro';
 import SectionHeading from './SectionHeading.astro';
 import { autoGrid } from './classes';
-const band = proofBand(Astro.url.pathname);
+interface Props { /** Which page's evidence to show (defaults to this page) */ path?: string; tone?: 'white' | 'tint' }
+const { path, tone = 'tint' } = Astro.props;
+const band = proofBand(path ?? Astro.url.pathname);
 const awards = [
   { img: '/images/awards/top-clutch-seo-company-philippines-2025-288.webp', label: 'Top SEO Company, Clutch Philippines 2025', href: 'https://clutch.co/ph/seo-firms/international' },
   { img: '/images/awards/top-clutch-seo-company-manila-2025-288.webp', label: 'Top SEO Company Manila, Clutch 2025', href: 'https://clutch.co/ph/seo-firms/manila' },
@@ -13,7 +15,7 @@ const awards = [
 ];
 ---
 {band && (
-<Section tone="tint" id="published-evidence">
+<Section tone={tone} id="published-evidence">
   <SectionHeading eyebrow="Published evidence" title="Results you can <span>check for yourself</span>">
     <p>Each figure is organic search clicks as reported in Google Search Console, and each case study states its comparison period and exactly what the data covers. <a href="/case-studies/">See all 25 case studies</a>.</p>
   </SectionHeading>
