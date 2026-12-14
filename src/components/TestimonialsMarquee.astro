@@ -52,7 +52,7 @@ const testimonials = [
 
 const [first, ...rest] = testimonials;
 ---
-<Section tone="dark">
+<Section tone="dark" class="testimonials-section">
   <div class="flex flex-wrap items-end justify-between gap-6">
     <SectionHeading dark eyebrow="Google reviews" title="What clients say on Google,<br><span>quoted word for word</span>" />
     <div class="flex items-center gap-3 rounded-full border border-white/15 bg-white/5 px-4 py-2">
@@ -64,7 +64,7 @@ const [first, ...rest] = testimonials;
   </div>
   <div class="grid gap-4" style={autoGrid(280)}>
     {[first, ...rest].map((t, i) => (
-      <a href={t.reviewLink} target="_blank" rel="noopener noreferrer" class:list={['group flex flex-col justify-between gap-6 rounded-[16px] border border-white/15 bg-white/5 p-7 text-white no-underline transition duration-200 hover:-translate-y-[3px] hover:border-forge', i === 0 && 'col-[1/-1] sm:p-10']} data-review={i}>
+      <a href={t.reviewLink} target="_blank" rel="noopener noreferrer" class:list={['tm-card group flex flex-col justify-between gap-6 rounded-[16px] border border-white/15 bg-white/5 p-7 text-white no-underline transition duration-200 hover:-translate-y-[3px] hover:border-forge', i === 0 && 'col-[1/-1] sm:p-10']} data-review={i}>
         <div class="flex flex-col gap-3">
           <span class="flex gap-0.5 text-glow" aria-hidden="true">
             {[0, 1, 2, 3, 4].map(() => <svg class="size-4" viewBox="0 0 20 20" fill="currentColor"><path d={starPath} /></svg>)}
