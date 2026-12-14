@@ -2,10 +2,22 @@
 import MainLayout from '../layouts/MainLayout.astro';
 import LegacyHeader from '../components/LegacyHeader.astro';
 import Footer from '../components/Footer.astro';
-import ContactSection from '../components/ContactSection.astro';
-import Hero from '../components/Hero.astro';
-import ButtonPrimary from '../components/ButtonPrimary.astro';
-import ButtonSecondary from '../components/ButtonSecondary.astro';
+import PageHero from '../components/bf/PageHero.astro';
+import Breadcrumbs from '../components/bf/Breadcrumbs.astro';
+import ProofPanel from '../components/bf/ProofPanel.astro';
+import HeroTrust from '../components/bf/HeroTrust.astro';
+import Section from '../components/bf/Section.astro';
+import SectionHeading from '../components/bf/SectionHeading.astro';
+import Tile from '../components/bf/Tile.astro';
+import Button from '../components/bf/Button.astro';
+import Faq from '../components/bf/Faq.astro';
+import CtaBand from '../components/bf/CtaBand.astro';
+import ProofResults from '../components/bf/ProofResults.astro';
+import EvidenceSection from '../components/bf/EvidenceSection.astro';
+import ContactBand from '../components/bf/ContactBand.astro';
+import { autoGrid, card, eyebrow, eyebrowDark, h2 } from '../components/bf/classes';
+import { serviceProof } from '../lib/bfServiceProof';
+import '../styles/bf-service.css';
 
 const proofItems = [
   {
@@ -190,6 +202,7 @@ const faqs = [
 ---
 
 <MainLayout
+  bf
   title="On-Page SEO Services Philippines | Bright Forge"
   description="Help buyers understand your offer and take the next step. We improve your key pages, with before-and-after copy for you to approve."
   keywords="on-page SEO services Philippines, on-page SEO services, on-page optimization services, website SEO optimization, internal linking services"
@@ -240,36 +253,33 @@ const faqs = [
 
   <LegacyHeader slot="header" />
 
-  <Hero
-    badgeIcon="fas fa-edit"
-    badgeText="On-Page SEO Specialists"
-    title="On-Page SEO Services Philippines for <span>Pages That Rank and Convert</span>"
-    breadcrumbCurrent="On-Page SEO Services Philippines"
-  >
-    <Fragment slot="story">
+  <PageHero eyebrow="On-Page SEO Specialists">
+    <Breadcrumbs slot="above" items={[{ label: 'Home', href: '/' }, { label: 'On-Page SEO Services Philippines' }]} />
+    <Fragment slot="title">On-Page SEO Services Philippines for <span>Pages That Rank and Convert</span></Fragment>
+    <Fragment slot="body">
       <p>We revise titles, headings, copy and internal links on the pages that should be bringing you inquiries. Our Philippines-based team shows the existing and proposed versions side by side so you can approve the work. Your publisher then applies the approved changes, or we implement them where access and scope allow.</p>
     </Fragment>
-
     <Fragment slot="actions">
-      <ButtonPrimary href="/contact/?service=on-page-seo#contactForm" text="Get a Page SEO Audit" />
-      <ButtonSecondary href="#optimise" text="See What We Optimize" />
+      <Button href="/contact/?service=on-page-seo#contactForm">Get a Page SEO Audit</Button>
+      <Button href="#optimise" variant="ghost">See What We Optimize</Button>
     </Fragment>
-
-    <Fragment slot="stats">
-      <div class="onpage-hero-stats">
-        <div class="stat"><strong>Clarify</strong><span>Intent, titles, headings, copy and the job of each page.</span></div>
-        <div class="stat"><strong>Connect</strong><span>Internal links to and from related services and supporting content.</span></div>
-        <div class="stat"><strong>Convert</strong><span>Proof, FAQs, calls to action and the inquiry route.</span></div>
-      </div>
+    <Fragment slot="note">
+      <dl class="m-0 mb-4 grid max-w-[620px] gap-4 border-b border-line pb-4" style={autoGrid(170)}>
+        <div class="flex flex-col gap-1"><dt class="font-display text-lg font-extrabold text-ink">Clarify</dt><dd class="m-0 text-xs leading-snug text-ink-mute">Intent, titles, headings, copy and the job of each page.</dd></div>
+        <div class="flex flex-col gap-1"><dt class="font-display text-lg font-extrabold text-ink">Connect</dt><dd class="m-0 text-xs leading-snug text-ink-mute">Internal links to and from related services and supporting content.</dd></div>
+        <div class="flex flex-col gap-1"><dt class="font-display text-lg font-extrabold text-ink">Convert</dt><dd class="m-0 text-xs leading-snug text-ink-mute">Proof, FAQs, calls to action and the inquiry route.</dd></div>
+      </dl>
+      <HeroTrust context="On-Page SEO Services Philippines for Pages That Rank and Convert" />
+      <p class="m-0 mt-2">Based in the Philippines. Working across the world. British-led SEO. Clear priorities, experienced people and work you can see. <a href="/case-studies/" class="font-semibold text-ink underline hover:text-ember">Explore our work</a></p>
     </Fragment>
-  </Hero>
-
-  <section class="intro-section">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="intro-layout">
-        <div class="intro-copy">
-          <span class="eyebrow">What you get</span>
-          <h2>What our <span>on-page SEO</span> changes, and what you approve</h2>
+    <ProofPanel items={serviceProof['/on-page-seo-services-philippines/']} />
+  </PageHero>
+  <Section tone="white">
+    <div class="flex flex-wrap items-start gap-x-14 gap-y-10">
+      <div class="flex min-w-0 flex-[1_1_520px] flex-col gap-4">
+        <p class:list={["m-0", eyebrow]}>What you get</p>
+        <h2 class:list={[h2, 'text-ink [&_span]:text-forge-deep [&_em]:text-forge-deep']}>What our <span>on-page SEO</span> changes, and what you approve</h2>
+        <div class="bf-prose">
           <p>The service suits a business whose pages already appear in search but are rarely clicked, sit on the second page of results or bring visits without inquiries. We start from an agreed page list that records the reason for each revision.</p>
           <p>A buyer lands on your service page but cannot tell what is included, whether you cover their location or what to send for a quote. The page may rank and still lose that inquiry. We revise the page around those missing decisions while checking the searches it should answer.</p>
           <p>We provide on-page SEO from the Philippines for service, location, category and landing pages. For each page you receive one handover: the existing copy beside the proposed title, meta description, headings, sections, internal links and calls to action. You approve the actual changes, with unresolved facts flagged for you.</p>
@@ -277,58 +287,28 @@ const faqs = [
           <p>Ranking is one job of a commercial page. The page also has to explain the offer, match the searcher’s intent, show enough proof, answer objections and give the visitor a clear next step, so each of those is checked in the same pass.</p>
           <p>If a page gets impressions but few clicks, attracts the wrong visitors or receives visits without inquiries, we check query fit, tracking and the inquiry route before choosing edits. The answer may be clearer copy, a repaired form or a different target page.</p>
         </div>
-        <aside class="diagnosis-panel" aria-label="On-page SEO diagnosis questions">
-          <h3>Five questions we ask of every page</h3>
-          <ul>
-            <li>Does the page match what the searcher wanted?</li>
-            <li>Is the offer clear in the first few seconds?</li>
-            <li>Do the title, H1 and headings say the same thing?</li>
-            <li>Does the page show enough proof to earn trust?</li>
-            <li>Is there one clear route to an inquiry?</li>
-          </ul>
-        </aside>
       </div>
+      <aside aria-label="On-page SEO diagnosis questions" class="flex min-w-0 flex-[0_1_420px] flex-col gap-3 rounded-[18px] bg-ink p-7"><h3 class:list={["m-0", eyebrowDark]}>Five questions we ask of every page</h3><ul class="m-0 flex list-none flex-col gap-3 p-0"><li class="flex gap-3 text-[15px] leading-[1.55] text-white"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" class="mt-0.5 flex-none"><rect width="20" height="20" rx="6" fill="#F26522"/><path d="M5.5 10.5l3 3 6-7" stroke="#1A1F2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Does the page match what the searcher wanted?</span></li><li class="flex gap-3 text-[15px] leading-[1.55] text-white"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" class="mt-0.5 flex-none"><rect width="20" height="20" rx="6" fill="#F26522"/><path d="M5.5 10.5l3 3 6-7" stroke="#1A1F2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Is the offer clear in the first few seconds?</span></li><li class="flex gap-3 text-[15px] leading-[1.55] text-white"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" class="mt-0.5 flex-none"><rect width="20" height="20" rx="6" fill="#F26522"/><path d="M5.5 10.5l3 3 6-7" stroke="#1A1F2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Do the title, H1 and headings say the same thing?</span></li><li class="flex gap-3 text-[15px] leading-[1.55] text-white"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" class="mt-0.5 flex-none"><rect width="20" height="20" rx="6" fill="#F26522"/><path d="M5.5 10.5l3 3 6-7" stroke="#1A1F2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Does the page show enough proof to earn trust?</span></li><li class="flex gap-3 text-[15px] leading-[1.55] text-white"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" class="mt-0.5 flex-none"><rect width="20" height="20" rx="6" fill="#F26522"/><path d="M5.5 10.5l3 3 6-7" stroke="#1A1F2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Is there one clear route to an inquiry?</span></li></ul></aside>
     </div>
-  </section>
-
-  <section class="proof-section">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="proof-grid">
-        {proofItems.map((item) => (
-          <article class="proof-card">
-            <h3>{item.title}</h3>
-            <p>{item.copy}</p>
-          </article>
-        ))}
-      </div>
+  </Section>
+  <Section tone="tint" pad="py-14">
+    <div class="grid gap-4" style={autoGrid(280)}>
+      {proofItems.map((item) => <Tile title={item.title} text={item.copy} />)}
     </div>
-  </section>
-
-  <section id="optimise" class="optimise-section">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="section-heading split-heading">
-        <div>
-          <span class="eyebrow">What we optimize</span>
-          <h2>Eight parts of a page our <span>on-page SEO</span> revises</h2>
-        </div>
-        <p>On-page SEO is more than a checklist of keyword placements. We read each page three ways: as a search result, as a sales page and as one part of the site structure. These are the eight areas we review and revise.</p>
-      </div>
-      <div class="optimise-grid">
-        {optimisationAreas.map((item) => (
-          <article class="optimise-card">
-            <h3>{item.title}</h3>
-            <p>{item.copy}</p>
-          </article>
-        ))}
-      </div>
+  </Section>
+  <Section id="optimise">
+    <SectionHeading eyebrow="What we optimize" title="Eight parts of a page our <span>on-page SEO</span> revises" wide>
+      <p>On-page SEO is more than a checklist of keyword placements. We read each page three ways: as a search result, as a sales page and as one part of the site structure. These are the eight areas we review and revise.</p>
+    </SectionHeading>
+    <div class="grid gap-4" style={autoGrid(260)}>
+      {optimisationAreas.map((item, i) => <Tile kicker={String(i + 1).padStart(2, '0')} title={item.title} text={item.copy} />)}
     </div>
-  </section>
-
-  <section class="pf-section" id="on-page-vs-technical-vs-off-page">
-    <div class="pf-wrap">
-      <p class="eyebrow">Which kind of SEO do you need?</p>
-      <h2><span>On-page SEO</span> compared with technical and off-page SEO</h2>
-      <p class="pf-lede">The three overlap, and a buyer is often unsure which to commission. The difference is in what gets changed and who has to change it. Our article on <a href="/blog/technical-seo-vs-on-page-seo-vs-content-seo/">technical SEO, on-page SEO and content SEO</a> goes further.</p>
+  </Section>
+  <Section tone="tint" id="on-page-vs-technical-vs-off-page">
+    <SectionHeading eyebrow="Which kind of SEO do you need?" title="<span>On-page SEO</span> compared with technical and off-page SEO">
+      <p>The three overlap, and a buyer is often unsure which to commission. The difference is in what gets changed and who has to change it. Our article on <a href="/blog/technical-seo-vs-on-page-seo-vs-content-seo/">technical SEO, on-page SEO and content SEO</a> goes further.</p>
+    </SectionHeading>
+    <div class="flex flex-col gap-6">
       <div class="pf-table-wrap"><table class="pf-table">
         <thead><tr><th scope="col">Question</th><th scope="col" class="pf-us">On-page SEO</th><th scope="col">Technical SEO</th><th scope="col">Off-page SEO (link building)</th></tr></thead>
         <tbody>
@@ -340,90 +320,56 @@ const faqs = [
         </tbody>
       </table></div>
     </div>
-  </section>
-
-  <section class="page-types-section">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="section-heading centered">
-        <span class="eyebrow">Where it applies</span>
-        <h2>Four page types where <span>on-page SEO</span> pays first</h2>
-        <p>On-page work does most on pages with commercial value, existing search signals or a clear role in the customer journey. In practice that means these four.</p>
-      </div>
-      <div class="page-types-grid">
-        {pageTypes.map((item) => (
-          <article class="page-type-card">
-            <h3>{item.title}</h3>
-            <p>{item.copy}</p>
-          </article>
-        ))}
-      </div>
+  </Section>
+  <Section>
+    <SectionHeading eyebrow="Where it applies" title="Four page types where <span>on-page SEO</span> pays first" wide>
+      <p>On-page work does most on pages with commercial value, existing search signals or a clear role in the customer journey. In practice that means these four.</p>
+    </SectionHeading>
+    <div class="grid gap-4" style={autoGrid(260)}>
+      {pageTypes.map((item, i) => <Tile title={item.title} text={item.copy} />)}
     </div>
-  </section>
-
-  <section class="priority-section">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="priority-layout">
-        <div class="priority-copy">
-          <span class="eyebrow">Page prioritization</span>
-          <h2>Eight signals that decide which pages we <span>optimize first</span></h2>
+  </Section>
+  <Section tone="tint">
+    <div class="flex flex-wrap items-start gap-x-14 gap-y-10">
+      <div class="flex min-w-0 flex-[1_1_520px] flex-col gap-4">
+        <p class:list={["m-0", eyebrow]}>Page prioritization</p>
+        <h2 class:list={[h2, 'text-ink [&_span]:text-forge-deep [&_em]:text-forge-deep']}>Eight signals that decide which pages we <span>optimize first</span></h2>
+        <div class="bf-prose">
           <p>A thin old article and a high-value service page do not deserve the same effort. We use search demand, performance data and commercial value to decide where on-page SEO will do most. We do not optimize pages at random: we start with the pages where the signals listed here are strongest.</p>
           <p>The agreed page list records the reason for each revision, so your team can review priority and budget before work starts.</p>
         </div>
-        <ul class="priority-list">
-          {prioritySignals.map((item) => <li>{item}</li>)}
-        </ul>
       </div>
+      <div class="flex min-w-0 flex-[0_1_420px] flex-col gap-3 rounded-[18px] bg-ink p-7"><ul class="m-0 flex list-none flex-col gap-3 p-0">{prioritySignals.map((item) => <li class="flex gap-3 text-[15px] leading-[1.55] text-white"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" class="mt-0.5 flex-none"><rect width="20" height="20" rx="6" fill="#F26522"/><path d="M5.5 10.5l3 3 6-7" stroke="#1A1F2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{item}</span></li>)}</ul></div>
     </div>
-  </section>
-
-  <section class="process-section">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="section-heading split-heading">
-        <div>
-          <span class="eyebrow">Our process</span>
-          <h2>Five steps from <span>page audit</span> to measured result</h2>
-        </div>
-        <p>We diagnose first, map intent second and change the page third. We record the release date and keep the previous copy available for rollback, so the comparison after release rests on a known change. The page list and reporting are set out in a written proposal.</p>
-      </div>
-      <div class="process-rail">
-        {processSteps.map((step) => (
-          <article class="process-step">
-            <span>{step.label}</span>
-            <div>
-              <h3>{step.title}</h3>
-              <p>{step.copy}</p>
-            </div>
-          </article>
-        ))}
-      </div>
+  </Section>
+  <Section>
+    <SectionHeading eyebrow="Our process" title="Five steps from <span>page audit</span> to measured result" wide>
+      <p>We diagnose first, map intent second and change the page third. We record the release date and keep the previous copy available for rollback, so the comparison after release rests on a known change. The page list and reporting are set out in a written proposal.</p>
+    </SectionHeading>
+    <ol class="m-0 grid list-none gap-6 p-0" style={autoGrid(210)}>
+      {processSteps.map((step) => (
+        <li class="relative flex flex-col gap-2 border-t-2 border-[#F3C9B0] pt-[22px]">
+          <span aria-hidden="true" class="absolute -top-[7px] left-0 size-3 rounded-full bg-forge"></span>
+          <span class="font-display text-sm font-bold text-ember">{step.label}</span>
+          <h3 class="m-0 font-display text-xl font-bold leading-tight text-ink">{step.title}</h3>
+          <p class="m-0 text-[15px] leading-[1.55] text-ink-soft">{step.copy}</p>
+        </li>
+      ))}
+    </ol>
+  </Section>
+  <Section tone="dark">
+    <SectionHeading eyebrow="Illustrative page revision" title="One <span>page revision</span>, from general pitch to usable quote request" dark wide>
+      <p>Example, not a client result: a commercial cleaning page says “quality cleaning for every business” but leaves the buyer unsure about premises, hours and site access. We would ask the operator for those facts before revising the page. The four cards here show what the deliverable contains. They do not show a measured ranking lift.</p>
+    </SectionHeading>
+    <div class="grid gap-4" style={autoGrid(260)}>
+      {avoidItems.map((item) => <Tile tone="dark" title={item.title} text={item.copy} />)}
     </div>
-  </section>
-
-  <section class="avoid-section">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="avoid-layout">
-        <div class="avoid-copy">
-          <span class="eyebrow">Illustrative page revision</span>
-          <h2>One <span>page revision</span>, from general pitch to usable quote request</h2>
-          <p>Example, not a client result: a commercial cleaning page says “quality cleaning for every business” but leaves the buyer unsure about premises, hours and site access. We would ask the operator for those facts before revising the page. The four cards here show what the deliverable contains. They do not show a measured ranking lift.</p>
-        </div>
-        <div class="avoid-grid">
-          {avoidItems.map((item) => (
-            <article class="avoid-card">
-              <h3>{item.title}</h3>
-              <p>{item.copy}</p>
-            </article>
-          ))}
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="pf-section" id="how-to-start">
-    <div class="pf-wrap">
-      <p class="eyebrow">How to start</p>
-      <h2>Five steps from first message to a <span>published page</span></h2>
-      <p class="pf-lede">On-page work can begin with a single underperforming page. This is the route it takes.</p>
+  </Section>
+  <Section tone="white" id="how-to-start">
+    <SectionHeading eyebrow="How to start" title="Five steps from first message to a <span>published page</span>">
+      <p>On-page work can begin with a single underperforming page. This is the route it takes.</p>
+    </SectionHeading>
+    <div class="flex flex-col gap-6">
       <ol class="pf-steps">
         <li><strong>Send the page</strong><span>We review its search intent, structure, metadata, internal links, copy, proof and conversion path.</span></li>
         <li><strong>Agree the terms</strong><span>The URLs, the target market, the revision rounds and whether your team or ours will publish.</span></li>
@@ -432,479 +378,41 @@ const faqs = [
         <li><strong>Publish and check</strong><span>We check the live title, headings, links, mobile layout and form route, and record the release date.</span></li>
       </ol>
     </div>
-  </section>
-
-  <section class="measurement-section">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="measurement-layout">
-        <div class="measurement-panel">
-          <span class="eyebrow">Measurement</span>
-          <h2>Six measures we report after an <span>on-page SEO</span> release</h2>
+  </Section>
+  <Section tone="tint">
+    <div class="flex flex-wrap items-start gap-x-14 gap-y-10">
+      <div class="flex min-w-0 flex-[1_1_520px] flex-col gap-4">
+        <p class:list={["m-0", eyebrow]}>Measurement</p>
+        <h2 class:list={[h2, 'text-ink [&_span]:text-forge-deep [&_em]:text-forge-deep']}>Six measures we report after an <span>on-page SEO</span> release</h2>
+        <div class="bf-prose">
           <p>We log the release date and compare the affected page and its mapped queries over complete periods. Country and device splits help explain changes in click-through. Call clicks and form events are reported separately from qualified inquiries, and we need your sales feedback to assess lead quality. Our <a href="/case-studies/">published case studies</a> report Search Console figures in the same way, with their limits stated.</p>
         </div>
-        <ul class="measurement-list">
-          {measurementItems.map((item) => <li>{item}</li>)}
-        </ul>
       </div>
+      <ul class="m-0 grid min-w-0 flex-[1_1_420px] list-none gap-3 p-0 sm:grid-cols-2">
+        {measurementItems.map((item, i) => <li class="flex gap-3 rounded-[14px] border border-tint-line bg-white p-5 text-[15px] leading-[1.55] text-ink"><span class="font-display text-sm font-bold text-ember">{String(i + 1).padStart(2, '0')}</span><span>{item}</span></li>)}
+      </ul>
     </div>
-  </section>
-
-  <section class="internal-links-section">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="section-heading split-heading">
-        <div>
-          <span class="eyebrow">Connected SEO work</span>
-          <h2>Six services that work alongside <span>on-page SEO</span></h2>
-        </div>
-        <p>A page can carry only so much alone. Technical health, keyword research, content quality, internal linking and authority all decide whether an on-page gain holds, which is why on-page work is planned alongside these six services.</p>
-      </div>
-      <div class="connected-grid">
-        {connectedServices.map((service) => (
-          <a class="connected-card" href={service.href}>
-            <h3>{service.title}</h3>
-            <p>{service.copy}</p>
-          </a>
-        ))}
-      </div>
-      <p>Need page optimization as part of agency fulfillment? Our <a href="/white-label-seo-services-philippines/">white-label SEO outsourcing</a> supports your delivery while your agency keeps the client relationship.</p>
+  </Section>
+  <Section>
+    <SectionHeading eyebrow="Connected SEO work" title="Six services that work alongside <span>on-page SEO</span>" wide>
+      <p>A page can carry only so much alone. Technical health, keyword research, content quality, internal linking and authority all decide whether an on-page gain holds, which is why on-page work is planned alongside these six services.</p>
+    </SectionHeading>
+    <div class="grid gap-4" style={autoGrid(300)}>
+      {connectedServices.map((service) => (
+        <a href={service.href} class:list={[card, 'group flex flex-col gap-2']}><h3 class="m-0 font-display text-lg font-bold text-ink group-hover:text-ember">{service.title}</h3><p class="m-0 text-[15px] leading-[1.55] text-ink-soft">{service.copy}</p></a>
+      ))}
     </div>
-  </section>
+    <div class="bf-prose"><p>Need page optimization as part of agency fulfillment? Our <a href="/white-label-seo-services-philippines/">white-label SEO outsourcing</a> supports your delivery while your agency keeps the client relationship.</p></div>
+  </Section>
+  <Section tone="tint">
+    <SectionHeading eyebrow="Questions buyers ask" title="<span>On-page SEO</span> FAQs" />
+    <Faq items={faqs.map((f) => ({ q: f.question, a: f.answer }))} />
+  </Section>
 
-  <section class="faq-section">
-    <div class="max-w-4xl mx-auto px-6">
-      <div class="section-heading centered">
-        <span class="eyebrow">Questions buyers ask</span>
-        <h2><span>On-page SEO</span> FAQs</h2>
-      </div>
-      <div class="faq-list">
-        {faqs.map((item) => (
-          <details class="faq-item">
-            <summary>{item.question}</summary>
-            <p>{item.answer}</p>
-          </details>
-        ))}
-      </div>
-    </div>
-  </section>
+  <ProofResults />
 
-  <section class="cta-section">
-    <div class="max-w-5xl mx-auto px-6">
-      <div class="cta-panel">
-        <span class="eyebrow">Start with one page</span>
-        <h2>Send us an <span>underperforming page</span> and we’ll show what is holding it back</h2>
-        <p>We review its search intent, structure, metadata, internal links, copy, proof and conversion path, then tell you which changes are likely to matter most and which can wait.</p>
-        <div class="cta-actions">
-          <ButtonPrimary href="/contact/?service=on-page-seo#contactForm" text="Get a Page SEO Audit" />
-          <ButtonSecondary href="/case-studies/" text="View Case Studies" />
-        </div>
-      </div>
-    </div>
-  </section>
+  <CtaBand eyebrow="Start with one page" title="Send us an <span>underperforming page</span> and we’ll show what is holding it back" text="We review its search intent, structure, metadata, internal links, copy, proof and conversion path, then tell you which changes are likely to matter most and which can wait." primary={{ label: 'Get a Page SEO Audit', href: '/contact/?service=on-page-seo#contactForm' }} secondary={{ label: 'View Case Studies', href: '/case-studies/' }} />
 
-  <ContactSection href="/contact/?service=on-page-seo#contactForm" />
+  <ContactBand href="/contact/?service=on-page-seo#contactForm" />
   <Footer slot="footer" />
 </MainLayout>
-
-<style>
-:root {
-  --bf-bg: #ffffff;
-  --bf-panel: #f7f8fa;
-  --bf-panel-2: #f7f8fa;
-  --bf-text: #19212e;
-  --bf-muted: #465365;
-  --bf-orange: #f0622a;
-  --bf-border: rgba(25, 33, 46, 0.09);
-}
-
-.onpage-hero-stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1rem;
-  margin-top: 1.5rem;
-}
-
-.stat {
-  background: rgba(25, 33, 46, 0.09);
-  border: 1px solid rgba(240, 98, 42, 0.24);
-  border-radius: 18px;
-  padding: 1rem;
-}
-
-.stat strong {
-  display: block;
-  color: var(--bf-link, #b83e12);
-  font-size: 1.35rem;
-  margin-bottom: 0.35rem;
-}
-
-.stat span {
-  color: #465365;
-  font-size: 0.92rem;
-  line-height: 1.45;
-}
-
-.intro-section,
-.proof-section,
-.optimise-section,
-.page-types-section,
-.priority-section,
-.process-section,
-.avoid-section,
-.measurement-section,
-.internal-links-section,
-.faq-section,
-.cta-section,
-:global(.contact-cta-section) {
-  content-visibility: visible !important;
-  background: var(--bf-bg);
-  color: var(--bf-text);
-}
-
-.intro-section,
-.optimise-section,
-.priority-section,
-.measurement-section,
-.faq-section {
-  padding: 5.5rem 0;
-  background: var(--bf-panel);
-}
-
-.proof-section,
-.page-types-section,
-.process-section,
-.avoid-section,
-.internal-links-section,
-.cta-section {
-  padding: 5.5rem 0;
-  background: var(--bf-bg);
-}
-
-.intro-layout,
-.priority-layout,
-.avoid-layout,
-.measurement-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
-  gap: 3rem;
-  align-items: start;
-}
-
-.eyebrow {
-  display: inline-flex;
-  color: var(--bf-link, #b83e12);
-  font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
-  margin-bottom: 1rem;
-}
-
-h2 {
-  color: #19212e;
-  font-size: clamp(2rem, 4vw, 3.35rem);
-  line-height: 1.08;
-  font-weight: 900;
-  margin: 0 0 1.25rem;
-}
-
-h3 {
-  color: #19212e;
-  font-weight: 800;
-  margin: 0 0 0.75rem;
-}
-
-p {
-  color: #465365;
-  line-height: 1.75;
-  font-size: 1rem;
-}
-
-.intro-copy p,
-.priority-copy p,
-.avoid-copy p,
-.measurement-panel p,
-.cta-panel p {
-  font-size: 1.08rem;
-}
-
-.diagnosis-panel,
-.measurement-panel,
-.cta-panel {
-  background: linear-gradient(135deg, rgba(240, 98, 42, 0.12), rgba(25, 33, 46, 0.09));
-  border: 1px solid rgba(240, 98, 42, 0.26);
-  border-radius: 28px;
-  padding: 2rem;
-  box-shadow: 0 28px 70px rgba(25, 33, 46, 0.09);
-}
-
-.diagnosis-panel ul,
-.priority-list,
-.measurement-list {
-  list-style: none;
-  margin: 1.25rem 0 0;
-  padding: 0;
-}
-
-.diagnosis-panel li,
-.priority-list li,
-.measurement-list li {
-  position: relative;
-  padding: 0.85rem 0 0.85rem 1.8rem;
-  color: #465365;
-  line-height: 1.55;
-  border-bottom: 1px solid rgba(25, 33, 46, 0.08);
-}
-
-.diagnosis-panel li::before,
-.priority-list li::before,
-.measurement-list li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 1.25rem;
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
-  background: var(--bf-orange);
-  box-shadow: 0 0 0 5px rgba(240, 98, 42, 0.16);
-}
-
-.proof-grid,
-.page-types-grid,
-.connected-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0;
-  border-top: 1px solid rgba(25, 33, 46, 0.09);
-  border-bottom: 1px solid rgba(25, 33, 46, 0.09);
-}
-
-.optimise-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1px;
-  background: rgba(255, 255, 255, 0.09);
-  border: 1px solid rgba(25, 33, 46, 0.09);
-}
-
-.proof-card,
-.optimise-card,
-.page-type-card,
-.avoid-card,
-.process-step,
-.connected-card,
-.faq-item {
-  background: transparent;
-  border: 0;
-  border-right: 1px solid rgba(25, 33, 46, 0.09);
-  border-radius: 0;
-  padding: 1.6rem;
-}
-
-.optimise-card,
-.avoid-card {
-  background: rgba(25, 33, 46, 0.09);
-  border-right: 0;
-}
-
-.proof-card,
-.connected-card {
-  border-color: rgba(240, 98, 42, 0.24);
-}
-
-.proof-card p,
-.optimise-card p,
-.page-type-card p,
-.avoid-card p,
-.process-step p,
-.connected-card p,
-.faq-item p {
-  margin: 0;
-}
-
-.section-heading {
-  margin-bottom: 2.5rem;
-}
-
-.split-heading {
-  display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(320px, 0.75fr);
-  gap: 3rem;
-  align-items: end;
-}
-
-.split-heading p,
-.centered p {
-  margin: 0;
-  font-size: 1.08rem;
-}
-
-.centered {
-  text-align: center;
-  max-width: 860px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.optimise-card,
-.page-type-card,
-.connected-card,
-.proof-card {
-  transition: none;
-}
-
-.optimise-card:hover,
-.page-type-card:hover,
-.connected-card:hover,
-.proof-card:hover {
-  transform: none;
-  border-color: transparent;
-}
-
-.priority-list,
-.measurement-list {
-  background: rgba(25, 33, 46, 0.09);
-  border: 1px solid rgba(25, 33, 46, 0.08);
-  border-radius: 26px;
-  padding: 1rem 1.5rem;
-}
-
-.process-rail {
-  display: grid;
-  gap: 1rem;
-}
-
-.process-step {
-  display: grid;
-  grid-template-columns: 90px minmax(0, 1fr);
-  gap: 1.5rem;
-  align-items: start;
-  padding: 0 0 1.5rem;
-  border: 0;
-  border-bottom: 1px solid rgba(25, 33, 46, 0.09);
-}
-
-.process-step span {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 64px;
-  height: 64px;
-  border-radius: 0;
-  background: transparent;
-  color: var(--bf-link, #b83e12);
-  font-weight: 900;
-  border-right: 1px solid rgba(240, 98, 42, 0.34);
-}
-
-.avoid-grid {
-  display: grid;
-  gap: 1rem;
-}
-
-.connected-card {
-  display: block;
-  color: inherit;
-  text-decoration: none;
-}
-
-.faq-list {
-  display: grid;
-  gap: 1rem;
-}
-
-.faq-item {
-  padding: 0;
-  overflow: hidden;
-}
-
-.faq-item summary {
-  cursor: pointer;
-  color: #19212e;
-  font-weight: 800;
-  padding: 1.35rem 1.5rem;
-  list-style: none;
-}
-
-.faq-item summary::-webkit-details-marker {
-  display: none;
-}
-
-.faq-item summary::after {
-  content: '+';
-  float: right;
-  color: var(--bf-link, #b83e12);
-  font-size: 1.35rem;
-  line-height: 1;
-}
-
-.faq-item[open] summary::after {
-  content: '-';
-}
-
-.faq-item p {
-  padding: 0 1.5rem 1.5rem;
-}
-
-.cta-panel {
-  text-align: center;
-}
-
-.cta-actions {
-  display: flex;
-  justify-content: center;
-  gap: 1rem;
-  flex-wrap: wrap;
-  margin-top: 2rem;
-}
-
-@media (max-width: 1180px) {
-  .optimise-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 1024px) {
-  .intro-layout,
-  .priority-layout,
-  .avoid-layout,
-  .measurement-layout,
-  .split-heading {
-    grid-template-columns: 1fr;
-  }
-
-  .proof-grid,
-  .page-types-grid,
-  .connected-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 768px) {
-  .onpage-hero-stats,
-  .proof-grid,
-  .optimise-grid,
-  .page-types-grid,
-  .connected-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .intro-section,
-  .proof-section,
-  .optimise-section,
-  .page-types-section,
-  .priority-section,
-  .process-section,
-  .avoid-section,
-  .measurement-section,
-  .internal-links-section,
-  .faq-section,
-  .cta-section {
-    padding: 4rem 0;
-  }
-
-  .process-step {
-    grid-template-columns: 1fr;
-  }
-}
-</style>

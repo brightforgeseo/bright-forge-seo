@@ -1,13 +1,24 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
-import ServiceEvidencePanel from '../components/ServiceEvidencePanel.astro';
 import serviceEvidence from '../data/serviceEvidence.json';
 import LegacyHeader from '../components/LegacyHeader.astro';
 import Footer from '../components/Footer.astro';
-import ContactSection from '../components/ContactSection.astro';
-import Hero from '../components/Hero.astro';
-import ButtonPrimary from '../components/ButtonPrimary.astro';
-import ButtonSecondary from '../components/ButtonSecondary.astro';
+import PageHero from '../components/bf/PageHero.astro';
+import Breadcrumbs from '../components/bf/Breadcrumbs.astro';
+import ProofPanel from '../components/bf/ProofPanel.astro';
+import HeroTrust from '../components/bf/HeroTrust.astro';
+import Section from '../components/bf/Section.astro';
+import SectionHeading from '../components/bf/SectionHeading.astro';
+import Tile from '../components/bf/Tile.astro';
+import Button from '../components/bf/Button.astro';
+import Faq from '../components/bf/Faq.astro';
+import CtaBand from '../components/bf/CtaBand.astro';
+import ProofResults from '../components/bf/ProofResults.astro';
+import EvidenceSection from '../components/bf/EvidenceSection.astro';
+import ContactBand from '../components/bf/ContactBand.astro';
+import { autoGrid, card, eyebrow, eyebrowDark, h2 } from '../components/bf/classes';
+import { serviceProof } from '../lib/bfServiceProof';
+import '../styles/bf-service.css';
 
 const proofItems = [
   {
@@ -223,6 +234,7 @@ const faqs = [
 ---
 
 <MainLayout
+  bf
   title="SEO Audit Philippines | Bright Forge"
   description="SEO audits from the Philippines with page-level evidence, prioritized recommendations and an implementation handover for your marketing and development teams."
   faqs={faqs}
@@ -272,212 +284,125 @@ const faqs = [
 
   <LegacyHeader slot="header" />
 
-  <Hero
-    badgeIcon="fas fa-search-plus"
-    badgeText="SEO Audit Specialists"
-    title="SEO <span>Audits</span> in the Philippines"
-    breadcrumbCurrent="SEO Audit Services Philippines"
-  >
-    <Fragment slot="story">
+  <PageHero eyebrow="SEO Audit Specialists">
+    <Breadcrumbs slot="above" items={[{ label: 'Home', href: '/' }, { label: 'SEO Audit Services Philippines' }]} />
+    <Fragment slot="title">SEO <span>Audits</span> in the Philippines</Fragment>
+    <Fragment slot="body">
       <p>An SEO audit tells you why a website is underperforming in search and what to do about it, in order. We crawl the site, study your Search Console and analytics data, and review the content and links. A traffic drop, a weak service page or a missed market gets traced back to the pages, search data and technical behavior behind it.</p>
       <p>We provide SEO audits from the Philippines for businesses here and around the world. You receive a prioritized findings register, the evidence for each recommendation and a handover explaining what your developer, writer or marketing team should do next. It is the check to run before you commission a rebuild or another content campaign.</p>
     </Fragment>
-
     <Fragment slot="actions">
-      <ButtonPrimary href="/contact/" text="Request an SEO Audit Review" />
-      <ButtonSecondary href="#audit-coverage" text="See What We Check" />
+      <Button href="/contact/">Request an SEO Audit Review</Button>
+      <Button href="#audit-coverage" variant="ghost">See What We Check</Button>
     </Fragment>
-
-    <Fragment slot="stats">
-      <div class="audit-hero-stats">
-        <div class="stat"><strong>Diagnose</strong><span>Crawl, indexation, content, link and conversion issues, each with evidence.</span></div>
-        <div class="stat"><strong>Prioritize</strong><span>Fix first, fix next, plan or ignore.</span></div>
-        <div class="stat"><strong>Roadmap</strong><span>Findings turned into tasks with an owner and an order.</span></div>
-      </div>
+    <Fragment slot="note">
+      <dl class="m-0 mb-4 grid max-w-[620px] gap-4 border-b border-line pb-4" style={autoGrid(170)}>
+        <div class="flex flex-col gap-1"><dt class="font-display text-lg font-extrabold text-ink">Diagnose</dt><dd class="m-0 text-xs leading-snug text-ink-mute">Crawl, indexation, content, link and conversion issues, each with evidence.</dd></div>
+        <div class="flex flex-col gap-1"><dt class="font-display text-lg font-extrabold text-ink">Prioritize</dt><dd class="m-0 text-xs leading-snug text-ink-mute">Fix first, fix next, plan or ignore.</dd></div>
+        <div class="flex flex-col gap-1"><dt class="font-display text-lg font-extrabold text-ink">Roadmap</dt><dd class="m-0 text-xs leading-snug text-ink-mute">Findings turned into tasks with an owner and an order.</dd></div>
+      </dl>
+      <HeroTrust context="SEO Audits in the Philippines" />
+      <p class="m-0 mt-2">Based in the Philippines. Working across the world. British-led SEO. Clear priorities, experienced people and work you can see. <a href="/case-studies/" class="font-semibold text-ink underline hover:text-ember">Explore our work</a></p>
     </Fragment>
-  </Hero>
-
-  <section class="intro-section">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="intro-layout">
-        <div class="intro-copy">
-          <span class="eyebrow">Why audit first</span>
-          <h2>Find out <span>why organic performance is stuck</span> before you pay for more SEO</h2>
+    <ProofPanel items={serviceProof['/seo-audit-services/']} />
+  </PageHero>
+  <Section tone="white">
+    <div class="flex flex-wrap items-start gap-x-14 gap-y-10">
+      <div class="flex min-w-0 flex-[1_1_520px] flex-col gap-4">
+        <p class:list={["m-0", eyebrow]}>Why audit first</p>
+        <h2 class:list={[h2, 'text-ink [&_span]:text-forge-deep [&_em]:text-forge-deep']}>Find out <span>why organic performance is stuck</span> before you pay for more SEO</h2>
+        <div class="bf-prose">
           <p>Every audit is built around a decision you have to make, whether that is a rebuild, a new market, a stalled campaign or a disagreement about what to fix first. We agree the markets, templates and page groups in scope before quoting, and read-only Search Console and analytics access lets us tell a search visibility problem from a tracking change.</p>
           <p>Many sites do not need more blog posts, another backlink package or another round of metadata edits. They need to know why organic performance is flat, falling or failing to produce inquiries, because each cause calls for different work and a different budget.</p>
           <p>Our SEO audit answers that question for owners and marketing leads who have to approve the next spend. It connects technical evidence, content quality, search demand, authority signals and buyer behavior, and turns them into a roadmap your team can follow task by task.</p>
         </div>
-        <aside class="diagnosis-panel" aria-label="SEO audit diagnosis questions">
-          <h3>Five questions the audit answers</h3>
-          <ul>
-            <li>Can Google crawl and index the right pages?</li>
-            <li>Do priority pages match real search intent?</li>
-            <li>Are rankings held back by technical, content or authority gaps?</li>
-            <li>Is organic traffic reaching pages that can convert?</li>
-            <li>Which fixes should happen first?</li>
-          </ul>
-        </aside>
       </div>
+      <aside aria-label="SEO audit diagnosis questions" class="flex min-w-0 flex-[0_1_420px] flex-col gap-3 rounded-[18px] bg-ink p-7"><h3 class:list={["m-0", eyebrowDark]}>Five questions the audit answers</h3><ul class="m-0 flex list-none flex-col gap-3 p-0"><li class="flex gap-3 text-[15px] leading-[1.55] text-mist [&_strong]:text-white"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" class="mt-0.5 flex-none"><rect width="20" height="20" rx="6" fill="#F26522"/><path d="M5.5 10.5l3 3 6-7" stroke="#1A1F2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Can Google crawl and index the right pages?</span></li><li class="flex gap-3 text-[15px] leading-[1.55] text-mist [&_strong]:text-white"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" class="mt-0.5 flex-none"><rect width="20" height="20" rx="6" fill="#F26522"/><path d="M5.5 10.5l3 3 6-7" stroke="#1A1F2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Do priority pages match real search intent?</span></li><li class="flex gap-3 text-[15px] leading-[1.55] text-mist [&_strong]:text-white"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" class="mt-0.5 flex-none"><rect width="20" height="20" rx="6" fill="#F26522"/><path d="M5.5 10.5l3 3 6-7" stroke="#1A1F2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Are rankings held back by technical, content or authority gaps?</span></li><li class="flex gap-3 text-[15px] leading-[1.55] text-mist [&_strong]:text-white"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" class="mt-0.5 flex-none"><rect width="20" height="20" rx="6" fill="#F26522"/><path d="M5.5 10.5l3 3 6-7" stroke="#1A1F2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Is organic traffic reaching pages that can convert?</span></li><li class="flex gap-3 text-[15px] leading-[1.55] text-mist [&_strong]:text-white"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" class="mt-0.5 flex-none"><rect width="20" height="20" rx="6" fill="#F26522"/><path d="M5.5 10.5l3 3 6-7" stroke="#1A1F2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Which fixes should happen first?</span></li></ul></aside>
     </div>
-  </section>
-
-  <section id="seo-consultancy" class="intro-section">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="intro-layout">
-        <div class="intro-copy">
-          <span class="eyebrow">SEO strategy and consulting</span>
-          <h2>What needs a <span>consultant</span>, and what needs a delivery team?</h2>
+  </Section>
+  <Section tone="tint" id="seo-consultancy">
+    <div class="flex flex-wrap items-start gap-x-14 gap-y-10">
+      <div class="flex min-w-0 flex-[1_1_520px] flex-col gap-4">
+        <p class:list={["m-0", eyebrow]}>SEO strategy and consulting</p>
+        <h2 class:list={[h2, 'text-ink [&_span]:text-forge-deep [&_em]:text-forge-deep']}>What needs a <span>consultant</span>, and what needs a delivery team?</h2>
+        <div class="bf-prose">
           <p>If you already have developers, writers or an agency, another supplier may not solve the problem. You may need an SEO consultant to challenge the plan, identify the constraint and turn competing recommendations into a sequence your team can deliver.</p>
           <p>The audit establishes what is happening. The consulting work decides what to do about it: which commercial pages deserve investment, where competitors hold an advantage and which technical dependencies must be resolved before content or links can help.</p>
           <p>If you want us to carry out the work as well, our <a href="/seo-services-philippines/">managed SEO service</a> covers ongoing delivery. The scope states which of the two you are buying, so a strategy engagement does not quietly become an open-ended retainer.</p>
         </div>
-        <aside class="diagnosis-panel" aria-label="Decisions covered by SEO consultancy">
-          <h3>Bring us the decision you need to make</h3>
-          <ul>
-            <li><strong>Before a rebuild:</strong> which URLs, content and search signals must survive the launch?</li>
-            <li><strong>Before expanding:</strong> does the new service or market need its own page, or a better existing one?</li>
-            <li><strong>When growth stalls:</strong> is the constraint relevance, authority, indexation or the inquiry path?</li>
-            <li><strong>When teams disagree:</strong> what does the evidence support, who owns the work and how will it be checked?</li>
-          </ul>
-          <a href="/contact/">Discuss your SEO decision</a>
-        </aside>
       </div>
+      <aside aria-label="Decisions covered by SEO consultancy" class="flex min-w-0 flex-[0_1_420px] flex-col gap-3 rounded-[18px] bg-ink p-7"><h3 class:list={["m-0", eyebrowDark]}>Bring us the decision you need to make</h3><ul class="m-0 flex list-none flex-col gap-3 p-0"><li class="flex gap-3 text-[15px] leading-[1.55] text-mist [&_strong]:text-white"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" class="mt-0.5 flex-none"><rect width="20" height="20" rx="6" fill="#F26522"/><path d="M5.5 10.5l3 3 6-7" stroke="#1A1F2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Before a rebuild:</strong> which URLs, content and search signals must survive the launch?</span></li><li class="flex gap-3 text-[15px] leading-[1.55] text-mist [&_strong]:text-white"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" class="mt-0.5 flex-none"><rect width="20" height="20" rx="6" fill="#F26522"/><path d="M5.5 10.5l3 3 6-7" stroke="#1A1F2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Before expanding:</strong> does the new service or market need its own page, or a better existing one?</span></li><li class="flex gap-3 text-[15px] leading-[1.55] text-mist [&_strong]:text-white"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" class="mt-0.5 flex-none"><rect width="20" height="20" rx="6" fill="#F26522"/><path d="M5.5 10.5l3 3 6-7" stroke="#1A1F2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>When growth stalls:</strong> is the constraint relevance, authority, indexation or the inquiry path?</span></li><li class="flex gap-3 text-[15px] leading-[1.55] text-mist [&_strong]:text-white"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" class="mt-0.5 flex-none"><rect width="20" height="20" rx="6" fill="#F26522"/><path d="M5.5 10.5l3 3 6-7" stroke="#1A1F2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>When teams disagree:</strong> what does the evidence support, who owns the work and how will it be checked?</span></li></ul><a href="/contact/" class="mt-2 inline-flex min-h-11 items-center gap-2 self-start text-[15px] font-semibold text-white underline underline-offset-4 hover:text-glow">Discuss your SEO decision<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M6 4h6v6" /></svg></a></aside>
     </div>
-  </section>
-
-  <section class="proof-section">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="proof-grid">
-        {proofItems.map((item) => (
-          <article class="proof-card">
-            <h3>{item.title}</h3>
-            <p>{item.copy}</p>
-          </article>
-        ))}
-      </div>
+  </Section>
+  <Section pad="py-14">
+    <div class="grid gap-4" style={autoGrid(280)}>
+      {proofItems.map((item) => <Tile tone="tint" title={item.title} text={item.copy} />)}
     </div>
-  </section>
-
-  <section class="triggers-section">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="triggers-layout">
-        <div class="triggers-copy">
-          <span class="eyebrow">When to audit</span>
-          <h2>Eight signs your site needs an <span>SEO audit</span> before the next spend</h2>
+  </Section>
+  <Section tone="dark">
+    <div class="flex flex-wrap items-start gap-x-14 gap-y-10">
+      <div class="flex min-w-0 flex-[1_1_520px] flex-col gap-4">
+        <p class:list={["m-0", eyebrowDark]}>When to audit</p>
+        <h2 class:list={[h2, 'text-white [&_span]:text-glow [&_em]:text-glow']}>Eight signs your site needs an <span>SEO audit</span> before the next spend</h2>
+        <div class="bf-prose bf-prose-dark">
           <p>If a site has one clear technical blocker, fix it. If the business already has a strong roadmap, execute it. An audit earns its fee when rankings, traffic, leads or stakeholder confidence have become unclear and the alternative is expensive guesswork.</p>
         </div>
-        <ul class="trigger-list">
-          {auditTriggers.map((item) => <li>{item}</li>)}
-        </ul>
       </div>
+      <ul class="m-0 grid min-w-0 flex-[1_1_440px] list-none gap-3 p-0 sm:grid-cols-2">{auditTriggers.map((item) => <li class="flex gap-3 rounded-[14px] border border-white/15 bg-white/5 p-4 text-[15px] leading-[1.55] text-white"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" class="mt-0.5 flex-none"><rect width="20" height="20" rx="6" fill="#F26522"/><path d="M5.5 10.5l3 3 6-7" stroke="#1A1F2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{item}</span></li>)}</ul>
     </div>
-  </section>
-
-  <section id="audit-coverage" class="coverage-section">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="section-heading split-heading">
-        <div>
-          <span class="eyebrow">What we audit</span>
-          <h2><span>Technical, content, authority and conversion</span> checks in one SEO audit</h2>
-        </div>
-        <p>To investigate a visibility problem, we review crawl access, content relevance, internal links and the competing search results. A page can also rank well but fail to generate inquiries. We examine its offer and contact path as a separate question. Not every commercial problem is a ranking problem.</p>
-      </div>
-      <div class="coverage-grid">
-        {auditAreas.map((item) => (
-          <article class="coverage-card">
-            <h3>{item.title}</h3>
-            <p>{item.copy}</p>
-          </article>
-        ))}
-      </div>
+  </Section>
+  <Section id="audit-coverage">
+    <SectionHeading eyebrow="What we audit" title="<span>Technical, content, authority and conversion</span> checks in one SEO audit" wide>
+      <p>To investigate a visibility problem, we review crawl access, content relevance, internal links and the competing search results. A page can also rank well but fail to generate inquiries. We examine its offer and contact path as a separate question. Not every commercial problem is a ranking problem.</p>
+    </SectionHeading>
+    <div class="grid gap-4" style={autoGrid(280)}>
+      {auditAreas.map((item, i) => <Tile kicker={String(i + 1).padStart(2, '0')} title={item.title} text={item.copy} />)}
     </div>
-  </section>
-
-  <section class="tool-limits-section">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="section-heading centered">
-        <span class="eyebrow">What tools miss</span>
-        <h2>What an <span>automated scan</span> reports, and what we add to it</h2>
-        <p>SEO tools are useful and we use them. A tool export is evidence, though, and someone still has to make the decision. The value of an audit lies in working out which of the warnings matter for this site, this market and this business.</p>
-      </div>
-      <div class="tool-grid">
-        {toolLimits.map((item) => (
-          <article class="tool-card">
-            <h3>{item.title}</h3>
-            <p>{item.copy}</p>
-          </article>
-        ))}
-      </div>
+  </Section>
+  <Section tone="tint">
+    <SectionHeading eyebrow="What tools miss" title="What an <span>automated scan</span> reports, and what we add to it" wide>
+      <p>SEO tools are useful and we use them. A tool export is evidence, though, and someone still has to make the decision. The value of an audit lies in working out which of the warnings matter for this site, this market and this business.</p>
+    </SectionHeading>
+    <div class="grid gap-4" style={autoGrid(280)}>
+      {toolLimits.map((item, i) => <Tile title={item.title} text={item.copy} />)}
     </div>
-  </section>
-
-  <section class="priority-section">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="section-heading split-heading">
-        <div>
-          <span class="eyebrow">Prioritization</span>
-          <h2>Every finding gets a priority, so <span>the next 90 days</span> have an order</h2>
-        </div>
-        <p>The same issue can be urgent on one site and irrelevant on another. We rank each finding by risk, business value, search demand, implementation effort and likely SEO upside, then place it in one of four groups.</p>
-      </div>
-      <div class="priority-grid">
-        {priorityFramework.map((item) => (
-          <article class="priority-card">
-            <span>{item.label}</span>
-            <h3>{item.title}</h3>
-            <p>{item.copy}</p>
-          </article>
-        ))}
-      </div>
+  </Section>
+  <Section>
+    <SectionHeading eyebrow="Prioritization" title="Every finding gets a priority, so <span>the next 90 days</span> have an order" wide>
+      <p>The same issue can be urgent on one site and irrelevant on another. We rank each finding by risk, business value, search demand, implementation effort and likely SEO upside, then place it in one of four groups.</p>
+    </SectionHeading>
+    <div class="grid gap-4" style={autoGrid(240)}>
+      {priorityFramework.map((item) => <Tile kicker={item.label} title={item.title} text={item.copy} />)}
     </div>
-  </section>
-
-  <section class="process-section">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="section-heading split-heading">
-        <div>
-          <span class="eyebrow">Audit process</span>
-          <h2>Five stages from <span>raw SEO evidence</span> to an implementation roadmap</h2>
-        </div>
-        <p>The error count is not the goal. We begin with what the site has to achieve and what is stopping it, and each stage narrows that down. Most audits for small to mid-sized businesses take one to two weeks.</p>
-      </div>
-      <div class="process-rail">
-        {processSteps.map((step) => (
-          <article class="process-step">
-            <span>{step.label}</span>
-            <div>
-              <h3>{step.title}</h3>
-              <p>{step.copy}</p>
-            </div>
-          </article>
-        ))}
-      </div>
+  </Section>
+  <Section tone="tint">
+    <SectionHeading eyebrow="Audit process" title="Five stages from <span>raw SEO evidence</span> to an implementation roadmap" wide>
+      <p>The error count is not the goal. We begin with what the site has to achieve and what is stopping it, and each stage narrows that down. Most audits for small to mid-sized businesses take one to two weeks.</p>
+    </SectionHeading>
+    <ol class="m-0 grid list-none gap-6 p-0" style={autoGrid(210)}>
+      {processSteps.map((step) => (
+        <li class="relative flex flex-col gap-2 border-t-2 border-[#F3C9B0] pt-[22px]">
+          <span aria-hidden="true" class="absolute -top-[7px] left-0 size-3 rounded-full bg-forge"></span>
+          <span class="font-display text-sm font-bold text-ember">{step.label}</span>
+          <h3 class="m-0 font-display text-xl font-bold leading-tight text-ink">{step.title}</h3>
+          <p class="m-0 text-[15px] leading-[1.55] text-ink-soft">{step.copy}</p>
+        </li>
+      ))}
+    </ol>
+  </Section>
+  <Section id="deliverables">
+    <SectionHeading eyebrow="What you receive" title="A findings register, <span>evidence</span> for each finding and a roadmap" wide>
+      <p>The audit hands over four documents. One helps the business decide, and three help the people doing the work make the right fixes in the right order. To see the row format we hand to developers, open this <a href="/samples/technical-review-handoff.csv">dated handoff excerpt</a> from a review of our own website: page URL, observed issue, recommended action, reason and acceptance check.</p>
+    </SectionHeading>
+    <div class="grid gap-4" style={autoGrid(260)}>
+      {deliverables.map((item, i) => <Tile kicker={String(i + 1).padStart(2, '0')} title={item.title} text={item.copy} />)}
     </div>
-  </section>
-
-  <section id="deliverables" class="deliverables-section">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="section-heading centered">
-        <span class="eyebrow">What you receive</span>
-        <h2>A findings register, <span>evidence</span> for each finding and a roadmap</h2>
-        <p>The audit hands over four documents. One helps the business decide, and three help the people doing the work make the right fixes in the right order. To see the row format we hand to developers, open this <a href="/samples/technical-review-handoff.csv">dated handoff excerpt</a> from a review of our own website: page URL, observed issue, recommended action, reason and acceptance check.</p>
-      </div>
-      <div class="deliverables-grid">
-        {deliverables.map((item) => (
-          <article class="deliverable-card">
-            <h3>{item.title}</h3>
-            <p>{item.copy}</p>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="pf-section" id="findings-extract">
-    <div class="pf-wrap">
-      <p class="eyebrow">A real extract</p>
-      <h2>Three rows from <span>findings handoffs</span> on our own site</h2>
-      <p class="pf-lede">These rows come from reviews of brightforge.com.ph dated 13 October and 3 December 2026. Because it is our own website, we can show the rows in full; a client audit handoff reaches your developer in the same shape.</p>
+  </Section>
+  <Section tone="tint" id="findings-extract">
+    <SectionHeading eyebrow="A real extract" title="Three rows from <span>findings handoffs</span> on our own site">
+      <p>These rows come from reviews of brightforge.com.ph dated 13 October and 3 December 2026. Because it is our own website, we can show the rows in full; a client audit handoff reaches your developer in the same shape.</p>
+    </SectionHeading>
+    <div class="flex flex-col gap-6">
       <div class="pf-table-wrap"><table class="pf-table">
         <thead><tr><th scope="col">Page</th><th scope="col">Observed issue</th><th scope="col">Recommended action</th><th scope="col">Acceptance check</th></tr></thead>
         <tbody>
@@ -488,33 +413,20 @@ const faqs = [
       </table></div>
       <p class="pf-note">Source: the first and third rows are from our published <a href="/samples/technical-review-handoff.csv">technical review handoff sample</a> of 13 October 2026, which also carries the reason for each action; the second row is from our review of 3 December 2026. It is published to show the handoff format; our case studies cover ranking and traffic results.</p>
     </div>
-  </section>
-
-  <section class="avoid-section">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="avoid-layout">
-        <div class="avoid-copy">
-          <span class="eyebrow">Illustrative audit decision</span>
-          <h2>Should we rewrite this page or <span>repair its template</span>?</h2>
-          <p>This is an illustrative example rather than a client result. Suppose a service page lost impressions after a template release. Rewriting the page straight away could spend the budget and leave the fault in place, so we would investigate the release and the indexing evidence first. The four cards show how one finding moves from evidence to a tested fix.</p>
-        </div>
-        <div class="avoid-grid">
-          {avoidItems.map((item) => (
-            <article class="avoid-card">
-              <h3>{item.title}</h3>
-              <p>{item.copy}</p>
-            </article>
-          ))}
-        </div>
-      </div>
+  </Section>
+  <Section tone="dark">
+    <SectionHeading eyebrow="Illustrative audit decision" title="Should we rewrite this page or <span>repair its template</span>?" dark wide>
+      <p>This is an illustrative example rather than a client result. Suppose a service page lost impressions after a template release. Rewriting the page straight away could spend the budget and leave the fault in place, so we would investigate the release and the indexing evidence first. The four cards show how one finding moves from evidence to a tested fix.</p>
+    </SectionHeading>
+    <div class="grid gap-4" style={autoGrid(260)}>
+      {avoidItems.map((item) => <Tile tone="dark" title={item.title} text={item.copy} />)}
     </div>
-  </section>
-
-  <section class="pf-section" id="request-an-audit">
-    <div class="pf-wrap">
-      <p class="eyebrow">How to start</p>
-      <h2>What happens after you <span>request an SEO audit</span></h2>
-      <p class="pf-lede">Use the <a href="/contact/">contact form</a> to send the domain and the decision the audit has to inform. We usually reply within one business day.</p>
+  </Section>
+  <Section tone="white" id="request-an-audit">
+    <SectionHeading eyebrow="How to start" title="What happens after you <span>request an SEO audit</span>">
+      <p>Use the <a href="/contact/">contact form</a> to send the domain and the decision the audit has to inform. We usually reply within one business day.</p>
+    </SectionHeading>
+    <div class="flex flex-col gap-6">
       <ol class="pf-steps">
         <li><strong>You send the brief</strong><span>The domain, the decision you need to make and any relevant release dates, such as a redesign or a template change.</span></li>
         <li><strong>We agree the scope</strong><span>Which markets, templates and page groups the audit covers. The quote follows once those are settled.</span></li>
@@ -523,460 +435,28 @@ const faqs = [
         <li><strong>Handover</strong><span>The summary, findings register and roadmap go to the people who will act on them, with the first fixes identified.</span></li>
       </ol>
     </div>
-  </section>
-
-  <section class="internal-links-section">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="section-heading split-heading">
-        <div>
-          <span class="eyebrow">After the audit</span>
-          <h2>The roadmap decides which <span>SEO service</span> comes next</h2>
-        </div>
-        <p>Some audits lead to technical fixes. Others show the need for page rewrites, content planning, safer link building or migration support. Either way, the next piece of work is chosen from evidence, and your own team or ours can carry it out.</p>
-      </div>
-      <div class="connected-grid">
-        {connectedServices.map((service) => (
-          <a class="connected-card" href={service.href}>
-            <h3>{service.title}</h3>
-            <p>{service.copy}</p>
-          </a>
-        ))}
-      </div>
+  </Section>
+  <Section>
+    <SectionHeading eyebrow="After the audit" title="The roadmap decides which <span>SEO service</span> comes next" wide>
+      <p>Some audits lead to technical fixes. Others show the need for page rewrites, content planning, safer link building or migration support. Either way, the next piece of work is chosen from evidence, and your own team or ours can carry it out.</p>
+    </SectionHeading>
+    <div class="grid gap-4" style={autoGrid(300)}>
+      {connectedServices.map((service) => (
+        <a href={service.href} class:list={[card, 'group flex flex-col gap-2']}><h3 class="m-0 font-display text-lg font-bold text-ink group-hover:text-ember">{service.title}</h3><p class="m-0 text-[15px] leading-[1.55] text-ink-soft">{service.copy}</p></a>
+      ))}
     </div>
-  </section>
+  </Section>
+  <Section tone="tint">
+    <SectionHeading eyebrow="Questions buyers ask" title="<span>SEO audit services</span> FAQs" />
+    <Faq items={faqs.map((f) => ({ q: f.question, a: f.answer }))} />
+  </Section>
 
-  <section class="faq-section">
-    <div class="max-w-4xl mx-auto px-6">
-      <div class="section-heading centered">
-        <span class="eyebrow">Questions buyers ask</span>
-        <h2><span>SEO audit services</span> FAQs</h2>
-      </div>
-      <div class="faq-list">
-        {faqs.map((item) => (
-          <details class="faq-item">
-            <summary>{item.question}</summary>
-            <p>{item.answer}</p>
-          </details>
-        ))}
-      </div>
-    </div>
-  </section>
+  <EvidenceSection panel={serviceEvidence['seo-audit-services']} />
 
-  <section class="cta-section">
-    <div class="max-w-5xl mx-auto px-6">
-      <div class="cta-panel">
-        <span class="eyebrow">Start with diagnosis</span>
-        <h2>Send us the site and <span>the decision you need to make</span></h2>
-        <p>We will look at the site, confirm the likely audit scope and tell you which kind of SEO diagnosis would be most useful, before any implementation work begins. The quote follows once the markets, templates and page groups are agreed.</p>
-        <div class="cta-actions">
-          <ButtonPrimary href="/contact/" text="Request an SEO Audit Review" />
-          <ButtonSecondary href="/seo-services-philippines/" text="See Our SEO Services" />
-        </div>
-      </div>
-    </div>
-  </section>
+  <ProofResults />
 
-  <ServiceEvidencePanel panel={serviceEvidence['seo-audit-services']} />
+  <CtaBand eyebrow="Start with diagnosis" title="Send us the site and <span>the decision you need to make</span>" text="We will look at the site, confirm the likely audit scope and tell you which kind of SEO diagnosis would be most useful, before any implementation work begins. The quote follows once the markets, templates and page groups are agreed." primary={{ label: 'Request an SEO Audit Review', href: '/contact/' }} secondary={{ label: 'See Our SEO Services', href: '/seo-services-philippines/' }} />
 
-  <ContactSection />
+  <ContactBand />
   <Footer slot="footer" />
 </MainLayout>
-
-<style>
-  #seo-consultancy p + p { margin-top: 1rem; }
-  #seo-consultancy a { color: #b83e12; text-decoration: underline; text-underline-offset: 0.2em; }
-  #seo-consultancy a:hover { color: #19212e; }
-  #seo-consultancy a:focus-visible { outline: 2px solid #f0622a; outline-offset: 4px; }
-  #seo-consultancy aside > a { display: inline-block; margin-top: 1rem; font-weight: 700; }
-:root {
-  --bf-bg: #ffffff;
-  --bf-panel: #f7f8fa;
-  --bf-panel-2: #f7f8fa;
-  --bf-text: #19212e;
-  --bf-muted: #465365;
-  --bf-orange: #f0622a;
-  --bf-border: rgba(25, 33, 46, 0.09);
-}
-
-.audit-hero-stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1rem;
-  margin-top: 1.5rem;
-}
-
-.stat {
-  background: rgba(25, 33, 46, 0.09);
-  border: 1px solid rgba(240, 98, 42, 0.24);
-  border-radius: 18px;
-  padding: 1rem;
-}
-
-.stat strong {
-  display: block;
-  color: var(--bf-link, #b83e12);
-  font-size: 1.35rem;
-  margin-bottom: 0.35rem;
-}
-
-.stat span {
-  color: #465365;
-  font-size: 0.92rem;
-  line-height: 1.45;
-}
-
-.intro-section,
-.proof-section,
-.triggers-section,
-.coverage-section,
-.tool-limits-section,
-.priority-section,
-.process-section,
-.deliverables-section,
-.avoid-section,
-.internal-links-section,
-.faq-section,
-.cta-section,
-:global(.contact-cta-section) {
-  content-visibility: visible !important;
-  background: var(--bf-bg);
-  color: var(--bf-text);
-}
-
-.intro-section,
-.coverage-section,
-.priority-section,
-.deliverables-section,
-.faq-section {
-  padding: 5.5rem 0;
-  background: var(--bf-panel);
-}
-
-.proof-section,
-.triggers-section,
-.tool-limits-section,
-.process-section,
-.avoid-section,
-.internal-links-section,
-.cta-section {
-  padding: 5.5rem 0;
-  background: var(--bf-bg);
-}
-
-.intro-layout,
-.triggers-layout,
-.avoid-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
-  gap: 3rem;
-  align-items: start;
-}
-
-.eyebrow {
-  display: inline-flex;
-  color: var(--bf-link, #b83e12);
-  font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
-  margin-bottom: 1rem;
-}
-
-h2 {
-  color: #19212e;
-  font-size: clamp(2rem, 4vw, 3.35rem);
-  line-height: 1.08;
-  font-weight: 900;
-  margin: 0 0 1.25rem;
-}
-
-h3 {
-  color: #19212e;
-  font-weight: 800;
-  margin: 0 0 0.75rem;
-}
-
-p {
-  color: #465365;
-  line-height: 1.75;
-  font-size: 1rem;
-}
-
-.intro-copy p,
-.triggers-copy p,
-.avoid-copy p,
-.cta-panel p {
-  font-size: 1.08rem;
-}
-
-.diagnosis-panel,
-.cta-panel {
-  background: linear-gradient(135deg, rgba(240, 98, 42, 0.12), rgba(25, 33, 46, 0.09));
-  border: 1px solid rgba(240, 98, 42, 0.26);
-  border-radius: 28px;
-  padding: 2rem;
-  box-shadow: 0 28px 70px rgba(25, 33, 46, 0.09);
-}
-
-.diagnosis-panel ul,
-.trigger-list {
-  list-style: none;
-  margin: 1.25rem 0 0;
-  padding: 0;
-}
-
-.diagnosis-panel li,
-.trigger-list li {
-  position: relative;
-  padding: 0.85rem 0 0.85rem 1.8rem;
-  color: #465365;
-  line-height: 1.55;
-  border-bottom: 1px solid rgba(25, 33, 46, 0.08);
-}
-
-.diagnosis-panel li::before,
-.trigger-list li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 1.25rem;
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
-  background: var(--bf-orange);
-  box-shadow: 0 0 0 5px rgba(240, 98, 42, 0.16);
-}
-
-.proof-grid,
-.tool-grid,
-.connected-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0;
-  border-top: 1px solid var(--bf-border);
-  border-bottom: 1px solid var(--bf-border);
-}
-
-.coverage-grid,
-.deliverables-grid,
-.avoid-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1px;
-  background: var(--bf-border);
-  border: 1px solid var(--bf-border);
-}
-
-.priority-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0;
-  border-top: 1px solid var(--bf-border);
-  border-bottom: 1px solid var(--bf-border);
-}
-
-.proof-card,
-.tool-card,
-.coverage-card,
-.priority-card,
-.deliverable-card,
-.avoid-card,
-.connected-card {
-  display: block;
-  background: transparent;
-  border: 0;
-  border-right: 1px solid var(--bf-border);
-  border-radius: 0;
-  padding: 1.5rem;
-  text-decoration: none;
-  transition: none;
-}
-
-.proof-card,
-.tool-card,
-.priority-card {
-  background: transparent;
-}
-
-.coverage-card,
-.deliverable-card,
-.avoid-card {
-  background: var(--bf-bg);
-  border-right: 0;
-}
-
-.connected-card:hover,
-.proof-card:hover,
-.tool-card:hover,
-.coverage-card:hover,
-.priority-card:hover,
-.deliverable-card:hover,
-.avoid-card:hover {
-  transform: none;
-  border-color: transparent;
-  background: transparent;
-}
-
-.priority-card span {
-  display: inline-flex;
-  color: var(--bf-link, #b83e12);
-  font-size: 0.75rem;
-  font-weight: 800;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  margin-bottom: 0.8rem;
-}
-
-.section-heading {
-  margin-bottom: 2.25rem;
-}
-
-.split-heading {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(280px, 0.75fr);
-  gap: 2.5rem;
-  align-items: end;
-}
-
-.centered {
-  text-align: center;
-  max-width: 850px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.process-rail {
-  display: grid;
-  gap: 1rem;
-}
-
-.process-step {
-  display: grid;
-  grid-template-columns: 90px minmax(0, 1fr);
-  gap: 1.5rem;
-  align-items: start;
-  padding: 0 0 1.5rem;
-  border: 0;
-  border-bottom: 1px solid var(--bf-border);
-  border-radius: 0;
-  background: transparent;
-}
-
-.process-step > span {
-  display: flex;
-  width: 58px;
-  height: 58px;
-  border-radius: 0;
-  align-items: center;
-  justify-content: center;
-  background: transparent;
-  color: var(--bf-link, #b83e12);
-  font-weight: 900;
-  font-size: 1.05rem;
-  border-right: 1px solid rgba(240, 98, 42, 0.34);
-}
-
-.faq-list {
-  display: grid;
-  gap: 1rem;
-}
-
-.faq-item {
-  border: 1px solid var(--bf-border);
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.04);
-  overflow: hidden;
-}
-
-.faq-item summary {
-  cursor: pointer;
-  color: #19212e;
-  font-weight: 800;
-  padding: 1.25rem 1.5rem;
-  list-style: none;
-}
-
-.faq-item summary::-webkit-details-marker {
-  display: none;
-}
-
-.faq-item summary::after {
-  content: '+';
-  float: right;
-  color: var(--bf-link, #b83e12);
-  font-size: 1.3rem;
-}
-
-.faq-item[open] summary::after {
-  content: '-';
-}
-
-.faq-item p {
-  margin: 0;
-  padding: 0 1.5rem 1.5rem;
-}
-
-.cta-panel {
-  text-align: center;
-  padding: 3rem;
-}
-
-.cta-actions {
-  display: flex;
-  justify-content: center;
-  gap: 1rem;
-  flex-wrap: wrap;
-  margin-top: 1.5rem;
-}
-
-@media (max-width: 1100px) {
-  .coverage-grid,
-  .deliverables-grid,
-  .avoid-grid,
-  .priority-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 900px) {
-  .audit-hero-stats,
-  .proof-grid,
-  .tool-grid,
-  .connected-grid,
-  .coverage-grid,
-  .deliverables-grid,
-  .avoid-grid,
-  .priority-grid,
-  .intro-layout,
-  .triggers-layout,
-  .avoid-layout,
-  .split-heading {
-    grid-template-columns: 1fr;
-  }
-
-  .process-step {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 640px) {
-  .intro-section,
-  .proof-section,
-  .triggers-section,
-  .coverage-section,
-  .tool-limits-section,
-  .priority-section,
-  .process-section,
-  .deliverables-section,
-  .avoid-section,
-  .internal-links-section,
-  .faq-section,
-  .cta-section {
-    padding: 4rem 0;
-  }
-
-  .cta-panel {
-    padding: 2rem;
-  }
-}
-</style>
