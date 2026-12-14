@@ -1,0 +1,41 @@
+---
+// Case study hero for the redesign: breadcrumb trail, eyebrow, the page's H1, the
+// original summary copy and calls to action, then the metric switcher fed by the
+// page's own published metrics. The site's hero proof cards follow it unchanged.
+import Breadcrumbs from './Breadcrumbs.astro';
+import CaseMetricStage from './CaseMetricStage.astro';
+import ForgeProofCards from '../ForgeProofCards.astro';
+import { container, eyebrow as eb, h1 } from './classes';
+import type { ProofItem } from './scripts/proof';
+interface Props {
+  /** H1 HTML; a <span> marks the orange key phrase */
+  title: string;
+  /** Breadcrumb label and eyebrow, as the previous hero showed them */
+  current: string;
+  /** Short facts shown as chips; HTML allowed (links) */
+  meta?: string[];
+  items: ProofItem[];
+}
+const { title, current, meta = [], items } = Astro.props;
+const plainTitle = title.replace(/<[^>]*>/g, '');
+---
+<section class="relative overflow-hidden bg-white text-ink">
+  <div aria-hidden="true" class="bf-grid bf-grid-fade pointer-events-none absolute inset-0"></div>
+  <div class:list={[container, 'relative flex flex-col gap-5 pb-12 pt-11']}>
+    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Case Studies', href: '/case-studies/' }, { label: current }]} />
+    <p class:list={['m-0', eb]}>{current}</p>
+    <h1 class:list={[h1, 'max-w-[900px] [&_span]:text-forge-deep']} set:html={title} />
+    {meta.length > 0 && (
+      <ul class="m-0 flex list-none flex-wrap gap-2 p-0">
+        {meta.map((m) => <li class="rounded-full border border-tint-line bg-tint px-3.5 py-1.5 text-[13px] font-semibold text-ink [&_a]:text-ember [&_a]:underline" set:html={m} />)}
+      </ul>
+    )}
+    <div class="flex max-w-[760px] flex-col gap-3 text-[17px] leading-[1.6] text-ink-soft [&_.hero-subtitle]:font-display [&_.hero-subtitle]:text-[21px] [&_.hero-subtitle]:font-semibold [&_.hero-subtitle]:leading-snug [&_.hero-subtitle]:text-ink [&_a]:font-semibold [&_a]:text-ember [&_a]:underline [&_p]:m-0">
+      <slot />
+    </div>
+    {Astro.slots.has('actions') && <div class="mt-1 flex flex-wrap gap-3"><slot name="actions" /></div>}
+    <CaseMetricStage items={items} />
+    <p class="m-0 text-[13px] text-ink-mute">Start and end figures are the published Search Console totals; the line between them is illustrative. Based in the Philippines, working across the world. British-led SEO. Clear priorities, experienced people and work you can see. <a href="/case-studies/" class="font-semibold text-ink underline hover:text-ember">Explore our work</a></p>
+  </div>
+</section>
+<ForgeProofCards context={plainTitle} />
