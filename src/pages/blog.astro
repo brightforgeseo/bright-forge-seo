@@ -2,13 +2,21 @@
 import MainLayout from '../layouts/MainLayout.astro';
 import LegacyHeader from '../components/LegacyHeader.astro';
 import Footer from '../components/Footer.astro';
-import ContactSection from '../components/ContactSection.astro';
-import Hero from '../components/Hero.astro';
-import ButtonPrimary from '../components/ButtonPrimary.astro';
-import ButtonSecondary from '../components/ButtonSecondary.astro';
+import ContactBand from '../components/bf/ContactBand.astro';
+import HeroTrust from '../components/bf/HeroTrust.astro';
+import PageHero from '../components/bf/PageHero.astro';
+import Breadcrumbs from '../components/bf/Breadcrumbs.astro';
+import Button from '../components/bf/Button.astro';
+import Section from '../components/bf/Section.astro';
+import SectionHeading from '../components/bf/SectionHeading.astro';
+import BlogPostCard from '../components/bf/BlogPostCard.astro';
+import BlogFeaturedCard from '../components/bf/BlogFeaturedCard.astro';
+import BlogHeroNote from '../components/bf/BlogHeroNote.astro';
+import ProofResults from '../components/bf/ProofResults.astro';
+import { autoGrid, eyebrowDark, h2 } from '../components/bf/classes';
 import { getAllBlogPosts } from '../lib/contentful';
 import { displayAuthorName } from '../lib/authors.js';
-import { topicSections } from '../lib/blogDisplay.js';
+import { topicSections, topicSlug, topicLabel } from '../lib/blogDisplay.js';
 
 // Fetch blog posts from Contentful
 const contentfulPosts = await getAllBlogPosts();
@@ -33,6 +41,8 @@ const blogPosts = contentfulPosts.map(post => {
     readTime: readTime,
     // Convert tags to categories
     categories: post.tags?.map(tag => tag.toLowerCase()) || ["seo"],
+    // Topic slugs from the post's real Contentful tags, used by the topic chips
+    topicSlugs: (post.tags?.length ? post.tags : ['seo']).map(topicSlug).filter(Boolean),
     slug: post.slug
   };
 });
@@ -54,6 +64,29 @@ if (blogPosts.length === 0) {
 }
 
 const topics = topicSections(contentfulPosts, 3);
+const topicSlugSet = new Set(topics.map((t) => t.slug));
+// Card label: the post's first tag that has a topic section, otherwise its first tag.
+const cardTopic = (post) => {
+  const slugs = post.topicSlugs || [];
+  const named = slugs.find((slug) => topicSlugSet.has(slug)) || slugs[0];
+  return named ? topicLabel(named) : 'SEO';
+};
+const featured = blogPosts[0];
+const archive = blogPosts.slice(1);
+
+// Archive bands: groups of nine (the last takes the remainder), alternating white and tint around the
+// interstitial bands, as on the homepage.
+const GROUP = 9;
+const groupCount = Math.max(1, Math.floor(archive.length / GROUP));
+const groupTones = ['white', 'white', 'tint', 'white', 'tint', 'white', 'white', 'tint'];
+const groups = Array.from({ length: groupCount }, (_, g) => ({
+  tone: groupTones[g % groupTones.length],
+  posts: archive.slice(g * GROUP, g === groupCount - 1 ? archive.length : (g + 1) * GROUP),
+}));
+// Editor's picks: the three buyer guides the homepage features.
+const pickSlugs = ['how-much-does-seo-cost-in-the-philippines-in-2026', 'how-to-choose-an-seo-agency-in-the-philippines', 'seo-consultant-vs-agency-in-the-philippines'];
+const picks = pickSlugs.map((slug) => blogPosts.find((p) => p.slug === slug)).filter(Boolean);
+const darkChip = 'min-h-11 cursor-pointer rounded-full border border-white/25 bg-white/5 px-4 text-sm font-semibold text-white transition hover:border-forge aria-pressed:border-forge aria-pressed:bg-forge aria-pressed:text-ink';
 
 // Popular posts - use the first 3 or all if fewer
 const popularPosts = blogPosts.slice(0, Math.min(3, blogPosts.length));
@@ -64,7 +97,8 @@ const recentPosts = [...blogPosts]
   .slice(0, Math.min(4, blogPosts.length));
 ---
 
-<MainLayout 
+<MainLayout
+  bf 
   title="SEO Blog | Bright Forge SEO"
   description="Browse Bright Forge articles on SEO, AI search, reporting and hiring an SEO team. Choose a topic or explore the complete article archive."
   breadcrumbs={[
@@ -74,844 +108,164 @@ const recentPosts = [...blogPosts]
 >
   <LegacyHeader slot="header" />
 
-  <!-- Hero Section -->
-  <Hero
-    title="SEO <span>Blog</span>"
-    breadcrumbCurrent="Blog"
-  >
-    <Fragment slot="story">
+  <!-- Hero: the bundle's PageHero with the featured article as its dark panel -->
+  <PageHero eyebrow="Bright Forge blog">
+    <Breadcrumbs slot="above" items={[{ label: 'Home', href: '/' }, { label: 'Blog' }]} />
+    <Fragment slot="title">SEO <span>Blog</span></Fragment>
+    <Fragment slot="body">
       <p>Investigating a ranking change, comparing SEO providers or planning work on your website? Browse articles on diagnosis, implementation, reporting and hiring.</p>
       <p>Choose a topic below, or explore the full archive with article summaries and publication dates.</p>
     </Fragment>
-
     <Fragment slot="actions">
-      <ButtonPrimary href="#blog-posts" text="Browse Articles" />
-      <ButtonSecondary href="/contact/" text="Get SEO Consultation" />
+      <Button href="#blog-posts" variant="ghost">Browse Articles</Button>
+      <Button href="/contact/">Get SEO Consultation</Button>
     </Fragment>
-  </Hero>
+    <div slot="note" class="flex flex-col gap-2.5"><BlogHeroNote /><HeroTrust context="SEO Blog " /></div>
+    <BlogFeaturedCard
+      title={featured.title}
+      href={`/blog/${featured.slug}/`}
+      date={featured.date}
+      readTime={featured.readTime}
+      topic={cardTopic(featured)}
+      image={featured.image}
+      excerpt={featured.excerpt}
+    />
+  </PageHero>
 
-  <!-- Blog Content -->
-  <section class="blog-section" id="blog-posts">
-    <div class="max-w-7xl mx-auto px-4">
-      <div class="blog-layout">
-        <!-- Main Content Area -->
-        <div class="blog-main">
-          <!-- Featured Article -->
-          <div class="featured-article" data-categories={blogPosts[0].categories.map(cat => cat.toLowerCase().replace(' & ', '-').replace(' ', '-')).join(' ')}>
-            <div class="featured-content">
-              <div class="featured-image">
-                <img src={blogPosts[0].image} alt={blogPosts[0].title} width="600" height="350" loading="lazy" decoding="async">
-                <div class="featured-overlay">
-                  <span class="featured-badge">Featured</span>
-                </div>
-              </div>
-              <div class="featured-text">
-                <div class="article-meta">
-                  <span class="category">{blogPosts[0].categories[0]}</span>
-                  <div class="meta-divider"></div>
-                  <span class="date">{blogPosts[0].date}</span>
-                  <div class="meta-divider"></div>
-                  <span class="read-time">{blogPosts[0].readTime}</span>
-                </div>
-                <h2><a href={`/blog/${blogPosts[0].slug}/`}>{blogPosts[0].title}</a></h2>
-                <p>{blogPosts[0].excerpt}</p>
-                <a href={`/blog/${blogPosts[0].slug}/`} class="read-more-btn">Continue Reading</a>
-              </div>
-            </div>
-          </div>
-
-          <!-- All Articles Grid -->
-          <div class="articles-section">
-            <div class="section-header">
-              <h2><span>All Articles</span></h2>
-              <p>The full archive, including the featured article above. Topic lists group articles by their existing tags; they may not include every related article.</p>
-            </div>
-            
-            <!-- Filter Buttons -->
-            <nav class="filter-container" aria-label="Article topics">
-              <a class="filter-btn active" href="/blog/" aria-current="page">All Articles</a>
-              {topics.map((topic) => (
-                <a class="filter-btn" href={`/blog/topics/#${topic.slug}`}>{topic.label}</a>
-              ))}
-              <a class="filter-btn" href="/blog/topics/">Topic index</a>
-            </nav>
-            
-            <!-- Articles Grid -->
-            <div class="articles-grid">
-              {blogPosts.slice(1).map((post) => (
-                <div class="article-card" data-categories={post.categories.map(cat => cat.toLowerCase().replace(' & ', '-').replace(' ', '-')).join(' ')}>
-                  <div class="article-image">
-                    <a href={`/blog/${post.slug}/`} class="image-link">
-                      <img src={post.image} alt={post.title} width="400" height="225" loading="lazy" decoding="async">
-                    </a>
-                  </div>
-                  <div class="article-content">
-                    <div class="article-meta">
-                      <span class="category">{post.categories[0]}</span>
-                      <div class="meta-divider"></div>
-                      <span class="date">{post.date}</span>
-                    </div>
-                    <h3><a href={`/blog/${post.slug}/`}>{post.title}</a></h3>
-                    <p>{post.excerpt}</p>
-                    <a href={`/blog/${post.slug}/`} class="read-article-link">Read Article</a>
-                  </div>
-                </div>
-              ))}
-            </div>
+  <!-- Archive. One <bf-topic-filter> wraps every band so the chips filter all groups; the bands follow the
+       homepage rhythm (white, tint and full-width dark). Interstitial bands and the editor's picks are marked
+       data-unfiltered and step aside while a topic is selected; groups with no matching card hide too. -->
+  <bf-topic-filter class="block [&_[hidden]]:!hidden">
+    <Section tone="dark" id="blog-posts" pad="py-16">
+      <div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+        <SectionHeading dark title="All Articles" text="The full archive, including the featured article above. Topic lists group articles by their existing tags; they may not include every related article." />
+        <p class="m-0 text-sm font-semibold text-mist"><span data-count aria-live="polite">Showing {archive.length} of {archive.length}</span> articles</p>
+      </div>
+      <div class="flex flex-col gap-3">
+        <p class="sr-only">Filter by topic</p>
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Article topics">
+          <button type="button" data-filter="topic" data-value="all" aria-pressed="true" class={darkChip}>All Articles</button>
+          {topics.map((topic) => (
+            <button type="button" data-filter="topic" data-value={topic.slug} aria-pressed="false" class={darkChip}>{topic.label}</button>
+          ))}
+        </div>
+        <p class="m-0 text-sm text-mist">Each topic also has its own reading list in the <a href="/blog/topics/" class="font-semibold text-white underline underline-offset-2 hover:text-glow">topic index</a>.</p>
+      </div>
+      {picks.length > 0 && (
+        <div data-unfiltered class="flex flex-col gap-4 border-t border-white/15 pt-8">
+          <p class:list={['m-0', eyebrowDark]}>Editor's picks: choosing and budgeting SEO</p>
+          <div class="grid gap-4" style={autoGrid(320)}>
+            {picks.map((post) => (
+              <BlogPostCard tone="dark" filterable={false} title={post.title} href={`/blog/${post.slug}/`} date={post.date} topic={cardTopic(post)} image={post.image} excerpt={post.excerpt} />
+            ))}
           </div>
         </div>
-        
-        <!-- Sidebar -->
-        <aside class="blog-sidebar">
-          <!-- About Section -->
-          <div class="sidebar-widget">
-            <h3>About Our Blog</h3>
-            <p>Use the topic index to find a smaller reading list, or browse all articles here. Recent Articles links to four of the latest posts by publication date.</p>
-            <a href="/contact/" class="cta-button">Get SEO Consultation</a>
-          </div>
-          
-          <!-- Categories Widget -->
-          <div class="sidebar-widget">
-            <h3>Topics</h3>
-            <ul class="categories-list">
-              <li>
-                <a href="/blog/" class="category-link topic-item active" aria-current="page">All Articles</a>
-              </li>
-              {topics.map((topic) => (
-                <li>
-                  <a href={`/blog/topics/#${topic.slug}`} class="category-link topic-item">
-                    {topic.label}
-                  </a>
-                </li>
-              ))}
-              <li><a href="/blog/topics/" class="category-link topic-item">Topic index</a></li>
-            </ul>
-          </div>
-          
-          <!-- Recent Articles Widget -->
-          <div class="sidebar-widget">
-            <h3>Recent Articles</h3>
-            <div class="recent-articles">
-              {recentPosts.map((post) => (
-                <div class="recent-article">
-                  <div class="recent-image">
-                    <img src={post.image} alt={post.title} width="80" height="60" loading="lazy" decoding="async">
-                  </div>
-                  <div class="recent-content">
-                    <h4><a href={`/blog/${post.slug}/`}>{post.title}</a></h4>
-                    <span class="recent-date">{post.date}</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-            <a href="#blog-posts" class="category-link">Browse the full archive</a>
-          </div>
-          
-          <!-- Newsletter Widget -->
-          <div class="sidebar-widget newsletter-widget">
-            <h3>Stay Updated</h3>
-            <p>Email subscriptions are currently unavailable. You can read the latest articles in the archive.</p>
-            <a href="#blog-posts" class="category-link">Browse articles</a>
-          </div>
-        </aside>
-      </div>
-    </div>
-  </section>
+      )}
+    </Section>
 
-  <!-- Call to Action Section -->
-  <section class="cta-section">
-    <div class="max-w-4xl mx-auto px-4 text-center">
-      <h2>Seeing One of These <span>Problems on Your Site</span>?</h2>
-      <p>Send us the URL and what you have already tried. We will review the site and suggest a next step.</p>
-      <div class="cta-buttons">
-        <a href="/contact/" class="cta-primary">Request an SEO Review</a>
-        <a href="/" class="cta-secondary">Back to Home</a>
-      </div>
-    </div>
-  </section>
-  
-  <ContactSection />
+    {groups.map((group, g) => (
+      <>
+        <Section tone={group.tone} data-group pad="py-14">
+          <div class="grid gap-4" style={autoGrid(320)}>
+            {group.posts.map((post) => (
+              <BlogPostCard
+                title={post.title}
+                href={`/blog/${post.slug}/`}
+                date={post.date}
+                topic={cardTopic(post)}
+                topics={post.topicSlugs.join(' ')}
+                image={post.image}
+                excerpt={post.excerpt}
+              />
+            ))}
+          </div>
+        </Section>
+        {g === 0 && <div data-unfiltered><ProofResults /></div>}
+        {g === 1 && (
+          <Section tone="dark" data-unfiltered pad="py-16">
+            <div class="flex flex-wrap items-center justify-between gap-x-12 gap-y-6">
+              <div class="flex min-w-0 flex-[1_1_480px] flex-col gap-3">
+                <p class:list={['m-0', eyebrowDark]}>Your next move</p>
+                <h2 class:list={[h2, 'text-white']}>Find the gaps. <span class="text-glow">Make a plan.</span></h2>
+                <p class="m-0 max-w-[620px] text-[17px] leading-[1.55] text-mist">Request an SEO review: send us the site and we will tell you what to fix first, and whether there is a fit.</p>
+              </div>
+              <div class="flex flex-wrap gap-3">
+                <Button href="/contact/">Request an SEO Review</Button>
+                <Button href="/case-studies/" variant="ghost-dark">See case studies</Button>
+              </div>
+            </div>
+          </Section>
+        )}
+        {g === 3 && (
+          <Section tone="dark" data-unfiltered pad="py-16">
+            <div class="flex flex-wrap items-start gap-x-14 gap-y-8">
+              <div class="flex min-w-0 flex-[1_1_420px] flex-col gap-3">
+                <p class:list={['m-0', eyebrowDark]}>Reading lists</p>
+                <h3 class:list={[h2, 'text-white']}>Topics</h3>
+                <p class="m-0 text-[17px] leading-[1.55] text-mist"><span class="font-semibold text-white">About Our Blog.</span> Use the topic index to find a smaller reading list, or browse all articles here. Recent Articles links to four of the latest posts by publication date.</p>
+                <div class="pt-1"><Button href="/contact/">Get SEO Consultation</Button></div>
+              </div>
+              <ul class="m-0 flex min-w-0 flex-[1_1_420px] list-none flex-wrap content-start gap-2 p-0">
+                <li><a href="/blog/" aria-current="page" class="inline-flex min-h-11 items-center rounded-full border border-forge bg-forge px-4 text-sm font-semibold text-ink no-underline">All Articles</a></li>
+                {topics.map((topic) => (
+                  <li><a href={`/blog/topics/#${topic.slug}`} class="inline-flex min-h-11 items-center rounded-full border border-white/25 bg-white/5 px-4 text-sm font-semibold text-white no-underline hover:border-forge">{topic.label}</a></li>
+                ))}
+                <li><a href="/blog/topics/" class="inline-flex min-h-11 items-center rounded-full border border-white/25 bg-white/5 px-4 text-sm font-semibold text-glow no-underline hover:border-forge">Topic index</a></li>
+              </ul>
+            </div>
+          </Section>
+        )}
+        {g === 5 && (
+          <Section tone="tint" data-unfiltered pad="py-14">
+            <div class="grid items-start gap-4" style={autoGrid(300)}>
+              <div class="flex flex-col gap-2 rounded-[14px] border border-tint-line bg-white p-[22px]">
+                <h3 class="m-0 font-display text-xl font-bold text-ink">Recent Articles</h3>
+                <div class="flex flex-col">
+                  {recentPosts.map((post) => (
+                    <div class="flex items-start gap-3 border-b border-line py-3 last:border-b-0">
+                      <img src={post.image} alt={post.title} width="64" height="48" loading="lazy" decoding="async" class="h-12 w-16 flex-none rounded-lg object-cover" />
+                      <div class="flex min-w-0 flex-col gap-1">
+                        <h4 class="m-0 text-sm font-semibold leading-snug"><a href={`/blog/${post.slug}/`} class="text-ink no-underline hover:text-ember">{post.title}</a></h4>
+                        <span class="text-[13px] text-ink-mute">{post.date}</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <a href="#blog-posts" class="inline-flex min-h-11 items-center self-start text-[15px] font-semibold text-ink underline underline-offset-4 hover:text-ember">Browse the full archive</a>
+              </div>
+              <div class="flex flex-col gap-3 rounded-[14px] bg-ink p-[22px] text-white">
+                <h3 class="m-0 font-display text-xl font-bold text-white">Stay Updated</h3>
+                <p class="m-0 text-[15px] leading-[1.55] text-mist">Email subscriptions are currently unavailable. You can read the latest articles in the archive.</p>
+                <a href="#blog-posts" class="inline-flex min-h-11 items-center self-start text-[15px] font-semibold text-white underline underline-offset-4 hover:text-glow">Browse articles</a>
+              </div>
+            </div>
+          </Section>
+        )}
+        {g === 6 && (
+          <Section tone="dark" data-unfiltered pad="py-16">
+            <div class="flex flex-wrap items-center justify-between gap-x-12 gap-y-6">
+              <div class="flex min-w-0 flex-[1_1_480px] flex-col gap-3">
+                <h2 class:list={[h2, 'text-white']}>Seeing One of These <span class="text-glow">Problems on Your Site</span>?</h2>
+                <p class="m-0 max-w-[620px] text-[17px] leading-[1.55] text-mist">Send us the URL and what you have already tried. We will review the site and suggest a next step.</p>
+              </div>
+              <div class="flex flex-wrap gap-3">
+                <Button href="/contact/">Request an SEO Review</Button>
+                <Button href="/" variant="ghost-dark">Back to Home</Button>
+              </div>
+            </div>
+          </Section>
+        )}
+      </>
+    ))}
+    <Section pad="py-6" data-empty hidden>
+      <p class="m-0 text-base text-ink-soft">No articles carry this topic yet. Choose All Articles to see the full archive.</p>
+    </Section>
+  </bf-topic-filter>
+
+  <ContactBand />
   <Footer slot="footer" />
 </MainLayout>
 
-<style>
-/* Blog Section */
-.blog-section {
-  padding: 5rem 0;
-  background: #ffffff;
-  position: relative;
-}
-
-.blog-layout {
-  display: grid;
-  grid-template-columns: 1fr 320px;
-  gap: 3rem;
-}
-
-.blog-main {
-  min-width: 0;
-}
-
-/* Featured Article */
-.featured-article {
-  margin-bottom: 3rem;
-  background: #f7f8fa;
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: 0 1px 3px rgba(25, 33, 46, 0.05);
-  border: 1px solid rgba(25, 33, 46, 0.07);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.featured-article:hover {
-  box-shadow: 0 20px 40px rgba(25, 33, 46, 0.08);
-  border-color: transparent;
-}
-
-.featured-overlay {
-  position: absolute;
-  top: 14px;
-  left: 14px;
-  z-index: 2;
-}
-
-.featured-badge {
-  display: inline-block;
-  background: linear-gradient(135deg, rgba(240, 98, 42, 0.1), rgba(240, 98, 42, 0.05));
-  border: 1px solid rgba(240, 98, 42, 0.15);
-  color: #b83e12;
-  padding: 6px 14px;
-  border-radius: 100px;
-  font-weight: 700;
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-.featured-content {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0;
-  align-items: stretch;
-}
-
-.featured-image {
-  position: relative;
-  height: 100%;
-  width: 100%;
-  overflow: hidden;
-  aspect-ratio: 16/10;
-}
-
-.featured-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.featured-article:hover .featured-image img {
-  transform: scale(1.04);
-}
-
-.featured-text {
-  padding: 2rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.featured-text h2 {
-  font-size: 1.5rem;
-  font-weight: 800;
-  margin-bottom: 1rem;
-  line-height: 1.3;
-  color: #b83e12;
-  letter-spacing: -0.02em;
-}
-
-.featured-text h2 a {
-  color: inherit;
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-
-.featured-text h2 a:hover {
-  color: #b83e12;
-}
-
-.featured-text p {
-  color: #19212e;
-  margin-bottom: 1.25rem;
-  line-height: 1.7;
-  font-size: 0.9375rem;
-}
-
-.read-more-btn {
-  color: #b83e12;
-  font-weight: 700;
-  background: linear-gradient(135deg, rgba(240, 98, 42, 0.1), rgba(240, 98, 42, 0.05));
-  border: 1px solid rgba(240, 98, 42, 0.15);
-  padding: 12px 24px;
-  border-radius: 10px;
-  text-decoration: none;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  width: fit-content;
-  font-size: 0.875rem;
-}
-
-.read-more-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(249, 115, 22, 0.3);
-}
-
-/* Articles Section */
-.articles-section {
-  margin-top: 0;
-}
-
-.section-header {
-  text-align: center;
-  margin-bottom: 2rem;
-}
-
-.section-header h2 {
-  font-size: 1.75rem;
-  font-weight: 800;
-  color: #19212e;
-  margin-bottom: 0.5rem;
-  letter-spacing: -0.02em;
-}
-
-.section-header p {
-  color: #19212e;
-  font-size: 0.9375rem;
-}
-
-/* Filter Buttons */
-.filter-container {
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-  margin-bottom: 2rem;
-  flex-wrap: wrap;
-}
-
-.filter-btn {
-  padding: 10px 18px;
-  border: 1px solid rgba(25, 33, 46, 0.07);
-  background: #f7f8fa;
-  border-radius: 100px;
-  font-weight: 600;
-  font-size: 0.8125rem;
-  cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  color: #19212e;
-  text-decoration: none;
-  display: inline-block;
-}
-
-.filter-btn.active,
-.filter-btn:hover {
-  background: linear-gradient(135deg, rgba(240, 98, 42, 0.1), rgba(240, 98, 42, 0.05));
-  color: #b83e12;
-  border-color: rgba(240, 98, 42, 0.15);
-}
-
-/* Articles Grid */
-.articles-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
-  width: 100%;
-}
-
-.article-card {
-  background: #f7f8fa;
-  border-radius: 14px;
-  overflow: hidden;
-  box-shadow: 0 1px 3px rgba(25, 33, 46, 0.05);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  border: 1px solid rgba(25, 33, 46, 0.07);
-}
-
-.article-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 15px 35px rgba(25, 33, 46, 0.08);
-  border-color: transparent;
-}
-
-.article-card:hover .article-image img {
-  transform: scale(1.05);
-}
-
-.article-image {
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: 16/9;
-  height: auto;
-}
-
-.article-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.article-meta {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 0.75rem;
-}
-
-.article-meta .category {
-  background: rgba(240, 98, 42, 0.15);
-  color: #9a330f;
-  padding: 4px 10px;
-  border-radius: 100px;
-  font-weight: 700;
-  font-size: 0.6875rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.meta-divider {
-  width: 4px;
-  height: 4px;
-  background: #cbd5e1;
-  border-radius: 50%;
-}
-
-.article-meta .date,
-.article-meta .read-time {
-  color: #19212e;
-  font-size: 0.75rem;
-}
-
-.read-article-link {
-  color: #b83e12;
-  font-weight: 600;
-  font-size: 0.8125rem;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  transition: gap 0.2s ease;
-}
-
-.read-article-link:hover {
-  gap: 8px;
-}
-
-.article-content {
-  padding: 1.25rem;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-}
-
-.article-content h3 {
-  font-size: 1.0625rem;
-  font-weight: 700;
-  margin-bottom: 0.625rem;
-  line-height: 1.4;
-}
-
-.article-content h3 a {
-  color: #b83e12;
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-
-.article-content h3 a:hover {
-  color: #b83e12;
-}
-
-.article-content p {
-  color: #19212e;
-  line-height: 1.65;
-  margin-bottom: 1rem;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  font-size: 0.875rem;
-}
-
-/* Sidebar */
-.blog-sidebar {
-  position: static;
-  height: fit-content;
-}
-
-.sidebar-widget {
-  background: #f7f8fa;
-  border-radius: 14px;
-  padding: 1.5rem;
-  margin-bottom: 1.25rem;
-  border: 1px solid rgba(25, 33, 46, 0.07);
-}
-
-.sidebar-widget h3 {
-  font-size: 1rem;
-  font-weight: 700;
-  color: #19212e;
-  margin-bottom: 1rem;
-}
-
-.sidebar-widget p {
-  color: #19212e;
-  line-height: 1.65;
-  margin-bottom: 1rem;
-  font-size: 0.875rem;
-}
-
-.cta-button {
-  display: inline-block;
-  background: linear-gradient(135deg, rgba(240, 98, 42, 0.1), rgba(240, 98, 42, 0.05));
-  border: 1px solid rgba(240, 98, 42, 0.15);
-  color: #b83e12;
-  padding: 10px 20px;
-  border-radius: 100px;
-  text-decoration: none;
-  font-weight: 700;
-  font-size: 0.8125rem;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.cta-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(249, 115, 22, 0.3);
-}
-
-.categories-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.categories-list li {
-  margin-bottom: 4px;
-}
-
-.category-link {
-  color: #19212e;
-  text-decoration: none;
-  padding: 8px 12px;
-  display: block;
-  border-radius: 8px;
-  transition: all 0.2s ease;
-  font-size: 0.875rem;
-}
-
-.category-link:hover,
-.category-link.active {
-  color: #b83e12;
-  background: #fff7ed;
-}
-
-.recent-article {
-  display: flex;
-  gap: 12px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid rgba(25, 33, 46, 0.07);
-  margin-bottom: 12px;
-}
-
-.recent-article:last-child {
-  border-bottom: none;
-  margin-bottom: 0;
-  padding-bottom: 0;
-}
-
-.recent-image {
-  flex-shrink: 0;
-  border-radius: 8px;
-  overflow: hidden;
-  width: 70px;
-  height: 52px;
-}
-
-.recent-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.recent-content h4 {
-  font-size: 0.8125rem;
-  font-weight: 600;
-  line-height: 1.4;
-  margin-bottom: 4px;
-}
-
-.recent-content h4 a {
-  color: #b83e12;
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-
-.recent-content h4 a:hover {
-  color: #b83e12;
-}
-
-.recent-date {
-  font-size: 0.6875rem;
-  color: #19212e;
-}
-
-/* Newsletter Widget */
-.newsletter-widget {
-  background: linear-gradient(135deg, #f0622a 0%, #ec5a20 100%);
-  color: #19212e;
-  border: none;
-}
-
-.newsletter-widget h3 {
-  color: #19212e;
-}
-
-.newsletter-widget p {
-  color: #19212e;
-}
-
-.newsletter-form {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.newsletter-form input {
-  padding: 12px 14px;
-  border: none;
-  border-radius: 10px;
-  font-size: 0.875rem;
-  background: rgba(255, 255, 255, 0.09);
-}
-
-.newsletter-form input::placeholder {
-  color: #19212e;
-}
-
-.newsletter-form button {
-  background: rgba(255, 255, 255, 0.09);
-  color: #19212e;
-  border: none;
-  padding: 12px;
-  border-radius: 10px;
-  font-weight: 700;
-  font-size: 0.8125rem;
-  cursor: pointer;
-  transition: background 0.3s ease;
-}
-
-.newsletter-form button:hover {
-  background: rgba(255, 255, 255, 0.09);
-}
-
-/* CTA Section */
-.cta-section {
-  padding: 5rem 0;
-  background: #f7f8fa;
-}
-
-.cta-section h2 {
-  font-size: 1.75rem;
-  font-weight: 800;
-  color: #19212e;
-  margin-bottom: 1rem;
-  letter-spacing: -0.02em;
-}
-
-.cta-section p {
-  font-size: 1rem;
-  color: #19212e;
-  margin-bottom: 2rem;
-  line-height: 1.65;
-}
-
-.cta-buttons {
-  display: flex;
-  gap: 12px;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-
-.cta-primary {
-  background: linear-gradient(135deg, rgba(240, 98, 42, 0.1), rgba(240, 98, 42, 0.05));
-  border: 1px solid rgba(240, 98, 42, 0.15);
-  color: #b83e12;
-  padding: 14px 28px;
-  border-radius: 100px;
-  text-decoration: none;
-  font-weight: 700;
-  font-size: 0.875rem;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.cta-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 30px rgba(249, 115, 22, 0.3);
-}
-
-.cta-secondary {
-  background: transparent;
-  color: #b83e12;
-  border: 2px solid #f0622a;
-  padding: 12px 26px;
-  border-radius: 12px;
-  text-decoration: none;
-  font-weight: 700;
-  font-size: 0.875rem;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.cta-secondary:hover {
-  background: #f0622a;
-  color: #19212e;
-}
-
-/* Responsive Design */
-@media (max-width: 1024px) {
-  .blog-layout {
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
-  }
-
-  .featured-content {
-    grid-template-columns: 1fr;
-  }
-
-  .featured-text {
-    padding: 1.5rem;
-  }
-
-  .blog-sidebar {
-    position: static;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1rem;
-  }
-}
-
-@media (max-width: 768px) {
-  .blog-section,
-  .cta-section {
-    padding: 3.5rem 0;
-  }
-
-  .articles-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .blog-sidebar {
-    grid-template-columns: 1fr;
-  }
-
-  .filter-container {
-    justify-content: flex-start;
-    overflow-x: auto;
-    padding-bottom: 8px;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .filter-btn {
-    white-space: nowrap;
-  }
-
-  .cta-buttons {
-    flex-direction: column;
-    align-items: center;
-  }
-}
-
-@media (max-width: 480px) {
-  .blog-section,
-  .cta-section {
-    padding: 3rem 0;
-  }
-
-  .featured-text h2 {
-    font-size: 1.25rem;
-  }
-
-  .sidebar-widget {
-    padding: 1.25rem;
-  }
-}
-</style>
-
 <script>
-document.addEventListener('DOMContentLoaded', function() {
-  // Get elements
-  const searchInput = document.getElementById('blogSearch');
-  const searchButton = document.querySelector('.search-button');
-  const articleCards = document.querySelectorAll('.article-card');
-  const featuredArticle = document.querySelector('.featured-article');
-
-  
-  // Function to filter articles by search term
-  function filterBySearch() {
-    const searchTerm = searchInput.value.toLowerCase();
-    
-    // Only filter if search term is not empty
-    if (!searchTerm) {
-      // Reset display
-      articleCards.forEach(card => card.style.display = '');
-      featuredArticle.style.display = '';
-      return;
-    }
-    
-    // Match featured article
-    const featuredTitle = featuredArticle?.querySelector('h2')?.textContent.toLowerCase();
-    const featuredExcerpt = featuredArticle?.querySelector('p')?.textContent.toLowerCase();
-    
-    if (featuredTitle?.includes(searchTerm) || featuredExcerpt?.includes(searchTerm)) {
-      featuredArticle.style.display = '';
-    } else {
-      featuredArticle.style.display = 'none';
-    }
-    
-    // Match regular articles
-    articleCards.forEach(card => {
-      const title = card.querySelector('h3')?.textContent.toLowerCase() || '';
-      const excerpt = card.querySelector('p')?.textContent.toLowerCase() || '';
-      
-      if (title.includes(searchTerm) || excerpt.includes(searchTerm)) {
-        card.style.display = '';
-      } else {
-        card.style.display = 'none';
-      }
-    });
-  }
-  
-  if (searchInput && searchButton) {
-    // Search on button click
-    searchButton.addEventListener('click', function(e) {
-      e.preventDefault();
-      filterBySearch();
-    });
-    
-    // Search on Enter key
-    searchInput.addEventListener('keypress', function(e) {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        filterBySearch();
-      }
-    });
-    
-    // Also add input event for realtime search
-    searchInput.addEventListener('input', function() {
-      if (this.value.length >= 3 || this.value.length === 0) {
-        filterBySearch();
-      }
-    });
-  }
-
-});
+  import '../components/bf/scripts/blogFilter';
 </script>

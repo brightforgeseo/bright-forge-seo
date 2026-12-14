@@ -1,13 +1,26 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
-import ServiceEvidencePanel from '../components/ServiceEvidencePanel.astro';
 import serviceEvidence from '../data/serviceEvidence.json';
 import LegacyHeader from '../components/LegacyHeader.astro';
 import Footer from '../components/Footer.astro';
-import ContactSection from '../components/ContactSection.astro';
-import Hero from '../components/Hero.astro';
-import ButtonPrimary from '../components/ButtonPrimary.astro';
-import ButtonSecondary from '../components/ButtonSecondary.astro';
+import HeroTrust from '../components/bf/HeroTrust.astro';
+import ProofResults from '../components/bf/ProofResults.astro';
+import EvidenceSection from '../components/bf/EvidenceSection.astro';
+import ContactBand from '../components/bf/ContactBand.astro';
+import PageHero from '../components/bf/PageHero.astro';
+import Breadcrumbs from '../components/bf/Breadcrumbs.astro';
+import ProofPanel from '../components/bf/ProofPanel.astro';
+import Button from '../components/bf/Button.astro';
+import Section from '../components/bf/Section.astro';
+import SectionHeading from '../components/bf/SectionHeading.astro';
+import Tile from '../components/bf/Tile.astro';
+import Steps from '../components/bf/Steps.astro';
+import ProblemChecklist from '../components/bf/ProblemChecklist.astro';
+import Faq from '../components/bf/Faq.astro';
+import CtaBand from '../components/bf/CtaBand.astro';
+import { autoGrid, card, cardDark } from '../components/bf/classes';
+import { technicalProof } from '../lib/bfProof';
+import { escapeHtml } from '../lib/escapeHtml';
 
 const technicalChecks = [
   {
@@ -121,9 +134,36 @@ const faqs = [
   { question: 'Is ongoing technical SEO needed after the first fixes?', answer: 'That depends on how often the site changes. The first round clears the faults that exist today. New ones arrive with releases, plugin updates, template edits and new content. On an ongoing program we repeat the crawl comparison and the Search Console checks as the site changes, and we check each release before and after it goes live. A small site that rarely changes may only need a periodic review. The scope, one-off or ongoing, is set out in the written proposal.' },
   { question: 'Can you provide technical SEO for overseas businesses and agencies?', answer: 'Yes. We support direct businesses and white label agency partners in the Philippines and overseas. The technical standards stay the same. Implementation notes, reporting, time-zone handovers and market-specific page architecture are adapted to the client and country.' }
 ];
+const heroStats = [
+  ['Indexation', 'Which pages Google should index, which it should not, and why the two lists differ.'],
+  ['Performance', 'Speed, Core Web Vitals and mobile faults traced to the template that causes them.'],
+  ['Release safety', 'Redirects, crawl controls and templates checked before and after each release.']
+];
+
+const relatedLinks = [
+  ['SEO Services Philippines', '/seo-services-philippines/'],
+  ['SEO Audit Services', '/seo-audit-services/'],
+  ['Website Migration Services', '/website-migration-services/']
+];
+
+const audienceNotes = [
+  ['For founders', 'A priority order with the commercial reason for each item, in plain language.'],
+  ['For marketers', 'Each fix linked to the pages, rankings and inquiries it is meant to help.'],
+  ['For developers', 'Specific tickets with the affected URLs, expected behavior and QA criteria.']
+];
+
+const deliveryNotes = [
+  { kicker: 'Working hours', title: 'Same-day technical collaboration', copy: 'We work 9:00 to 18:00 Manila time and agree the working session and release coverage with each team before work starts, because teams in different time zones do not keep the same hours.', href: '/website-migration-services/', link: 'Release support for site migrations' },
+  { kicker: 'Developer handovers', title: 'Written handovers developers can act on', copy: 'We agree a review window and record unresolved questions in the ticket. Your developer can see the affected template, the proposed change and the test without reconstructing the diagnosis on a call.', href: '/seo-audit-services/', link: 'How our audit handovers work' },
+  { kicker: 'Release windows', title: 'Release checks across time zones', copy: 'We agree the time zone, release window and escalation contact before booking QA. Overnight coverage and turnaround depend on the scope; a launch should never rely on an assumed next-day handover.', href: '/international-seo-services/', link: 'Technical SEO for multi-country sites' },
+  { kicker: 'Agency fulfillment', title: 'Client-safe technical delivery under your brand', copy: 'Agency partners receive prioritized findings, affected URL examples, developer instructions and QA criteria they can present to their client without rebuilding the audit.', href: '/white-label-seo-services-philippines/', link: 'White label technical SEO support' },
+  { kicker: 'Large catalogs', title: 'Technical SEO for ecommerce scale', copy: 'Filters, variants, category architecture and product churn need rules for the whole catalog. A page-by-page checklist cannot keep up with a shop that changes every week.', href: '/ecommerce-seo-services/', link: 'Ecommerce SEO delivery' }
+];
+
 ---
 
 <MainLayout
+  bf
   title="Technical SEO Services Philippines | Bright Forge"
   description="Pages missing from Google? Traffic down after a rebuild? We investigate indexing, speed and redirects, with fixes your developer can test."
   faqs={faqs}
@@ -173,243 +213,125 @@ const faqs = [
 
   <LegacyHeader slot="header" />
 
-  <Hero
-    badgeIcon="fas fa-cogs"
-    badgeText="Technical SEO Services"
-    title="Technical SEO Services Philippines for <span>Site Health, Indexation and Growth</span>"
-    breadcrumbCurrent="Technical SEO Services Philippines"
-  >
-    <Fragment slot="story">
+  <PageHero proof={technicalProof} eyebrow="Technical SEO Services">
+    <Breadcrumbs slot="above" items={[{ label: 'Home', href: '/' }, { label: 'Technical SEO Services Philippines' }]} />
+    <Fragment slot="title">Technical SEO Services Philippines for <span>Site Health, Indexation and Growth</span></Fragment>
+    <Fragment slot="body">
       <p>Pages missing from Google, traffic down after a rebuild, a site that gets slower with every release. We find the crawl, indexing and performance fault behind the symptom, then hand your developer the affected URLs, the evidence and a fix they can test. Our Philippines-based team does this for local and international websites.</p>
     </Fragment>
-
     <Fragment slot="actions">
-      <ButtonPrimary href="/contact/?service=technical-seo#contactForm" text="Request Technical SEO Work" />
-      <ButtonSecondary href="#checks" text="See What We Check" />
+      <Button href="/contact/?service=technical-seo#contactForm">Request Technical SEO Work</Button>
+      <Button href="#checks" variant="ghost">See What We Check</Button>
     </Fragment>
-
-    <Fragment slot="stats">
-      <div class="hero-stats">
-        <div class="stat"><strong>Indexation</strong><span>Which pages Google should index, which it should not, and why the two lists differ.</span></div>
-        <div class="stat"><strong>Performance</strong><span>Speed, Core Web Vitals and mobile faults traced to the template that causes them.</span></div>
-        <div class="stat"><strong>Release safety</strong><span>Redirects, crawl controls and templates checked before and after each release.</span></div>
-      </div>
+    <Fragment slot="note">
+      <HeroTrust context="Technical SEO Services Philippines for Site Health, Indexation and Growth" />
+      <p class="m-0 mt-2">Based in the Philippines. Working across the world. British-led SEO. Clear priorities, experienced people and work you can see. <a href="/case-studies/" class="font-semibold text-ink underline hover:text-ember">Explore our work</a></p>
     </Fragment>
-  </Hero>
+  </PageHero>
 
-  <section class="diagnosis-section">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="diagnosis-layout">
-        <div class="diagnosis-copy">
-          <span class="eyebrow">What you get</span>
-          <h2>Every technical SEO fault comes back as <span>a brief your developer can test</span></h2>
-          <p>You receive one short brief per fault: the affected URLs with the evidence, the change written for a developer, and the acceptance check we will run once it is live. Briefs arrive in priority order, so the first one your team opens is the one that matters most to search.</p>
-          <p>These faults rarely announce themselves. A service page has disappeared from search after a release. Product filters keep generating new URLs. The mobile page loads, but its inquiry button shifts while someone is trying to tap it. In each case the page looks normal to the person who owns it, and the homepage looks fine. The problem surfaces later as stalled rankings, pages that refuse to index, or a site that slows a little more with each new plugin, script or template change.</p>
-          <p>We provide technical SEO from the Philippines for local businesses and for teams around the world. If you need a wider diagnosis before choosing the work, start with <a href="/seo-audit-services/">SEO audits</a>. If the fault is a blocked page or a page Google treats as missing, our guides to <a href="/blog/robots-txt-mistakes-that-block-google/">robots.txt mistakes</a> and <a href="/blog/soft-404s-in-search-console/">soft 404s in Search Console</a> show the kind of evidence we collect.</p>
-          <p>Before work starts, we agree whether we are advising your developer or implementing changes with authorized access. We also name the release owner, the staging environment and who can approve or reverse a change.</p>
-          <p>The commercial case is simple. When Google spends its crawl on duplicates, misses key pages, cannot render the content or receives conflicting signals, your content and links have to work harder for the same result. Fixing the build lets the rest of the campaign count.</p>
-        </div>
-        <aside class="diagnosis-panel" aria-label="Technical SEO audit priorities">
-          <h3>The problems we are usually called in for</h3>
-          <ul>
-            {issueTypes.map((issue) => <li>{issue}</li>)}
-          </ul>
-        </aside>
-      </div>
+  <Section pad="py-16" tone="tint">
+    <SectionHeading eyebrow="Three core capabilities" title="Indexation, performance and release safety" />
+    <div class="grid gap-4" style={autoGrid(280)}>
+      {heroStats.map(([title, text], i) => <Tile kicker={String(i + 1).padStart(2, '0')} title={title} text={text} />)}
     </div>
-  </section>
+  </Section>
 
-  <section id="checks" class="checks-section">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="section-heading">
-        <span class="eyebrow">What we check</span>
-        <h2>The six areas a <span>technical SEO</span> review covers, and what we record in each</h2>
-        <p>A crawler will report thousands of warnings on almost any site. We read each area for the faults that hold back search visibility, damage the visitor's experience or make the next release risky, and we record them against real URLs.</p>
-      </div>
-      <div class="checks-list">
-        {technicalChecks.map((check, index) => (
-          <article class="check-item">
-            <span>{String(index + 1).padStart(2, '0')}</span>
-            <div>
-              <h3>{check.title}</h3>
-              <p>{check.copy}</p>
-            </div>
-          </article>
-        ))}
-      </div>
+  <Section>
+    <SectionHeading eyebrow="What you get" title="Every technical SEO fault comes back as <span>a brief your developer can test</span>" wide>
+      <p>You receive one short brief per fault: the affected URLs with the evidence, the change written for a developer, and the acceptance check we will run once it is live. Briefs arrive in priority order, so the first one your team opens is the one that matters most to search.</p>
+      <p>These faults rarely announce themselves. A service page has disappeared from search after a release. Product filters keep generating new URLs. The mobile page loads, but its inquiry button shifts while someone is trying to tap it. In each case the page looks normal to the person who owns it, and the homepage looks fine. The problem surfaces later as stalled rankings, pages that refuse to index, or a site that slows a little more with each new plugin, script or template change.</p>
+      <p>We provide technical SEO from the Philippines for local businesses and for teams around the world. If you need a wider diagnosis before choosing the work, start with <a href="/seo-audit-services/">SEO audits</a>. If the fault is a blocked page or a page Google treats as missing, our guides to <a href="/blog/robots-txt-mistakes-that-block-google/">robots.txt mistakes</a> and <a href="/blog/soft-404s-in-search-console/">soft 404s in Search Console</a> show the kind of evidence we collect.</p>
+      <p>Before work starts, we agree whether we are advising your developer or implementing changes with authorized access. We also name the release owner, the staging environment and who can approve or reverse a change.</p>
+      <p>The commercial case is simple. When Google spends its crawl on duplicates, misses key pages, cannot render the content or receives conflicting signals, your content and links have to work harder for the same result. Fixing the build lets the rest of the campaign count.</p>
+    </SectionHeading>
+    <div class="flex flex-col gap-5" aria-label="Technical SEO audit priorities">
+      <h3 class="m-0 font-display text-2xl font-bold leading-tight text-ink">The problems we are usually called in for</h3>
+      <ProblemChecklist items={issueTypes} cta={{ label: 'Send these to us', href: '/contact/?service=technical-seo#contactForm' }} />
     </div>
-  </section>
+  </Section>
 
-  <section class="fit-section">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="fit-layout">
-        <div>
-          <span class="eyebrow">Who it is for</span>
-          <h2>Four situations where technical SEO comes <span>before more content or links</span></h2>
-          <p>Technical work earns its place when something outside the copy is limiting results: before a major release, on a large site, or when rankings and indexation behave in ways the content cannot explain. We work on WordPress, Shopify and WooCommerce sites and on JavaScript framework builds. Our own site runs on Astro, and our <a href="/development/">web development team</a> builds with the same checks in mind.</p>
-        </div>
-        <div class="fit-list">
-          {fitBlocks.map((block) => (
-            <article>
-              <h3>{block.title}</h3>
-              <p>{block.copy}</p>
-            </article>
-          ))}
-        </div>
-      </div>
+  <Section id="checks" tone="dark">
+    <SectionHeading dark eyebrow="What we check" title="The six areas a <span>technical SEO</span> review covers, and what we record in each" text="A crawler will report thousands of warnings on almost any site. We read each area for the faults that hold back search visibility, damage the visitor's experience or make the next release risky, and we record them against real URLs." />
+    <div class="grid gap-4" style={autoGrid(320)}>
+      {technicalChecks.map((check, index) => <Tile tone="dark" kicker={String(index + 1).padStart(2, '0')} title={check.title} text={check.copy} />)}
     </div>
-  </section>
+  </Section>
 
-  <section class="process-section">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="process-layout">
-        <div class="process-intro">
-          <span class="eyebrow">How we work</span>
-          <h2>Reproduce the fault, agree the change, <span>test the release</span></h2>
-          <p>Take one example. A category page loads normally while its canonical points to a different category. We record the returned HTML and the affected template, confirm which URL should be indexed, then check the approved canonical on staging and on the live site. We also check the sibling categories, so one fix does not break another.</p>
-        </div>
-        <div class="timeline">
-          {processSteps.map((step) => (
-            <article class="timeline-item">
-              <span>{step.label}</span>
-              <h3>{step.title}</h3>
-              <p>{step.copy}</p>
-            </article>
-          ))}
-        </div>
-      </div>
+  <Section pad="py-16" tone="tint">
+    <SectionHeading eyebrow="How we work" title="Reproduce the fault, agree the change, <span>test the release</span>" wide>
+      <p>Take one example. A category page loads normally while its canonical points to a different category. We record the returned HTML and the affected template, confirm which URL should be indexed, then check the approved canonical on staging and on the live site. We also check the sibling categories, so one fix does not break another.</p>
+    </SectionHeading>
+    <Steps steps={processSteps.map((step) => ({ title: step.title, text: step.copy }))} />
+  </Section>
+
+  <Section tone="dark">
+    <SectionHeading dark eyebrow="Who it is for" title="Four situations where technical SEO comes <span>before more content or links</span>" wide>
+      <p>Technical work earns its place when something outside the copy is limiting results: before a major release, on a large site, or when rankings and indexation behave in ways the content cannot explain. We work on WordPress, Shopify and WooCommerce sites and on JavaScript framework builds. Our own site runs on Astro, and our <a href="/development/">web development team</a> builds with the same checks in mind.</p>
+    </SectionHeading>
+    <div class="grid gap-4" style={autoGrid(260)}>
+      {fitBlocks.map((block) => <Tile tone="dark" title={block.title} text={block.copy} />)}
     </div>
-  </section>
+  </Section>
 
-  <section class="proof-section">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="proof-layout">
-        <div class="proof-copy">
-          <span class="eyebrow">Commercial impact</span>
-          <h2>What <span>technical SEO</span> protects: the organic traffic a release can quietly break</h2>
-          <p>Organic growth rests on a site that is accessible, fast, internally coherent and safe to change. Most losses in this area are silent: a template edit, a plugin update or a hurried launch removes pages from search and nobody notices until the monthly report. Technical SEO shortens the time between the fault and the fix.</p>
-          <div class="proof-links">
-            <a href="/seo-services-philippines/">SEO Services Philippines</a>
-            <a href="/seo-audit-services/">SEO Audit Services</a>
-            <a href="/website-migration-services/">Website Migration Services</a>
-          </div>
-        </div>
-        <div class="proof-cards">
-          {proofItems.map((item) => (
-            <article>
-              <h3>{item.title}</h3>
-              <p>{item.copy}</p>
-            </article>
-          ))}
-        </div>
-      </div>
+  <Section>
+    <SectionHeading eyebrow="Commercial impact" title="What <span>technical SEO</span> protects: the organic traffic a release can quietly break" wide>
+      <p>Organic growth rests on a site that is accessible, fast, internally coherent and safe to change. Most losses in this area are silent: a template edit, a plugin update or a hurried launch removes pages from search and nobody notices until the monthly report. Technical SEO shortens the time between the fault and the fix.</p>
+    </SectionHeading>
+    <ul class="m-0 flex list-none flex-wrap gap-2.5 p-0">
+      {relatedLinks.map(([text, href]) => (
+        <li><a href={href} class="inline-flex min-h-11 items-center rounded-full border border-line-strong bg-white px-4 text-sm font-semibold text-ink no-underline transition hover:border-forge hover:bg-forge/10">{text}</a></li>
+      ))}
+    </ul>
+    <div class="grid gap-4" style={autoGrid(280)}>
+      {proofItems.map((item) => <Tile title={item.title} text={item.copy} />)}
     </div>
-  </section>
+  </Section>
 
-  <section class="collab-section">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="collab-panel">
-        <span class="eyebrow">Developer friendly</span>
-        <h2>The handoff <span>your developer</span> receives: one row per fault, ready to test</h2>
-        <p>Each row carries seven fields: review date, review scope, page URL, observed issue, recommended action, the reason for it, and the acceptance check. A developer can reproduce the issue from the row alone, because it states the request URL, the device or rendering conditions, the observed output and the expected behavior. We attach the approval the change depends on and a check your team can repeat without us.</p>
-        <p>One row from the sample reads: two Service definitions described the same canonical URL; keep the country-specific definition and remove the generic duplicate; accept when the rendered JSON-LD parses with exactly one Service definition for that URL. <a href="/samples/technical-review-handoff.csv">View our technical review handoff sample</a>, a pre-repair review of our own website showing findings and acceptance checks, not client results.</p>
-        <div class="collab-grid">
-          <div><strong>For founders</strong><span>A priority order with the commercial reason for each item, in plain language.</span></div>
-          <div><strong>For marketers</strong><span>Each fix linked to the pages, rankings and inquiries it is meant to help.</span></div>
-          <div><strong>For developers</strong><span>Specific tickets with the affected URLs, expected behavior and QA criteria.</span></div>
-        </div>
-      </div>
+  <Section tone="tint">
+    <SectionHeading eyebrow="Developer friendly" title="The handoff <span>your developer</span> receives: one row per fault, ready to test" wide>
+      <p>Each row carries seven fields: review date, review scope, page URL, observed issue, recommended action, the reason for it, and the acceptance check. A developer can reproduce the issue from the row alone, because it states the request URL, the device or rendering conditions, the observed output and the expected behavior. We attach the approval the change depends on and a check your team can repeat without us.</p>
+      <p>One row from the sample reads: two Service definitions described the same canonical URL; keep the country-specific definition and remove the generic duplicate; accept when the rendered JSON-LD parses with exactly one Service definition for that URL. <a href="/samples/technical-review-handoff.csv">View our technical review handoff sample</a>, a pre-repair review of our own website showing findings and acceptance checks, not client results.</p>
+    </SectionHeading>
+    <div class="grid gap-4" style={autoGrid(260)}>
+      {audienceNotes.map(([title, text]) => <Tile title={title} text={text} />)}
     </div>
-  </section>
+  </Section>
 
-  <section class="international-section" id="international-delivery">
-    <div class="max-w-7xl mx-auto px-6 international-layout">
-      <div class="international-copy">
-        <span class="eyebrow">International delivery</span>
-        <h2>Philippines-based technical SEO for <span>overseas sites and agency teams</span></h2>
-        <p>A multi-country site may use separate domains, regional folders or one shared catalog. We check the intended audience of each version alongside its canonicals, regional tags and internal links, then brief the team responsible for that platform.</p>
-        <p>We work directly with businesses and behind the scenes for agencies. Each engagement defines who owns implementation, how staging is reviewed, which market is affected and what evidence will prove the release worked.</p>
-      </div>
-      <div class="delivery-notes">
-        <article>
-          <span>Working hours</span>
-          <div>
-            <h3>Same-day technical collaboration</h3>
-            <p>We work 9:00 to 18:00 Manila time and agree the working session and release coverage with each team before work starts, because teams in different time zones do not keep the same hours.</p>
-            <a href="/website-migration-services/">Release support for site migrations →</a>
-          </div>
+  <Section id="international-delivery" tone="dark">
+    <SectionHeading dark eyebrow="International delivery" title="Philippines-based technical SEO for <span>overseas sites and agency teams</span>" wide>
+      <p>A multi-country site may use separate domains, regional folders or one shared catalog. We check the intended audience of each version alongside its canonicals, regional tags and internal links, then brief the team responsible for that platform.</p>
+      <p>We work directly with businesses and behind the scenes for agencies. Each engagement defines who owns implementation, how staging is reviewed, which market is affected and what evidence will prove the release worked.</p>
+    </SectionHeading>
+    <div class="grid gap-4" style={autoGrid(300)}>
+      {deliveryNotes.map((note) => (
+        <article class:list={[cardDark, 'flex flex-col gap-2.5 hover:translate-y-0']}>
+          <p class="m-0 font-display text-sm font-bold text-glow">{note.kicker}</p>
+          <h3 class="m-0 font-display text-xl font-bold leading-tight text-white">{note.title}</h3>
+          <p class="m-0 text-[15px] leading-[1.55] text-mist">{note.copy}</p>
+          <a href={note.href} class="mt-auto inline-flex min-h-11 items-center self-start text-[15px] font-semibold text-white underline hover:text-glow">{note.link} <span aria-hidden="true" class="ml-1">→</span></a>
         </article>
-        <article>
-          <span>Developer handovers</span>
-          <div>
-            <h3>Written handovers developers can act on</h3>
-            <p>We agree a review window and record unresolved questions in the ticket. Your developer can see the affected template, the proposed change and the test without reconstructing the diagnosis on a call.</p>
-            <a href="/seo-audit-services/">How our audit handovers work →</a>
-          </div>
-        </article>
-        <article>
-          <span>Release windows</span>
-          <div>
-            <h3>Release checks across time zones</h3>
-            <p>We agree the time zone, release window and escalation contact before booking QA. Overnight coverage and turnaround depend on the scope; a launch should never rely on an assumed next-day handover.</p>
-            <a href="/international-seo-services/">Technical SEO for multi-country sites →</a>
-          </div>
-        </article>
-        <article>
-          <span>Agency fulfillment</span>
-          <div>
-            <h3>Client-safe technical delivery under your brand</h3>
-            <p>Agency partners receive prioritized findings, affected URL examples, developer instructions and QA criteria they can present to their client without rebuilding the audit.</p>
-            <a href="/white-label-seo-services-philippines/">White label technical SEO support →</a>
-          </div>
-        </article>
-        <article>
-          <span>Large catalogs</span>
-          <div>
-            <h3>Technical SEO for ecommerce scale</h3>
-            <p>Filters, variants, category architecture and product churn need rules for the whole catalog. A page-by-page checklist cannot keep up with a shop that changes every week.</p>
-            <a href="/ecommerce-seo-services/">Ecommerce SEO delivery →</a>
-          </div>
-        </article>
-      </div>
+      ))}
     </div>
-  </section>
+  </Section>
 
-  <section class="faq-section">
-    <div class="max-w-4xl mx-auto px-6">
-      <div class="section-heading">
-        <span class="eyebrow">Technical SEO FAQs</span>
-        <h2><span>Technical SEO questions</span> we answer before the work is scoped</h2>
-        <p>Short answers on scope, developers, timing and what technical work can and cannot do for rankings.</p>
-      </div>
-      <div class="faq-list">
-        {faqs.map((faq) => (
-          <details class="faq-item">
-            <summary>{faq.question}</summary>
-            <p>{faq.answer}</p>
-          </details>
-        ))}
-      </div>
-    </div>
-  </section>
+  <ProofResults />
 
-  <section class="final-cta-section">
-    <div class="max-w-5xl mx-auto px-6">
-      <div class="final-cta-panel">
-        <span class="eyebrow">Start with the crawl</span>
-        <h2>Book <span>technical SEO</span> work before the next release, redesign or migration</h2>
-        <p>Send us the site and the symptom. We will review the technical layer, name the highest-risk faults and tell you what to fix first, scoped in a written proposal.</p>
-        <div class="final-actions">
-          <ButtonPrimary href="/contact/?service=technical-seo#contactForm" text="Request Technical SEO Work" />
-          <ButtonSecondary href="/case-studies/" text="View SEO Case Studies" />
-        </div>
-      </div>
-    </div>
-  </section>
+  <EvidenceSection panel={serviceEvidence['technical-seo-services-philippines']} />
 
-  <ServiceEvidencePanel panel={serviceEvidence['technical-seo-services-philippines']} />
+  <CtaBand
+    eyebrow="Start with the crawl"
+    title="Book <span>technical SEO</span> work before the next release, redesign or migration"
+    text="Send us the site and the symptom. We will review the technical layer, name the highest-risk faults and tell you what to fix first, scoped in a written proposal."
+    primary={{ label: 'Request Technical SEO Work', href: '/contact/?service=technical-seo#contactForm' }}
+    secondary={{ label: 'View SEO Case Studies', href: '/case-studies/' }}
+  />
 
-  <ContactSection href="/contact/?service=technical-seo#contactForm" />
+  <Section pad="py-16" tone="tint">
+    <SectionHeading eyebrow="Technical SEO FAQs" title="<span>Technical SEO questions</span> we answer before the work is scoped" text="Short answers on scope, developers, timing and what technical work can and cannot do for rankings." />
+    <Faq items={faqs.map((faq) => ({ q: faq.question, a: `<p>${escapeHtml(faq.answer)}</p>` }))} />
+  </Section>
+
+  <ContactBand href="/contact/?service=technical-seo#contactForm" />
   <Footer slot="footer" />
 </MainLayout>
 

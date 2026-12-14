@@ -2,10 +2,22 @@
 import MainLayout from '../layouts/MainLayout.astro';
 import LegacyHeader from '../components/LegacyHeader.astro';
 import Footer from '../components/Footer.astro';
-import ContactSection from '../components/ContactSection.astro';
-import Hero from '../components/Hero.astro';
-import ButtonPrimary from '../components/ButtonPrimary.astro';
-import ButtonSecondary from '../components/ButtonSecondary.astro';
+import PageHero from '../components/bf/PageHero.astro';
+import Breadcrumbs from '../components/bf/Breadcrumbs.astro';
+import ProofPanel from '../components/bf/ProofPanel.astro';
+import HeroTrust from '../components/bf/HeroTrust.astro';
+import Section from '../components/bf/Section.astro';
+import SectionHeading from '../components/bf/SectionHeading.astro';
+import Tile from '../components/bf/Tile.astro';
+import Button from '../components/bf/Button.astro';
+import Faq from '../components/bf/Faq.astro';
+import CtaBand from '../components/bf/CtaBand.astro';
+import ProofResults from '../components/bf/ProofResults.astro';
+import EvidenceSection from '../components/bf/EvidenceSection.astro';
+import ContactBand from '../components/bf/ContactBand.astro';
+import { autoGrid, card, eyebrow, eyebrowDark, h2 } from '../components/bf/classes';
+import { serviceProof } from '../lib/bfServiceProof';
+import '../styles/bf-service.css';
 
 const proofItems = [
   {
@@ -152,6 +164,7 @@ const faqs = [
 ---
 
 <MainLayout
+  bf
   title="Link Building Services Philippines | Backlink Outreach"
   description="Link building services in the Philippines: backlink audits, relevant outreach, prospect review, paid-link qualification and transparent placement reporting."
   keywords="link building services Philippines, backlink services Philippines, SEO link building Philippines, white hat link building, backlink audit services"
@@ -202,114 +215,68 @@ const faqs = [
 
   <LegacyHeader slot="header" />
 
-  <Hero
-    badgeIcon="fas fa-link"
-    badgeText="Link Building"
-    title="Link Building Services Philippines for <span>Relevant Backlinks</span>"
-    breadcrumbCurrent="Link Building Services Philippines"
-  >
-    <Fragment slot="story">
+  <PageHero proof={serviceProof['/backlink-seo-services-philippines/']} eyebrow="Link Building">
+    <Breadcrumbs slot="above" items={[{ label: 'Home', href: '/' }, { label: 'Link Building Services Philippines' }]} />
+    <Fragment slot="title">Link Building Services Philippines for <span>Relevant Backlinks</span></Fragment>
+    <Fragment slot="body">
       <p>Your pages are sound, yet competitors with more referring sites sit above you. Or someone bought links for the domain years ago and nobody can say which of them still matter. Both problems start in the same place: a hard look at the links you have, before anyone pays for more.</p>
       <p>Bright Forge provides link building services in the Philippines for businesses and agency partners. You get a backlink audit, prospect research, outreach handled by our team and a placement report that records each link and the terms it was placed on. Before contact begins, the outreach brief sets out who signs off brand claims, content and any placement cost, and we check that the destination page deserves the reference before asking for it.</p>
     </Fragment>
-
     <Fragment slot="actions">
-      <ButtonPrimary href="/contact/" text="Get a Backlink Audit" />
-      <ButtonSecondary href="#safe-links" text="See How We Build Links" />
+      <Button href="/contact/">Get a Backlink Audit</Button>
+      <Button href="#safe-links" variant="ghost">See How We Build Links</Button>
     </Fragment>
-
-    <Fragment slot="stats">
-      <div class="link-hero-stats">
-        <div class="stat"><strong>Audit</strong><span>Your current links, anchors, linked pages, risk patterns and the gap to competitors.</span></div>
-        <div class="stat"><strong>Qualify</strong><span>Each prospect checked for relevance, indexation, editorial context and outbound links.</span></div>
-        <div class="stat"><strong>Report</strong><span>Linking URL, target page, anchor, placement terms and what moved afterwards.</span></div>
-      </div>
+    <Fragment slot="note">
+      <dl class="m-0 mb-4 grid max-w-[620px] gap-4 border-b border-line pb-4" style={autoGrid(170)}>
+        <div class="flex flex-col gap-1"><dt class="font-display text-lg font-extrabold text-ink">Audit</dt><dd class="m-0 text-xs leading-snug text-ink-mute">Your current links, anchors, linked pages, risk patterns and the gap to competitors.</dd></div>
+        <div class="flex flex-col gap-1"><dt class="font-display text-lg font-extrabold text-ink">Qualify</dt><dd class="m-0 text-xs leading-snug text-ink-mute">Each prospect checked for relevance, indexation, editorial context and outbound links.</dd></div>
+        <div class="flex flex-col gap-1"><dt class="font-display text-lg font-extrabold text-ink">Report</dt><dd class="m-0 text-xs leading-snug text-ink-mute">Linking URL, target page, anchor, placement terms and what moved afterwards.</dd></div>
+      </dl>
+      <HeroTrust context="Link Building Services Philippines for Relevant Backlinks" />
+      <p class="m-0 mt-2">Based in the Philippines. Working across the world. British-led SEO. Clear priorities, experienced people and work you can see. <a href="/case-studies/" class="font-semibold text-ink underline hover:text-ember">Explore our work</a></p>
     </Fragment>
-  </Hero>
-
-  <section class="intro-section">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="intro-layout">
-        <div class="intro-copy">
-          <span class="eyebrow">What you get, and who it suits</span>
-          <h2>What a <span>backlink campaign</span> with us delivers</h2>
+  </PageHero>
+  <Section tone="tint">
+    <div class="flex flex-wrap items-start gap-x-14 gap-y-10">
+      <div class="flex min-w-0 flex-[1_1_520px] flex-col gap-4">
+        <p class:list={["m-0", eyebrow]}>What you get, and who it suits</p>
+        <h2 class:list={[h2, 'text-ink [&_span]:text-forge-deep [&_em]:text-forge-deep']}>What a <span>backlink campaign</span> with us delivers</h2>
+        <div class="bf-prose">
           <p>Philippine businesses and teams targeting overseas markets can use the service directly or through an agency. The prospect list follows the audience: a local trade association, an industry publication and an overseas distributor each reach different readers and call for a different approach.</p>
           <p>This service suits a business whose important pages are well built but sit behind competitors that more websites link to. It also suits a domain with a history of bought links, where someone needs to say which can be left alone. The audit tells you which of the two you are dealing with, and which of your pages lack the links their competitors have.</p>
           <p>Search engines treat links as a sign of trust, and they also recognize patterns. One editorial reference from a relevant publication to a useful service page carries weight. A batch of exact-match anchors on thin websites built to sell placements is a pattern, and it is the kind that gets a site noticed for the wrong reason. So we start with the site, the target pages and the market. If a page is too weak to rank, or the profile already carries risk, we tell you to deal with that first, because a link to a poor page is wasted.</p>
         </div>
-        <aside class="authority-panel" aria-label="Link building judgment points">
-          <h3>Five questions we answer before outreach starts</h3>
-          <ul>
-            <li>Which of your pages need more authority, and which do not?</li>
-            <li>Which competitor links are worth studying?</li>
-            <li>Who controls the editorial wording and the link attributes?</li>
-            <li>Which placements would we turn down, and why?</li>
-            <li>How will the link work connect to rankings and inquiries?</li>
-          </ul>
-        </aside>
       </div>
+      <aside aria-label="Link building judgment points" class="flex min-w-0 flex-[0_1_420px] flex-col gap-3 rounded-[18px] bg-ink p-7"><h3 class:list={["m-0", eyebrowDark]}>Five questions we answer before outreach starts</h3><ul class="m-0 flex list-none flex-col gap-3 p-0"><li class="flex gap-3 text-[15px] leading-[1.55] text-white"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" class="mt-0.5 flex-none"><rect width="20" height="20" rx="6" fill="#F26522"/><path d="M5.5 10.5l3 3 6-7" stroke="#1A1F2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Which of your pages need more authority, and which do not?</span></li><li class="flex gap-3 text-[15px] leading-[1.55] text-white"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" class="mt-0.5 flex-none"><rect width="20" height="20" rx="6" fill="#F26522"/><path d="M5.5 10.5l3 3 6-7" stroke="#1A1F2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Which competitor links are worth studying?</span></li><li class="flex gap-3 text-[15px] leading-[1.55] text-white"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" class="mt-0.5 flex-none"><rect width="20" height="20" rx="6" fill="#F26522"/><path d="M5.5 10.5l3 3 6-7" stroke="#1A1F2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Who controls the editorial wording and the link attributes?</span></li><li class="flex gap-3 text-[15px] leading-[1.55] text-white"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" class="mt-0.5 flex-none"><rect width="20" height="20" rx="6" fill="#F26522"/><path d="M5.5 10.5l3 3 6-7" stroke="#1A1F2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Which placements would we turn down, and why?</span></li><li class="flex gap-3 text-[15px] leading-[1.55] text-white"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" class="mt-0.5 flex-none"><rect width="20" height="20" rx="6" fill="#F26522"/><path d="M5.5 10.5l3 3 6-7" stroke="#1A1F2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>How will the link work connect to rankings and inquiries?</span></li></ul></aside>
     </div>
-  </section>
-
-  <section class="proof-section">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="proof-grid">
-        {proofItems.map((item) => (
-          <article class="proof-card">
-            <h3>{item.title}</h3>
-            <p>{item.copy}</p>
-          </article>
-        ))}
-      </div>
+  </Section>
+  <Section pad="py-14" tone="dark">
+    <div class="grid gap-4" style={autoGrid(280)}>
+      {proofItems.map((item) => <Tile tone="dark" title={item.title} text={item.copy} />)}
     </div>
-  </section>
-
-  <section id="safe-links" class="service-section">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="section-heading split-heading">
-        <div>
-          <span class="eyebrow">What we build</span>
-          <h2>Six <span>backlink services</span>, mixed to suit your domain</h2>
-        </div>
-        <p>Few campaigns need all six in equal measure. One site needs new editorial links. Another gains more from recovering lost links, tidying citations, claiming brand mentions or publishing something worth referencing. The audit decides the mix, based on the domain, the competitors and the target pages.</p>
-      </div>
-      <div class="service-grid">
-        {linkTypes.map((item) => (
-          <article class="service-card">
-            <h3>{item.title}</h3>
-            <p>{item.copy}</p>
-          </article>
-        ))}
-      </div>
+  </Section>
+  <Section id="safe-links">
+    <SectionHeading eyebrow="What we build" title="Six <span>backlink services</span>, mixed to suit your domain" wide>
+      <p>Few campaigns need all six in equal measure. One site needs new editorial links. Another gains more from recovering lost links, tidying citations, claiming brand mentions or publishing something worth referencing. The audit decides the mix, based on the domain, the competitors and the target pages.</p>
+    </SectionHeading>
+    <div class="grid gap-4" style={autoGrid(300)}>
+      {linkTypes.map((item, i) => <Tile kicker={String(i + 1).padStart(2, '0')} title={item.title} text={item.copy} />)}
     </div>
-  </section>
-
-  <section class="avoid-section">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="avoid-layout">
-        <div class="avoid-copy">
-          <span class="eyebrow">Placement terms and what we refuse</span>
-          <h2>Paid, sponsored or earned: agree the <span>placement terms</span> before outreach</h2>
-          <p>Payment for advertising is different from an earned editorial reference. Paid or sponsored links need rel="sponsored" or rel="nofollow" qualification, and we report them as paid. We do not count an unqualified paid link as an editorial win. Our article on <a href="/blog/why-cheap-link-building-in-the-philippines-fails/">why cheap link building in the Philippines fails</a> sets out what the shortcuts cost later.</p>
-          <p>Illustrative prospect decision: a manufacturer could pursue a genuine trade-association listing if it meets the membership requirements and the listing helps specifiers find it. An unrelated blog offering keyword anchors for a fee would be rejected as an editorial prospect, whatever its metrics.</p>
-        </div>
-        <div class="avoid-grid">
-          {avoidItems.map((item) => (
-            <article class="avoid-card">
-              <h3>{item.title}</h3>
-              <p>{item.copy}</p>
-            </article>
-          ))}
-        </div>
-      </div>
+  </Section>
+  <Section tone="dark">
+    <SectionHeading eyebrow="Placement terms and what we refuse" title="Paid, sponsored or earned: agree the <span>placement terms</span> before outreach" dark wide>
+      <p>Payment for advertising is different from an earned editorial reference. Paid or sponsored links need rel="sponsored" or rel="nofollow" qualification, and we report them as paid. We do not count an unqualified paid link as an editorial win. Our article on <a href="/blog/why-cheap-link-building-in-the-philippines-fails/">why cheap link building in the Philippines fails</a> sets out what the shortcuts cost later.</p>
+      <p>Illustrative prospect decision: a manufacturer could pursue a genuine trade-association listing if it meets the membership requirements and the listing helps specifiers find it. An unrelated blog offering keyword anchors for a fee would be rejected as an editorial prospect, whatever its metrics.</p>
+    </SectionHeading>
+    <div class="grid gap-4" style={autoGrid(260)}>
+      {avoidItems.map((item) => <Tile tone="dark" title={item.title} text={item.copy} />)}
     </div>
-  </section>
-
-  <section class="pf-section" id="tactics">
-    <div class="pf-wrap">
-      <p class="eyebrow">Tactics, by name</p>
-      <h2>The <span>link building tactics</span> we use and the ones we refuse</h2>
-      <p class="pf-lede">Ask any link building supplier which tactics they use and which they turn down. These are our answers, taken from the services and refusals set out on this page.</p>
+  </Section>
+  <Section id="tactics" tone="tint">
+    <SectionHeading eyebrow="Tactics, by name" title="The <span>link building tactics</span> we use and the ones we refuse">
+      <p>Ask any link building supplier which tactics they use and which they turn down. These are our answers, taken from the services and refusals set out on this page.</p>
+    </SectionHeading>
+    <div class="flex flex-col gap-6">
       <div class="pf-table-wrap"><table class="pf-table">
         <thead><tr><th scope="col">Tactic</th><th scope="col" class="pf-us">Our position</th><th scope="col">Reason</th></tr></thead>
         <tbody>
@@ -326,85 +293,62 @@ const faqs = [
         </tbody>
       </table></div>
     </div>
-  </section>
-
-  <section class="quality-section">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="quality-layout">
-        <div class="quality-panel">
-          <span class="eyebrow">Link quality framework</span>
-          <h2>Eight checks we run on every <span>backlink prospect</span></h2>
+  </Section>
+  <Section>
+    <div class="flex flex-wrap items-start gap-x-14 gap-y-10">
+      <div class="flex min-w-0 flex-[1_1_520px] flex-col gap-4">
+        <p class:list={["m-0", eyebrow]}>Link quality framework</p>
+        <h2 class:list={[h2, 'text-ink [&_span]:text-forge-deep [&_em]:text-forge-deep']}>Eight checks we run on every <span>backlink prospect</span></h2>
+        <div class="bf-prose">
           <p>DA, DR and traffic estimates help us sort a long list, and that is all we use them for. A link earns its place when it is relevant, crawlable, editorially defensible and useful to the wider SEO plan, and each prospect is read against the eight points here before it goes into the outreach brief.</p>
         </div>
-        <ul class="quality-list">
-          {qualityChecks.map((item) => <li>{item}</li>)}
-        </ul>
       </div>
+      <ul class="m-0 grid min-w-0 flex-[1_1_440px] list-none gap-3 p-0 sm:grid-cols-2">
+        {qualityChecks.map((item, i) => <li class="flex gap-3 rounded-[14px] border border-tint-line bg-white p-5 text-[15px] leading-[1.55] text-ink"><span class="font-display text-sm font-bold text-ember">{String(i + 1).padStart(2, '0')}</span><span>{item}</span></li>)}
+      </ul>
     </div>
-  </section>
-
-  <section class="fit-section">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="section-heading centered">
-        <span class="eyebrow">Who this is for</span>
-        <h2>When <span>link building</span> is the right next spend</h2>
-        <p>Backlinks push a sound SEO campaign further. They do far less when the target pages are thin, the site is technically messy or nobody has decided which commercial searches matter. We expect link work to pay in the four situations below, the last of which covers agencies that resell it through our <a href="/white-label-seo-services-philippines/">white label SEO service</a>.</p>
-      </div>
-      <div class="fit-grid">
-        {fitBlocks.map((item) => (
-          <article class="fit-card">
-            <h3>{item.title}</h3>
-            <p>{item.copy}</p>
-          </article>
-        ))}
-      </div>
+  </Section>
+  <Section tone="tint">
+    <SectionHeading eyebrow="Who this is for" title="When <span>link building</span> is the right next spend" wide>
+      <p>Backlinks push a sound SEO campaign further. They do far less when the target pages are thin, the site is technically messy or nobody has decided which commercial searches matter. We expect link work to pay in the four situations below, the last of which covers agencies that resell it through our <a href="/white-label-seo-services-philippines/">white label SEO service</a>.</p>
+    </SectionHeading>
+    <div class="grid gap-4" style={autoGrid(260)}>
+      {fitBlocks.map((item, i) => <Tile title={item.title} text={item.copy} />)}
     </div>
-  </section>
-
-  <section class="process-section backlink-steps">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="section-heading split-heading">
-        <div>
-          <span class="eyebrow">Our process</span>
-          <h2>Five steps from <span>backlink audit</span> to placement report</h2>
-        </div>
-        <p>Before any number of links is discussed, we establish the authority gap, the risk profile and the pages that deserve support. Publishers keep the final say on every mention, and some campaigns need sustained authority building over several months. We publish no rate card: the scope and reporting are set out in a written proposal.</p>
-      </div>
-      <div class="process-rail">
-        {processSteps.map((step) => (
-          <article class="process-step">
-            <span>{step.label}</span>
-            <div>
-              <h3>{step.title}</h3>
-              <p>{step.copy}</p>
-            </div>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="reporting-section">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="reporting-layout">
-        <div>
-          <span class="eyebrow">Reporting</span>
-          <h2>The <span>placement report</span>: eight fields for every link</h2>
+  </Section>
+  <Section>
+    <SectionHeading eyebrow="Our process" title="Five steps from <span>backlink audit</span> to placement report" wide>
+      <p>Before any number of links is discussed, we establish the authority gap, the risk profile and the pages that deserve support. Publishers keep the final say on every mention, and some campaigns need sustained authority building over several months. We publish no rate card: the scope and reporting are set out in a written proposal.</p>
+    </SectionHeading>
+    <ol class="m-0 grid list-none gap-6 p-0" style={autoGrid(210)}>
+      {processSteps.map((step) => (
+        <li class="relative flex flex-col gap-2 border-t-2 border-[#F3C9B0] pt-[22px]">
+          <span aria-hidden="true" class="absolute -top-[7px] left-0 size-3 rounded-full bg-forge"></span>
+          <span class="font-display text-sm font-bold text-ember">{step.label}</span>
+          <h3 class="m-0 font-display text-xl font-bold leading-tight text-ink">{step.title}</h3>
+          <p class="m-0 text-[15px] leading-[1.55] text-ink-soft">{step.copy}</p>
+        </li>
+      ))}
+    </ol>
+  </Section>
+  <Section tone="dark">
+    <div class="flex flex-wrap items-start gap-x-14 gap-y-10">
+      <div class="flex min-w-0 flex-[1_1_520px] flex-col gap-4">
+        <p class:list={["m-0", eyebrowDark]}>Reporting</p>
+        <h2 class:list={[h2, 'text-white [&_span]:text-glow [&_em]:text-glow']}>The <span>placement report</span>: eight fields for every link</h2>
+        <div class="bf-prose bf-prose-dark">
           <p>You should be able to open any link we report and see why it was chosen. A monthly count leaves out the publication, the page the link points to and the terms of the placement, the three things you need to judge it.</p>
           <p>So every link is reported in context, with the fields listed here. We then connect the work to the target pages, ranking movement, Search Console visibility and the wider SEO roadmap.</p>
         </div>
-        <ul class="report-list">
-          {reportFields.map((item) => <li>{item}</li>)}
-        </ul>
       </div>
+      <ul class="m-0 grid min-w-0 flex-[1_1_440px] list-none gap-3 p-0 sm:grid-cols-2">{reportFields.map((item) => <li class="flex gap-3 rounded-[14px] border border-white/15 bg-white/5 p-4 text-[15px] leading-[1.55] text-white"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" class="mt-0.5 flex-none"><rect width="20" height="20" rx="6" fill="#F26522"/><path d="M5.5 10.5l3 3 6-7" stroke="#1A1F2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{item}</span></li>)}</ul>
     </div>
-  </section>
-
-  <section class="pf-section" id="report-layout">
-    <div class="pf-wrap">
-      <p class="eyebrow">Sample report layout</p>
-      <h2>How one line of the <span>placement report</span> reads</h2>
-      <p class="pf-lede">This is the layout, filled in with the illustrative trade-association prospect described earlier on this page. It is an example of the format and does not record a client placement.</p>
+  </Section>
+  <Section tone="white" id="report-layout">
+    <SectionHeading eyebrow="Sample report layout" title="How one line of the <span>placement report</span> reads">
+      <p>This is the layout, filled in with the illustrative trade-association prospect described earlier on this page. It is an example of the format and does not record a client placement.</p>
+    </SectionHeading>
+    <div class="flex flex-col gap-6">
       <div class="pf-table-wrap"><table class="pf-table">
         <thead><tr><th scope="col">Report field</th><th scope="col">What it records</th><th scope="col" class="pf-us">Illustrative entry</th></tr></thead>
         <tbody>
@@ -420,451 +364,26 @@ const faqs = [
       </table></div>
       <p class="pf-note">Illustrative only. No client, publication or result is implied.</p>
     </div>
-  </section>
-
-  <section class="internal-links-section">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="internal-panel">
-        <div>
-          <span class="eyebrow">Connected SEO work</span>
-          <h2>Four services that make <span>backlinks</span> worth more</h2>
-          <p>Link building is usually one part of a wider SEO campaign. A link sends authority to a page, and the page still has to earn the ranking and the inquiry. If your service pages, content, technical health or local signals are weak, we flag that before any budget goes on authority.</p>
-        </div>
-        <div class="internal-links">
-          <a href="/seo-services-philippines/">SEO services Philippines</a>
-          <a href="/content-seo-services-philippines/">SEO content writing services</a>
-          <a href="/technical-seo-services-philippines/">Technical SEO services</a>
-          <a href="/seo-audit-services/">SEO audit services</a>
-        </div>
-      </div>
+  </Section>
+  <Section tone="tint">
+    <SectionHeading eyebrow="Connected SEO work" title="Four services that make <span>backlinks</span> worth more" wide>
+      <p>Link building is usually one part of a wider SEO campaign. A link sends authority to a page, and the page still has to earn the ranking and the inquiry. If your service pages, content, technical health or local signals are weak, we flag that before any budget goes on authority.</p>
+    </SectionHeading>
+    <div class="grid gap-4" style={autoGrid(240)}>
+      <a href="/seo-services-philippines/" class:list={[card, 'group flex items-center justify-between gap-3 border-tint-line font-display text-lg font-bold']}>SEO services Philippines<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M6 4h6v6" /></svg></a>
+      <a href="/content-seo-services-philippines/" class:list={[card, 'group flex items-center justify-between gap-3 border-tint-line font-display text-lg font-bold']}>SEO content writing services<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M6 4h6v6" /></svg></a>
+      <a href="/technical-seo-services-philippines/" class:list={[card, 'group flex items-center justify-between gap-3 border-tint-line font-display text-lg font-bold']}>Technical SEO services<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M6 4h6v6" /></svg></a>
+      <a href="/seo-audit-services/" class:list={[card, 'group flex items-center justify-between gap-3 border-tint-line font-display text-lg font-bold']}>SEO audit services<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M6 4h6v6" /></svg></a>
     </div>
-  </section>
+  </Section>
+  <Section>
+    <SectionHeading eyebrow="Questions buyers ask" title="<span>Backlink and link building FAQs</span>" />
+    <Faq items={faqs.map((f) => ({ q: f.question, a: f.answer }))} />
+  </Section>
+  <ProofResults />
 
-  <section class="faq-section">
-    <div class="max-w-4xl mx-auto px-6">
-      <div class="section-heading centered">
-        <span class="eyebrow">Questions buyers ask</span>
-        <h2><span>Backlink and link building FAQs</span></h2>
-      </div>
-      <div class="faq-list">
-        {faqs.map((item) => (
-          <details class="faq-item">
-            <summary>{item.question}</summary>
-            <p>{item.answer}</p>
-          </details>
-        ))}
-      </div>
-    </div>
-  </section>
+  <CtaBand eyebrow="Start with the audit" title="Find out what your <span>backlink profile</span> is doing for you" text="Send us the domain. We review your current links, anchor text, linked pages, the authority gap to your competitors and any obvious risk patterns, then show where link building fits in the wider SEO plan and which pages should be supported first." primary={{ label: 'Get a Backlink Audit', href: '/contact/' }} secondary={{ label: 'View Case Studies', href: '/case-studies/' }} />
 
-  <section class="cta-section">
-    <div class="max-w-5xl mx-auto px-6">
-      <div class="cta-panel">
-        <span class="eyebrow">Start with the audit</span>
-        <h2>Find out what your <span>backlink profile</span> is doing for you</h2>
-        <p>Send us the domain. We review your current links, anchor text, linked pages, the authority gap to your competitors and any obvious risk patterns, then show where link building fits in the wider SEO plan and which pages should be supported first.</p>
-        <div class="cta-actions">
-          <ButtonPrimary href="/contact/" text="Get a Backlink Audit" />
-          <ButtonSecondary href="/case-studies/" text="View Case Studies" />
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <ContactSection />
+  <ContactBand />
   <Footer slot="footer" />
 </MainLayout>
-
-<style>
-.link-hero-stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1rem;
-  margin-top: 1.5rem;
-}
-
-.stat {
-  background: rgba(25, 33, 46, 0.09);
-  border: 1px solid rgba(240, 98, 42, 0.24);
-  border-radius: 18px;
-  padding: 1rem;
-}
-
-.stat strong {
-  display: block;
-  color: #b83e12;
-  font-size: 1.35rem;
-  margin-bottom: 0.35rem;
-}
-
-.stat span {
-  color: #465365;
-  font-size: 0.92rem;
-  line-height: 1.45;
-}
-
-section {
-  background: #ffffff;
-  color: #19212e;
-}
-
-.intro-section,
-.service-section,
-.fit-section,
-.reporting-section,
-.faq-section {
-  padding: 5.5rem 0;
-  background: #f7f8fa;
-}
-
-.proof-section,
-.avoid-section,
-.quality-section,
-.process-section,
-.internal-links-section,
-.cta-section {
-  padding: 5.5rem 0;
-  background: #ffffff;
-}
-
-.intro-layout,
-.avoid-layout,
-.quality-layout,
-.reporting-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
-  gap: 3rem;
-  align-items: start;
-}
-
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  color: #b83e12;
-  font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
-  margin-bottom: 1rem;
-}
-
-h2 {
-  color: #19212e;
-  font-size: clamp(2rem, 4vw, 3.35rem);
-  line-height: 1.08;
-  font-weight: 900;
-  margin: 0 0 1.25rem;
-}
-
-h3 {
-  color: #19212e;
-  font-weight: 800;
-  margin: 0 0 0.75rem;
-}
-
-p {
-  color: #465365;
-  line-height: 1.75;
-  font-size: 1rem;
-}
-
-.intro-copy p,
-.avoid-copy p,
-.quality-panel p,
-.reporting-layout p,
-.cta-panel p {
-  font-size: 1.08rem;
-}
-
-.authority-panel,
-.quality-panel,
-.internal-panel,
-.cta-panel {
-  background: linear-gradient(135deg, rgba(240, 98, 42, 0.12), rgba(25, 33, 46, 0.09));
-  border: 1px solid rgba(240, 98, 42, 0.26);
-  border-radius: 28px;
-  padding: 2rem;
-  box-shadow: 0 28px 70px rgba(25, 33, 46, 0.09);
-}
-
-.authority-panel ul,
-.quality-list,
-.report-list {
-  list-style: none;
-  margin: 1.25rem 0 0;
-  padding: 0;
-}
-
-.authority-panel li,
-.quality-list li,
-.report-list li {
-  position: relative;
-  padding: 0.85rem 0 0.85rem 1.8rem;
-  color: #465365;
-  line-height: 1.55;
-  border-bottom: 1px solid rgba(25, 33, 46, 0.08);
-}
-
-.authority-panel li::before,
-.quality-list li::before,
-.report-list li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 1.25rem;
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
-  background: #f0622a;
-  box-shadow: 0 0 0 5px rgba(240, 98, 42, 0.16);
-}
-
-.proof-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.25rem;
-}
-
-.proof-card,
-.service-card,
-.avoid-card,
-.fit-card,
-.process-step,
-.faq-item {
-  background: rgba(25, 33, 46, 0.09);
-  border: 1px solid rgba(25, 33, 46, 0.08);
-  border-radius: 22px;
-  padding: 1.6rem;
-}
-
-.proof-card {
-  border-color: rgba(240, 98, 42, 0.24);
-}
-
-.proof-card p,
-.service-card p,
-.avoid-card p,
-.fit-card p,
-.process-step p,
-.faq-item p {
-  margin: 0;
-}
-
-.section-heading {
-  margin-bottom: 2.5rem;
-}
-
-.split-heading {
-  display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(320px, 0.75fr);
-  gap: 3rem;
-  align-items: end;
-}
-
-.split-heading p,
-.centered p {
-  margin: 0;
-  font-size: 1.08rem;
-}
-
-.centered {
-  text-align: center;
-  max-width: 850px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.service-grid,
-.fit-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.25rem;
-}
-
-.service-card,
-.fit-card {
-  transition: transform 0.25s ease, border-color 0.25s ease;
-}
-
-.service-card:hover,
-.fit-card:hover,
-.proof-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(240, 98, 42, 0.38);
-}
-
-.avoid-grid {
-  display: grid;
-  gap: 1rem;
-}
-
-.avoid-card {
-  background: rgba(25, 33, 46, 0.09);
-}
-
-.quality-list {
-  background: rgba(25, 33, 46, 0.09);
-  border: 1px solid rgba(25, 33, 46, 0.08);
-  border-radius: 26px;
-  padding: 1rem 1.5rem;
-}
-
-.process-rail {
-  display: grid;
-  gap: 1rem;
-}
-
-.process-step {
-  display: grid;
-  grid-template-columns: 90px minmax(0, 1fr);
-  gap: 1.5rem;
-  align-items: start;
-}
-
-.process-step span {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #f0622a, #d4510e);
-  color: #19212e;
-  font-weight: 900;
-}
-
-.reporting-layout {
-  align-items: center;
-}
-
-.report-list {
-  background: #ffffff;
-  border: 1px solid rgba(240, 98, 42, 0.2);
-  border-radius: 26px;
-  padding: 1rem 1.5rem;
-}
-
-.internal-panel {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(280px, 0.55fr);
-  gap: 2rem;
-  align-items: center;
-}
-
-.internal-links {
-  display: grid;
-  gap: 0.85rem;
-}
-
-.internal-links a {
-  display: block;
-  color: #19212e;
-  text-decoration: none;
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(25, 33, 46, 0.09);
-  border-radius: 16px;
-  padding: 1rem;
-  font-weight: 700;
-  transition: background 0.25s ease, border-color 0.25s ease;
-}
-
-.internal-links a:hover {
-  background: rgba(240, 98, 42, 0.16);
-  border-color: rgba(240, 98, 42, 0.34);
-}
-
-.faq-list {
-  display: grid;
-  gap: 1rem;
-}
-
-.faq-item {
-  padding: 0;
-  overflow: hidden;
-}
-
-.faq-item summary {
-  cursor: pointer;
-  color: #19212e;
-  font-weight: 800;
-  padding: 1.35rem 1.5rem;
-  list-style: none;
-}
-
-.faq-item summary::-webkit-details-marker {
-  display: none;
-}
-
-.faq-item summary::after {
-  content: '+';
-  float: right;
-  color: #b83e12;
-  font-size: 1.35rem;
-  line-height: 1;
-}
-
-.faq-item[open] summary::after {
-  content: '-';
-}
-
-.faq-item p {
-  padding: 0 1.5rem 1.5rem;
-}
-
-.cta-panel {
-  text-align: center;
-}
-
-.cta-actions {
-  display: flex;
-  justify-content: center;
-  gap: 1rem;
-  flex-wrap: wrap;
-  margin-top: 2rem;
-}
-
-@media (max-width: 1024px) {
-  .intro-layout,
-  .avoid-layout,
-  .quality-layout,
-  .reporting-layout,
-  .split-heading,
-  .internal-panel {
-    grid-template-columns: 1fr;
-  }
-
-  .proof-grid,
-  .service-grid,
-  .fit-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 768px) {
-  .link-hero-stats,
-  .proof-grid,
-  .service-grid,
-  .fit-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .intro-section,
-  .service-section,
-  .fit-section,
-  .reporting-section,
-  .faq-section,
-  .proof-section,
-  .avoid-section,
-  .quality-section,
-  .process-section,
-  .internal-links-section,
-  .cta-section {
-    padding: 4rem 0;
-  }
-
-  .process-step {
-    grid-template-columns: 1fr;
-  }
-}
-</style>

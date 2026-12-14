@@ -1,125 +1,21 @@
 ---
-// Props with defaults
+// Engagement steps in the bundle's Steps design on a tint band.
+import Section from './bf/Section.astro';
+import SectionHeading from './bf/SectionHeading.astro';
+import Steps from './bf/Steps.astro';
 const {
   badge = "HOW AN ENGAGEMENT RUNS",
   title = "From First Review to Monthly Work:",
   titleHighlight = "Our Step-by-Step Process"
 } = Astro.props;
-
 const steps = [
-  {
-    number: "01",
-    title: "Review, Then an In-Depth Website Audit",
-    description: "You send the site and the problem, and we carry out a preliminary review. If there is a fit, the audit follows: we crawl the site and compare priority pages with Search Console data, checking indexation, competing URLs, missing buying information and whether mobile visitors can contact you."
-  },
-  {
-    number: "02",
-    title: "A Roadmap With Owners",
-    description: "Together we agree the pages to work on first, the changes required and who approves and implements each one. The 90-day roadmap separates urgent technical fixes from content and outreach work, so your developer and your writers know what is theirs."
-  },
-  {
-    number: "03",
-    title: "Release, Check, Record",
-    description: "We release the agreed fixes and page edits, check the published result and record the changed URLs in the SEO Management Sheet. Content and outreach follow the brief you approved and the evidence behind it."
-  },
-  {
-    number: "04",
-    title: "Monthly Review of What Moved",
-    description: "Each month we compare dated query and page results, check that inquiry tracking still works and look hard at what has not improved. Those findings set the next month's work. The diagnostic is a project in its own right, so you can also stop after the roadmap and implement it with your own team."
-  }
+  { title: "Review, Then an In-Depth Website Audit", text: "You send the site and the problem, and we carry out a preliminary review. If there is a fit, the audit follows: we crawl the site and compare priority pages with Search Console data, checking indexation, competing URLs, missing buying information and whether mobile visitors can contact you." },
+  { title: "A Roadmap With Owners", text: "Together we agree the pages to work on first, the changes required and who approves and implements each one. The 90-day roadmap separates urgent technical fixes from content and outreach work, so your developer and your writers know what is theirs." },
+  { title: "Release, Check, Record", text: "We release the agreed fixes and page edits, check the published result and record the changed URLs in the SEO Management Sheet. Content and outreach follow the brief you approved and the evidence behind it." },
+  { title: "Monthly Review of What Moved", text: "Each month we compare dated query and page results, check that inquiry tracking still works and look hard at what has not improved. Those findings set the next month's work. The diagnostic is a project in its own right, so you can also stop after the roadmap and implement it with your own team." }
 ];
 ---
-
-<div class="bg-[#ffffff] py-16 px-4">
-  <div class="max-w-7xl mx-auto">
-
-    <!-- Header -->
-    <div class="text-center mb-12">
-      <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-widest mb-4 text-[#b83e12] border border-[rgba(240,98,42,0.15)]" style="background:linear-gradient(135deg,rgba(240,98,42,0.1),rgba(240,98,42,0.05))">
-        {badge}
-      </span>
-      <h2 class="text-4xl md:text-5xl font-bold text-slate-900 mb-2" style="font-family: 'Outfit', sans-serif; font-weight: 800;">
-        {title} <span class="text-[#b83e12]">{titleHighlight}</span>
-      </h2>
-    </div>
-
-    <!-- Process Steps - 2 Column Grid -->
-    <div class="process-grid">
-      {steps.map((step) => (
-        <div
-          class="process-card"
-        >
-          <div class="process-number">
-            {step.number}
-          </div>
-
-          <div class="process-copy">
-            <h3 class="text-xl font-bold text-slate-900">
-              {step.title}
-            </h3>
-
-            <p class="text-[#465365] leading-relaxed text-base">
-              {step.description}
-            </p>
-          </div>
-        </div>
-      ))}
-    </div>
-
-  </div>
-</div>
-
-<style>
-  .process-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1px;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(25, 33, 46, 0.08);
-    border-radius: 18px;
-    overflow: hidden;
-  }
-
-  .process-card {
-    display: grid;
-    grid-template-columns: 76px 1fr;
-    gap: 1.35rem;
-    background: #ffffff;
-    padding: clamp(1.35rem, 3vw, 2.25rem);
-    min-height: 190px;
-  }
-
-  .process-number {
-    color: #b83e12;
-    font-size: clamp(2rem, 5vw, 4rem);
-    line-height: 0.85;
-    font-weight: 900;
-    letter-spacing: -0.08em;
-    opacity: 0.9;
-  }
-
-  .process-copy h3 {
-    margin: 0 0 0.85rem;
-    line-height: 1.2;
-  }
-
-  .process-copy p {
-    margin: 0;
-  }
-
-  .process-card:nth-child(2),
-  .process-card:nth-child(3) {
-    background: #f7f8fa;
-  }
-
-  @media (max-width: 768px) {
-    .process-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .process-card {
-      grid-template-columns: 60px 1fr;
-      min-height: auto;
-    }
-  }
-</style>
+<Section tone="tint">
+  <SectionHeading eyebrow={badge} title={`${title} <span>${titleHighlight}</span>`} wide />
+  <Steps steps={steps} />
+</Section>

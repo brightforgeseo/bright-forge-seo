@@ -1,4 +1,8 @@
 ---
+// Four ways to start, in the redesign's design language on a tint band.
+import Section from './bf/Section.astro';
+import SectionHeading from './bf/SectionHeading.astro';
+import { autoGrid } from './bf/classes';
 const offers = [
   {
     index: '01',
@@ -71,433 +75,54 @@ const offers = [
   }
 ];
 ---
-
-<section id="packages" class="offers-section">
-  <div class="offers-shell">
-    <div class="offers-intro">
-      <div class="offers-heading">
-        <span class="section-badge"><i class="fas fa-compass" aria-hidden="true"></i> FOUR WAYS TO START</span>
-        <h2>Four ways to start, <span>each scoped to one problem</span>.</h2>
-      </div>
-      <div class="offers-copy">
-        <p>We do not sell bronze, silver and gold. Each route below answers a different situation: you need a diagnosis, you are about to change the site, you want to know how AI answers treat you, or you need the work done every month. We review fit first, define the deliverables in writing and recommend an ongoing program only when the evidence justifies one. Prices are not published; they are set out in your proposal.</p>
-        <div class="offer-principles" aria-label="How Bright Forge scopes SEO work">
-          <span>Defined deliverables</span>
-          <span>Suitability criteria</span>
-          <span>Evidence before activity</span>
-        </div>
-      </div>
+<Section tone="tint" id="packages">
+  <div class="flex flex-wrap items-start gap-x-14 gap-y-6">
+    <div class="min-w-0 flex-[1_1_440px]">
+      <SectionHeading eyebrow="Four ways to start" title="Four ways to start, <span>each scoped to one problem</span>." />
     </div>
-
-    <div class="offers-grid">
-      {offers.map((offer) => (
-        <article class:list={['offer-card', { featured: offer.featured }]}>
-          <div class="offer-topline">
-            <span class="offer-index">{offer.index}</span>
-            <span class="offer-eyebrow">{offer.eyebrow}</span>
-            {offer.featured && <span class="offer-flag">Recommended first step</span>}
-          </div>
-
-          <div class="offer-title-row">
-            <div class="offer-icon" aria-hidden="true"><i class={`fas ${offer.icon}`}></i></div>
-            <h3>{offer.title}</h3>
-          </div>
-
-          <p class="offer-summary">{offer.summary}</p>
-
-          <div class="offer-fit">
-            <span>BEST FOR</span>
-            <p>{offer.bestFor}</p>
-          </div>
-
-          <ul class="offer-list">
-            {offer.includes.map((item) => (
-              <li><i class="fas fa-check" aria-hidden="true"></i><span>{item}</span></li>
-            ))}
-          </ul>
-
-          <div class="offer-footer">
-            <div class="offer-model"><span>Commercial model</span><strong>{offer.model}</strong></div>
-            <a href={offer.href} class="offer-cta" data-analytics-event={`offer_${offer.index}_cta`}>
-              {offer.cta}
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.33 8h9.34M8.67 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-          </div>
-        </article>
-      ))}
-    </div>
-
-    <div class="offers-final">
-      <div>
-        <span class="offers-final-label">NOT SURE WHICH ROUTE FITS?</span>
-        <h3>Describe the site, market and main commercial problem.</h3>
-        <p>We will recommend the narrowest sensible next step. That may be a diagnostic, a migration scope, an AI-search assessment or an ongoing program, and occasionally it is none of them yet.</p>
+    <div class="flex min-w-0 flex-[1_1_440px] flex-col gap-4">
+      <p class="m-0 text-[17px] leading-[1.6] text-ink-soft">We do not sell bronze, silver and gold. Each route below answers a different situation: you need a diagnosis, you are about to change the site, you want to know how AI answers treat you, or you need the work done every month. We review fit first, define the deliverables in writing and recommend an ongoing program only when the evidence justifies one. Prices are not published; they are set out in your proposal.</p>
+      <div class="flex flex-wrap gap-2" aria-label="How Bright Forge scopes SEO work">
+        {['Defined deliverables', 'Suitability criteria', 'Evidence before activity'].map((p) => <span class="rounded-full border border-tint-line bg-white px-3.5 py-1.5 text-sm font-semibold text-ink">{p}</span>)}
       </div>
-      <a href="/contact/" class="offers-final-cta" data-analytics-event="offers_final_review_cta">Request an SEO review</a>
     </div>
   </div>
-</section>
-
-<style>
-  .offers-section {
-    background:
-      radial-gradient(circle at 82% 18%, rgba(240, 98, 42, 0.08), transparent 30%),
-      #ffffff;
-    padding: clamp(4.5rem, 8vw, 7rem) 1.25rem;
-  }
-
-  .offers-shell {
-    width: min(1200px, 100%);
-    margin: 0 auto;
-  }
-
-  .offers-intro {
-    display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.75fr);
-    gap: clamp(2rem, 6vw, 5.5rem);
-    align-items: end;
-    margin-bottom: clamp(2.75rem, 5vw, 4.5rem);
-  }
-
-  .section-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.55rem;
-    margin-bottom: 1.25rem;
-    padding: 0.55rem 0.9rem;
-    border: 1px solid rgba(240, 98, 42, 0.22);
-    border-radius: 999px;
-    background: rgba(240, 98, 42, 0.08);
-    color: #b83e12;
-    font-size: 0.72rem;
-    font-weight: 800;
-    letter-spacing: 0.12em;
-  }
-
-  .offers-heading h2 {
-    margin: 0;
-    max-width: 760px;
-    color: #19212e;
-    font-family: 'Outfit', system-ui, sans-serif;
-    font-size: clamp(2.4rem, 5.5vw, 4.6rem);
-    font-weight: 800;
-    letter-spacing: -0.035em;
-    line-height: 0.98;
-  }
-
-  .offers-heading h2 span {
-    color: #b83e12;
-  }
-
-  .offers-copy > p {
-    margin: 0 0 1.5rem;
-    color: #465365;
-    font-size: 1.05rem;
-    line-height: 1.72;
-  }
-
-  .offer-principles {
-    display: grid;
-    gap: 0.65rem;
-  }
-
-  .offer-principles span {
-    display: flex;
-    align-items: center;
-    gap: 0.7rem;
-    color: #19212e;
-    font-size: 0.9rem;
-    font-weight: 700;
-  }
-
-  .offer-principles span::before {
-    content: '';
-    width: 18px;
-    height: 2px;
-    background: #f0622a;
-    box-shadow: 0 0 12px rgba(240, 98, 42, 0.45);
-  }
-
-  .offers-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.25rem;
-  }
-
-  .offer-card {
-    position: relative;
-    display: flex;
-    min-height: 100%;
-    flex-direction: column;
-    overflow: hidden;
-    border: 1px solid rgba(25, 33, 46, 0.075);
-    border-radius: 1.35rem;
-    background: linear-gradient(150deg, rgba(25, 33, 46, 0.09), rgba(25, 33, 46, 0.09));
-    box-shadow: 0 22px 55px rgba(25, 33, 46, 0.09);
-    padding: clamp(1.45rem, 3vw, 2.25rem);
-  }
-
-  .offer-card::before {
-    content: '';
-    position: absolute;
-    inset: 0 auto 0 0;
-    width: 3px;
-    background: linear-gradient(180deg, #f0622a, rgba(240, 98, 42, 0));
-    opacity: 0.55;
-  }
-
-  .offer-card.featured {
-    border-color: rgba(240, 98, 42, 0.32);
-    box-shadow: 0 26px 70px rgba(240, 98, 42, 0.09);
-  }
-
-  .offer-topline {
-    display: flex;
-    min-height: 28px;
-    align-items: center;
-    gap: 0.7rem;
-    margin-bottom: 1.6rem;
-  }
-
-  .offer-index {
-    color: #6f758e;
-    font-family: 'Outfit', system-ui, sans-serif;
-    font-size: 0.76rem;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-  }
-
-  .offer-eyebrow {
-    color: #b83e12;
-    font-size: 0.72rem;
-    font-weight: 800;
-    letter-spacing: 0.14em;
-  }
-
-  .offer-flag {
-    margin-left: auto;
-    padding: 0.35rem 0.65rem;
-    border-radius: 999px;
-    background: #f0622a;
-    color: #19212e;
-    font-size: 0.68rem;
-    font-weight: 800;
-  }
-
-  .offer-title-row {
-    display: grid;
-    grid-template-columns: 48px minmax(0, 1fr);
-    gap: 1rem;
-    align-items: center;
-    margin-bottom: 1rem;
-  }
-
-  .offer-icon {
-    display: grid;
-    width: 48px;
-    height: 48px;
-    place-items: center;
-    border: 1px solid rgba(240, 98, 42, 0.22);
-    border-radius: 0.9rem;
-    background: rgba(240, 98, 42, 0.09);
-    color: #b83e12;
-  }
-
-  .offer-title-row h3 {
-    margin: 0;
-    color: #19212e;
-    font-family: 'Outfit', system-ui, sans-serif;
-    font-size: clamp(1.35rem, 2.2vw, 1.85rem);
-    font-weight: 750;
-    line-height: 1.12;
-  }
-
-  .offer-summary {
-    margin: 0 0 1.4rem;
-    color: #465365;
-    line-height: 1.65;
-  }
-
-  .offer-fit {
-    margin-bottom: 1.4rem;
-    padding: 0.9rem 1rem;
-    border-left: 2px solid #f0622a;
-    background: rgba(255, 255, 255, 0.025);
-  }
-
-  .offer-fit > span,
-  .offer-model > span {
-    display: block;
-    margin-bottom: 0.28rem;
-    color: #b83e12;
-    font-size: 0.65rem;
-    font-weight: 800;
-    letter-spacing: 0.13em;
-  }
-
-  .offer-fit p {
-    margin: 0;
-    color: #19212e;
-    font-size: 0.9rem;
-    line-height: 1.5;
-  }
-
-  .offer-list {
-    display: grid;
-    gap: 0.72rem;
-    margin: 0 0 1.8rem;
-    padding: 0;
-    list-style: none;
-  }
-
-  .offer-list li {
-    display: grid;
-    grid-template-columns: 18px minmax(0, 1fr);
-    gap: 0.65rem;
-    align-items: start;
-    color: #465365;
-    font-size: 0.91rem;
-    line-height: 1.48;
-  }
-
-  .offer-list i {
-    margin-top: 0.18rem;
-    color: #b83e12;
-    font-size: 0.72rem;
-  }
-
-  .offer-footer {
-    display: grid;
-    gap: 1.15rem;
-    margin-top: auto;
-    padding-top: 1.25rem;
-    border-top: 1px solid rgba(25, 33, 46, 0.07);
-  }
-
-  .offer-model strong {
-    color: #19212e;
-    font-size: 0.9rem;
-  }
-
-  .offer-cta {
-    display: inline-flex;
-    width: fit-content;
-    align-items: center;
-    gap: 0.6rem;
-    color: #b83e12;
-    font-weight: 800;
-    text-decoration: none;
-  }
-
-  .offer-cta:hover,
-  .offer-cta:focus-visible {
-    color: #b83e12;
-  }
-
-  .offers-final {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 2rem;
-    align-items: center;
-    margin-top: 1.25rem;
-    padding: clamp(1.5rem, 3.5vw, 2.6rem);
-    border: 1px solid rgba(240, 98, 42, 0.24);
-    border-radius: 1.35rem;
-    background: linear-gradient(135deg, rgba(240, 98, 42, 0.1), rgba(25, 33, 46, 0.09) 48%);
-  }
-
-  .offers-final-label {
-    color: #b83e12;
-    font-size: 0.7rem;
-    font-weight: 800;
-    letter-spacing: 0.13em;
-  }
-
-  .offers-final h3 {
-    margin: 0.45rem 0;
-    color: #19212e;
-    font-family: 'Outfit', system-ui, sans-serif;
-    font-size: clamp(1.35rem, 2.5vw, 2rem);
-  }
-
-  .offers-final p {
-    max-width: 790px;
-    margin: 0;
-    color: #465365;
-    line-height: 1.6;
-  }
-
-  .offers-final-cta {
-    display: inline-flex;
-    min-height: 48px;
-    align-items: center;
-    justify-content: center;
-    padding: 0.9rem 1.25rem;
-    border-radius: 999px;
-    background: #f0622a;
-    color: #19212e;
-    font-weight: 800;
-    text-decoration: none;
-    white-space: nowrap;
-    box-shadow: 0 12px 30px rgba(240, 98, 42, 0.2);
-  }
-
-  .offers-final-cta:hover,
-  .offers-final-cta:focus-visible {
-    background: #ff7440;
-  }
-
-  @media (max-width: 900px) {
-    .offers-intro,
-    .offers-final {
-      grid-template-columns: 1fr;
-    }
-
-    .offers-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .offers-final-cta {
-      width: fit-content;
-    }
-  }
-
-  @media (max-width: 560px) {
-    .offers-section {
-      padding-inline: 1rem;
-    }
-
-    .offers-heading h2 {
-      font-size: clamp(2.15rem, 12vw, 3rem);
-    }
-
-    .offer-card {
-      border-radius: 1.05rem;
-      padding: 1.25rem;
-    }
-
-    .offer-topline {
-      align-items: flex-start;
-      flex-wrap: wrap;
-    }
-
-    .offer-flag {
-      width: 100%;
-      margin-left: 0;
-      text-align: center;
-    }
-
-    .offer-title-row {
-      grid-template-columns: 42px minmax(0, 1fr);
-    }
-
-    .offer-icon {
-      width: 42px;
-      height: 42px;
-    }
-
-    .offers-final-cta {
-      width: 100%;
-    }
-  }
-</style>
+  <div class="grid gap-4" style={autoGrid(260)}>
+    {offers.map((offer) => (
+      <article class:list={['flex flex-col gap-4 rounded-[14px] border p-6 transition duration-200 hover:-translate-y-[3px] hover:shadow-[0_14px_34px_rgba(26,31,43,0.10)]', offer.featured ? 'border-forge bg-white shadow-[0_0_0_1px_#F26522]' : 'border-tint-line bg-white hover:border-forge']}>
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <span class="font-display text-sm font-bold text-ember">{offer.index}</span>
+          <span class="text-xs font-semibold uppercase tracking-[0.14em] text-ink-mute">{offer.eyebrow}</span>
+          {offer.featured && <span class="rounded-full bg-forge px-2.5 py-0.5 text-xs font-semibold text-ink">Recommended first step</span>}
+        </div>
+        <h3 class="m-0 font-display text-[22px] font-bold leading-tight text-ink">{offer.title}</h3>
+        <p class="m-0 text-[15px] leading-[1.55] text-ink-soft">{offer.summary}</p>
+        <div class="rounded-[10px] bg-tint p-3.5">
+          <span class="text-xs font-semibold uppercase tracking-[0.14em] text-ember">BEST FOR</span>
+          <p class="m-0 mt-1 text-sm leading-[1.5] text-ink">{offer.bestFor}</p>
+        </div>
+        <ul class="m-0 flex list-none flex-col gap-2 p-0">
+          {offer.includes.map((item) => (
+            <li class="flex items-start gap-2.5 text-sm leading-[1.5] text-ink"><svg aria-hidden="true" class="mt-0.5 size-4 flex-none text-forge" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5" /></svg><span>{item}</span></li>
+          ))}
+        </ul>
+        <div class="mt-auto flex flex-col gap-3 border-t border-line pt-4">
+          <div class="flex flex-col"><span class="text-xs font-semibold uppercase tracking-[0.14em] text-ink-mute">Commercial model</span><strong class="text-[15px] text-ink">{offer.model}</strong></div>
+          <a href={offer.href} data-analytics-event={`offer_${offer.index}_cta`} class:list={['inline-flex min-h-11 items-center justify-center gap-2 rounded-[10px] px-4 text-[15px] font-semibold no-underline transition duration-200', offer.featured ? 'bg-forge text-ink hover:shadow-[0_12px_32px_rgba(242,101,34,0.35)]' : 'border border-line-strong text-ink hover:border-forge hover:bg-forge/10']}>
+            {offer.cta}
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" /></svg>
+          </a>
+        </div>
+      </article>
+    ))}
+  </div>
+  <div class="relative flex flex-wrap items-center justify-between gap-x-10 gap-y-5 overflow-hidden rounded-[18px] bg-ink p-8">
+    <div aria-hidden="true" class="pointer-events-none absolute -right-20 -top-24 size-[320px] rounded-full bg-[radial-gradient(circle,rgba(242,101,34,0.4)_0%,rgba(242,101,34,0)_70%)]"></div>
+    <div class="relative flex min-w-0 flex-[1_1_480px] flex-col gap-2">
+      <span class="text-xs font-semibold uppercase tracking-[0.14em] text-glow">NOT SURE WHICH ROUTE FITS?</span>
+      <h3 class="m-0 font-display text-[26px] font-extrabold leading-[1.15] tracking-[-0.02em] text-white">Describe the site, market and main commercial problem.</h3>
+      <p class="m-0 text-[16px] leading-[1.6] text-mist">We will recommend the narrowest sensible next step. That may be a diagnostic, a migration scope, an AI-search assessment or an ongoing program, and occasionally it is none of them yet.</p>
+    </div>
+    <a href="/contact/" data-analytics-event="offers_final_review_cta" class="relative inline-flex min-h-[52px] items-center gap-2.5 rounded-[10px] bg-forge px-6 text-base font-semibold text-ink no-underline transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(242,101,34,0.35)]">Request an SEO review</a>
+  </div>
+</Section>

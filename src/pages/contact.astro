@@ -2,9 +2,12 @@
 import Layout from '../layouts/MainLayout.astro';
 import LegacyHeader from '../components/LegacyHeader.astro';
 import Footer from '../components/Footer.astro';
-import Hero from '../components/Hero.astro';
-import ButtonPrimary from '../components/ButtonPrimary.astro';
-import ButtonSecondary from '../components/ButtonSecondary.astro';
+import HeroTrust from '../components/bf/HeroTrust.astro';
+import Breadcrumbs from '../components/bf/Breadcrumbs.astro';
+import Button from '../components/bf/Button.astro';
+import Section from '../components/bf/Section.astro';
+import SectionHeading from '../components/bf/SectionHeading.astro';
+import { autoGrid, container, eyebrow, h1, h2, label } from '../components/bf/classes';
 
 const title = "Request an SEO Review | Contact Bright Forge";
 const description = "Contact Bright Forge SEO for a practical SEO review covering rankings, technical issues, service pages, AI search visibility and conversion blockers.";
@@ -24,66 +27,87 @@ const serviceOptions = [
   ['cro', 'SEO and conversion improvement'],
   ['not-sure', 'Not sure yet']
 ];
+
+const markets = [
+  ['PH', 'Philippines'],
+  ['APAC', 'Asia-Pacific'],
+  ['EU', 'Europe'],
+  ['NA', 'North America'],
+  ['ME', 'Middle East'],
+  ['several', 'Several markets'],
+  ['other', 'Other'],
+  ['not-sure', 'Not sure yet']
+];
+const nextSteps = [
+  ['We review the site.', 'Technical health, service pages, rankings, search demand, internal links and obvious conversion blockers.'],
+  ['We separate blockers from nice-to-have clean-up.', 'Not every SEO issue deserves budget. We prioritize what is most likely to move visibility, inquiries or risk.'],
+  ['We recommend a sensible next step.', 'That may be an audit, monthly SEO, technical clean-up, content improvement, migration support or AI search readiness work.']
+];
+// Bundle field styles (ContactForm.astro), applied to the existing Netlify form so its field names stay unchanged.
+const input = 'min-h-12 w-full rounded-[10px] border border-[#8A93A1] !bg-white px-3.5 text-base text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember';
+const lab = 'text-sm font-semibold text-ink';
+const heroTitle = 'Request an SEO Review That <span>Gets to the Point</span>';
 ---
 
-<Layout title={title} description={description} disableContactPopup={true}>
+<Layout bf title={title} description={description} disableContactPopup={true}>
   <LegacyHeader slot="header" />
   <Footer slot="footer" />
 
-  <Hero
-    title="Request an SEO Review That <span>Gets to the Point</span>"
-    breadcrumbCurrent="Contact"
-    badgeIcon="fas fa-search"
-    badgeText="SEO Review"
-  >
-    <Fragment slot="story">
-      <p>Tell us what you want SEO to fix: rankings, inquiries, technical issues, AI search visibility, weak service pages, a messy migration or traffic that is not turning into enough leads.</p>
-      <p>Before we reply, we look at your site's main search and conversion signals, then recommend the most sensible next step. If more SEO work is not the answer yet, we will say so.</p>
-    </Fragment>
-
-    <Fragment slot="actions">
-      <ButtonPrimary href="#contactForm" text="Request an SEO Review" />
-      <ButtonSecondary href="tel:+639696206182" text="Call +63 969 620 6182" />
-    </Fragment>
-
-    <Fragment slot="stats">
-      <div class="contact-hero-points" aria-label="What we review first">
-        <span>Technical blockers</span>
-        <span>Buyer-intent pages</span>
-        <span>Search visibility</span>
-      </div>
-    </Fragment>
-
-    <Fragment slot="visual">
-      <div class="contact-review-card">
-        <p class="card-eyebrow">What helps us reply properly</p>
-        <ul>
-          <li>Your website URL</li>
-          <li>Your main target market</li>
-          <li>The problem you want SEO to solve</li>
-          <li>Any recent drop, migration or campaign concern</li>
+  <section id="contact-form" class="relative overflow-hidden bg-white text-ink">
+    <div aria-hidden="true" class="bf-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_60%_80%_at_15%_20%,#000_0%,transparent_75%)]"></div>
+    <div class:list={[container, 'relative flex flex-wrap items-start gap-x-16 gap-y-10 pb-20 pt-14']}>
+      <div class="flex min-w-0 flex-[1_1_420px] flex-col gap-5">
+        <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Contact' }]} />
+        <p class:list={['m-0', eyebrow]}>SEO Review</p>
+        <h1 class:list={[h1, '[&_span]:text-forge-deep']} set:html={heroTitle} />
+        <div class="flex [max-width:680px] flex-col gap-3 text-[17px] leading-[1.55] text-ink-soft">
+          <p class="m-0">Tell us what you want SEO to fix: rankings, inquiries, technical issues, AI search visibility, weak service pages, a messy migration or traffic that is not turning into enough leads.</p>
+          <p class="m-0">Before we reply, we look at your site's main search and conversion signals, then recommend the most sensible next step. If more SEO work is not the answer yet, we will say so.</p>
+        </div>
+        <div class="mt-1.5 flex flex-wrap gap-3">
+          <Button href="#contactForm">Request an SEO Review</Button>
+          <Button href="tel:+639696206182" variant="ghost">Call +63 969 620 6182</Button>
+        </div>
+        <ul class="m-0 flex list-none flex-wrap gap-2 p-0" aria-label="What we review first">
+          {['Technical blockers', 'Buyer-intent pages', 'Search visibility'].map((t) => (
+            <li class="rounded-full border border-line px-4 py-2 text-sm font-semibold text-ink">{t}</li>
+          ))}
         </ul>
-        <p class="card-note">We usually reply within one business day.</p>
-      </div>
-    </Fragment>
-  </Hero>
 
-  <section id="contact-form" class="contact-section">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="section-intro">
-        <p class="eyebrow">Send the useful context</p>
-        <h2>Request a <span>practical SEO review</span></h2>
-        <p>Use the form for new campaigns, technical problems, content performance issues, AI search readiness, migration checks or existing SEO work that needs a sharper plan.</p>
+        <p class="m-0 text-sm leading-normal text-ink-mute"><strong class="text-ink">Based in the Philippines. Working across the world.</strong> British-led SEO. Clear priorities, experienced people and work you can see. <a href="/case-studies/" class="font-semibold text-ink underline hover:text-ember">Explore our work</a></p>
+        <HeroTrust context="Request an SEO Review That Gets to the Point" />
+
+        <div class="flex flex-col gap-3.5 pt-3">
+          <p class:list={['m-0', label]}>No mystery funnel</p>
+          <h2 class="m-0 font-display text-[26px] font-bold leading-[1.15] tracking-[-0.01em] text-ink [&_span]:text-forge-deep">What <span>happens after you</span> inquire</h2>
+          <p class="m-0 text-base leading-[1.6] text-ink-soft">We check the site, the search market and the obvious conversion path before recommending work. That keeps the conversation practical from the start.</p>
+          <ol class="m-0 flex list-none flex-col gap-3.5 p-0">
+            {nextSteps.map(([title, text], i) => (
+              <li class="flex items-start gap-3.5">
+                <span aria-hidden="true" class="flex size-8 flex-none items-center justify-center rounded-full bg-ink font-display text-[15px] font-bold text-white">{i + 1}</span>
+                <span class="pt-1 text-base leading-normal text-ink-soft"><strong class="block text-ink">{title}</strong>{text}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <address class="flex flex-col gap-3 border-t border-line pt-4 text-[15px] not-italic leading-[1.55] text-ink-soft">
+          <h3 class="m-0 font-display text-lg font-bold text-ink">Contact details</h3>
+          <div><strong class="block text-ink">Office</strong>Kathleen Place 4, Block 16, Lot 37, Armani Street, 75 S Francisco, Novaliches, Quezon City, 1116 Metro Manila</div>
+          <div><strong class="block text-ink">Email</strong><a href="mailto:seo@brightforgeseo.com" class="inline-flex min-h-11 items-center font-semibold text-ink no-underline hover:text-ember">seo@brightforgeseo.com</a></div>
+          <div><strong class="block text-ink">Phone</strong><a href="tel:+639696206182" class="inline-flex min-h-11 items-center font-semibold text-ink no-underline hover:text-ember">(+63) 969 620 6182</a></div>
+          <div><strong class="block text-ink">Business hours</strong>Monday to Friday: 9:00 AM to 6:00 PM<br />Asia/Manila (UTC+08:00)</div>
+        </address>
       </div>
 
-      <div class="contact-grid">
-        <div class="contact-form-card">
-          <div class="form-header">
-            <h3>Tell us what needs fixing</h3>
-            <p>Include the site URL, target market and what success should look like. Rankings are useful, but leads, inquiries and sales context matter too.</p>
+      <div class="min-w-0 flex-[1_1_480px]">
+        <div class="flex min-w-0 flex-col gap-[18px] rounded-[18px] border border-line bg-white p-6 shadow-[0_24px_60px_rgba(26,31,43,0.10)] sm:p-8">
+          <div class="flex flex-col gap-2">
+            <h3 class="m-0 font-display text-2xl font-bold text-ink">Tell us what needs fixing</h3>
+            <p class="m-0 text-[15px] leading-[1.6] text-ink-soft">Include the site URL, target market and what success should look like. Rankings are useful, but leads, inquiries and sales context matter too.</p>
           </div>
 
-          <form name="contact" method="POST" data-netlify="true" data-lead-form="contact-page" netlify-honeypot="bot-field" action="/thanks/" id="contactForm" tabindex="-1" aria-label="SEO inquiry" aria-describedby="enquiry-context enquiry-market">
+          <form name="contact" method="POST" data-netlify="true" data-lead-form="contact-page" netlify-honeypot="bot-field" action="/thanks/" id="contactForm" tabindex="-1" aria-label="SEO inquiry" aria-describedby="enquiry-context enquiry-market" class="flex min-w-0 flex-col gap-[18px]">
             <p id="enquiry-context">Tell us the site URL, target market and what you need help with.</p>
             <p id="enquiry-market"></p>
             <input type="hidden" name="form-name" value="contact" />
@@ -102,220 +126,181 @@ const serviceOptions = [
             <input type="hidden" name="first_touch_utm_campaign" value="" />
             <p class="hidden"><label>Don't fill this out: <input name="bot-field" /></label></p>
 
-            <div class="form-row">
-              <div class="form-group">
-                <label for="name">Full name *</label>
-                <input type="text" id="name" name="name" required autocomplete="name" placeholder="Your name" />
+            <div class="grid gap-[18px] sm:grid-cols-2">
+              <div class="flex flex-col gap-1.5">
+                <label for="name" class={lab}>Full name *</label>
+                <input type="text" id="name" name="name" required autocomplete="name" placeholder="Your name" class={input} />
               </div>
-
-              <div class="form-group">
-                <label for="email">Work email address *</label>
-                <input type="email" id="email" name="email" required autocomplete="email" placeholder="name@company.com" />
+              <div class="flex flex-col gap-1.5">
+                <label for="email" class={lab}>Work email address *</label>
+                <input type="email" id="email" name="email" required autocomplete="email" placeholder="name@company.com" class={input} />
               </div>
-            </div>
-
-            <div class="form-row">
-              <div class="form-group">
-                <label for="phone">Phone number</label>
-                <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="Optional" />
+              <div class="flex flex-col gap-1.5">
+                <label for="phone" class={lab}>Phone number</label>
+                <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="Optional" class={input} />
               </div>
-
-              <div class="form-group">
-                <label for="service">What do you need help with?</label>
-                <select id="service" name="service">
-                  <option value="">Select a service</option>
-                  {serviceOptions.map(([value, label]) => (
-                    <option value={value}>{label}</option>
-                  ))}
-                </select>
+              <div class="flex flex-col gap-1.5">
+                <label for="website" class={lab}>Website URL</label>
+                <input type="url" id="website" name="website" placeholder="https://example.com" class={input} />
               </div>
             </div>
 
-            <div class="form-group">
-              <label for="market">Target market (optional)</label>
-              <select id="market" name="market">
+            <fieldset id="service" class="m-0 flex min-w-0 flex-col gap-2 border-0 p-0">
+              <legend class:list={[lab, 'mb-2 p-0']}>What do you need help with?</legend>
+              <div class="flex flex-wrap gap-2">
+                {serviceOptions.map(([value, text]) => (
+                  <label class="cursor-pointer">
+                    <input type="radio" name="service" value={value} data-label={text} class="peer sr-only" />
+                    <span class="inline-flex min-h-11 items-center rounded-full border border-line-strong bg-white px-4 text-sm font-semibold text-ink transition peer-checked:border-ink peer-checked:bg-ink peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ember">{text}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <div class="flex flex-col gap-1.5">
+              <label for="market" class={lab}>Target market (optional)</label>
+              <select id="market" name="market" class={input}>
                 <option value="">Select a market</option>
-                <option value="PH">Philippines</option>
-                <option value="APAC">Asia-Pacific</option>
-                <option value="EU">Europe</option>
-                <option value="NA">North America</option>
-                <option value="ME">Middle East</option>
-                <option value="several">Several markets</option>
-                <option value="other">Other</option>
-                <option value="not-sure">Not sure yet</option>
+                {markets.map(([value, text]) => <option value={value}>{text}</option>)}
               </select>
             </div>
 
-            <div class="form-group">
-              <label for="website">Website URL</label>
-              <input type="url" id="website" name="website" placeholder="https://example.com" />
-            </div>
-
-            <div class="form-group">
-              <label for="message">What should SEO fix? *</label>
+            <div class="flex flex-col gap-1.5">
+              <label for="message" class={lab}>What should SEO fix? *</label>
               <textarea
                 id="message"
                 name="message"
                 required
                 rows="6"
                 placeholder="Tell us the target market, what is not working, and whether you have seen ranking drops, weak inquiries, technical issues, content problems, migration risk or AI search visibility concerns."
+                class:list={[input, 'resize-y py-3 leading-normal']}
               ></textarea>
             </div>
 
-            <button type="submit" class="submit-btn">
-              <span>Send SEO Review Request</span>
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M3.33 8h9.34M8.67 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </button>
+            <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
+              <button type="submit" class="submit-btn inline-flex min-h-[52px] cursor-pointer items-center gap-2.5 rounded-[10px] border-0 bg-forge px-6 text-base font-semibold text-ink transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(242,101,34,0.35)]">
+                <span>Send SEO Review Request</span>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" /></svg>
+              </button>
+            </div>
 
             <p class="form-footnote">Read our <a href="/privacy-policy/">privacy policy</a> before sending your inquiry.</p>
 
             <p class="form-footnote">We usually reply within one business day. If your inquiry calls for a quick site check, we run it before replying, so our first answer is specific to your site.</p>
           </form>
         </div>
-
-        <aside class="contact-sidebar" aria-label="Contact details and fit guidance">
-          <div class="fit-card">
-            <p class="eyebrow">Good fit</p>
-            <h3>This is worth sending if...</h3>
-            <ul>
-              <li>You already have a site and want SEO to produce clearer commercial outcomes.</li>
-              <li>Traffic exists, but inquiries or sales are weaker than they should be.</li>
-              <li>A migration, redesign or technical issue could put rankings at risk.</li>
-              <li>You need senior SEO judgment before committing to a bigger campaign.</li>
-            </ul>
-          </div>
-
-          <div class="fit-card muted-card">
-            <p class="eyebrow">Probably not right if...</p>
-            <ul>
-              <li>You need guaranteed rankings by a fixed date.</li>
-              <li>You want cheap link volume instead of clean authority work.</li>
-              <li>You want AI visibility without fixing the SEO foundations first.</li>
-            </ul>
-          </div>
-
-          <div class="contact-details-card">
-            <h3>Contact details</h3>
-            <div class="contact-item">
-              <span class="contact-icon" aria-hidden="true">📍</span>
-              <div>
-                <strong>Office</strong>
-                <p>Kathleen Place 4, Block 16, Lot 37, Armani Street, 75 S Francisco, Novaliches, Quezon City, 1116 Metro Manila</p>
-              </div>
-            </div>
-            <div class="contact-item">
-              <span class="contact-icon" aria-hidden="true">✉</span>
-              <div>
-                <strong>Email</strong>
-                <a href="mailto:seo@brightforgeseo.com">seo@brightforgeseo.com</a>
-              </div>
-            </div>
-            <div class="contact-item">
-              <span class="contact-icon" aria-hidden="true">☎</span>
-              <div>
-                <strong>Phone</strong>
-                <a href="tel:+639696206182">(+63) 969 620 6182</a>
-              </div>
-            </div>
-            <div class="contact-item">
-              <span class="contact-icon" aria-hidden="true">◷</span>
-              <div>
-                <strong>Business hours</strong>
-                <p>Monday to Friday: 9:00 AM to 6:00 PM<br />Asia/Manila (UTC+08:00)</p>
-              </div>
-            </div>
-          </div>
-        </aside>
       </div>
     </div>
   </section>
 
-  <section class="next-steps-section">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="next-steps-card">
-        <div>
-          <p class="eyebrow">No mystery funnel</p>
-          <h2>What <span>happens after you</span> inquire</h2>
-          <p>We check the site, the search market and the obvious conversion path before recommending work. That keeps the conversation practical from the start.</p>
-        </div>
-        <ol class="next-steps-list">
-          <li><strong>We review the site.</strong><span>Technical health, service pages, rankings, search demand, internal links and obvious conversion blockers.</span></li>
-          <li><strong>We separate blockers from nice-to-have clean-up.</strong><span>Not every SEO issue deserves budget. We prioritize what is most likely to move visibility, inquiries or risk.</span></li>
-          <li><strong>We recommend a sensible next step.</strong><span>That may be an audit, monthly SEO, technical clean-up, content improvement, migration support or AI search readiness work.</span></li>
-        </ol>
+  <Section tone="tint">
+    <SectionHeading eyebrow="Send the useful context" title="Request a <span>practical SEO review</span>" text="Use the form for new campaigns, technical problems, content performance issues, AI search readiness, migration checks or existing SEO work that needs a sharper plan." />
+    <div class="grid gap-4" style={autoGrid(300)}>
+      <div class="flex flex-col gap-3 rounded-[14px] border border-tint-line bg-white p-[22px]">
+        <p class:list={['m-0', eyebrow]}>What helps us reply properly</p>
+        <ul class="m-0 flex list-disc flex-col gap-1.5 pl-5 text-[15px] leading-[1.55] text-ink-soft marker:text-forge">
+          <li>Your website URL</li>
+          <li>Your main target market</li>
+          <li>The problem you want SEO to solve</li>
+          <li>Any recent drop, migration or campaign concern</li>
+        </ul>
+        <p class="m-0 mt-auto text-sm font-semibold text-ink">We usually reply within one business day.</p>
+      </div>
+      <div class="flex flex-col gap-3 rounded-[14px] border border-tint-line bg-white p-[22px]">
+        <p class:list={['m-0', eyebrow]}>Good fit</p>
+        <h3 class="m-0 font-display text-xl font-bold leading-tight text-ink">This is worth sending if...</h3>
+        <ul class="m-0 flex list-disc flex-col gap-1.5 pl-5 text-[15px] leading-[1.55] text-ink-soft marker:text-forge">
+          <li>You already have a site and want SEO to produce clearer commercial outcomes.</li>
+          <li>Traffic exists, but inquiries or sales are weaker than they should be.</li>
+          <li>A migration, redesign or technical issue could put rankings at risk.</li>
+          <li>You need senior SEO judgment before committing to a bigger campaign.</li>
+        </ul>
+      </div>
+      <div class="flex flex-col gap-3 rounded-[14px] border border-line bg-white/60 p-[22px]">
+        <p class:list={['m-0', eyebrow]}>Probably not right if...</p>
+        <ul class="m-0 flex list-disc flex-col gap-1.5 pl-5 text-[15px] leading-[1.55] text-ink-soft marker:text-ink-mute">
+          <li>You need guaranteed rankings by a fixed date.</li>
+          <li>You want cheap link volume instead of clean authority work.</li>
+          <li>You want AI visibility without fixing the SEO foundations first.</li>
+        </ul>
       </div>
     </div>
-  </section>
+  </Section>
 
-  <section class="proof-section">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="proof-grid">
-        <div>
-          <p class="eyebrow">Explore our work</p>
-          <h2>Read the <span>case studies</span></h2>
-        </div>
-        <div class="proof-copy">
-          <p>Browse the case studies for context before you inquire. If one relates to your situation, include it in your message alongside your website and target market.</p>
-          <a href="/case-studies/" class="text-link">View case studies</a>
-        </div>
+  <Section pad="py-14">
+    <div class="flex flex-wrap items-center justify-between gap-x-12 gap-y-5 rounded-[18px] border border-line p-8">
+      <div class="flex flex-col gap-2.5">
+        <p class:list={['m-0', eyebrow]}>Explore our work</p>
+        <h2 class:list={[h2, 'text-ink [&_span]:text-forge-deep']}>Read the <span>case studies</span></h2>
+      </div>
+      <div class="flex min-w-0 [max-width:560px] flex-col gap-3">
+        <p class="m-0 text-base leading-[1.6] text-ink-soft">Browse the case studies for context before you inquire. If one relates to your situation, include it in your message alongside your website and target market.</p>
+        <a href="/case-studies/" class="text-link inline-flex min-h-11 items-center self-start font-semibold">View case studies</a>
       </div>
     </div>
-  </section>
+  </Section>
 
-  <section class="map-section">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="map-grid">
-        <div class="map-copy">
-          <p class="eyebrow">Quezon City based</p>
-          <h2>Philippines <span>SEO support</span> with international search experience</h2>
-          <p>We are based in Quezon City and work with Philippine and international businesses that need SEO handled properly, from technical clean-up to content, authority, migrations and AI search readiness.</p>
-        </div>
-        <div class="map-wrapper">
-          <iframe
-            title="Bright Forge SEO office map"
-            src="https://www.google.com/maps?q=14.704227661571542,121.04448433671261&hl=en&z=16&output=embed"
-            width="100%"
-            height="100%"
-            style="border:0;"
-            allowfullscreen=""
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-          ></iframe>
-        </div>
+  <Section tone="dark" pad="py-16">
+    <div class="flex flex-wrap items-center gap-x-14 gap-y-8">
+      <div class="flex min-w-0 flex-[0.85_1_340px] flex-col gap-3">
+        <p class="m-0 text-xs font-semibold uppercase tracking-[0.14em] text-glow">Quezon City based</p>
+        <h2 class:list={[h2, 'text-white']}>Philippines <span>SEO support</span> with international search experience</h2>
+        <p class="m-0 text-[17px] leading-[1.55] text-mist">We are based in Quezon City and work with Philippine and international businesses that need SEO handled properly, from technical clean-up to content, authority, migrations and AI search readiness.</p>
+      </div>
+      <div class="h-[360px] min-w-0 flex-[1.15_1_420px] overflow-hidden rounded-[18px] border border-white/15 bg-white max-sm:h-[300px]">
+        <iframe
+          title="Bright Forge SEO office map"
+          src="https://www.google.com/maps?q=14.704227661571542,121.04448433671261&hl=en&z=16&output=embed"
+          width="100%"
+          height="100%"
+          style="border:0;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
       </div>
     </div>
-  </section>
+  </Section>
 </Layout>
 
 <script is:inline data-contact-context>
   (() => {
     const form = document.getElementById('contactForm');
     if (!form) return;
-    const service = document.getElementById('service');
+    // "service" is a group of radio chips (same field name and values as the former select).
+    const services = [...form.querySelectorAll('input[name="service"]')];
+    const serviceValue = () => (services.find(radio => radio.checked) || {}).value || '';
     const market = document.getElementById('market');
     const prompt = document.getElementById('enquiry-context');
     const marketNote = document.getElementById('enquiry-market');
     const submitLabel = form.querySelector('button[type="submit"] span');
     const query = new URLSearchParams(window.location.search);
-    const known = (select, value) => value && [...select.options].some(option => option.value === value);
-    if (known(service, query.get('service'))) service.value = query.get('service');
-    if (known(market, query.get('market'))) market.value = query.get('market');
+    const preset = services.find(radio => radio.value === query.get('service'));
+    if (preset) preset.checked = true;
+    if (query.get('market') && [...market.options].some(option => option.value === query.get('market'))) market.value = query.get('market');
     const prompts = {
       'white-label-seo': 'Tell us which SEO work your agency needs help delivering, your target markets and whether this is a one-off project or ongoing support.',
       'technical-seo': 'Send the affected URL and describe the issue or recent release.',
       'keyword-research': 'Tell us what you sell, where you serve customers and which pages need a search plan.'
     };
     const update = () => {
-      prompt.textContent = Object.hasOwn(prompts, service.value) ? prompts[service.value] : 'Tell us the site URL, target market and what you need help with.';
-      if (submitLabel) submitLabel.textContent = service.value === 'white-label-seo' ? 'Discuss White Label Delivery' : 'Send SEO Review Request';
+      const service = serviceValue();
+      prompt.textContent = Object.hasOwn(prompts, service) ? prompts[service] : 'Tell us the site URL, target market and what you need help with.';
+      if (submitLabel) submitLabel.textContent = service === 'white-label-seo' ? 'Discuss White Label Delivery' : 'Send SEO Review Request';
       marketNote.textContent = ['PH', 'APAC', 'EU', 'NA', 'ME', 'several'].includes(market.value)
         ? `Target market: ${market.selectedOptions[0].textContent}. Delivery is from our Philippines-based team.` : '';
     };
-    service.addEventListener('change', update);
+    services.forEach(radio => radio.addEventListener('change', update));
     market.addEventListener('change', update);
     update();
+    // Problems ticked on a service page (bf ProblemChecklist) pre-fill an empty message box.
+    try {
+      const issues = JSON.parse(sessionStorage.getItem('bf-issues') || '[]');
+      const box = document.getElementById('message');
+      if (box && !box.value && Array.isArray(issues) && issues.length) {
+        box.value = 'Problems I ticked on your site:\n' + issues.map(i => '- ' + i).join('\n') + '\n\n';
+      }
+    } catch (e) { /* storage unavailable: nothing to pre-fill */ }
     const focusForm = () => {
       if (!['#contactForm', '#contact-form'].includes(window.location.hash)) return;
       form.focus({ preventScroll: true });
@@ -333,436 +318,9 @@ const serviceOptions = [
   :global(html) { scroll-behavior: auto; }
   #contactForm { scroll-margin-top: 110px; }
   #contactForm:focus-visible { outline: 2px solid #f0622a; outline-offset: 6px; }
-  #enquiry-context, #enquiry-market { color: #465365; line-height: 1.6; margin: 0 0 1rem; }
+  #enquiry-context, #enquiry-market { color: #465365; line-height: 1.6; margin: 0; }
   #enquiry-market:empty { display: none; }
-  :global(body .hero-visual) {
-    display: flex !important;
-    visibility: visible !important;
-  }
-
-  :global(body .hero-visual *) {
-    display: revert !important;
-    visibility: visible !important;
-  }
-
-  .contact-review-card {
-    width: min(100%, 430px);
-    background: linear-gradient(145deg, rgba(25, 33, 46, 0.09), rgba(25, 33, 46, 0.09));
-    border: 1px solid rgba(240, 98, 42, 0.28);
-    border-radius: 2rem;
-    padding: 2rem;
-    box-shadow: 0 30px 80px rgba(25, 33, 46, 0.09);
-  }
-
-  .card-eyebrow,
-  .eyebrow {
-    color: #b83e12;
-    font-size: 0.78rem;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    margin: 0 0 0.9rem;
-  }
-
-  .contact-review-card ul,
-  .fit-card ul,
-  .next-steps-list {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .contact-review-card li {
-    color: #19212e;
-    padding: 0.85rem 0;
-    border-bottom: 1px solid rgba(25, 33, 46, 0.08);
-  }
-
-  .contact-review-card li:last-child {
-    border-bottom: 0;
-  }
-
-  .card-note {
-    color: #465365;
-    margin: 1.25rem 0 0;
-    line-height: 1.6;
-  }
-
-  .contact-hero-points {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.75rem;
-  }
-
-  .contact-hero-points span {
-    padding: 0.85rem 0.9rem;
-    border-radius: 1rem;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(25, 33, 46, 0.09);
-    color: #19212e;
-    font-size: 0.88rem;
-    font-weight: 700;
-    text-align: center;
-  }
-
-  .contact-section,
-  .next-steps-section,
-  .proof-section,
-  .map-section {
-    content-visibility: visible !important;
-  }
-
-  .contact-section {
-    padding: 5rem 0;
-    background: #ffffff;
-  }
-
-  .section-intro {
-    max-width: 760px;
-    margin-bottom: 2.5rem;
-  }
-
-  .section-intro h2,
-  .next-steps-card h2,
-  .proof-grid h2,
-  .map-copy h2 {
-    color: #19212e;
-    font-size: clamp(2rem, 4vw, 3rem);
-    line-height: 1.08;
-    margin: 0 0 1rem;
-    letter-spacing: -0.03em;
-  }
-
-  .section-intro p,
-  .form-header p,
-  .fit-card li,
-  .contact-details-card p,
-  .contact-details-card a,
-  .next-steps-card p,
-  .next-steps-list span,
-  .proof-copy p,
-  .map-copy p,
-  .form-footnote {
-    color: #465365;
-    line-height: 1.65;
-  }
-
-  .contact-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.92fr);
-    gap: 2rem;
-    align-items: start;
-  }
-
-  .contact-form-card,
-  .fit-card,
-  .contact-details-card,
-  .next-steps-card,
-  .proof-grid,
-  .map-grid {
-    background: #f7f8fa;
-    border: 1px solid rgba(25, 33, 46, 0.09);
-    border-radius: 2rem;
-    box-shadow: 0 28px 80px rgba(25, 33, 46, 0.09);
-  }
-
-  .contact-form-card {
-    padding: 2.5rem;
-    border-color: rgba(240, 98, 42, 0.24);
-  }
-
-  .form-header {
-    margin-bottom: 1.75rem;
-  }
-
-  .form-header h3,
-  .fit-card h3,
-  .contact-details-card h3 {
-    color: #19212e;
-    font-size: 1.35rem;
-    margin: 0 0 0.65rem;
-    letter-spacing: -0.02em;
-  }
-
-  .form-row {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
-  }
-
-  .form-group {
-    margin-bottom: 1.15rem;
-  }
-
-  .form-group label {
-    display: block;
-    color: #19212e;
-    font-size: 0.88rem;
-    font-weight: 700;
-    margin-bottom: 0.5rem;
-  }
-
-  .form-group input,
-  .form-group select,
-  .form-group textarea {
-    width: 100%;
-    padding: 0.95rem 1rem;
-    border-radius: 0.9rem;
-    border: 1px solid rgba(25, 33, 46, 0.09);
-    background: #ffffff;
-    color: #19212e;
-    font-size: 0.95rem;
-    line-height: 1.5;
-    box-sizing: border-box;
-  }
-
-  .form-group input::placeholder,
-  .form-group textarea::placeholder {
-    color: #465365;
-  }
-
-  .form-group input:focus,
-  .form-group select:focus,
-  .form-group textarea:focus {
-    outline: none;
-    border-color: #f0622a;
-    box-shadow: 0 0 0 3px rgba(240, 98, 42, 0.14);
-  }
-
-  .submit-btn {
-    width: 100%;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.65rem;
-    padding: 1rem 1.5rem;
-    border-radius: 999px;
-    border: 1px solid rgba(240, 98, 42, 0.9);
-    background: #f0622a;
-    color: #111421;
-    font-weight: 900;
-    font-size: 1rem;
-    cursor: pointer;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-  }
-
-  .submit-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 18px 40px rgba(240, 98, 42, 0.25);
-  }
-
-  .form-footnote {
-    margin: 1rem 0 0;
-    font-size: 0.9rem;
-  }
-
-  .contact-sidebar {
-    display: grid;
-    gap: 1rem;
-  }
-
-  .fit-card,
-  .contact-details-card {
-    padding: 1.75rem;
-  }
-
-  .fit-card li {
-    position: relative;
-    padding: 0 0 0.85rem 1.35rem;
-  }
-
-  .fit-card li::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0.62rem;
-    width: 0.48rem;
-    height: 0.48rem;
-    border-radius: 50%;
-    background: #f0622a;
-  }
-
-  .muted-card {
-    background: rgba(25, 33, 46, 0.09);
-  }
-
-  .contact-details-card {
-    display: grid;
-    gap: 1.15rem;
-  }
-
-  .contact-item {
-    display: grid;
-    grid-template-columns: 2.3rem 1fr;
-    gap: 0.9rem;
-    align-items: start;
-  }
-
-  .contact-icon {
-    display: grid;
-    place-items: center;
-    width: 2.3rem;
-    height: 2.3rem;
-    border-radius: 0.8rem;
-    background: rgba(240, 98, 42, 0.14);
-    color: #b83e12;
-  }
-
-  .contact-item strong {
-    display: block;
-    color: #19212e;
-    margin-bottom: 0.25rem;
-  }
-
-  .contact-details-card a,
-  .text-link {
-    color: #19212e;
-    text-decoration: none;
-    font-weight: 700;
-  }
-
-  .contact-details-card a:hover,
-  .text-link:hover {
-    color: #b83e12;
-  }
-
-  .next-steps-section,
-  .proof-section,
-  .map-section {
-    padding: 5rem 0;
-    background: #ffffff;
-  }
-
-  .next-steps-card,
-  .proof-grid,
-  .map-grid {
-    padding: 3rem;
-  }
-
-  .next-steps-card {
-    display: grid;
-    grid-template-columns: 0.9fr 1.1fr;
-    gap: 3rem;
-  }
-
-  .next-steps-list {
-    display: grid;
-    gap: 1rem;
-    counter-reset: step;
-  }
-
-  .next-steps-list li {
-    position: relative;
-    display: grid;
-    gap: 0.35rem;
-    padding: 1.2rem 1.2rem 1.2rem 3.5rem;
-    border-radius: 1rem;
-    background: rgba(255, 255, 255, 0.04);
-    counter-increment: step;
-  }
-
-  .next-steps-list li::before {
-    content: counter(step);
-    position: absolute;
-    left: 1rem;
-    top: 1rem;
-    width: 1.65rem;
-    height: 1.65rem;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    background: #f0622a;
-    color: #111421;
-    font-weight: 900;
-  }
-
-  .next-steps-list strong {
-    color: #19212e;
-  }
-
-  .proof-grid,
-  .map-grid {
-    display: grid;
-    grid-template-columns: 0.8fr 1.2fr;
-    gap: 3rem;
-    align-items: center;
-  }
-
-  .proof-copy p,
-  .map-copy p {
-    margin-top: 0;
-  }
-
-  .map-section {
-    background: #ffffff;
-  }
-
-  .map-grid {
-    grid-template-columns: 0.85fr 1.15fr;
-  }
-
-  .map-wrapper {
-    height: 360px;
-    border-radius: 1.5rem;
-    overflow: hidden;
-    border: 1px solid rgba(25, 33, 46, 0.09);
-    background: #ffffff;
-  }
-
-  .map-wrapper iframe {
-    width: 100%;
-    height: 100%;
-  }
-
-  .hidden {
-    display: none;
-  }
-
-  @media (max-width: 1024px) {
-    .contact-grid,
-    .next-steps-card,
-    .proof-grid,
-    .map-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  @media (max-width: 768px) {
-    :global(body .hero-visual) {
-      display: none !important;
-    }
-
-    .contact-section,
-    .next-steps-section,
-    .proof-section,
-    .map-section {
-      padding: 3.5rem 0;
-    }
-
-    .contact-hero-points,
-    .form-row {
-      grid-template-columns: 1fr;
-    }
-
-    .contact-form-card,
-    .fit-card,
-    .contact-details-card,
-    .next-steps-card,
-    .proof-grid,
-    .map-grid {
-      padding: 1.5rem;
-      border-radius: 1.4rem;
-    }
-
-    .section-intro h2,
-    .next-steps-card h2,
-    .proof-grid h2,
-    .map-copy h2 {
-      font-size: 2rem;
-    }
-
-    .map-wrapper {
-      height: 300px;
-    }
-  }
+  .form-footnote { margin: 0; font-size: 0.875rem; line-height: 1.6; color: #465365; }
+  .form-footnote a { color: #a63c15; text-decoration: underline; }
+  .hidden { display: none; }
 </style>

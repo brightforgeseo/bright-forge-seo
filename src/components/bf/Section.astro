@@ -1,0 +1,19 @@
+---
+import { container } from './classes';
+interface Props {
+  tone?: 'white' | 'tint' | 'dark';
+  id?: string;
+  /** Vertical padding utility classes */
+  pad?: string;
+  class?: string;
+  /** Extra attributes such as data-group (used by the blog topic filter) */
+  [key: `data-${string}`]: string | boolean | undefined;
+}
+const { tone = 'white', id, pad = 'py-[72px]', class: extra = '', ...rest } = Astro.props;
+const tones = { white: 'bg-white text-ink', tint: 'bg-tint text-ink', dark: 'bg-ink text-white' };
+---
+<section id={id} class={tones[tone]} {...rest}>
+  <div class:list={[container, pad, 'flex flex-col gap-9', extra]}>
+    <slot />
+  </div>
+</section>

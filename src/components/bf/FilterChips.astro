@@ -1,0 +1,21 @@
+---
+// A row of filter chips. Use inside <bf-filter>; `group` must match the
+// data-<group> attribute on the cards (see CaseCard.astro and PostCard.astro).
+import { chip, label as labelCls } from './classes';
+interface Props {
+  group: string;
+  options: string[];
+  allLabel?: string;
+  label?: string;
+}
+const { group, options, allLabel = 'All', label } = Astro.props;
+---
+<div class="flex flex-col gap-3.5">
+  {label && <p class:list={['m-0', labelCls]}>{label}</p>}
+  <div class="flex flex-wrap gap-2">
+    <button type="button" data-filter={group} data-value="all" aria-pressed="true" class={chip}>{allLabel}</button>
+    {options.map((o) => (
+      <button type="button" data-filter={group} data-value={o} aria-pressed="false" class={chip}>{o}</button>
+    ))}
+  </div>
+</div>

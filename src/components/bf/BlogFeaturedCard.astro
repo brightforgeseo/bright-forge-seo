@@ -1,0 +1,33 @@
+---
+// Featured article for the blog hero: the bundle's dark featured PostCard, with
+// the article's real image, topic and excerpt kept from the previous layout.
+interface Props {
+  title: string;
+  href: string;
+  date: string;
+  readTime?: string;
+  topic?: string;
+  image?: string;
+  excerpt?: string;
+}
+const { title, href, date, readTime, topic, image, excerpt } = Astro.props;
+---
+<article class="relative flex flex-col gap-4 overflow-hidden rounded-[18px] bg-ink p-6 text-white transition duration-200 hover:-translate-y-[3px] hover:shadow-[0_14px_34px_rgba(26,31,43,0.25)] sm:p-8">
+  <div aria-hidden="true" class="pointer-events-none absolute -bottom-24 -right-24 size-80 rounded-full bg-[radial-gradient(circle,rgba(242,101,34,0.4)_0%,rgba(242,101,34,0)_70%)]"></div>
+  {image && (
+    <a href={href} tabindex="-1" aria-hidden="true" class="relative block aspect-[5/2] overflow-hidden rounded-xl bg-white/5">
+      <img src={image} alt={title} width="600" height="350" loading="eager" decoding="async" class="block size-full object-cover" />
+    </a>
+  )}
+  <p class="relative m-0 flex flex-wrap gap-x-2 text-xs font-semibold uppercase tracking-[0.14em] text-glow">
+    <span>Featured</span>
+    {topic && <span aria-hidden="true">·</span>}{topic && <span>{topic}</span>}
+    {readTime && <span aria-hidden="true">·</span>}{readTime && <span class="normal-case tracking-normal">{readTime}</span>}
+  </p>
+  <h2 class="relative m-0 font-display text-[clamp(24px,2.2vw,30px)] font-bold leading-[1.15] tracking-[-0.01em]"><a href={href} class="text-white no-underline hover:text-glow">{title}</a></h2>
+  {excerpt && <p class="relative m-0 text-[15px] leading-[1.55] text-mist">{excerpt}</p>}
+  <div class="relative flex flex-wrap items-center justify-between gap-3 text-sm text-mist">
+    <span>{date}</span>
+    <a href={href} class="inline-flex min-h-11 items-center gap-1.5 font-semibold text-white underline underline-offset-4 hover:text-glow">Continue Reading<span aria-hidden="true">↗</span></a>
+  </div>
+</article>

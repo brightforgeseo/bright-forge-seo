@@ -1,0 +1,35 @@
+---
+import Button from './Button.astro';
+import { container } from './classes';
+// `title` may contain a <span> for the orange key phrase; `eyebrow` is optional.
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  text?: string;
+  primary?: { label: string; href: string };
+  secondary?: { label: string; href: string };
+}
+const {
+  eyebrow,
+  title = 'Show us the site. We will find the gaps.',
+  text = 'We usually reply within one business day.',
+  primary = { label: 'Request an SEO Review', href: '/contact/' },
+  secondary = { label: 'Call (+63) 969 620 6182', href: 'tel:+639696206182' },
+} = Astro.props;
+---
+<div class="bg-white">
+  <div class:list={[container, 'pb-[72px] pt-6']}>
+    <div class="relative flex flex-wrap items-center justify-between gap-x-12 gap-y-7 overflow-hidden rounded-[20px] bg-ink p-8 sm:p-12">
+      <div aria-hidden="true" class="pointer-events-none absolute -right-20 -top-20 size-[360px] rounded-full bg-[radial-gradient(circle,rgba(242,101,34,0.45)_0%,rgba(242,101,34,0)_70%)]"></div>
+      <div class="relative flex min-w-0 flex-[1_1_420px] flex-col gap-3">
+        {eyebrow && <p class="m-0 text-xs font-semibold uppercase tracking-[0.14em] text-glow">{eyebrow}</p>}
+        <h2 class="m-0 font-display text-[clamp(28px,3vw,42px)] font-extrabold leading-[1.05] tracking-[-0.02em] text-white [&_span]:text-glow" set:html={title} />
+        <p class="m-0 text-[17px] leading-[1.55] text-mist">{text}</p>
+      </div>
+      <div class="relative flex flex-wrap gap-3">
+        <Button href={primary.href}>{primary.label}</Button>
+        {secondary && <Button href={secondary.href} variant="ghost-dark">{secondary.label}</Button>}
+      </div>
+    </div>
+  </div>
+</div>

@@ -2,10 +2,20 @@
 import MainLayout from '../layouts/MainLayout.astro';
 import LegacyHeader from '../components/LegacyHeader.astro';
 import Footer from '../components/Footer.astro';
-import ContactSection from '../components/ContactSection.astro';
-import Hero from '../components/Hero.astro';
-import ButtonPrimary from '../components/ButtonPrimary.astro';
-import ButtonSecondary from '../components/ButtonSecondary.astro';
+import Section from '../components/bf/Section.astro';
+import SectionHeading from '../components/bf/SectionHeading.astro';
+import Faq from '../components/bf/Faq.astro';
+import CtaBand from '../components/bf/CtaBand.astro';
+import PageHero from '../components/bf/PageHero.astro';
+import Breadcrumbs from '../components/bf/Breadcrumbs.astro';
+import Button from '../components/bf/Button.astro';
+import HeroTrust from '../components/bf/HeroTrust.astro';
+import HeroMarketNote from '../components/bf/HeroMarketNote.astro';
+import ProofResults from '../components/bf/ProofResults.astro';
+import ContactBand from '../components/bf/ContactBand.astro';
+import { escapeHtml } from '../lib/escapeHtml';
+import Tile from '../components/bf/Tile.astro';
+import { autoGrid, card } from '../components/bf/classes';
 
 const commandCentreUrl = 'https://brightforge.com.ph/seo-command-centre/';
 
@@ -140,9 +150,17 @@ const faqs = [
     answer: 'Success is measured through better prioritization, fewer missed actions, stronger reporting, clearer evidence before tasks are completed, improved page-level SEO decisions and the campaign metrics that matter: rankings, impressions, clicks, inquiries and revenue where tracking allows.'
   }
 ];
+const darkPanel = 'flex min-w-0 flex-col gap-3 rounded-[18px] border border-white/15 bg-white/5 p-7 text-white [&_h3]:m-0 [&_h3]:font-display [&_h3]:text-lg [&_h3]:font-bold [&_h3]:text-white [&_ul]:m-0 [&_ul]:flex [&_ul]:flex-col [&_ul]:gap-2.5 [&_ul]:list-disc [&_ul]:pl-5 [&_li]:marker:text-glow [&_li]:text-[15px] [&_li]:leading-[1.5] [&_li]:text-mist [&_strong]:text-white [&_p]:m-0 [&_p]:text-[15px] [&_p]:text-mist [&_a]:font-semibold [&_a]:text-white [&_a]:underline';
+const related = [
+  ['/seo-services-philippines/', 'SEO services', 'Connect the command centre to campaign strategy, technical SEO, content and growth priorities.'],
+  ['/technical-seo-services-philippines/', 'Technical SEO', 'Diagnose crawl, indexation, rendering, schema and release issues that can limit growth.'],
+  ['/content-seo-services-philippines/', 'Content SEO', 'Turn search intent, page gaps and internal links into stronger service and support content.'],
+  ['/ai-search-optimization-services-philippines/', 'GEO, AEO and AI search', 'Separate from the command centre. That page is the AI search agency work: GEO, AEO and answer visibility.'],
+];
 ---
 
 <MainLayout
+  bf
   title="AI Automated SEO Team | Monitoring and QA | Bright Forge"
   description="AI SEO team for monitoring, reports, content drafts and delivery QA, directed to Ben Lowe’s standards. Named experts available. No unsupervised publishing."
   canonical={commandCentreUrl}
@@ -199,718 +217,142 @@ const faqs = [
 
   <LegacyHeader slot="header" />
 
-  <Hero
-    badgeIcon="fas fa-network-wired"
-    badgeText="AI automated SEO team"
-    title="Automated SEO team for <span>SEO monitoring and delivery QA</span>"
-    breadcrumbCurrent="SEO Command Centre"
-  >
-    <Fragment slot="story">
+  <PageHero eyebrow="AI automated SEO team">
+    <Breadcrumbs slot="above" items={[{ label: 'Home', href: '/' }, { label: 'SEO Command Centre' }]} />
+    <Fragment slot="title">Automated SEO team for <span>SEO monitoring and delivery QA</span></Fragment>
+    <Fragment slot="body">
       <p>The SEO Command Centre is an automated SEO team. AI does the campaign work for you: it monitors Search Console and ranks, writes reports, drafts content, flags the next work, and will not mark a task Done without evidence.</p>
       <p>Directed to Ben Lowe’s SEO standards: 15+ years, 25 published case studies, international client work. Not Semrush. Not an unsupervised auto-fix bot. Live publishing stays gated.</p>
       <p>Named experts cost extra when you want Ben Lowe or Sassin Lowe on the decision, not only the AI team. Private proposal.</p>
     </Fragment>
-
     <Fragment slot="actions">
-      <ButtonPrimary href="/contact/" text="Ask about the automated SEO team" />
-      <ButtonSecondary href="#pricing-shape" text="What is included vs extra" />
+      <Button href="/contact/">Ask about the automated SEO team</Button>
+      <Button href="#pricing-shape" variant="ghost">What is included vs extra</Button>
     </Fragment>
-  </Hero>
-
-  <main>
-    <section class="proof-strip-section">
-      <div class="max-w-7xl mx-auto px-4">
-        <div class="proof-strip">
-          <div>
-            <strong>25 case studies</strong>
-            <span>Published SEO work with traffic and inquiry movement. Not a tool screenshot.</span>
-          </div>
-          <div>
-            <strong>15+ years</strong>
-            <span>British-led SEO. Named specialists. International delivery. Billed in your currency.</span>
-          </div>
-          <div>
-            <strong>Approval-gated</strong>
-            <span>The team flags work. It does not publish unsupervised or auto-fix your CMS.</span>
-          </div>
+    <Fragment slot="note"><HeroTrust context="Automated SEO team for SEO monitoring and delivery QA" /><HeroMarketNote /></Fragment>
+    <div class="flex flex-col gap-3 rounded-[18px] border border-tint-line bg-tint p-6">
+      {[['25 case studies', 'Published SEO work with traffic and inquiry movement. Not a tool screenshot.'], ['15+ years', 'British-led SEO. Named specialists. International delivery. Billed in your currency.'], ['Approval-gated', 'The team flags work. It does not publish unsupervised or auto-fix your CMS.']].map(([k, v], i) => (
+        <div class:list={['flex flex-col gap-1', i > 0 && 'border-t border-tint-line pt-3']}>
+          <strong class="font-display text-2xl font-extrabold tracking-[-0.02em] text-forge-deep">{k}</strong>
+          <span class="text-[15px] leading-[1.5] text-ink-soft">{v}</span>
         </div>
+      ))}
+    </div>
+  </PageHero>
+
+  <Section tone="dark" id="pricing-shape">
+    <SectionHeading dark eyebrow="How it is sold" title="AI does the work. <span>Experts extra.</span>" text="No public rate card. The split is the offer: AI does the watching, writing, reporting and QA for you. Named people take the expensive judgment and the live CMS." />
+    <div class="grid gap-4" style={autoGrid(380)}>
+      <div class={darkPanel}>
+        <h3>AI automated SEO team</h3>
+        <ul>
+          <li>GSC, rankings and page signals watched</li>
+          <li>Reports: what changed, why it matters, what is next</li>
+          <li>Content drafts to the same QA bar as the writing team</li>
+          <li>Work flagged before it becomes a messy email</li>
+          <li>Delivery QA: Done needs evidence</li>
+          <li>No unsupervised publishing</li>
+        </ul>
       </div>
-    </section>
+      <div class={darkPanel + ' !border-forge !bg-forge/15'}>
+        <h3>Named experts, extra</h3>
+        <ul>
+          <li>Ben Lowe or Sassin Lowe on the decision</li>
+          <li>Senior strategy and live CMS implementation</li>
+          <li>Client-facing review when the call is expensive</li>
+          <li>Private proposal. Not a cheap AI seat.</li>
+        </ul>
+      </div>
+    </div>
+  </Section>
 
-    <section class="dark-section" id="pricing-shape">
-      <div class="max-w-7xl mx-auto px-4">
-        <div class="section-header left-header">
-          <p class="eyebrow">How it is sold</p>
-          <h2>AI does the work. <span>Experts extra.</span></h2>
-          <p>No public rate card. The split is the offer: AI does the watching, writing, reporting and QA for you. Named people take the expensive judgment and the live CMS.</p>
-        </div>
-        <div class="split-layout">
-          <div class="issue-panel">
-            <h3>AI automated SEO team</h3>
-            <ul>
-              <li>GSC, rankings and page signals watched</li>
-              <li>Reports: what changed, why it matters, what is next</li>
-              <li>Content drafts to the same QA bar as the writing team</li>
-              <li>Work flagged before it becomes a messy email</li>
-              <li>Delivery QA: Done needs evidence</li>
-              <li>No unsupervised publishing</li>
-            </ul>
+  <Section id="why-command-centre">
+    <SectionHeading eyebrow="The problem it solves" title="SEO campaigns need an <span>operating system</span>, not another SEO dashboard" text="Dashboards show numbers. They do not decide what matters, whether a task was actually finished, which page needs attention next or when a ranking movement is a risk instead of noise." />
+    <div class="flex flex-wrap items-start gap-x-14 gap-y-8">
+      <div class="flex min-w-0 flex-[1_1_480px] flex-col gap-4 text-[17px] leading-[1.6] text-ink-soft [&_p]:m-0 [&_strong]:text-ink">
+        <p>Good SEO needs technical checks, content decisions, internal links, reporting, CRO, competitor awareness and follow-through. When those pieces live in separate tools and conversations, opportunities get delayed and weak work can look complete.</p>
+        <p>The command centre is AI doing that work for you. It writes the report, drafts the page, QAs the work and flags what still needs a person.</p>
+        <p><strong>The base layer is an AI automated team, directed to Ben Lowe’s SEO standards. Named experts are extra when you want a named person on the call.</strong></p>
+      </div>
+      <div class={darkPanel.replace('border border-white/15 bg-white/5', 'bg-ink') + ' flex-[1_1_380px]'}>
+        <h3>Where campaigns leak value</h3>
+        <ul>
+          <li>GSC opportunities found too late</li>
+          <li>Technical issues separated from reporting context</li>
+          <li>Content tasks created without search intent or proof</li>
+          <li>Done statuses with no evidence or QA</li>
+          <li>Unsupervised CMS changes sold as SEO delivery</li>
+          <li>Client risks spotted after the awkward email arrives</li>
+        </ul>
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="tint" id="system-layers">
+    <SectionHeading eyebrow="System layers" title="What the SEO <span>Command Centre</span> monitors and reviews" text="Each layer is designed to turn SEO signals into practical decisions, not just another report export." />
+    <div class="grid gap-4" style={autoGrid(300)}>
+      {systemLayers.map((layer, i) => <Tile kicker={String(i + 1).padStart(2, '0')} title={layer.title} text={layer.copy} />)}
+    </div>
+  </Section>
+
+  <Section>
+    <SectionHeading eyebrow="What the automated team checks" title="Specialist review, <span>then a person if you pay for one</span>" text="The system splits a problem into specialist checks, writes and QAs the work, then merges that into one brief. Senior named review is the extra." />
+    <div class="grid gap-4" style={autoGrid(260)}>
+      {swarmRoles.map((role) => <Tile tone="tint" title={role.title} text={role.copy} />)}
+    </div>
+  </Section>
+
+  <Section tone="dark">
+    <div class="flex flex-wrap items-start gap-x-14 gap-y-8">
+      <div class="min-w-0 flex-[1_1_380px]">
+        <SectionHeading dark eyebrow="Best fit" title="Who benefits from an <span>SEO command centre?</span>" text="This is for businesses where SEO is already important enough that missed actions, weak reporting or slow decisions have a commercial cost." />
+      </div>
+      <div class="flex min-w-0 flex-[1.2_1_480px] flex-col gap-2.5">
+        {useCases.map((item) => (
+          <div class="flex items-start gap-3 rounded-[12px] border border-white/15 bg-white/5 px-4 py-3 text-[15px] leading-[1.5] text-white">
+            <span class="font-bold text-glow" aria-hidden="true">✓</span>
+            <span>{item}</span>
           </div>
-          <div class="issue-panel">
-            <h3>Named experts, extra</h3>
-            <ul>
-              <li>Ben Lowe or Sassin Lowe on the decision</li>
-              <li>Senior strategy and live CMS implementation</li>
-              <li>Client-facing review when the call is expensive</li>
-              <li>Private proposal. Not a cheap AI seat.</li>
-            </ul>
-          </div>
-        </div>
+        ))}
       </div>
-    </section>
+    </div>
+  </Section>
 
-    <section class="dark-section" id="why-command-centre">
-      <div class="max-w-7xl mx-auto px-4">
-        <div class="section-header left-header">
-          <p class="eyebrow">The problem it solves</p>
-          <h2>SEO campaigns need an <span>operating system</span>, not another SEO dashboard</h2>
-          <p>Dashboards show numbers. They do not decide what matters, whether a task was actually finished, which page needs attention next or when a ranking movement is a risk instead of noise.</p>
-        </div>
+  <Section tone="tint" id="process">
+    <SectionHeading eyebrow="How it works" title="A controlled system for <span>finding, prioritizing and QAing SEO work</span>" />
+    <div class="grid gap-4" style={autoGrid(240)}>
+      {processSteps.map((step) => <Tile kicker={step.label} title={step.title} text={step.copy} />)}
+    </div>
+  </Section>
 
-        <div class="split-layout">
-          <div class="copy-block">
-            <p>Good SEO needs technical checks, content decisions, internal links, reporting, CRO, competitor awareness and follow-through. When those pieces live in separate tools and conversations, opportunities get delayed and weak work can look complete.</p>
-            <p>The command centre is AI doing that work for you. It writes the report, drafts the page, QAs the work and flags what still needs a person.</p>
-            <p><strong>The base layer is an AI automated team, directed to Ben Lowe’s SEO standards. Named experts are extra when you want a named person on the call.</strong></p>
-          </div>
+  <Section>
+    <SectionHeading eyebrow="Related services" title="Where the command centre <span>connects to wider SEO work</span>" />
+    <div class="grid gap-4" style={autoGrid(260)}>
+      {related.map(([href, title, text]) => (
+        <a href={href} class:list={[card, 'flex flex-col gap-1.5 text-[15px] leading-[1.55] text-ink-soft']}>
+          <span class="font-display text-lg font-bold text-ink">{title}</span>
+          {text}
+        </a>
+      ))}
+    </div>
+  </Section>
 
-          <div class="issue-panel">
-            <h3>Where campaigns leak value</h3>
-            <ul>
-              <li>GSC opportunities found too late</li>
-              <li>Technical issues separated from reporting context</li>
-              <li>Content tasks created without search intent or proof</li>
-              <li>Done statuses with no evidence or QA</li>
-              <li>Unsupervised CMS changes sold as SEO delivery</li>
-              <li>Client risks spotted after the awkward email arrives</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
+  <Section tone="tint">
+    <SectionHeading eyebrow="FAQ" title="Questions about <span>SEO command centre services</span>" />
+    <Faq items={faqs.map((faq) => ({ q: faq.question, a: `<p>${escapeHtml(faq.answer)}</p>` }))} />
+  </Section>
 
-    <section class="system-section" id="system-layers">
-      <div class="max-w-7xl mx-auto px-4">
-        <div class="section-header">
-          <p class="eyebrow">System layers</p>
-          <h2>What the SEO <span>Command Centre</span> monitors and reviews</h2>
-          <p>Each layer is designed to turn SEO signals into practical decisions, not just another report export.</p>
-        </div>
+  <ProofResults />
 
-        <div class="layer-grid">
-          {systemLayers.map((layer) => (
-            <article class="layer-card">
-              <h3>{layer.title}</h3>
-              <p>{layer.copy}</p>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
+  <CtaBand
+    eyebrow="Build control into SEO"
+    title="Want a clearer <span>operating layer</span> for SEO growth?"
+    text="We can review your current SEO reporting, content, task flow and monitoring, then show where the automated team would write, report and QA to Ben Lowe’s standard."
+    primary={{ label: 'Request a Command Centre Review', href: '/contact/' }}
+    secondary={{ label: 'View AI Search SEO', href: '/ai-search-optimization-services-philippines/' }}
+  />
 
-    <section class="swarm-section">
-      <div class="max-w-7xl mx-auto px-4">
-        <div class="section-header left-header">
-          <p class="eyebrow">What the automated team checks</p>
-          <h2>Specialist review, <span>then a person if you pay for one</span></h2>
-          <p>The system splits a problem into specialist checks, writes and QAs the work, then merges that into one brief. Senior named review is the extra.</p>
-        </div>
-
-        <div class="role-grid">
-          {swarmRoles.map((role) => (
-            <article class="role-card">
-              <h3>{role.title}</h3>
-              <p>{role.copy}</p>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <section class="fit-section">
-      <div class="max-w-7xl mx-auto px-4">
-        <div class="fit-layout">
-          <div>
-            <p class="eyebrow">Best fit</p>
-            <h2>Who benefits from an <span>SEO command centre?</span></h2>
-            <p>This is for businesses where SEO is already important enough that missed actions, weak reporting or slow decisions have a commercial cost.</p>
-          </div>
-          <div class="fit-list">
-            {useCases.map((item) => (
-              <div class="fit-item">
-                <i class="fas fa-check"></i>
-                <span>{item}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="process-section" id="process">
-      <div class="max-w-7xl mx-auto px-4">
-        <div class="section-header">
-          <p class="eyebrow">How it works</p>
-          <h2>A controlled system for <span>finding, prioritizing and QAing SEO work</span></h2>
-        </div>
-
-        <div class="process-grid">
-          {processSteps.map((step) => (
-            <article class="process-card">
-              <span>{step.label}</span>
-              <h3>{step.title}</h3>
-              <p>{step.copy}</p>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <section class="related-section">
-      <div class="max-w-7xl mx-auto px-4">
-        <div class="section-header">
-          <p class="eyebrow">Related services</p>
-          <h2>Where the command centre <span>connects to wider SEO work</span></h2>
-        </div>
-        <div class="related-grid">
-          <a href="/seo-services-philippines/">
-            <span>SEO services</span>
-            Connect the command centre to campaign strategy, technical SEO, content and growth priorities.
-          </a>
-          <a href="/technical-seo-services-philippines/">
-            <span>Technical SEO</span>
-            Diagnose crawl, indexation, rendering, schema and release issues that can limit growth.
-          </a>
-          <a href="/content-seo-services-philippines/">
-            <span>Content SEO</span>
-            Turn search intent, page gaps and internal links into stronger service and support content.
-          </a>
-          <a href="/ai-search-optimization-services-philippines/">
-            <span>GEO, AEO and AI search</span>
-            Separate from the command centre. That page is the AI search agency work: GEO, AEO and answer visibility.
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="faq-section">
-      <div class="max-w-7xl mx-auto px-4 faq-layout">
-        <div>
-          <p class="eyebrow">FAQ</p>
-          <h2>Questions about <span>SEO command centre services</span></h2>
-        </div>
-        <div class="faq-list">
-          {faqs.map((faq) => (
-            <details class="faq-item">
-              <summary>{faq.question}</summary>
-              <p>{faq.answer}</p>
-            </details>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <section class="cta-section">
-      <div class="max-w-7xl mx-auto px-4">
-        <div class="cta-card">
-          <p class="eyebrow">Build control into SEO</p>
-          <h2>Want a clearer <span>operating layer</span> for SEO growth?</h2>
-          <p>We can review your current SEO reporting, content, task flow and monitoring, then show where the automated team would write, report and QA to Ben Lowe’s standard.</p>
-          <div class="cta-actions">
-            <ButtonPrimary href="/contact/" text="Request a Command Centre Review" />
-            <ButtonSecondary href="/ai-search-optimization-services-philippines/" text="View AI Search SEO" />
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <ContactSection />
-  </main>
-
-  <Footer />
+  <ContactBand />
+  <Footer slot="footer" />
 </MainLayout>
 
-<style>
-  :global(html),
-  :global(body) {
-    overflow-x: hidden;
-  }
-
-  @media (min-width: 769px) {
-    :global(body .hero-visual),
-    :global(body .hero-visual *) {
-      display: none !important;
-    }
-    :global(body .hero-grid) {
-      grid-template-columns: minmax(0, 760px) !important;
-      max-width: 760px;
-    }
-  }
-
-  @media (max-width: 768px) {
-    :global(body .hero-visual) {
-      display: none !important;
-    }
-
-    :global(body .hero-content),
-    :global(body .hero-content h1),
-    :global(body .hero-story),
-    :global(body .hero-story p),
-    :global(body .hero-actions),
-    :global(body .hero-badge) {
-      width: 100% !important;
-      max-width: 100% !important;
-      min-width: 0 !important;
-      overflow-wrap: anywhere;
-      word-break: normal;
-    }
-
-    :global(body .hero-content) {
-      align-items: stretch !important;
-    }
-
-    :global(body .hero-content h1) {
-      text-align: center !important;
-    }
-
-    :global(body .hero-modern) {
-      padding-bottom: 2.5rem !important;
-    }
-
-    .proof-strip-section {
-      padding-top: 2rem !important;
-    }
-
-    :global(body .hero-badge) {
-      justify-content: center;
-    }
-  }
-
-  :global(.hero-modern) {
-    overflow: hidden;
-  }
-
-  .command-hero-panel,
-  .command-core,
-  .orbit-card { display: none; }
-
-  .proof-strip-section,
-  .system-section,
-  .fit-section,
-  .related-section,
-  .faq-section,
-  .cta-section {
-    background: #ffffff;
-    color: #19212e;
-    padding: 4.5rem 0;
-  }
-
-  .proof-strip {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0;
-    border-top: 1px solid rgba(25, 33, 46, 0.09);
-  }
-
-  .proof-strip div {
-    padding: 1.4rem 1.4rem 1.4rem 0;
-    border-radius: 0;
-    border: 0;
-    border-right: 1px solid rgba(25, 33, 46, 0.09);
-    background: transparent;
-    box-shadow: none;
-  }
-  .proof-strip div:last-child { border-right: 0; }
-
-  .proof-strip strong,
-  .proof-strip span {
-    display: block;
-  }
-
-  .proof-strip strong {
-    color: #19212e;
-    margin-bottom: 0.45rem;
-    font-size: 1rem;
-  }
-
-  .proof-strip span {
-    color: #465365;
-    line-height: 1.6;
-    font-size: 0.95rem;
-  }
-
-  .dark-section,
-  .swarm-section,
-  .process-section {
-    background: #ffffff;
-    color: #19212e;
-    padding: 6rem 0;
-  }
-
-  .section-header {
-    max-width: 960px;
-    margin: 0 auto 3rem;
-    text-align: center;
-  }
-
-  .left-header {
-    margin-left: 0;
-    text-align: left;
-  }
-
-  .eyebrow {
-    color: #b83e12;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    font-size: 0.78rem;
-    margin-bottom: 0.9rem;
-  }
-
-  .section-header h2,
-  .fit-layout h2,
-  .cta-card h2,
-  .faq-layout h2 {
-    color: #19212e;
-    font-size: clamp(2rem, 4vw, 3rem);
-    line-height: 1.1;
-    margin-bottom: 1rem;
-    font-weight: 800;
-    letter-spacing: -0.03em;
-  }
-
-  .section-header h2 span,
-  .fit-layout h2 span,
-  .cta-card h2 span,
-  .faq-layout h2 span {
-    color: #b83e12;
-  }
-
-  .dark-section .section-header h2,
-  .swarm-section .section-header h2,
-  .process-section .section-header h2 {
-    color: #19212e;
-  }
-
-  .section-header p,
-  .fit-layout p,
-  .cta-card p,
-  .faq-layout p {
-    color: #465365;
-    line-height: 1.7;
-    font-size: 1.05rem;
-  }
-
-  .section-header .eyebrow,
-  .fit-layout .eyebrow,
-  .cta-card .eyebrow,
-  .faq-layout .eyebrow {
-    color: #b83e12;
-    font-size: 0.78rem;
-    line-height: 1.2;
-  }
-
-  .split-layout {
-    display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    gap: 0 4.5rem;
-    align-items: start;
-  }
-
-  .copy-block,
-  .issue-panel,
-  .layer-card,
-  .role-card,
-  .process-card,
-  .cta-card {
-    border-radius: 0;
-  }
-
-  .copy-block,
-  .issue-panel {
-    border: 0;
-    border-top: 1px solid rgba(25, 33, 46, 0.09);
-    background: transparent;
-    box-shadow: none;
-    padding: 1.4rem 0 0;
-  }
-
-  .copy-block p,
-  .issue-panel li {
-    color: #465365;
-    line-height: 1.75;
-  }
-
-  .copy-block strong,
-  .issue-panel h3 {
-    color: #19212e;
-  }
-
-  .issue-panel h3 {
-    margin: 0 0 0.4rem;
-    font-size: 1.16rem;
-  }
-
-  .issue-panel ul {
-    list-style: none;
-    padding: 0;
-    margin: 0.4rem 0 0;
-    display: grid;
-    gap: 0;
-  }
-
-  .issue-panel li {
-    position: relative;
-    padding: 0.85rem 0;
-    border-top: 1px solid rgba(25, 33, 46, 0.09);
-  }
-
-  .issue-panel li:first-child {
-    border-top: 0;
-    padding-top: 0.35rem;
-  }
-
-  .issue-panel li::before {
-    content: none;
-  }
-
-  .layer-grid,
-  .role-grid,
-  .process-grid,
-  .related-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.25rem;
-  }
-
-  .layer-card,
-  .role-card,
-  .process-card {
-    padding: 1.4rem 1.2rem 1.4rem 0;
-    border: 0;
-    border-top: 1px solid rgba(25, 33, 46, 0.09);
-    background: transparent;
-    box-shadow: none;
-  }
-
-  .layer-card h3,
-  .role-card h3,
-  .process-card h3 {
-    color: #19212e;
-    font-size: 1.15rem;
-    margin-bottom: 0.75rem;
-  }
-
-  .layer-card p,
-  .role-card p,
-  .process-card p {
-    color: #465365;
-    line-height: 1.7;
-    margin: 0;
-  }
-
-  .process-card span {
-    display: block;
-    color: #b83e12;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    margin-bottom: 0.7rem;
-  }
-
-  .fit-layout {
-    display: grid;
-    grid-template-columns: 0.9fr 1.1fr;
-    gap: 3rem;
-    align-items: center;
-  }
-
-  .fit-list {
-    display: grid;
-    gap: 1rem;
-  }
-
-  .fit-item {
-    display: flex;
-    gap: 0.9rem;
-    align-items: flex-start;
-    padding: 1rem 0;
-    border-radius: 0;
-    background: transparent;
-    border: 0;
-    border-top: 1px solid rgba(25, 33, 46, 0.09);
-    color: #19212e;
-    line-height: 1.55;
-    box-shadow: none;
-  }
-
-  .fit-item span {
-    color: #19212e;
-  }
-
-  .fit-item i {
-    color: #b83e12;
-    margin-top: 0.25rem;
-    width: auto;
-    height: auto;
-    min-width: 0;
-    border-radius: 0;
-    display: inline;
-    background: none;
-    border: 0;
-    font-size: 0.8rem;
-    text-shadow: none;
-  }
-
-  .related-grid a {
-    display: block;
-    padding: 1.2rem 0;
-    border-radius: 0;
-    background: transparent;
-    border: 0;
-    border-top: 1px solid rgba(25, 33, 46, 0.09);
-    color: #465365;
-    text-decoration: none;
-    line-height: 1.65;
-    box-shadow: none;
-  }
-
-  .related-grid a:hover {
-    transform: none;
-    border-color: rgba(25, 33, 46, 0.09);
-    box-shadow: none;
-    color: #19212e;
-  }
-
-  .related-grid span {
-    display: block;
-    color: #19212e;
-    font-weight: 800;
-    margin-bottom: 0.45rem;
-  }
-
-  .faq-layout {
-    display: grid;
-    grid-template-columns: 0.9fr 1.1fr;
-    gap: 3rem;
-  }
-
-  .faq-list {
-    display: grid;
-    gap: 1rem;
-  }
-
-  .faq-item {
-    border: 0;
-    border-top: 1px solid rgba(25, 33, 46, 0.09);
-    border-radius: 0;
-    background: transparent;
-    padding: 1.1rem 0;
-    box-shadow: none;
-  }
-
-  .faq-item summary {
-    cursor: pointer;
-    font-weight: 800;
-    color: #19212e;
-  }
-
-  .faq-item p {
-    margin: 1rem 0 0;
-    color: #465365;
-    line-height: 1.7;
-  }
-
-  .cta-card {
-    background: #ffffff;
-    color: #19212e;
-    padding: 2.5rem 0;
-    text-align: left;
-    box-shadow: none;
-    border-top: 1px solid rgba(25, 33, 46, 0.09);
-  }
-
-  .cta-card h2,
-  .cta-card p {
-    color: #19212e;
-  }
-
-  .cta-card p {
-    max-width: 760px;
-    margin: 0 auto 1.6rem;
-    color: #465365;
-  }
-
-  .cta-actions {
-    display: flex;
-    justify-content: center;
-    gap: 1rem;
-    flex-wrap: wrap;
-  }
-
-  @media (max-width: 1024px) {
-    .proof-strip,
-    .layer-grid,
-    .role-grid,
-    .process-grid,
-    .related-grid,
-    .split-layout,
-    .fit-layout,
-    .faq-layout {
-      grid-template-columns: 1fr;
-    }
-    .proof-strip div {
-      border-right: 0;
-      border-bottom: 1px solid rgba(25, 33, 46, 0.09);
-      padding-right: 0;
-    }
-  }
-
-  @media (max-width: 640px) {
-    .proof-strip-section,
-    .system-section,
-    .fit-section,
-    .related-section,
-    .faq-section,
-    .cta-section,
-    .dark-section,
-    .swarm-section,
-    .process-section {
-      padding: 3.5rem 0;
-    }
-
-    .command-hero-panel {
-      min-height: 430px;
-      padding: 1rem;
-    }
-
-    .command-core {
-      width: 170px;
-      height: 170px;
-    }
-
-    .orbit-card {
-      width: 135px;
-      min-height: 78px;
-      padding: 0.85rem;
-    }
-
-    .card-data { top: 1rem; left: 1rem; }
-    .card-content { top: 1rem; right: 1rem; }
-    .card-tech { bottom: 1rem; left: 1rem; }
-    .card-qa { bottom: 1rem; right: 1rem; }
-
-    .cta-card {
-      padding: 2rem 1.3rem;
-    }
-  }
-</style>

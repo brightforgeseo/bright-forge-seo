@@ -1,0 +1,23 @@
+---
+interface Props {
+  name: string;
+  href: string;
+  stat: string;
+  rows: { label: string; value: string }[];
+  period: string;
+}
+const { name, href, stat, rows, period } = Astro.props;
+---
+<a href={href} class="flex flex-col gap-3 rounded-[14px] border border-tint-line bg-white p-6 text-ink no-underline transition duration-200 hover:-translate-y-[3px] hover:border-forge hover:shadow-[0_14px_34px_rgba(26,31,43,0.10)]">
+  <h3 class="m-0 text-sm font-semibold">{name}</h3>
+  <div class="font-display text-5xl font-extrabold leading-none tracking-[-0.03em] text-forge-deep">{stat}</div>
+  <dl class="m-0 flex flex-col gap-1.5 text-sm text-ink-soft">
+    {rows.map((r) => (
+      <div class="flex justify-between gap-3 border-t border-[#F0E4DC] pt-1.5">
+        <dt>{r.label}</dt>
+        <dd class="m-0 text-right font-semibold text-ink">{r.value}</dd>
+      </div>
+    ))}
+  </dl>
+  <p class="m-0 text-[13px] text-ink-mute">{period}</p>
+</a>

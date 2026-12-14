@@ -2,13 +2,54 @@
 import MainLayout from '../layouts/MainLayout.astro';
 import LegacyHeader from '../components/LegacyHeader.astro';
 import Footer from '../components/Footer.astro';
-import ContactSection from '../components/ContactSection.astro';
-import Hero from '../components/Hero.astro';
-import ButtonPrimary from '../components/ButtonPrimary.astro';
-import ButtonSecondary from '../components/ButtonSecondary.astro';
+import ContactBand from '../components/bf/ContactBand.astro';
+import HeroTrust from '../components/bf/HeroTrust.astro';
+import Tile from '../components/bf/Tile.astro';
+import PageHero from '../components/bf/PageHero.astro';
+import Breadcrumbs from '../components/bf/Breadcrumbs.astro';
+import Button from '../components/bf/Button.astro';
+import Section from '../components/bf/Section.astro';
+import SectionHeading from '../components/bf/SectionHeading.astro';
+import Faq from '../components/bf/Faq.astro';
+import { autoGrid, container, eyebrow, h2 } from '../components/bf/classes';
+
+const features = [
+  ['fas fa-trophy', 'Published case studies'],
+  ['fas fa-cogs', 'Technical SEO, content and local search'],
+  ['fas fa-star', '15+ years of SEO experience'],
+  ['fas fa-headset', 'Based in Quezon City, Metro Manila'],
+  ['fas fa-chart-line', 'Reporting tied to Search Console data'],
+  ['fas fa-rocket', 'Published editorial standards'],
+];
+const why = [
+  ['fas fa-medal', '15+ Years of SEO Experience', 'Ben has spent more than 15 years in SEO, working with clients in the Philippines and international markets, and he leads the strategy on client work.'],
+  ['fas fa-brain', 'AI-Search Readiness', 'We combine established SEO foundations with practical AI-search readiness, including clear entity information, structured content, schema and source pages that give AI answers accurate facts to draw on.'],
+  ['fas fa-tools', 'One Team for the Whole Job', 'The same team handles local SEO, ecommerce SEO, technical SEO, content and competitor analysis, so recommendations and implementation stay connected.'],
+];
+const services = [
+  ['fas fa-map-marker-alt', 'Local SEO', 'Google Business Profile optimization, citation setup and localized content to help customers find relevant business and service information.'],
+  ['fas fa-shopping-cart', 'Ecommerce SEO', 'Product and category page optimization, site architecture and analytics for online stores.'],
+  ['fas fa-cogs', 'Technical SEO', "Core Web Vitals work, logical site structures and HTTPS migrations to improve your website's health and performance."],
+  ['fas fa-edit', 'Content Strategy', 'Content planned around what your customers search for, written to answer the query and lead to an inquiry.'],
+  ['fas fa-mobile-alt', 'Mobile Optimization', 'We check mobile loading speed, layout and inquiry-button usability, then identify changes to the affected pages and templates.'],
+];
+// Real team photos (600 px copies where they exist; Ben's photo exists only at 200 px).
+const team = [
+  { name: 'Sassin Lowe', role: 'Owner & Founder', href: '/authors/sassin-lowe/', img: '/images/About us/sassin-lowe-owner-600.webp', w: 600, h: 600 },
+  { name: 'Ben Lowe', role: 'SEO Director', href: '/authors/ben-lowe/', img: '/images/About us/ben-lowe-owner.webp', w: 200, h: 200 },
+  { name: 'Jani A. Cañonero', role: 'Head of Team', href: '/authors/jani-a-canonero/', img: '/images/About us/Janin-seo-manager-600.webp', w: 600, h: 634 },
+  { name: 'Jewe O. Manalo', role: 'SEO Expert', href: '/authors/jewe-o-manalo/', img: '/images/About us/jewe-seo-expert-600.webp', w: 600, h: 604 },
+];
+const benFaqs = [
+  { q: 'What sets Ben apart as an SEO specialist?', a: '<p>Ben combines technical SEO, content strategy, AI-search awareness and commercial judgment. The focus is practical search work that improves rankings, visibility and inquiries, not generic agency activity.</p>' },
+  { q: 'What industries has Ben worked with?', a: '<p>Ben has worked with ecommerce startups, SaaS companies, local businesses and larger corporations in the UK and the United States.</p>' },
+  { q: 'What motivates Ben in his work?', a: '<p>Ben is driven by seeing SEO become commercially useful: cleaner sites, stronger service pages, better rankings, more inquiries and reporting that actually explains what changed.</p>' },
+];
+const heroTitle = 'About <span>Bright Forge SEO Agency</span>';
 ---
 
 <MainLayout
+  bf
   title="About Bright Forge SEO Philippines | 15+ Years Experience"
   description="Meet our team in Quezon City: Sassin Lowe, Owner and Founder, and Ben Lowe, SEO Director. Technical SEO, content and AI-search work for your business."
   faqs={[
@@ -28,750 +69,100 @@ import ButtonSecondary from '../components/ButtonSecondary.astro';
 >
   <LegacyHeader slot="header" />
 
-  <!-- Hero Section -->
-  <Hero
-    title="About <span>Bright Forge SEO Agency</span>"
-    breadcrumbCurrent="About Us"
-  >
-    <Fragment slot="story">
-      <p class="hero-subtitle">We work on technical SEO, content, local search and AI-search readiness for businesses in the Philippines and overseas.</p>
-      <p>Meet the team behind the work and see our approach to checking pages, planning content and reviewing search performance.</p>
-    </Fragment>
-
+  <PageHero eyebrow="About Us" sub="We work on technical SEO, content, local search and AI-search readiness for businesses in the Philippines and overseas.">
+    <Breadcrumbs slot="above" items={[{ label: 'Home', href: '/' }, { label: 'About Us' }]} />
+    <Fragment slot="title" set:html={heroTitle} />
+    <Fragment slot="body"><p>Meet the team behind the work and see our approach to checking pages, planning content and reviewing search performance.</p></Fragment>
     <Fragment slot="actions">
-      <ButtonPrimary href="#our-story" text="Our Story" icon="fas fa-arrow-right" />
-      <ButtonSecondary href="/contact/" text="Get Started Today" icon="fas fa-comments" />
+      <Button href="/contact/">Get Started Today</Button>
+      <Button href="#our-story" variant="ghost">Our Story</Button>
     </Fragment>
-  </Hero>
+    <HeroTrust slot="note" context="About Bright Forge SEO Agency" />
+    <div class="relative flex flex-col gap-[18px] overflow-hidden rounded-[18px] bg-ink p-9">
+      <div aria-hidden="true" class="pointer-events-none absolute -bottom-24 -right-24 size-80 rounded-full bg-[radial-gradient(circle,rgba(242,101,34,0.5)_0%,rgba(242,101,34,0)_70%)]"></div>
+      <p class="relative m-0 font-display text-[clamp(28px,2.8vw,40px)] font-extrabold leading-[1.05] tracking-[-0.02em] text-white">
+        <span class="block">Based in the Philippines.</span>
+        <span class="bf-hollow-glow block">Working across the world.</span>
+      </p>
+      <p class="relative m-0 text-base leading-[1.55] text-mist">British-led SEO. Clear priorities, experienced people and work you can see.</p>
+      <a href="/case-studies/" class="relative inline-flex min-h-11 items-center gap-2 self-start font-semibold text-white underline underline-offset-4 hover:text-glow">Explore our work <span aria-hidden="true">↗</span></a>
+    </div>
+  </PageHero>
 
-  <!-- About Us Section -->
-  <section class="about-section" id="our-story">
-    <div class="max-w-7xl mx-auto px-4">
-      <div class="section-header">
-        <h2>About <span>Bright Forge SEO Agency</span></h2>
-      </div>
-      
-      <div class="about-content">
-        <div class="about-text">
+  <!-- Our story: no slot in the example, so it sits as a tint band in the same design -->
+  <Section id="our-story" tone="tint" pad="py-16">
+    <div class="flex flex-wrap items-start gap-x-14 gap-y-9">
+      <div class="min-w-0 flex-[1.5_1_460px]">
+        <SectionHeading eyebrow="Our story" title="About <span>Bright Forge SEO Agency</span>">
           <p>Sassin Lowe is our owner and founder, and Ben Lowe is our SEO Director. Our agency brings senior, hands-on search experience to technical SEO, content, local search, ecommerce and service-led campaigns. We focus on the work that moves rankings, improves trust and turns more search visibility into inquiries.</p>
           <p>Based in Quezon City, Metro Manila, we work with Philippine and international businesses. Our services, set out below, span local search, online stores, technical site health, content and mobile usability.</p>
+        </SectionHeading>
+      </div>
+      <ul class="m-0 grid min-w-0 flex-[1_1_320px] list-none gap-2.5 p-0">
+        {features.map(([icon, text]) => (
+          <li class="flex min-h-[52px] items-center gap-3.5 rounded-xl border border-tint-line bg-white px-4 py-2.5 text-[15px] font-semibold text-ink">
+            <i class:list={[icon, 'w-5 flex-none text-center text-ember']} aria-hidden="true"></i>
+            <span>{text}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </Section>
+
+  <Section pad="py-16">
+    <SectionHeading eyebrow="Our approach" title="Why Choose <span>Us?</span>" text="You get senior SEO judgment, practical implementation and reporting tied to your commercial priorities." />
+    <div class="grid gap-4" style={autoGrid(300)}>
+      {why.map(([, title, text], i) => <Tile tone="tint" kicker={String(i + 1).padStart(2, '0')} title={title} text={text} />)}
+    </div>
+  </Section>
+
+  <Section tone="tint">
+    <SectionHeading eyebrow="Our team" title="Our <span>Team</span>" text="The people who plan, check and deliver the work." />
+    <ul class="m-0 grid list-none gap-6 p-0" style={autoGrid(230)}>
+      {team.map((m) => (
+        <li class="flex flex-col gap-3">
+          <img src={m.img} alt={m.name} width={m.w} height={m.h} loading="lazy" decoding="async" class="aspect-square w-full rounded-[14px] bg-tint-line object-cover object-top" />
+          <div class="flex flex-col gap-0.5">
+            <h3 class="m-0 font-display text-xl font-bold text-ink"><a href={m.href} class="text-ink no-underline hover:text-ember hover:underline">{m.name}</a></h3>
+            <p class="m-0 text-[15px] text-ink-soft">{m.role}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+    <p class="m-0 [max-width:760px] text-base leading-[1.6] text-ink-soft">Our <a href="/editorial-standards/" class="font-semibold text-ember underline underline-offset-2">editorial standards</a> explain how we check work, what we will not claim and how written permission governs the client examples we name.</p>
+  </Section>
+
+  <!-- Meet Ben: the example's photo and bio row, with the FAQ about Ben beside it -->
+  <section class="bg-white text-ink">
+    <div class:list={[container, 'flex flex-col gap-12 py-[72px]']}>
+      <div class="flex flex-wrap items-center gap-x-16 gap-y-10">
+        <img src="/images/About us/ben-lowe-owner.webp" alt="Ben Lowe - SEO Director" width="200" height="200" loading="lazy" decoding="async" class="aspect-square w-full max-w-[280px] flex-none rounded-[18px] bg-tint-line object-cover" />
+        <div class="flex min-w-0 flex-[1_1_440px] flex-col gap-4">
+          <h2 class:list={['m-0', eyebrow]}>Meet Ben</h2>
+          <h3 class:list={[h2, 'text-ink']}>Ben Lowe, SEO Director</h3>
+          <p class="m-0 [max-width:680px] text-[17px] leading-[1.55] text-ink-soft">Ben is our SEO Director, with more than fifteen years working across technical SEO, content, local search and international campaigns. He holds a marketing degree from London Metropolitan University and leads the strategy, commercial judgment and quality standards behind client work.</p>
+          <a href="/authors/ben-lowe/" class="inline-flex min-h-11 items-center self-start text-[15px] font-semibold text-ink underline hover:text-ember">View full profile</a>
         </div>
-        
-        <div class="key-features">
-          <div class="feature-item">
-            <i class="fas fa-trophy"></i>
-            <span>Published case studies</span>
-          </div>
-          <div class="feature-item">
-            <i class="fas fa-cogs"></i>
-            <span>Technical SEO, content and local search</span>
-          </div>
-          <div class="feature-item">
-            <i class="fas fa-star"></i>
-            <span>15+ years of SEO experience</span>
-          </div>
-          <div class="feature-item">
-            <i class="fas fa-headset"></i>
-            <span>Based in Quezon City, Metro Manila</span>
-          </div>
-          <div class="feature-item">
-            <i class="fas fa-chart-line"></i>
-            <span>Reporting tied to Search Console data</span>
-          </div>
-          <div class="feature-item">
-            <i class="fas fa-rocket"></i>
-            <span>Published editorial standards</span>
-          </div>
-        </div>
+      </div>
+      <div class="flex flex-wrap items-start gap-x-16 gap-y-6 border-t border-line pt-10">
+        <h3 class="m-0 min-w-0 flex-[0_1_340px] font-display text-2xl font-bold text-ink">Frequently Asked Questions About Ben</h3>
+        <div class="min-w-0 flex-[1_1_480px]"><Faq items={benFaqs} /></div>
       </div>
     </div>
   </section>
 
-  <!-- Why Choose Us Section -->
-  <section class="why-choose-section">
-    <div class="max-w-7xl mx-auto px-4">
-      <div class="section-header">
-        <h2>Why Choose <span>Us?</span></h2>
-        <p>You get senior SEO judgment, practical implementation and reporting tied to your commercial priorities.</p>
-      </div>
-      
-      <div class="why-choose-grid">
-        <div class="why-choose-card">
-          <div class="why-icon">
-            <i class="fas fa-medal"></i>
-          </div>
-          <h3>15+ Years of SEO Experience</h3>
-          <p>Ben has spent more than 15 years in SEO, working with clients in the Philippines and international markets, and he leads the strategy on client work.</p>
-        </div>
-        
-        <div class="why-choose-card">
-          <div class="why-icon">
-            <i class="fas fa-brain"></i>
-          </div>
-          <h3>AI-Search Readiness</h3>
-          <p>We combine established SEO foundations with practical AI-search readiness, including clear entity information, structured content, schema and source pages that give AI answers accurate facts to draw on.</p>
-        </div>
-        
-        <div class="why-choose-card">
-          <div class="why-icon">
-            <i class="fas fa-tools"></i>
-          </div>
-          <h3>One Team for the Whole Job</h3>
-          <p>The same team handles local SEO, ecommerce SEO, technical SEO, content and competitor analysis, so recommendations and implementation stay connected.</p>
-        </div>
-      </div>
+  <Section tone="dark" pad="py-16">
+    <SectionHeading dark eyebrow="What the team works on" title="Our <span>Services</span>" />
+    <div class="grid gap-4" style={autoGrid(200)}>
+      {services.map(([, title, text]) => <Tile tone="dark" title={title} text={text} />)}
     </div>
-  </section>
-
-  <!-- Our Services Section -->
-  <section class="services-overview-section">
-    <div class="max-w-7xl mx-auto px-4">
-      <div class="section-header">
-        <h2>Our <span>Services</span></h2>
-      </div>
-      
-      <div class="services-grid">
-        <div class="service-card">
-          <div class="service-icon">
-            <i class="fas fa-map-marker-alt"></i>
-          </div>
-          <h3>Local SEO</h3>
-          <p>Google Business Profile optimization, citation setup and localized content to help customers find relevant business and service information.</p>
-        </div>
-        
-        <div class="service-card">
-          <div class="service-icon">
-            <i class="fas fa-shopping-cart"></i>
-          </div>
-          <h3>Ecommerce SEO</h3>
-          <p>Product and category page optimization, site architecture and analytics for online stores.</p>
-        </div>
-        
-        <div class="service-card">
-          <div class="service-icon">
-            <i class="fas fa-cogs"></i>
-          </div>
-          <h3>Technical SEO</h3>
-          <p>Core Web Vitals work, logical site structures and HTTPS migrations to improve your website's health and performance.</p>
-        </div>
-        
-        <div class="service-card">
-          <div class="service-icon">
-            <i class="fas fa-edit"></i>
-          </div>
-          <h3>Content Strategy</h3>
-          <p>Content planned around what your customers search for, written to answer the query and lead to an inquiry.</p>
-        </div>
-        
-        <div class="service-card">
-          <div class="service-icon">
-            <i class="fas fa-mobile-alt"></i>
-          </div>
-          <h3>Mobile Optimization</h3>
-          <p>We check mobile loading speed, layout and inquiry-button usability, then identify changes to the affected pages and templates.</p>
-        </div>
-      </div>
+    <div class="flex flex-wrap gap-x-12 gap-y-3 border-t border-white/15 pt-3 text-[15px] leading-[1.55] text-mist">
+      <p class="m-0 flex-[1_1_320px]"><strong class="text-white">Office.</strong> Kathleen Place 4, Block 16, Lot 37, Armani Street, 75 S Francisco, Novaliches, Quezon City, 1116 Metro Manila</p>
+      <p class="m-0 flex-[0_1_260px]"><strong class="text-white">Hours.</strong> Mon - Fri: 9AM - 6PM</p>
     </div>
-  </section>
+  </Section>
 
-  <!-- Team Section -->
-  <section class="team-section">
-    <div class="max-w-7xl mx-auto px-4">
-      <div class="section-header">
-        <h2>Our <span>Team</span></h2>
-        <p>The people who plan, check and deliver the work.</p>
-      </div>
-      
-      <div class="team-grid">
-        <div class="team-card">
-          <div class="team-image">
-            <img src="/images/About us/sassin-lowe-owner.webp" alt="Sassin Lowe" width="300" height="300" loading="lazy" decoding="async" />
-          </div>
-          <div class="team-info">
-            <h3><a href="/authors/sassin-lowe/">Sassin Lowe</a></h3>
-            <p>Owner &amp; Founder</p>
-          </div>
-        </div>
-        <div class="team-card">
-          <div class="team-image">
-            <img src="/images/About us/ben-lowe-owner.webp" alt="Ben Lowe" width="300" height="300" loading="lazy" decoding="async" />
-          </div>
-          <div class="team-info">
-            <h3><a href="/authors/ben-lowe/">Ben Lowe</a></h3>
-            <p>SEO Director</p>
-          </div>
-        </div>
-        
-        <div class="team-card">
-          <div class="team-image">
-            <img src="/images/About us/Janin-seo-manager.webp" alt="Jani A. Cañonero" width="300" height="300" loading="lazy" decoding="async" />
-          </div>
-          <div class="team-info">
-            <h3><a href="/authors/jani-a-canonero/">Jani A. Cañonero</a></h3>
-            <p>Head of Team</p>
-          </div>
-        </div>
-        <div class="team-card">
-          <div class="team-image">
-            <img src="/images/About us/jewe-seo-expert.webp" alt="Jewe O. Manalo" width="300" height="300" loading="lazy" decoding="async" />
-          </div>
-          <div class="team-info">
-            <h3><a href="/authors/jewe-o-manalo/">Jewe O. Manalo</a></h3>
-            <p>SEO Expert</p>
-          </div>
-        </div>
-      </div>
-      <p class="team-standards-note">Our <a href="/editorial-standards/">editorial standards</a> explain how we check work, what we will not claim and how written permission governs the client examples we name.</p>
-    </div>
-  </section>
-
-  <!-- Meet Ben Section -->
-  <section class="meet-ben-section">
-    <div class="max-w-7xl mx-auto px-4">
-      <div class="meet-ben-content">
-        <div class="ben-image">
-          <img src="/images/About us/ben-lowe-owner.webp" alt="Ben Lowe - SEO Director" width="400" height="500" loading="lazy" decoding="async" />
-        </div>
-        
-        <div class="ben-info">
-          <h2><span>Meet Ben</span></h2>
-          <h3>Ben Lowe, SEO Director</h3>
-          <p>Ben is our SEO Director, with more than fifteen years working across technical SEO, content, local search and international campaigns. He holds a marketing degree from London Metropolitan University and leads the strategy, commercial judgment and quality standards behind client work.</p>
-        </div>
-      </div>
-      
-      <!-- FAQ Section -->
-      <div class="ben-faq">
-        <h3>Frequently Asked Questions About Ben</h3>
-        
-        <div class="faq-list">
-          <details class="faq-item">
-            <summary>What sets Ben apart as an SEO specialist?</summary>
-            <p>Ben combines technical SEO, content strategy, AI-search awareness and commercial judgment. The focus is practical search work that improves rankings, visibility and inquiries, not generic agency activity.</p>
-          </details>
-          
-          <details class="faq-item">
-            <summary>What industries has Ben worked with?</summary>
-            <p>Ben has worked with ecommerce startups, SaaS companies, local businesses and larger corporations in the UK and the United States.</p>
-          </details>
-          
-          <details class="faq-item">
-            <summary>What motivates Ben in his work?</summary>
-            <p>Ben is driven by seeing SEO become commercially useful: cleaner sites, stronger service pages, better rankings, more inquiries and reporting that actually explains what changed.</p>
-          </details>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <ContactSection />
+  <div class="h-12 bg-white"></div>
+  <ContactBand />
   <Footer slot="footer" />
 </MainLayout>
-
-<style>
-  /* Hero subtitle styling for About page */
-  .hero-subtitle {
-    font-size: 1.25rem;
-    margin-bottom: 1rem;
-    opacity: 0.95;
-    font-weight: 400;
-    line-height: 1.6;
-  }
-
-  /* Section Headers */
-  .section-header {
-    text-align: center;
-    margin-bottom: 4rem;
-  }
-
-  .section-header h2 {
-    font-size: clamp(2rem, 4vw, 2.75rem);
-    font-weight: 800;
-    color: #19212e;
-    margin-bottom: 1rem;
-    line-height: 1.15;
-    letter-spacing: -0.02em;
-  }
-
-  .section-header h2 span {
-    color: #b83e12;
-  }
-
-  .section-header p {
-    font-size: 1.0625rem;
-    color: #19212e;
-    line-height: 1.7;
-    max-width: 540px;
-    margin: 0 auto;
-  }
-
-  /* About Section */
-  .about-section {
-    padding: 5rem 0;
-    background: #f7f8fa;
-  }
-
-  .about-content {
-    display: grid;
-    grid-template-columns: 1.5fr 1fr;
-    gap: 4rem;
-    align-items: start;
-  }
-
-  .about-text p {
-    font-size: 1rem;
-    line-height: 1.8;
-    color: #19212e;
-    margin-bottom: 1.5rem;
-  }
-
-  .key-features {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-
-  .feature-item {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 16px 20px;
-    background: #ffffff;
-    border-radius: 12px;
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    border: 1px solid rgba(25, 33, 46, 0.07);
-  }
-
-  .feature-item:hover {
-    transform: translateX(6px);
-    background: #f7f8fa;
-    border-color: #f0622a;
-    box-shadow: 0 4px 20px rgba(249, 115, 22, 0.1);
-  }
-
-  .feature-item i {
-    font-size: 18px;
-    color: #b83e12;
-    width: 20px;
-    text-align: center;
-  }
-
-  .feature-item span {
-    font-weight: 600;
-    color: #19212e;
-    font-size: 0.9375rem;
-  }
-
-  /* Why Choose Us Section */
-  .why-choose-section {
-    padding: 5rem 0;
-    background: #ffffff;
-  }
-
-  .why-choose-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-  }
-
-  .why-choose-card {
-    background: #f7f8fa;
-    padding: 2rem;
-    border-radius: 16px;
-    box-shadow: 0 1px 3px rgba(25, 33, 46, 0.05);
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    text-align: left;
-    border: 1px solid rgba(25, 33, 46, 0.07);
-    position: relative;
-    overflow: hidden;
-  }
-
-  .why-choose-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 3px;
-    background: linear-gradient(90deg, #f0622a, #fb923c);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.3s ease;
-  }
-
-  .why-choose-card:hover::before {
-    transform: scaleX(1);
-  }
-
-  .why-choose-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 20px 40px rgba(25, 33, 46, 0.08);
-    border-color: transparent;
-  }
-
-  .why-icon {
-    width: 56px;
-    height: 56px;
-    margin-bottom: 1.25rem;
-    background: rgba(240,98,42,0.15);
-    border-radius: 14px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 24px;
-    color: #b83e12;
-  }
-
-  .why-choose-card h3 {
-    font-size: 1.125rem;
-    font-weight: 700;
-    color: #19212e;
-    margin-bottom: 0.75rem;
-  }
-
-  .why-choose-card p {
-    color: #19212e;
-    line-height: 1.65;
-    font-size: 0.9375rem;
-  }
-
-  /* Services Overview Section */
-  .services-overview-section {
-    padding: 5rem 0;
-    background: #f7f8fa;
-  }
-
-  .services-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-  }
-
-  .services-grid .service-card:last-child {
-    grid-column: 2;
-  }
-
-  .service-card {
-    background: #f7f8fa;
-    padding: 2rem;
-    border-radius: 16px;
-    box-shadow: 0 1px 3px rgba(25, 33, 46, 0.05);
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    text-align: left;
-    border: 1px solid rgba(25, 33, 46, 0.07);
-    position: relative;
-    overflow: hidden;
-  }
-
-  .service-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 3px;
-    background: linear-gradient(90deg, #f0622a, #fb923c);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.3s ease;
-  }
-
-  .service-card:hover::before {
-    transform: scaleX(1);
-  }
-
-  .service-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 20px 40px rgba(25, 33, 46, 0.08);
-    border-color: transparent;
-  }
-
-  .service-icon {
-    width: 52px;
-    height: 52px;
-    margin-bottom: 1.25rem;
-    background: rgba(240,98,42,0.15);
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 22px;
-    color: #b83e12;
-  }
-
-  .service-card h3 {
-    font-size: 1.0625rem;
-    font-weight: 700;
-    color: #19212e;
-    margin-bottom: 0.625rem;
-  }
-
-  .service-card p {
-    color: #19212e;
-    line-height: 1.65;
-    font-size: 0.9375rem;
-  }
-
-  /* Team Section */
-  .team-section {
-    padding: 5rem 0;
-    background: #ffffff;
-  }
-
-  .team-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 24px;
-  }
-
-  .team-card {
-    background: #f7f8fa;
-    border-radius: 16px;
-    padding: 2rem 1.5rem;
-    text-align: center;
-    box-shadow: 0 1px 3px rgba(25, 33, 46, 0.05);
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    border: 1px solid rgba(25, 33, 46, 0.07);
-  }
-
-  .team-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 20px 40px rgba(25, 33, 46, 0.08);
-    border-color: #f0622a;
-  }
-
-  .team-image {
-    width: 100px;
-    height: 100px;
-    border-radius: 50%;
-    overflow: hidden;
-    margin: 0 auto 1.25rem;
-    border: 3px solid #f0622a;
-    box-shadow: 0 4px 15px rgba(249, 115, 22, 0.15);
-  }
-
-  .team-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .team-card:hover .team-image img {
-    transform: scale(1.08);
-  }
-
-  .team-info h3 {
-    font-size: 1.0625rem;
-    font-weight: 700;
-    color: #19212e;
-    margin-bottom: 4px;
-  }
-  .team-info h3 a {
-    color: #19212e;
-    text-decoration: none;
-  }
-  .team-info h3 a:hover {
-    color: #b83e12;
-  }
-  .team-standards-note {
-    margin-top: 28px;
-    color: #465365;
-    text-align: center;
-  }
-  .team-standards-note a { color: #b83e12; }
-
-  .team-info p {
-    color: #b83e12;
-    font-weight: 600;
-    font-size: 0.8125rem;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-  }
-
-  /* Meet Ben Section */
-  .meet-ben-section {
-    padding: 5rem 0;
-    background: #f7f8fa;
-  }
-
-  .meet-ben-content {
-    display: grid;
-    grid-template-columns: 280px 1fr;
-    gap: 3.5rem;
-    align-items: start;
-    margin-bottom: 4rem;
-  }
-
-  .ben-image img {
-    width: 100%;
-    border-radius: 16px;
-    box-shadow: 0 20px 40px rgba(25, 33, 46, 0.09);
-  }
-
-  .ben-info h2 {
-    font-size: 0.875rem;
-    font-weight: 700;
-    color: #b83e12;
-    margin-bottom: 0.5rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-  }
-
-  .ben-info h3 {
-    font-size: 1.75rem;
-    font-weight: 800;
-    color: #19212e;
-    margin-bottom: 1.25rem;
-    line-height: 1.2;
-    letter-spacing: -0.02em;
-  }
-
-  .ben-info p {
-    font-size: 1rem;
-    line-height: 1.8;
-    color: #19212e;
-  }
-
-  /* FAQ Section */
-  .ben-faq h3 {
-    font-size: clamp(1.5rem, 3vw, 2rem);
-    font-weight: 800;
-    color: #19212e;
-    text-align: center;
-    margin-bottom: 2.5rem;
-    letter-spacing: -0.02em;
-  }
-
-  .faq-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    max-width: 800px;
-    margin: 0 auto;
-  }
-
-  .faq-item {
-    background: #f7f8fa;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 2px 8px rgba(25, 33, 46, 0.05);
-    transition: all 0.3s ease;
-    border: 1px solid rgba(25, 33, 46, 0.07);
-  }
-
-  .faq-item:hover {
-    box-shadow: 0 4px 12px rgba(25, 33, 46, 0.09);
-  }
-
-  .faq-question {
-    padding: 1.5rem;
-    background: transparent;
-    border-bottom: none;
-  }
-
-  .faq-question h4 {
-    font-size: 1rem;
-    font-weight: 600;
-    color: #19212e;
-    margin: 0;
-    line-height: 1.5;
-  }
-
-  .faq-answer {
-    padding: 0 1.5rem 1.5rem;
-    border-top: 1px solid rgba(25, 33, 46, 0.07);
-    padding-top: 1rem;
-  }
-
-  .faq-answer p {
-    color: #465365;
-    line-height: 1.6;
-    margin: 0;
-    font-size: 0.9375rem;
-  }
-
-  /* Responsive Design */
-  @media (max-width: 1024px) {
-    .about-content {
-      grid-template-columns: 1fr;
-      gap: 2.5rem;
-    }
-
-    .key-features {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    .why-choose-grid,
-    .services-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    .services-grid .service-card:last-child {
-      grid-column: auto;
-    }
-
-    .meet-ben-content {
-      grid-template-columns: 1fr;
-      gap: 2rem;
-      text-align: center;
-    }
-
-    .ben-image {
-      max-width: 280px;
-      margin: 0 auto;
-    }
-  }
-
-  @media (max-width: 768px) {
-    .section-header h2 {
-      font-size: 1.75rem;
-    }
-
-    .key-features {
-      grid-template-columns: 1fr;
-    }
-
-    .why-choose-grid,
-    .services-grid {
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
-
-    .team-grid {
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-    }
-
-    .faq-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .about-section,
-    .why-choose-section,
-    .services-overview-section,
-    .team-section,
-    .meet-ben-section {
-      padding: 3.5rem 0;
-    }
-  }
-
-  @media (max-width: 480px) {
-    .team-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .about-section,
-    .why-choose-section,
-    .services-overview-section,
-    .team-section,
-    .meet-ben-section {
-      padding: 3rem 0;
-    }
-
-    .section-header {
-      margin-bottom: 2.5rem;
-    }
-  }
-
-</style>

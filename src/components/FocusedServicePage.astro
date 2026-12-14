@@ -1,27 +1,116 @@
 ---
+// Focused service page (b2b-seo-services, international-seo-services) in the redesign's design:
+// bundle hero with the matching published case, a dark evidence band, alternating sections and the FAQ.
 import MainLayout from '../layouts/MainLayout.astro';
 import LegacyHeader from './LegacyHeader.astro';
 import Footer from './Footer.astro';
-import ContactSection from './ContactSection.astro';
-import Hero from './Hero.astro';
-import ButtonPrimary from './ButtonPrimary.astro';
-import ButtonSecondary from './ButtonSecondary.astro';
+import PageHero from './bf/PageHero.astro';
+import Breadcrumbs from './bf/Breadcrumbs.astro';
+import Button from './bf/Button.astro';
+import Section from './bf/Section.astro';
+import SectionHeading from './bf/SectionHeading.astro';
+import Tile from './bf/Tile.astro';
+import Faq from './bf/Faq.astro';
+import HeroTrust from './bf/HeroTrust.astro';
+import HeroMarketNote from './bf/HeroMarketNote.astro';
+import ProofResults from './bf/ProofResults.astro';
+import { autoGrid, eyebrow, eyebrowDark, h2 } from './bf/classes';
+import { escapeHtml } from '../lib/escapeHtml';
+import { pageProof } from '../lib/bfPageProof';
 const {data}=Astro.props;
 const canonical=`https://brightforge.com.ph/${data.slug}/`;
 const schema={'@context':'https://schema.org','@type':'Service',name:data.name,serviceType:data.name,url:canonical,provider:{'@type':'Organization',name:'Bright Forge SEO',url:'https://brightforge.com.ph/'},description:data.description};
+const panel = pageProof[`/${data.slug}/`];
+const plainTitle = data.heroTitle.replace(/<[^>]*>/g, '');
+// Band rhythm like the homepage: after the dark evidence band and the tint proof band,
+// the sections run white, tint, dark, tint (never two of the same tone in a row).
+const cycle = ['white', 'tint', 'dark', 'tint'] as const;
+const toneAt = (i: number) => cycle[i % cycle.length];
+const faqTone = toneAt(data.sections.length - 1) === 'white' ? 'tint' : 'white';
 ---
-<MainLayout title={data.metaTitle} description={data.description} canonical={canonical} type="service" faqs={data.faqs}>
+<MainLayout bf title={data.metaTitle} description={data.description} canonical={canonical} type="service" faqs={data.faqs}>
   <Fragment slot="head"><script type="application/ld+json" set:html={JSON.stringify(schema)} /></Fragment>
   <LegacyHeader slot="header" />
-  <Hero badgeIcon="fas fa-search" badgeText={data.name} title={data.heroTitle} breadcrumbCurrent={data.name}>
-    <Fragment slot="story">{data.intro.map(p=><p>{p}</p>)}</Fragment>
-    <Fragment slot="actions"><ButtonPrimary href="/contact/" text={data.cta} /><ButtonSecondary href="#published-work" text="Review Published Work" /></Fragment>
-  </Hero>
-  <section class="focused-section" id="published-work"><div class="focused-wrap focused-proof"><div><p class="focused-eyebrow">Relevant Experience</p><h2>{data.proofTitle} <span>{data.proofHighlight}</span></h2>{data.proofBody.map(p=><p>{p}</p>)}</div><aside><h3>Read the Evidence</h3>{data.proofLinks.map(a=><p><a href={a.href}>{a.label}</a></p>)}<p class="focused-note">Published results describe individual campaigns and periods. They do not guarantee the outcome of another engagement.</p></aside></div></section>
-  {data.sections.map((section,i)=><section class:list={['focused-section',{'focused-muted':i%2===0}]} id={section.id}><div class="focused-wrap"><p class="focused-eyebrow">{section.eyebrow}</p><h2>{section.title} <span>{section.highlight}</span></h2>{section.body.map(p=><p>{p}</p>)}{section.rows&&<div class="focused-rows">{section.rows.map(row=><article><h3>{row.title}</h3><p>{row.body}</p></article>)}</div>}{section.links&&<div class="focused-links">{section.links.map(a=><a href={a.href}>{a.label}</a>)}</div>}</div></section>)}
-  <section class="focused-section"><div class="focused-wrap"><h2>Your Questions, <span>Before Work Starts</span></h2>{data.faqs.map(f=><details><summary>{f.question}</summary><p>{f.answer}</p></details>)}<div class="focused-actions"><ButtonPrimary href="/contact/" text={data.cta} /></div></div></section>
-  <ContactSection slot="contact" /><Footer slot="footer" />
+  <PageHero proof={panel} eyebrow={data.name}>
+    <Breadcrumbs slot="above" items={[{ label: 'Home', href: '/' }, { label: data.name }]} />
+    <Fragment slot="title" set:html={data.heroTitle} />
+    <Fragment slot="body">{data.intro.map((p) => <p>{p}</p>)}</Fragment>
+    <Fragment slot="actions">
+      <Button href="/contact/">{data.cta}</Button>
+      <Button href="#published-work" variant="ghost">Review Published Work</Button>
+    </Fragment>
+    <Fragment slot="note">
+      <HeroTrust context={plainTitle} />
+      <HeroMarketNote />
+    </Fragment>
+  </PageHero>
+
+  <Section tone="dark" id="published-work">
+    <div class="flex flex-wrap items-start gap-x-14 gap-y-10">
+      <div class="flex min-w-0 flex-[1.4_1_520px] flex-col gap-4">
+        <p class:list={['m-0', eyebrowDark]}>Relevant Experience</p>
+        <h2 class:list={[h2, 'text-white']}>{data.proofTitle} <span class="text-glow">{data.proofHighlight}</span></h2>
+        <div class="flex flex-col gap-4 text-[17px] leading-[1.6] text-mist">{data.proofBody.map((p) => <p class="m-0">{p}</p>)}</div>
+      </div>
+      <aside class="flex min-w-0 flex-[1_1_320px] flex-col gap-3 rounded-[18px] border border-white/15 bg-white/5 p-7">
+        <h3 class="m-0 font-display text-xl font-bold text-white">Read the Evidence</h3>
+        {data.proofLinks.map((a) => <p class="m-0"><a href={a.href} class="inline-flex min-h-11 items-center font-semibold text-white underline underline-offset-4 hover:text-glow">{a.label}</a></p>)}
+        <p class="m-0 border-t border-white/15 pt-3 text-sm leading-[1.55] text-mist">Published results describe individual campaigns and periods. They do not guarantee the outcome of another engagement.</p>
+      </aside>
+    </div>
+  </Section>
+
+  <ProofResults />
+
+  {data.sections.map((section, i) => {
+    const tone = toneAt(i);
+    const dark = tone === 'dark';
+    const chip = dark
+      ? 'inline-flex min-h-11 items-center rounded-full border border-white/30 px-4 text-sm font-semibold text-white no-underline transition hover:border-forge hover:text-glow'
+      : 'inline-flex min-h-11 items-center rounded-full border border-line-strong bg-white px-4 text-sm font-semibold text-ink no-underline transition hover:border-forge hover:text-ember';
+    const title = `${escapeHtml(section.title)} <span>${escapeHtml(section.highlight)}</span>`;
+    return section.rows ? (
+      <Section tone={tone} id={section.id}>
+        <SectionHeading dark={dark} eyebrow={section.eyebrow} title={title}>
+          {section.body.map((p) => <p>{p}</p>)}
+        </SectionHeading>
+        <div class="grid gap-4" style={autoGrid(280)}>
+          {section.rows.map((row, j) => <Tile tone={dark ? 'dark' : tone === 'tint' ? 'white' : 'tint'} kicker={String(j + 1).padStart(2, '0')} title={row.title} text={escapeHtml(row.body)} />)}
+        </div>
+        {section.links && (
+          <div class="flex flex-wrap gap-3">
+            {section.links.map((a) => <a href={a.href} class={chip}>{a.label}</a>)}
+          </div>
+        )}
+      </Section>
+    ) : (
+      <Section tone={tone} id={section.id}>
+        <div class="flex flex-wrap items-start gap-x-14 gap-y-10">
+          <div class="flex min-w-0 flex-[1.4_1_520px] flex-col gap-4">
+            <p class:list={['m-0', dark ? eyebrowDark : eyebrow]}>{section.eyebrow}</p>
+            <h2 class:list={[h2, dark ? 'text-white [&_span]:text-glow' : 'text-ink [&_span]:text-forge-deep']} set:html={title} />
+            <div class:list={['flex flex-col gap-4 text-[17px] leading-[1.6]', dark ? 'text-mist' : 'text-ink-soft']}>{section.body.map((p) => <p class="m-0">{p}</p>)}</div>
+          </div>
+          {section.links ? (
+            <aside class:list={['flex min-w-0 flex-[1_1_320px] flex-col gap-3 rounded-[18px] p-7', dark ? 'border border-white/15 bg-white/5' : 'bg-ink text-white']}>
+              <p class:list={['m-0', eyebrowDark]}>Related scope</p>
+              {section.links.map((a) => <p class="m-0"><a href={a.href} class="inline-flex min-h-11 items-center font-display text-lg font-bold text-white underline underline-offset-4 hover:text-glow">{a.label}</a></p>)}
+            </aside>
+          ) : (
+            <aside class:list={['flex min-w-0 flex-[1_1_320px] flex-col gap-4 rounded-[18px] p-7', dark ? 'border border-white/15 bg-white/5' : 'bg-ink text-white']}>
+              <p class:list={['m-0', eyebrowDark]}>Next step</p>
+              <div><Button href="/contact/">{data.cta}</Button></div>
+            </aside>
+          )}
+        </div>
+      </Section>
+    );
+  })}
+
+  <Section tone={faqTone}>
+    <SectionHeading title="Your Questions, <span>Before Work Starts</span>" />
+    <Faq items={data.faqs.map((f) => ({ q: f.question, a: escapeHtml(f.answer) }))} />
+    <div><Button href="/contact/">{data.cta}</Button></div>
+  </Section>
+  <Footer slot="footer" />
 </MainLayout>
-<style>
-.focused-section{padding:clamp(3rem,6vw,5.5rem) 0;background:#ffffff;color:#465365}.focused-muted{background:#ffffff}.focused-wrap{width:min(1100px,calc(100% - 2.5rem));margin:auto}.focused-section h2{font-size:clamp(1.8rem,3.4vw,2.8rem);font-weight:800;line-height:1.15;color:#19212e;margin:.7rem 0 1.5rem}.focused-section h2 span{color:#b83e12}.focused-section h3{font-size:1.2rem;font-weight:700;color:#19212e;margin:0 0 .8rem}.focused-section p{line-height:1.8;max-width:82ch;margin:1rem 0}.focused-eyebrow{color:#b83e12;letter-spacing:.1em;text-transform:uppercase;font-weight:700;font-size:.75rem}.focused-proof{display:grid;grid-template-columns:1.5fr 1fr;gap:3rem}.focused-proof aside{padding:2rem;border:1px solid #ffffff22;background:linear-gradient(135deg,#f7f8fa,#f7f8fa);border-radius:14px;align-self:start}.focused-section a{color:#b83e12;text-decoration:underline;text-underline-offset:.2em;line-height:1.6}.focused-note{font-size:.9rem}.focused-rows article{display:grid;grid-template-columns:1fr 2fr;gap:2rem;border-top:1px solid #ffffff22;padding:1.5rem 0}.focused-rows p{margin:0}.focused-links{display:flex;gap:1.2rem;flex-wrap:wrap;margin-top:1.5rem}.focused-section details{padding:1.2rem 0;border-bottom:1px solid #ffffff25}.focused-section summary{color:#19212e;font-weight:700;cursor:pointer;line-height:1.5}.focused-actions{margin-top:2rem}@media(max-width:760px){.focused-proof,.focused-rows article{grid-template-columns:1fr;gap:1.2rem}.focused-wrap{width:calc(100% - 2rem)}.focused-proof aside{padding:1.4rem}}
-</style>

@@ -1,11 +1,25 @@
 ---
-import '../../styles/development-editorial.css';
+import PageHero from "../../components/bf/PageHero.astro";
+import Breadcrumbs from "../../components/bf/Breadcrumbs.astro";
+import Button from "../../components/bf/Button.astro";
+import Section from "../../components/bf/Section.astro";
+import SectionHeading from "../../components/bf/SectionHeading.astro";
+import Tile from "../../components/bf/Tile.astro";
+import Steps from "../../components/bf/Steps.astro";
+import Faq from "../../components/bf/Faq.astro";
+import CtaBand from "../../components/bf/CtaBand.astro";
+import ProofPanel from "../../components/bf/ProofPanel.astro";
+import HeroFacts from "../../components/bf/HeroFacts.astro";
+import HeroTrust from "../../components/bf/HeroTrust.astro";
+import HeroMarketNote from "../../components/bf/HeroMarketNote.astro";
+import ProofResults from "../../components/bf/ProofResults.astro";
+import DecisionSection from "../../components/bf/DecisionSection.astro";
+import { autoGrid, card, eyebrow, h2 } from "../../components/bf/classes";
+import { escapeHtml } from "../../lib/escapeHtml";
+import { pageProof } from "../../lib/bfPageProof";
 import MainLayout from "../../layouts/MainLayout.astro";
 import LegacyHeader from "../../components/LegacyHeader.astro";
 import Footer from "../../components/Footer.astro";
-import Hero from "../../components/Hero.astro";
-import ButtonPrimary from "../../components/ButtonPrimary.astro";
-import ButtonSecondary from "../../components/ButtonSecondary.astro";
 import DevelopmentStackJobs from "../../components/DevelopmentStackJobs.astro";
 const canonical="https://brightforge.com.ph/development/react/";
 const proof=[
@@ -100,15 +114,48 @@ const faqs=[
     "answer": "The proposal should name the owner of React and package dependencies, API changes, deployment access and regression tests. Hosting and backend support are not implied by an interface build. Better rendering can remove a technical obstacle, but it does not guarantee search rankings."
   }
 ];
+const panel = pageProof['/development/react/'];
 ---
-<MainLayout title="React Development Philippines | Bright Forge" description="React development from the Philippines for calculators, dashboards and account views, with public routes rendered so search engines receive real pages." canonical={canonical} type="service" breadcrumbs={[{name:"Home",url:"https://brightforge.com.ph/"},{name:"Development",url:"https://brightforge.com.ph/development/"},{name:"React",url:canonical}]} faqs={faqs}>
+<MainLayout bf title="React Development Philippines | Bright Forge" description="React development from the Philippines for calculators, dashboards and account views, with public routes rendered so search engines receive real pages." canonical={canonical} type="service" breadcrumbs={[{name:"Home",url:"https://brightforge.com.ph/"},{name:"Development",url:"https://brightforge.com.ph/development/"},{name:"React",url:canonical}]} faqs={faqs}>
 <LegacyHeader slot="header" />
-<Hero title="React <span>Development</span>" breadcrumbCurrent="React">
-<Fragment slot="story"><p class="hero-subtitle">React development for the parts of a website that people use as well as read.</p><p>A calculator, account view or dashboard needs reliable data and controls people understand. React builds that interface well. It does not decide how a page reaches a search engine, and that gap is where React projects most often lose visibility. We scope the interface, its connection to your existing systems and the public pages that still need to be found in search.</p><div class="hero-proof">{proof.map((item)=>(<article><strong>{item.title}</strong><span>{item.text}</span></article>))}</div></Fragment>
-<Fragment slot="actions"><ButtonPrimary href="/contact/" text="Request a Site Review" /><ButtonSecondary href="#checks" text="See What We Check" /></Fragment>
-</Hero>
-<main class="dev-page">
-<section id="checks"><div class="page-container two-column"><div><p class="eyebrow">Build focus</p><h2>React and SEO: define <span>the interface, its dependencies</span> and how each public page is delivered</h2><p>React handles the interface. A complete website also needs routing, rendering, data access and a publishing workflow. We check which of those your current platform already provides before proposing a framework or a replacement.</p><p>The SEO trade-off is specific. A browser-only React app sends every visitor the same near-empty HTML document and assembles the page with JavaScript. Google can render JavaScript, but as a second step it may defer, and link previews and many other crawlers read only the first response. Each route also needs its own title and description, a direct visit has to work without the app already loaded, and a missing page should return a 404 status. A client-only setup provides none of that by default. Rendering public routes on a server or at build time does.</p><p>Illustrative interface brief: a quote calculator should keep entered values after a validation error, explain missing inputs and offer a usable next step when the API is unavailable. The client supplies approved pricing rules; the build scope defines the controls and states to test. It shows the level of detail we write into a React scope.</p><p>Our own React build is <a href="/development/#workbench">Shinobi</a>, our brand site for creative businesses. It runs on TanStack Start with React 19, chosen because the site needed React components and route-led pages without becoming a one-page app. As our own brand, it is open to inspection route by route, alongside its published launch sheet.</p></div><aside class="panel"><h3>What we check first</h3><p>The user task, available API, authentication boundary and required interface states. For public routes, we also inspect delivered content, metadata and links before deciding whether rendering needs to change.</p></aside></div></section>
+<PageHero proof={panel} eyebrow={'React'}>
+    <Breadcrumbs slot="above" items={[{ label: 'Home', href: '/' }, { label: 'Development', href: '/development/' }, { label: 'React' }]} />
+    <Fragment slot="title" set:html={'React <span>Development</span>'} />
+    <Fragment slot="body">
+      <p class="font-semibold text-ink">React development for the parts of a website that people use as well as read.</p>
+      <p>A calculator, account view or dashboard needs reliable data and controls people understand. React builds that interface well. It does not decide how a page reaches a search engine, and that gap is where React projects most often lose visibility. We scope the interface, its connection to your existing systems and the public pages that still need to be found in search.</p>
+    </Fragment>
+    <Fragment slot="actions">
+      <Button href="/contact/">Request a Site Review</Button>
+      <Button href="#checks" variant="ghost">See What We Check</Button>
+    </Fragment>
+    <Fragment slot="note">
+      <HeroTrust context={'React Development'} />
+      <HeroMarketNote />
+    </Fragment>
+    {!panel && <HeroFacts items={proof} />}
+  </PageHero>
+  {panel && (
+    <Section tone="tint" pad="py-12">
+      <div class="grid gap-4" style={autoGrid(260)}>
+        {proof.map((item, i) => <Tile tone="white" kicker={String(i + 1).padStart(2, '0')} title={item.title} text={escapeHtml(item.text)} />)}
+      </div>
+    </Section>
+  )}
+
+  <Section tone={panel ? 'white' : 'tint'} id="checks">
+    <div class="flex flex-wrap items-start gap-x-14 gap-y-10">
+      <div class="flex min-w-0 flex-[1.4_1_520px] flex-col gap-4">
+        <p class:list={['m-0', eyebrow]}>Build focus</p>
+        <h2 class:list={[h2, 'text-ink [&_span]:text-forge-deep']}>React and SEO: define <span>the interface, its dependencies</span> and how each public page is delivered</h2>
+        <div class="flex flex-col gap-4 text-[17px] leading-[1.6] text-ink-soft [&_p]:m-0 [&_a]:font-semibold [&_a]:text-ink [&_a]:underline [&_a]:underline-offset-4 hover:[&_a]:text-ember"><p>React handles the interface. A complete website also needs routing, rendering, data access and a publishing workflow. We check which of those your current platform already provides before proposing a framework or a replacement.</p><p>The SEO trade-off is specific. A browser-only React app sends every visitor the same near-empty HTML document and assembles the page with JavaScript. Google can render JavaScript, but as a second step it may defer, and link previews and many other crawlers read only the first response. Each route also needs its own title and description, a direct visit has to work without the app already loaded, and a missing page should return a 404 status. A client-only setup provides none of that by default. Rendering public routes on a server or at build time does.</p><p>Illustrative interface brief: a quote calculator should keep entered values after a validation error, explain missing inputs and offer a usable next step when the API is unavailable. The client supplies approved pricing rules; the build scope defines the controls and states to test. It shows the level of detail we write into a React scope.</p><p>Our own React build is <a href="/development/#workbench">Shinobi</a>, our brand site for creative businesses. It runs on TanStack Start with React 19, chosen because the site needed React components and route-led pages without becoming a one-page app. As our own brand, it is open to inspection route by route, alongside its published launch sheet.</p></div>
+      </div>
+      <aside class="flex min-w-0 flex-[1_1_340px] flex-col gap-3 rounded-[18px] bg-ink p-7 text-white [&_h3]:text-white [&_p]:text-mist [&_li]:text-mist [&_a]:text-white [&_h3]:m-0 [&_h3]:font-display [&_h3]:text-xl [&_h3]:font-bold [&_p]:m-0 [&_p]:text-[15px] [&_p]:leading-[1.6] [&_a]:font-semibold [&_a]:underline">
+        <h3>What we check first</h3><p>The user task, available API, authentication boundary and required interface states. For public routes, we also inspect delivered content, metadata and links before deciding whether rendering needs to change.</p>
+      </aside>
+    </div>
+  </Section>
+
 <DevelopmentStackJobs
   title="Four parts of a <span>React</span> build we scope separately"
   intro="The useful distinction is between a bounded interface and responsibility for the whole application. Each part below has its own owner and its own test."
@@ -119,10 +166,44 @@ const faqs=[
     {title:"Release and maintenance", text:"We document publishing, package dependencies and deployment access, and agree which user flows must still pass whenever the API or the interface changes."}
   ]}
 />
-<section><div class="page-container two-column"><div><p class="eyebrow">Who this suits</p><h2>Where <span>React is the right tool</span>, and what it leaves you to maintain</h2><p>React suits interactive tools, portals, dashboards, calculators and application interfaces, where the visitor does something more than read. The maintenance cost sits in the assembly. React is one dependency; the router, data layer, build tool and host are separate choices, and each needs someone to update and retest it. For a brochure site with a single calculator, one interactive component on an otherwise static page is often the cheaper answer.</p></div><div class="panel"><h3>What your team supplies</h3><p>You bring the user journeys, approved business rules, design requirements and API documentation, and name the backend and release owners. We can then separate interface changes from new integrations, server work and ongoing support in the proposal.</p></div></div></section>
-<section><div class="page-container"><p class="eyebrow">Related development services</p><h2>Compare React with <span>the frameworks that deliver its pages</span></h2><div class="link-grid"><a href="/development/astro/"><span>Astro development</span>Static pages with React components only where a control needs them.</a><a href="/development/wordpress/"><span>WordPress development</span>An editor-led CMS, with interactive tools added as blocks or embeds.</a><a href="/development/nextjs/"><span>Next.js development</span>A React framework with server rendering and routing included.</a></div></div></section>
-<section><div class="page-container faq-layout"><div><p class="eyebrow">FAQ</p><h2><span>React development</span> questions on scope, testing and ownership</h2></div><div class="faq-list">{faqs.map((faq)=>(<details class="faq-item"><summary>{faq.question}</summary><p>{faq.answer}</p></details>))}</div></div></section>
-<section><div class="page-container"><div class="cta-card"><h2>Get a <span>React build scope</span> with the boundaries written down</h2><p>Send the user journey, the API you already have and the pages that must rank. We will review whether React is the right fit and where server rendering, static content or a simpler stack would be safer.</p><div class="cta-actions"><ButtonPrimary href="/contact/" text="Request a Site Review" /><ButtonSecondary href="/technical-seo-services-philippines/" text="Technical SEO" /></div></div></div></section>
-</main><Footer slot="footer"/>
+
+  <Section>
+    <div class="flex flex-wrap items-start gap-x-14 gap-y-10">
+      <div class="flex min-w-0 flex-[1.4_1_520px] flex-col gap-4">
+        <p class:list={['m-0', eyebrow]}>Who this suits</p>
+        <h2 class:list={[h2, 'text-ink [&_span]:text-forge-deep']}>Where <span>React is the right tool</span>, and what it leaves you to maintain</h2>
+        <div class="flex flex-col gap-4 text-[17px] leading-[1.6] text-ink-soft [&_p]:m-0 [&_a]:font-semibold [&_a]:text-ink [&_a]:underline [&_a]:underline-offset-4 hover:[&_a]:text-ember"><p>React suits interactive tools, portals, dashboards, calculators and application interfaces, where the visitor does something more than read. The maintenance cost sits in the assembly. React is one dependency; the router, data layer, build tool and host are separate choices, and each needs someone to update and retest it. For a brochure site with a single calculator, one interactive component on an otherwise static page is often the cheaper answer.</p></div>
+      </div>
+      <div class="flex min-w-0 flex-[1_1_340px] flex-col gap-3 rounded-[18px] border border-tint-line bg-tint p-7 text-ink [&_h3]:text-ink [&_p]:text-ink-soft [&_li]:text-ink-soft [&_a]:text-ink [&_h3]:m-0 [&_h3]:font-display [&_h3]:text-xl [&_h3]:font-bold [&_p]:m-0 [&_p]:text-[15px] [&_p]:leading-[1.6] [&_a]:font-semibold [&_a]:underline">
+        <h3>What your team supplies</h3><p>You bring the user journeys, approved business rules, design requirements and API documentation, and name the backend and release owners. We can then separate interface changes from new integrations, server work and ongoing support in the proposal.</p>
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="dark">
+    <SectionHeading dark eyebrow="Related development services" title={'Compare React with <span>the frameworks that deliver its pages</span>'} />
+    <div class="grid gap-4" style={autoGrid(260)}>
+      <a href="/development/astro/" class:list={['flex flex-col gap-2 rounded-[14px] border border-white/15 bg-white/5 p-[22px] text-white no-underline transition duration-200 hover:-translate-y-[3px] hover:border-forge']}><span class="font-display text-lg font-bold text-white">Astro development</span><span class="text-[15px] leading-[1.55] text-mist">Static pages with React components only where a control needs them.</span></a>
+      <a href="/development/wordpress/" class:list={['flex flex-col gap-2 rounded-[14px] border border-white/15 bg-white/5 p-[22px] text-white no-underline transition duration-200 hover:-translate-y-[3px] hover:border-forge']}><span class="font-display text-lg font-bold text-white">WordPress development</span><span class="text-[15px] leading-[1.55] text-mist">An editor-led CMS, with interactive tools added as blocks or embeds.</span></a>
+      <a href="/development/nextjs/" class:list={['flex flex-col gap-2 rounded-[14px] border border-white/15 bg-white/5 p-[22px] text-white no-underline transition duration-200 hover:-translate-y-[3px] hover:border-forge']}><span class="font-display text-lg font-bold text-white">Next.js development</span><span class="text-[15px] leading-[1.55] text-mist">A React framework with server rendering and routing included.</span></a>
+    </div>
+  </Section>
+
+  <ProofResults />
+
+  <Section>
+    <div class="flex flex-wrap items-start gap-x-14 gap-y-8">
+      <div class="min-w-0 flex-[1_1_320px]"><SectionHeading eyebrow="FAQ" title={'<span>React development</span> questions on scope, testing and ownership'} /></div>
+      <div class="min-w-0 flex-[2_1_560px]"><Faq items={faqs.map((f) => ({ q: f.question, a: escapeHtml(f.answer) }))} /></div>
+    </div>
+  </Section>
+
+  <CtaBand
+    title={'Get a <span>React build scope</span> with the boundaries written down'}
+    text={'Send the user journey, the API you already have and the pages that must rank. We will review whether React is the right fit and where server rendering, static content or a simpler stack would be safer.'}
+    primary={{ label: 'Request a Site Review', href: '/contact/' }}
+    secondary={{ label: 'Technical SEO', href: '/technical-seo-services-philippines/' }}
+  />
+<Footer slot="footer"/>
 </MainLayout>
 
