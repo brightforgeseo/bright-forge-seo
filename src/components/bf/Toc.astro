@@ -1,0 +1,23 @@
+---
+// Article table of contents. Highlights the section in view.
+// Pass Astro's own `headings` (from a rendered Markdown/MDX entry) filtered to depth 2.
+import { label } from './classes';
+interface Props {
+  title?: string;
+  headings: { slug: string; text: string }[];
+}
+const { title = 'Quick Navigation', headings } = Astro.props;
+---
+<bf-toc class="flex flex-col gap-1.5 lg:sticky lg:top-24">
+  <p class:list={['m-0 pb-2', label]}>{title}</p>
+  {headings.map((h, i) => (
+    <a href={`#${h.slug}`} aria-current={i === 0 ? 'true' : 'false'} class="group flex items-start gap-2.5 py-2 text-[15px] leading-snug text-ink-soft no-underline hover:text-ember aria-[current=true]:font-semibold aria-[current=true]:text-ink">
+      <span aria-hidden="true" class="mt-[7px] size-2 flex-none rounded-full bg-line-strong group-aria-[current=true]:bg-forge"></span>
+      <span>{h.text}</span>
+    </a>
+  ))}
+</bf-toc>
+
+<script>
+  import './scripts/interactions';
+</script>

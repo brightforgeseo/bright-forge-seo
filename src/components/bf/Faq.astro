@@ -1,0 +1,28 @@
+---
+// FAQ built on native <details>, so it works without JavaScript and the
+// answers stay in the HTML for crawlers. Answers may contain HTML.
+interface Props {
+  items: { q: string; a: string }[];
+  /** Emit FAQPage structured data for these questions */
+  schema?: boolean;
+}
+const { items, schema = false } = Astro.props;
+const strip = (html: string) => html.replace(/<[^>]+>/g, '');
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: items.map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: strip(i.a) } })),
+};
+---
+<div class="border-t border-line">
+  {items.map((item, i) => (
+    <details class="group border-b border-line" open={i === 0}>
+      <summary class="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-3 font-display text-[19px] font-semibold text-ink [&::-webkit-details-marker]:hidden">
+        <span>{item.q}</span>
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#B8430F" stroke-width="2" stroke-linecap="round" class="flex-none transition-transform duration-200 group-open:rotate-45"><path d="M10 4v12M4 10h12" /></svg>
+      </summary>
+      <div class="max-w-[760px] pb-5 text-base leading-[1.6] text-ink-soft" set:html={item.a} />
+    </details>
+  ))}
+</div>
+{schema && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}

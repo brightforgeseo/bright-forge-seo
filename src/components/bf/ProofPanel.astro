@@ -1,0 +1,51 @@
+---
+// Compact proof card for inner-page heroes: client tabs, counting figure, chart.
+import type { ProofItem } from './scripts/proof';
+interface Props {
+  items: ProofItem[];
+  unit?: string;
+}
+const { items, unit = 'clicks' } = Astro.props;
+const first = items[0];
+const line = 'M0,128 C90,124 150,110 215,88 C280,66 330,40 400,14';
+---
+<bf-proof data-variant="panel" data-items={JSON.stringify(items)} class="flex flex-col gap-4 rounded-[18px] border border-tint-line bg-tint p-6 text-ink">
+  {items.length > 1 && (
+    <div class="flex flex-wrap gap-2">
+      {items.map((c, i) => (
+        <button type="button" data-tab aria-pressed={i === 0 ? 'true' : 'false'} class="min-h-11 cursor-pointer rounded-full border border-[#E9CFC0] bg-white px-3.5 text-[13px] font-semibold text-ink transition aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white">{c.name}</button>
+      ))}
+    </div>
+  )}
+  <div class="flex flex-wrap items-baseline justify-between gap-2">
+    <div data-period class="text-sm text-ink-soft">{first.period}</div>
+    <div data-chip class="rounded-full bg-ink px-2.5 py-1 text-[13px] font-semibold text-white">{first.chip}</div>
+  </div>
+  <div class="flex flex-wrap items-baseline gap-3">
+    <div data-from class="font-display text-2xl font-bold text-ink-mute">{first.fromLabel}</div>
+    <div class="text-sm text-ink-mute">to</div>
+    <div data-to class="font-display text-[clamp(44px,4.6vw,64px)] font-extrabold leading-none tracking-[-0.03em] text-forge-deep tabular-nums">{first.toLabel}</div>
+    <div class="text-sm text-ink-soft">{unit}</div>
+  </div>
+  <div class="relative h-[150px] w-full">
+    <svg data-chart aria-hidden="true" viewBox="0 0 400 150" preserveAspectRatio="none" class="absolute inset-0 block size-full overflow-visible">
+      <defs>
+        <linearGradient id="bf-area-panel" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#F26522" stop-opacity="0.3" />
+          <stop offset="1" stop-color="#F26522" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <path data-area d={`${line} L400,150 L0,150 Z`} fill="url(#bf-area-panel)" />
+      <path data-line d={line} fill="none" stroke="#F26522" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+    </svg>
+    <div data-dot aria-hidden="true" class="absolute -right-1.5 size-3" style="top:7px">
+      <div class="bf-ring absolute inset-0 rounded-full bg-forge"></div>
+      <div class="absolute inset-0 rounded-full bg-forge-deep"></div>
+    </div>
+  </div>
+  <a data-link href={first.href ?? '/case-studies/'} class="inline-flex min-h-11 items-center self-start text-[15px] font-semibold text-ink underline hover:text-ember">Read the <span data-name class="mx-1">{first.name}</span> case study</a>
+</bf-proof>
+
+<script>
+  import './scripts/proof';
+</script>

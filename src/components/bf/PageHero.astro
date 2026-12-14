@@ -1,0 +1,27 @@
+---
+// Inner-page hero. Slots: "title" (the h1 content), "actions" (buttons),
+// default (the right-hand panel), optional "above" (breadcrumbs), optional "body"
+// (rich intro paragraphs in place of `sub`) and optional "note" (small line under the buttons).
+import { container, eyebrow as eb, h1, lead } from './classes';
+interface Props {
+  eyebrow?: string;
+  sub?: string;
+}
+const { eyebrow, sub } = Astro.props;
+const hasAside = Astro.slots.has('default');
+---
+<section class="relative overflow-hidden bg-white text-ink">
+  <div aria-hidden="true" class="bf-grid bf-grid-fade pointer-events-none absolute inset-0"></div>
+  <div class:list={[container, 'relative flex flex-wrap items-center gap-x-14 gap-y-10 pb-16 pt-14']}>
+    <div class="flex min-w-0 flex-[1.2_1_520px] flex-col gap-[18px]">
+      <slot name="above" />
+      {eyebrow && <p class:list={['m-0', eb]}>{eyebrow}</p>}
+      <h1 class:list={[h1, '[&_span]:text-forge-deep']}><slot name="title" /></h1>
+      {sub && <p class:list={[lead, 'text-ink-soft']}>{sub}</p>}
+      {Astro.slots.has('body') && <div class:list={[lead, 'flex flex-col gap-3 text-ink-soft [&_p]:m-0 [&_a]:font-semibold [&_a]:text-ember [&_a]:underline']}><slot name="body" /></div>}
+      {Astro.slots.has('actions') && <div class="mt-1.5 flex flex-wrap gap-3"><slot name="actions" /></div>}
+      {Astro.slots.has('note') && <div class="text-sm leading-normal text-ink-mute"><slot name="note" /></div>}
+    </div>
+    {hasAside && <div class="min-w-0 flex-[1_1_400px]"><slot /></div>}
+  </div>
+</section>

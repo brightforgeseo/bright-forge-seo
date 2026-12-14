@@ -1,0 +1,51 @@
+/* Bright Forge redesign effects. Plain CSS, works with Tailwind v3 and v4. */
+
+/* Chart-paper grid used behind heroes */
+.bf-grid {
+  background-image:
+    linear-gradient(rgba(26, 31, 43, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(26, 31, 43, 0.07) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Static fade for inner-page heroes */
+.bf-grid-fade {
+  -webkit-mask-image: radial-gradient(ellipse 70% 90% at 85% 30%, #000 0%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 90% at 85% 30%, #000 0%, transparent 75%);
+}
+
+/* Cursor spotlight on the home hero. --mx and --my are set by <bf-spotlight>. */
+.bf-spot {
+  -webkit-mask-image: radial-gradient(420px circle at var(--mx, 82%) var(--my, 72%), #000 0%, transparent 70%);
+  mask-image: radial-gradient(420px circle at var(--mx, 82%) var(--my, 72%), #000 0%, transparent 70%);
+}
+.bf-glow {
+  background: radial-gradient(520px circle at var(--mx, 82%) var(--my, 72%), rgba(242, 101, 34, 0.16) 0%, rgba(242, 101, 34, 0) 70%);
+}
+
+/* Hollow headline text */
+.bf-hollow {
+  color: transparent;
+  -webkit-text-stroke: 1.5px #5b6472;
+}
+.bf-hollow-glow {
+  color: transparent;
+  -webkit-text-stroke: 1.5px #ffb36b;
+}
+
+/* Pulsing point at the end of a chart line */
+@keyframes bf-pulse {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(3.4); opacity: 0; }
+}
+.bf-ring { animation: bf-pulse 1.8s ease-out infinite; }
+
+/* Filtered-out cards stay hidden even when they carry a display utility */
+bf-filter [hidden] { display: none !important; }
+
+/* Custom elements are inline by default */
+bf-proof, bf-spotlight, bf-filter, bf-checklist, bf-tiers, bf-toc { display: block; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bf-ring { animation: none; }
+}
