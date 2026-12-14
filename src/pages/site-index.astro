@@ -4,7 +4,8 @@ import Breadcrumbs from '../components/bf/Breadcrumbs.astro';
 import HeroTrust from '../components/bf/HeroTrust.astro';
 import Section from '../components/bf/Section.astro';
 import SectionHeading from '../components/bf/SectionHeading.astro';
-import { autoGrid, label } from '../components/bf/classes';
+import { autoGrid, eyebrowDark, label } from '../components/bf/classes';
+import ContactBand from '../components/bf/ContactBand.astro';
 import MainLayout from '../layouts/MainLayout.astro';
 import LegacyHeader from '../components/LegacyHeader.astro';
 import Footer from '../components/Footer.astro';
@@ -80,13 +81,23 @@ const linkCls = 'flex min-h-11 items-center border-b border-line py-2 text-[15px
   <div class="index-main">
     <Section tone="tint">
       <div class="grid items-start gap-4" style={autoGrid(260)}>
-        {groups.map((g) => (
+        {groups.filter((g) => g.title !== 'Services').map((g) => (
           <section class="flex flex-col gap-3 rounded-[14px] border border-tint-line bg-white p-[22px]">
             <h2 class:list={['m-0', label]}>{g.title}</h2>
             <ul class="m-0 flex list-none flex-col p-0">{g.items.map((item) => <li><a href={item.href} class={linkCls}>{item.label}</a></li>)}</ul>
           </section>
         ))}
       </div>
+    </Section>
+    <Section tone="dark">
+      <section class="flex flex-col gap-6">
+        <h2 class:list={['m-0', eyebrowDark]}>Services</h2>
+        <ul class="m-0 grid list-none gap-3 p-0" style={autoGrid(240)}>
+          {services.map((item) => (
+            <li><a href={item.href} class="flex h-full min-h-11 items-center justify-between gap-3 rounded-[14px] border border-white/15 bg-white/5 p-[18px] text-[15px] font-semibold text-white no-underline transition duration-200 hover:-translate-y-[3px] hover:border-forge">{item.label}<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-glow"><path d="M4 12L12 4M6 4h6v6" /></svg></a></li>
+          ))}
+        </ul>
+      </section>
     </Section>
     <Section>
       <section class="flex flex-col gap-6">
@@ -99,5 +110,6 @@ const linkCls = 'flex min-h-11 items-center border-b border-line py-2 text-[15px
       </section>
     </Section>
   </div>
+  <ContactBand />
   <Footer />
 </MainLayout>
