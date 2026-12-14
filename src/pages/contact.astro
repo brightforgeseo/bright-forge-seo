@@ -2,7 +2,7 @@
 import Layout from '../layouts/MainLayout.astro';
 import LegacyHeader from '../components/LegacyHeader.astro';
 import Footer from '../components/Footer.astro';
-import ForgeProofCards from '../components/ForgeProofCards.astro';
+import HeroTrust from '../components/bf/HeroTrust.astro';
 import Breadcrumbs from '../components/bf/Breadcrumbs.astro';
 import Button from '../components/bf/Button.astro';
 import Section from '../components/bf/Section.astro';
@@ -44,7 +44,7 @@ const nextSteps = [
   ['We recommend a sensible next step.', 'That may be an audit, monthly SEO, technical clean-up, content improvement, migration support or AI search readiness work.']
 ];
 // Bundle field styles (ContactForm.astro), applied to the existing Netlify form so its field names stay unchanged.
-const input = 'min-h-12 w-full rounded-[10px] border border-[#8A93A1] bg-white px-3.5 text-base text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember';
+const input = 'min-h-12 w-full rounded-[10px] border border-[#8A93A1] !bg-white px-3.5 text-base text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember';
 const lab = 'text-sm font-semibold text-ink';
 const heroTitle = 'Request an SEO Review That <span>Gets to the Point</span>';
 ---
@@ -53,7 +53,7 @@ const heroTitle = 'Request an SEO Review That <span>Gets to the Point</span>';
   <LegacyHeader slot="header" />
   <Footer slot="footer" />
 
-  <section id="contact-form" class="relative overflow-hidden text-ink">
+  <section id="contact-form" class="relative overflow-hidden bg-white text-ink">
     <div aria-hidden="true" class="bf-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_60%_80%_at_15%_20%,#000_0%,transparent_75%)]"></div>
     <div class:list={[container, 'relative flex flex-wrap items-start gap-x-16 gap-y-10 pb-20 pt-14']}>
       <div class="flex min-w-0 flex-[1_1_420px] flex-col gap-5">
@@ -75,6 +75,7 @@ const heroTitle = 'Request an SEO Review That <span>Gets to the Point</span>';
         </ul>
 
         <p class="m-0 text-sm leading-normal text-ink-mute"><strong class="text-ink">Based in the Philippines. Working across the world.</strong> British-led SEO. Clear priorities, experienced people and work you can see. <a href="/case-studies/" class="font-semibold text-ink underline hover:text-ember">Explore our work</a></p>
+        <HeroTrust context="Request an SEO Review That Gets to the Point" />
 
         <div class="flex flex-col gap-3.5 pt-3">
           <p class:list={['m-0', label]}>No mystery funnel</p>
@@ -191,7 +192,6 @@ const heroTitle = 'Request an SEO Review That <span>Gets to the Point</span>';
       </div>
     </div>
   </section>
-  <ForgeProofCards context="Request an SEO Review That Gets to the Point" />
 
   <Section tone="tint">
     <SectionHeading eyebrow="Send the useful context" title="Request a <span>practical SEO review</span>" text="Use the form for new campaigns, technical problems, content performance issues, AI search readiness, migration checks or existing SEO work that needs a sharper plan." />

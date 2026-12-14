@@ -2,8 +2,8 @@
 import MainLayout from '../layouts/MainLayout.astro';
 import LegacyHeader from '../components/LegacyHeader.astro';
 import Footer from '../components/Footer.astro';
-import ContactSection from '../components/ContactSection.astro';
-import ForgeProofCards from '../components/ForgeProofCards.astro';
+import ContactBand from '../components/bf/ContactBand.astro';
+import HeroTrust from '../components/bf/HeroTrust.astro';
 import PageHero from '../components/bf/PageHero.astro';
 import Breadcrumbs from '../components/bf/Breadcrumbs.astro';
 import Button from '../components/bf/Button.astro';
@@ -13,7 +13,7 @@ import BlogPostCard from '../components/bf/BlogPostCard.astro';
 import BlogFeaturedCard from '../components/bf/BlogFeaturedCard.astro';
 import BlogHeroNote from '../components/bf/BlogHeroNote.astro';
 import CtaBand from '../components/bf/CtaBand.astro';
-import { autoGrid, chip, label as labelCls } from '../components/bf/classes';
+import { autoGrid, chip } from '../components/bf/classes';
 import { getAllBlogPosts } from '../lib/contentful';
 import { displayAuthorName } from '../lib/authors.js';
 import { topicSections, topicSlug, topicLabel } from '../lib/blogDisplay.js';
@@ -94,8 +94,8 @@ const recentPosts = [...blogPosts]
 >
   <LegacyHeader slot="header" />
 
-  <!-- Hero: the bundle's PageHero with the featured article as its panel -->
-  <PageHero eyebrow="Blog">
+  <!-- Hero: the bundle's PageHero with the featured article as its dark panel -->
+  <PageHero eyebrow="Bright Forge blog">
     <Breadcrumbs slot="above" items={[{ label: 'Home', href: '/' }, { label: 'Blog' }]} />
     <Fragment slot="title">SEO <span>Blog</span></Fragment>
     <Fragment slot="body">
@@ -103,10 +103,10 @@ const recentPosts = [...blogPosts]
       <p>Choose a topic below, or explore the full archive with article summaries and publication dates.</p>
     </Fragment>
     <Fragment slot="actions">
-      <Button href="#blog-posts">Browse Articles</Button>
-      <Button href="/contact/" variant="ghost">Get SEO Consultation</Button>
+      <Button href="#blog-posts" variant="ghost">Browse Articles</Button>
+      <Button href="/contact/">Get SEO Consultation</Button>
     </Fragment>
-    <BlogHeroNote slot="note" />
+    <div slot="note" class="flex flex-col gap-2.5"><BlogHeroNote /><HeroTrust context="SEO Blog " /></div>
     <BlogFeaturedCard
       title={featured.title}
       href={`/blog/${featured.slug}/`}
@@ -117,82 +117,39 @@ const recentPosts = [...blogPosts]
       excerpt={featured.excerpt}
     />
   </PageHero>
-  <ForgeProofCards context="SEO Blog " />
 
-  <!-- Archive: topic chips filter the cards in place; the sidebar keeps the topic pages and recent articles -->
+  <!-- Archive: topic chips filter the cards in place, as in the bundle's blog index -->
   <Section id="blog-posts" pad="py-14">
-    <div class="flex flex-wrap items-start gap-x-12 gap-y-12">
-      <bf-topic-filter class="flex min-w-0 flex-[1_1_640px] flex-col gap-8 [&_[hidden]]:!hidden">
-        <SectionHeading title="<span>All Articles</span>" text="The full archive, including the featured article above. Topic lists group articles by their existing tags; they may not include every related article." />
-        <div class="flex flex-col gap-3.5">
-          <p class:list={['m-0', labelCls]}>Filter by topic</p>
-          <div class="flex flex-wrap gap-2" role="group" aria-label="Article topics">
-            <button type="button" data-filter="topic" data-value="all" aria-pressed="true" class={chip}>All Articles</button>
-            {topics.map((topic) => (
-              <button type="button" data-filter="topic" data-value={topic.slug} aria-pressed="false" class={chip}>{topic.label}</button>
-            ))}
-          </div>
-          <p class="m-0 text-sm text-ink-soft">Each topic also has its own reading list in the <a href="/blog/topics/" class="font-semibold text-ember underline underline-offset-2">topic index</a>.</p>
-        </div>
-        <p class="m-0 font-display text-xl font-bold text-ink"><span data-count aria-live="polite">Showing {archive.length} of {archive.length}</span> articles</p>
-        <div class="grid gap-4" style={autoGrid(280)}>
-          {archive.map((post) => (
-            <BlogPostCard
-              title={post.title}
-              href={`/blog/${post.slug}/`}
-              date={post.date}
-              topic={cardTopic(post)}
-              topics={post.topicSlugs.join(' ')}
-              image={post.image}
-              excerpt={post.excerpt}
-            />
+    <bf-topic-filter class="flex flex-col gap-8 [&_[hidden]]:!hidden">
+      <div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+        <SectionHeading title="All Articles" text="The full archive, including the featured article above. Topic lists group articles by their existing tags; they may not include every related article." />
+        <p class="m-0 text-sm font-semibold text-ink-mute"><span data-count aria-live="polite">Showing {archive.length} of {archive.length}</span> articles</p>
+      </div>
+      <div class="flex flex-col gap-3">
+        <p class="sr-only">Filter by topic</p>
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Article topics">
+          <button type="button" data-filter="topic" data-value="all" aria-pressed="true" class={chip}>All Articles</button>
+          {topics.map((topic) => (
+            <button type="button" data-filter="topic" data-value={topic.slug} aria-pressed="false" class={chip}>{topic.label}</button>
           ))}
         </div>
-        <p data-empty hidden class="m-0 text-base text-ink-soft">No articles carry this topic yet. Choose All Articles to see the full archive.</p>
-      </bf-topic-filter>
-
-      <!-- Sidebar -->
-      <aside class="flex min-w-0 flex-[1_1_300px] flex-col gap-4 lg:max-w-[340px]">
-        <div class="flex flex-col gap-3 rounded-[14px] border border-tint-line bg-tint p-[22px]">
-          <h3 class="m-0 font-display text-xl font-bold text-ink">About Our Blog</h3>
-          <p class="m-0 text-[15px] leading-[1.55] text-ink-soft">Use the topic index to find a smaller reading list, or browse all articles here. Recent Articles links to four of the latest posts by publication date.</p>
-          <Button href="/contact/" class="self-start">Get SEO Consultation</Button>
-        </div>
-
-        <div class="flex flex-col gap-3 rounded-[14px] border border-line bg-white p-[22px]">
-          <h3 class="m-0 font-display text-xl font-bold text-ink">Topics</h3>
-          <ul class="m-0 flex list-none flex-col p-0">
-            <li><a href="/blog/" aria-current="page" class="flex min-h-11 items-center border-b border-line text-[15px] font-semibold text-ember no-underline">All Articles</a></li>
-            {topics.map((topic) => (
-              <li><a href={`/blog/topics/#${topic.slug}`} class="flex min-h-11 items-center border-b border-line text-[15px] text-ink no-underline hover:text-ember">{topic.label}</a></li>
-            ))}
-            <li><a href="/blog/topics/" class="flex min-h-11 items-center text-[15px] text-ink no-underline hover:text-ember">Topic index</a></li>
-          </ul>
-        </div>
-
-        <div class="flex flex-col gap-3 rounded-[14px] border border-line bg-white p-[22px]">
-          <h3 class="m-0 font-display text-xl font-bold text-ink">Recent Articles</h3>
-          <div class="flex flex-col">
-            {recentPosts.map((post) => (
-              <div class="flex items-start gap-3 border-b border-line py-3 last:border-b-0">
-                <img src={post.image} alt={post.title} width="80" height="60" loading="lazy" decoding="async" class="h-[60px] w-20 flex-none rounded-lg object-cover" />
-                <div class="flex min-w-0 flex-col gap-1">
-                  <h4 class="m-0 text-[15px] font-semibold leading-snug"><a href={`/blog/${post.slug}/`} class="text-ink no-underline hover:text-ember">{post.title}</a></h4>
-                  <span class="text-[13px] text-ink-mute">{post.date}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-          <a href="#blog-posts" class="inline-flex min-h-11 items-center self-start text-[15px] font-semibold text-ink underline underline-offset-4 hover:text-ember">Browse the full archive</a>
-        </div>
-
-        <div class="flex flex-col gap-3 rounded-[14px] bg-ink p-[22px] text-white">
-          <h3 class="m-0 font-display text-xl font-bold text-white">Stay Updated</h3>
-          <p class="m-0 text-[15px] leading-[1.55] text-mist">Email subscriptions are currently unavailable. You can read the latest articles in the archive.</p>
-          <a href="#blog-posts" class="inline-flex min-h-11 items-center self-start text-[15px] font-semibold text-white underline underline-offset-4 hover:text-glow">Browse articles</a>
-        </div>
-      </aside>
-    </div>
+        <p class="m-0 text-sm text-ink-soft">Each topic also has its own reading list in the <a href="/blog/topics/" class="font-semibold text-ember underline underline-offset-2">topic index</a>.</p>
+      </div>
+      <div class="grid gap-4" style={autoGrid(320)}>
+        {archive.map((post) => (
+          <BlogPostCard
+            title={post.title}
+            href={`/blog/${post.slug}/`}
+            date={post.date}
+            topic={cardTopic(post)}
+            topics={post.topicSlugs.join(' ')}
+            image={post.image}
+            excerpt={post.excerpt}
+          />
+        ))}
+      </div>
+      <p data-empty hidden class="m-0 text-base text-ink-soft">No articles carry this topic yet. Choose All Articles to see the full archive.</p>
+    </bf-topic-filter>
   </Section>
 
   <!-- Closing call to action: the bundle's CtaBand with the page's own copy -->
@@ -203,7 +160,51 @@ const recentPosts = [...blogPosts]
     secondary={{ label: 'Back to Home', href: '/' }}
   />
 
-  <ContactSection />
+  <!-- The old sidebar, as a tint band of cards under the archive -->
+  <Section tone="tint" pad="py-14">
+    <div class="grid items-start gap-4" style={autoGrid(260)}>
+      <div class="flex flex-col gap-3 rounded-[14px] border border-line bg-white p-[22px]">
+        <h3 class="m-0 font-display text-xl font-bold text-ink">About Our Blog</h3>
+        <p class="m-0 text-[15px] leading-[1.55] text-ink-soft">Use the topic index to find a smaller reading list, or browse all articles here. Recent Articles links to four of the latest posts by publication date.</p>
+        <Button href="/contact/" class="self-start">Get SEO Consultation</Button>
+      </div>
+
+      <div class="flex flex-col gap-2 rounded-[14px] border border-line bg-white p-[22px]">
+        <h3 class="m-0 font-display text-xl font-bold text-ink">Topics</h3>
+        <ul class="m-0 flex list-none flex-wrap gap-2 p-0">
+          <li><a href="/blog/" aria-current="page" class="inline-flex min-h-9 items-center rounded-full border border-ink bg-ink px-3.5 text-sm font-semibold text-white no-underline">All Articles</a></li>
+          {topics.map((topic) => (
+            <li><a href={`/blog/topics/#${topic.slug}`} class="inline-flex min-h-9 items-center rounded-full border border-line-strong bg-white px-3.5 text-sm font-semibold text-ink no-underline hover:border-ink">{topic.label}</a></li>
+          ))}
+          <li><a href="/blog/topics/" class="inline-flex min-h-9 items-center rounded-full border border-line-strong bg-white px-3.5 text-sm font-semibold text-ember no-underline hover:border-ink">Topic index</a></li>
+        </ul>
+      </div>
+
+      <div class="flex flex-col gap-2 rounded-[14px] border border-line bg-white p-[22px]">
+        <h3 class="m-0 font-display text-xl font-bold text-ink">Recent Articles</h3>
+        <div class="flex flex-col">
+          {recentPosts.map((post) => (
+            <div class="flex items-start gap-3 border-b border-line py-3 last:border-b-0">
+              <img src={post.image} alt={post.title} width="64" height="48" loading="lazy" decoding="async" class="h-12 w-16 flex-none rounded-lg object-cover" />
+              <div class="flex min-w-0 flex-col gap-1">
+                <h4 class="m-0 text-sm font-semibold leading-snug"><a href={`/blog/${post.slug}/`} class="text-ink no-underline hover:text-ember">{post.title}</a></h4>
+                <span class="text-[13px] text-ink-mute">{post.date}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+        <a href="#blog-posts" class="inline-flex min-h-11 items-center self-start text-[15px] font-semibold text-ink underline underline-offset-4 hover:text-ember">Browse the full archive</a>
+      </div>
+
+      <div class="flex flex-col gap-3 rounded-[14px] bg-ink p-[22px] text-white">
+        <h3 class="m-0 font-display text-xl font-bold text-white">Stay Updated</h3>
+        <p class="m-0 text-[15px] leading-[1.55] text-mist">Email subscriptions are currently unavailable. You can read the latest articles in the archive.</p>
+        <a href="#blog-posts" class="inline-flex min-h-11 items-center self-start text-[15px] font-semibold text-white underline underline-offset-4 hover:text-glow">Browse articles</a>
+      </div>
+    </div>
+  </Section>
+
+  <ContactBand />
   <Footer slot="footer" />
 </MainLayout>
 
