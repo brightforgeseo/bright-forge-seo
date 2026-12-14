@@ -5,8 +5,8 @@ import { proofBand } from '../../lib/proofBand';
 import Section from './Section.astro';
 import SectionHeading from './SectionHeading.astro';
 import { autoGrid } from './classes';
-interface Props { /** Which page's evidence to show (defaults to this page) */ path?: string; tone?: 'white' | 'tint'; /** Page-specific heading (may contain a <span>) */ title?: string; /** Page-specific lead paragraph (HTML), shown before the standard note */ intro?: string }
-const { path, tone = 'tint', title = 'Results you can <span>check for yourself</span>', intro } = Astro.props;
+interface Props { /** Which page's evidence to show (defaults to this page) */ path?: string; tone?: 'white' | 'tint'; /** Page-specific heading (may contain a <span>) */ title?: string; /** Page-specific lead paragraph (HTML), shown before the standard note */ intro?: string; /** Replaces the standard data note (HTML) */ note?: string }
+const { path, tone = 'tint', title = 'Results you can <span>check for yourself</span>', intro, note = 'The numbers are organic clicks from Google Search Console. Each case study gives its date range and says what the data cannot tell you. <a href="/case-studies/">All 25 case studies</a>.' } = Astro.props;
 const band = proofBand(path ?? Astro.url.pathname);
 const awards = [
   { img: '/images/awards/top-clutch-seo-company-philippines-2025-288.webp', label: 'Top SEO Company, Clutch Philippines 2025', href: 'https://clutch.co/ph/seo-firms/international' },
@@ -18,7 +18,7 @@ const awards = [
 <Section tone={tone} id="published-evidence">
   <SectionHeading eyebrow="Published evidence" title={title}>
     {intro && <p set:html={intro} />}
-    <p>Each figure is organic search clicks as reported in Google Search Console, and each case study states its comparison period and exactly what the data covers. <a href="/case-studies/">See all 25 case studies</a>.</p>
+    <p set:html={note} />
   </SectionHeading>
   <div class="grid gap-4" style={autoGrid(260)}>
     {band.cases.map((c) => (

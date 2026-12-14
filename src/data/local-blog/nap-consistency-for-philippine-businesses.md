@@ -12,7 +12,7 @@ metaDescription: Lock one name, address, and phone across your Philippine site, 
 
 NAP is name, address, and phone. It is the dullest part of local SEO and the one Philippine businesses break most often. The Google profile says one string, the website footer says another, Facebook has a third, and the Facebook ads use a mobile number that is not on any of them. Customers still find you. Google has a harder time deciding which record is the business.
 
-**The short answer:** NAP consistency means your business name, address and phone number are written exactly the same way on your Google Business Profile, website, Facebook page and the directories that matter. Pick one version, sign it off, update the sources you control first, then fix or close duplicates. Submitting to more directories comes last.
+NAP consistency just means your business name, address and phone number are written exactly the same way everywhere that matters: your Google Business Profile, your website, your Facebook page and the directories people actually use. Pick one version and get it signed off. Update the places you control first, then fix or close the duplicates. Adding more directories is the last step, not the first.
 
 We do not treat NAP as a superstition that “citations rank you.” We treat it as identity. If the public facts disagree, every later local task is noisier: [Google Business Profile verification](/blog/google-business-profile-verification-in-the-philippines/), local pack work, directory cleanup, and even call tracking. One canonical version has to win, then everything else copies it.
 

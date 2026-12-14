@@ -11,7 +11,7 @@ metaTitle: "How to Keep an SEO Change Log | Bright Forge"
 metaDescription: "Build an SEO change log with dates, URLs, before and after evidence, review points and rollbacks to investigate ranking changes without assuming causation."
 ---
 
-**Short answer:** keep one shared record with an entry for every change that went live: the exact URLs, the live date and time, the before and after state, the reason, proof that the live page matches, the owner, and the Search Console baseline and review date. When rankings move, you can then check what actually changed instead of relying on memory.
+Keep one shared record, and give every change that went live its own entry. Write down the exact URLs, the live date and time, what the page looked like before and after, why you changed it, proof that the live page matches, who owns it, and the Search Console baseline with a date to review it. Then, when rankings move, you can look up what actually changed instead of trusting anyone's memory.
 
 When rankings move after a website update, the first useful question is not whether the update worked. It is what actually went live, where and when. An approved rewrite, a completed development ticket and a verified change on a public URL can represent different moments. Your ranking review needs the last of those, with enough detail to reconstruct the others.
 
@@ -110,9 +110,9 @@ Where several changes went live together, confirm what the rollback will reverse
 
 After the rollback, verify the resulting live state rather than assuming the old version has been restored exactly. Keep monitoring against the original baseline and note intervening changes. Even a recovery after reversal does not, by itself, isolate a single cause if other conditions changed during the same period.
 
-## How We Keep Ours
+## The Log We Keep For Clients
 
-For every client we keep a shared SEO Management Sheet. Each action is logged with the person accountable for it, and technical work is sent to developers as fix briefs that state the affected URLs, the change required and the test that shows it worked. The live check result goes back into the same row. When a client asks why a page moved, we start from that history rather than from the chart. The method is the one described in our guide to [verifying an SEO fix on a live website](/blog/how-to-verify-an-seo-fix-on-a-live-website/), and it is how we approach a [ranking drop in Search Console](/blog/how-to-read-a-ranking-drop-in-search-console/).
+Ours is a shared SEO Management Sheet, one per client. Every action has a named person against it. Technical work goes to the developer as a brief listing the URLs, the change and the test we will run afterwards. The live check result goes back into the same row. When a client asks why a page moved, we start from that history rather than from the chart. The method is the one described in our guide to [verifying an SEO fix on a live website](/blog/how-to-verify-an-seo-fix-on-a-live-website/), and it is how we approach a [ranking drop in Search Console](/blog/how-to-read-a-ranking-drop-in-search-console/).
 
 ## Keep the Routine Light Enough to Maintain
 
@@ -122,13 +122,13 @@ Use delivery reviews to catch missing entries and unverified changes. Use perfor
 
 Do not turn the log into a diary of every conversation. Keep discussion in the relevant task and retain the decision, evidence and reference in the log. The practical test is whether another person could understand what happened and repeat the review without an oral briefing.
 
-Our [SEO Command Centre](https://brightforge.com.ph/seo-command-centre/) connects search monitoring with delivery QA and evidence-led action. A maintained change log supports that work by giving page and query movement an implementation history, rather than leaving performance reports disconnected from completed tasks.
+Our [SEO Command Centre](https://brightforge.com.ph/seo-command-centre/) reads the same log. When a page or query moves, the first thing it looks for is what shipped on that URL. A performance report with no change history beside it is just a chart.
 
-Where the history points to unresolved technical or content questions, an [SEO audit](https://brightforge.com.ph/seo-audit-services/) can investigate crawlability, indexing, on-page content and internal linking, then prioritize the findings. Bring the affected URLs, deployment history and saved comparisons so the investigation starts with the actual sequence.
+Sometimes the history runs out and the question is still open. That is when we run an [SEO audit](https://brightforge.com.ph/seo-audit-services/) on crawling, indexing, on-page content and internal links. Bring the affected URLs, the deploy history and any comparisons you saved, so we start from what actually happened.
 
 The practical answer is to keep one shared record that survives both deployment and review. Begin with the next planned change: preserve its before state, record when it becomes live, verify the result and schedule a performance check with defined comparisons. Add observations and reversals without rewriting the past. That gives you a basis for deciding what to investigate or retain, instead of reacting to a ranking chart from memory.
 
-## Frequently asked questions
+## Change Log Questions
 
 ### What should an SEO change log include?
 

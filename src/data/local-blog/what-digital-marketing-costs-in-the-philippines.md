@@ -11,7 +11,7 @@ metaTitle: What Digital Marketing Costs in the Philippines
 metaDescription: Philippine digital marketing cost is SEO, PPC, social and web bands plus media spend. Compare workload, not a single monthly number sold as “full digital”.
 ---
 
-**Short answer:** Digital marketing in the Philippines is not one price. SEO, paid search, social and the website each have their own market band, and ad spend paid to Google or Meta sits outside the agency fee. Split every quote into channels, hours and media before comparing, so you can see which work you are actually buying.
+There is no single price for digital marketing in the Philippines. SEO, paid search, social and the website each have their own market band, and the ad spend you pay Google or Meta sits on top of any agency fee. Before you compare quotes, split each one into channels, hours and media. Only then can you see what you are actually buying.
 
 A single monthly number labeled “digital marketing” is not a budget. It is a bundle that usually hides four different products: SEO, paid search, social, and the website those channels land on. Philippine businesses get hurt when they compare those bundles on price, then discover the cheap option was social posting with no ads account, or ads management with no landing page that can convert.
 
@@ -33,7 +33,7 @@ Freelance and very cheap SEO retainers often sit around 5,000 to 20,000 PHP a mo
 
 Entry-level agencies commonly quote 20,000 to 50,000 PHP. Expect a junior team, a template audit, a fixed number of on-page updates, and a monthly PDF. Some of this work is real. Depth is the constraint. JavaScript rendering issues, thin category templates, and a Google Business Profile that does not match the website will be left alone while the easy items get ticked.
 
-Mid-market retainers usually fall between 50,000 and 120,000 PHP. That is the first band where a serious audit, content production, selective link acquisition, and reporting against Search Console and inquiry data can sit in the same month without one of them being theatre. You should start seeing named URLs rather than a recycled 20-point checklist.
+Mid-market retainers usually fall between 50,000 and 120,000 PHP. That is the first band where a serious audit, content production, selective link acquisition, and reporting against Search Console and inquiry data can sit in the same month without one of them being for show. You should start seeing named URLs rather than a recycled 20-point checklist.
 
 Enterprise or highly competitive programs start around 150,000 PHP and climb with site size, markets, languages, and implementation load. That is hours and specialists, not a prestige surcharge by default. A 4,000-URL shop and a 12-page brochure are not the same job.
 
@@ -99,9 +99,9 @@ Risk changes cost. Link schemes, fake engagement, and cloned location pages are 
 
 Tools change cost. Bid platforms, crawling tools, design suites, and call tracking are either inside the fee or on your card. Neither is wrong. Hidden tool costs are.
 
-## How We Keep The Channels Apart In Our Own Reporting
+## Why We Only Sell The SEO Line
 
-We sell SEO, not a blended digital retainer, and our reporting is built to keep the numbers apart. Search visibility, tracked actions such as calls and forms, and confirmed business outcomes are reported separately, so a rise in one is not mistaken for a rise in another. Our published case studies follow the same rule: [TeamStats](/case-studies/football-app-seo/), a UK football team management app, recorded 200k to 268k organic clicks across the same three months a year apart, and the case study measures search clicks rather than sign-ups.
+We sell SEO, not a blended digital retainer, and our reports refuse to blend too. Visibility in search is one number. Calls and form fills are another. Confirmed jobs or sales are a third. A rise in the first is not a rise in the third, and a report that merges them hides exactly that. Our published case studies follow the same rule: [TeamStats](/case-studies/football-app-seo/), a UK football team management app, recorded 200k to 268k organic clicks across the same three months a year apart, and the case study measures search clicks rather than sign-ups.
 
 For the SEO line of your budget, the four shapes our engagements take and what moves their price are set out in our [SEO packages and pricing](/seo-services-philippines/#pricing). For more on the SEO bands specifically, see [how much SEO costs in the Philippines in 2026](/blog/how-much-does-seo-cost-in-the-philippines-in-2026/), and for the website line, [what a website costs in the Philippines](/blog/what-a-website-costs-in-the-philippines/).
 
@@ -119,7 +119,7 @@ Owners sometimes try to split the difference by hiring the cheapest bundle and �
 
 If you want a private split against the current site and the channels you already pay for, send the URL, the monthly media and fee numbers you can share, and the commercial target. We will say which band matches the work, including when the right next step is a smaller job than a full-stack retainer. [Get in touch](/contact/) with that picture rather than a request for a package name.
 
-## Frequently asked questions
+## Questions About Digital Marketing Rates
 
 ### What are digital marketing rates in the Philippines?
 

@@ -11,7 +11,7 @@ metaTitle: How to Read a Ranking Drop in Search Console
 metaDescription: Read a Search Console ranking drop without a panic rewrite. Separate tracking, seasonality, core updates, technical faults and page quality first.
 ---
 
-**Short answer:** before rewriting anything, find which metric fell, on which URLs and queries, and since when. Then rule out causes in order: tracking, seasonality, technical faults, a confirmed Google update, and only then page quality. Most drops have a narrower cause than the chart suggests, and a site-wide rewrite can damage the pages that were still working.
+Do not rewrite anything yet. First find out which metric fell, on which URLs and queries, and since when. Then work through the causes in order: tracking, seasonality, technical faults, a confirmed Google update, and only after all of those, page quality. The real cause is usually narrower than the chart makes it look, and a site-wide rewrite can wreck the pages that were still doing fine.
 
 A Search Console chart falling is not an instruction to rewrite the site. It is a prompt to ask which metric moved, on which URLs, for which queries, and whether Google even saw the same thing your analytics tool did. We treat a drop as five different problems that happen to share a graph: tracking, seasonality, a core update, a technical fault, and page quality. Mix those up and you will spend a month rewriting pages that were never the cause.
 
@@ -44,9 +44,9 @@ Then reverse the view: filter for an important affected query and inspect the pa
 
 A misplaced noindex can also produce a delayed decline because Google needs to crawl the page to discover it. Do not restrict your change review to the exact day the traffic graph turned down.
 
-## Why The Metrics Disagree: Examples From Our Case Studies
+## When Clicks, Impressions And Position Disagree
 
-Clicks, impressions and average position often move in different directions, and our own published Search Console comparisons show it.
+The three numbers often pull in different directions. Three of our own published Search Console comparisons show how.
 
 - A regional scaffolding contractor earned 1,216 clicks in the latest 90 days against 1,016 in the previous 90, while impressions fell 10.6% and average position improved from 18.1 to 14.7. Fewer appearances, better placed, produced more clicks. A chart of impressions alone would have looked like a loss. ([Case study](/case-studies/regional-scaffolding-growth/))
 - An industrial parts-washing manufacturer went from 704 to 1,054 clicks while impressions grew 68.9%. Average position moved from 13.6 to 15.6 and click-through rate slipped from 1.57% to 1.40%, because the site was being shown for more, broader searches. ([Case study](/case-studies/industrial-parts-washing-search-growth/))
@@ -150,7 +150,7 @@ We still start in Search Console because it stops the worst mistake in SEO: trea
 
 If you can see the date the line broke and you want a second pair of eyes on which bucket it belongs in, [send us the property and the date](/contact/). Bring Search Console access, the deploy notes if you have them, and the URLs you cannot afford to lose. We will read the drop before anyone rewrites a paragraph.
 
-## Frequently asked questions
+## Questions After A Drop
 
 ### How do I know if a ranking drop is caused by a Google update?
 

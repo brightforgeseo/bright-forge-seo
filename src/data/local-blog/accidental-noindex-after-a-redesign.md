@@ -11,7 +11,7 @@ metaTitle: Accidental noindex After a Redesign
 metaDescription: Find accidental noindex after a redesign: staging flags, X-Robots-Tag, plugin defaults, and the Search Console checks that prove money pages can return.
 ---
 
-**Short answer:** if organic traffic fell within days of a redesign, check for a leftover noindex before anything else. Fetch the live HTML and response headers of your money pages, look for a robots meta noindex or an X-Robots-Tag header, remove it at the source, then ask Search Console to recrawl the affected URLs.
+Traffic fell off a cliff a few days after the redesign went live? Look for a leftover noindex before you look at anything else. Fetch the live HTML and the response headers of your money pages. If there is a robots meta noindex or an X-Robots-Tag header, remove it at the source and ask Search Console to recrawl those URLs.
 
 The most common ranking outage we see after a redesign is not a mysterious algorithm. It is a noindex that someone left on. Staging sites need noindex. Production sites that still carry the staging robots meta, the HTTP X-Robots-Tag, or a CMS "discourage search engines" tick do not. Google then does what you asked: it drops or refuses the pages. Traffic falls. The new theme gets the blame.
 
@@ -89,13 +89,13 @@ This is also where [technical SEO](/technical-seo-services-philippines/) and mig
 
 ## How We Handle It When The Drop Already Happened
 
-We take the date of the deploy, the Search Console coverage split, and a header/html sample of the money URLs. If noindex is live, we remove it and document the source so it cannot be redeployed from the same config. The fix goes to the developer as a brief with the affected URLs, the change required and the test that proves it worked, and the change is logged with its owner in the shared SEO Management Sheet we keep for every client. That record is what lets anyone answer, months later, which release reintroduced the tag. Our guide to [keeping an SEO change log](/blog/how-to-keep-an-seo-change-log-for-ranking-changes/) sets out the fields we use. If noindex is already gone, we look at remaining blockers: robots, canonicals, 404s, soft 404s, and internal links that still point at the old excluded URL.
+We take the date of the deploy, the Search Console coverage split, and a header/html sample of the money URLs. If noindex is live, we remove it and document the source so it cannot be redeployed from the same config. The developer gets the exact template or header rule, the URLs it hit and a fetch they can rerun to prove the tag is gone. We log the change, with who made it, in the SEO Management Sheet we keep for every client. That record is what lets anyone answer, months later, which release reintroduced the tag. Our guide to [keeping an SEO change log](/blog/how-to-keep-an-seo-change-log-for-ranking-changes/) sets out the fields we use. If noindex is already gone, we look at remaining blockers: robots, canonicals, 404s, soft 404s, and internal links that still point at the old excluded URL.
 
 We do not promise a date for the previous rank positions to return. We can promise that we will not leave the instruction that caused the exclusion in place, and that we will keep the money URLs crawlable, indexable, and in the sitemap while Google recrawls.
 
 If you launched in the last fortnight and organic fell off a cliff, do not wait for a monthly report. [Send the live URLs and the deploy date](/contact/). Include Search Console access if you can. The first question is whether you asked Google not to index the new site. It is a yes or no you can answer with a fetch, and it should be answered before anyone debates content quality.
 
-## Frequently asked questions
+## Staging, Disallow And Recovery Questions
 
 ### How do I stop Google indexing a staging site without risking the live site?
 

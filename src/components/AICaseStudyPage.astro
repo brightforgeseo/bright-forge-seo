@@ -11,6 +11,15 @@ import ButtonPrimary from "./ButtonPrimary.astro";
 import ButtonSecondary from "./ButtonSecondary.astro";
 
 const { data } = Astro.props;
+const copy = {
+  answerLabel: data.answerLabel ?? 'The case in one paragraph',
+  snapshotTitle: data.snapshotTitle ?? 'Review snapshot',
+  constraintsTitle: data.constraintsTitle ?? 'How to read <span>this report</span>',
+  whatMattersTitle: data.whatMattersTitle ?? 'What matters here',
+  faqTitle: data.faqTitle ?? 'Questions about <span>this report</span>',
+  ctaTitle: data.ctaTitle ?? 'Want to see how visible your business is in <span>AI search</span>?',
+  ctaText: data.ctaText ?? 'We start with the pages buyers use to judge your offer. We check that AI crawlers can reach them, and we agree how AI referrals and real inquiries will be counted before any work starts.',
+};
 const image = data.image || "/images/header-logo-360w.webp";
 const articleSchema = {
   "@context": "https://schema.org",
@@ -68,14 +77,14 @@ const articleSchema = {
     </Fragment>
   </CaseStudyHero>
 
-  {data.answer && <CaseAnswer answer={data.answer} />}
+  {data.answer && <CaseAnswer answer={data.answer} label={copy.answerLabel} />}
 
   <main class="case-study-page ai-case-study-page" data-bf>
     <section class="overview-section">
       <div class="case-container overview-grid">
-        <aside class="case-summary-card"><h3>Review snapshot</h3><dl>{data.snapshot.map((item) => (<div><dt>{item.label}</dt><dd>{item.value}</dd></div>))}</dl></aside>
+        <aside class="case-summary-card"><h3>{copy.snapshotTitle}</h3><dl>{data.snapshot.map((item) => (<div><dt>{item.label}</dt><dd>{item.value}</dd></div>))}</dl></aside>
         <div>
-          <p class="eyebrow">The short version</p>
+          <p class="eyebrow">{data.shortLabel ?? "Our reading"}</p>
           <h2>{data.shortTitle}</h2>
           {data.overview.map((paragraph) => <p>{paragraph}</p>)}
         </div>
@@ -101,7 +110,7 @@ const articleSchema = {
     </section>
 
     <section class="constraints-section">
-      <div class="case-container"><p class="eyebrow">Constraints</p><h2>How to read <span>this report</span></h2><div class="constraint-grid">{data.constraints.map((item) => (<article><h3>{item.title}</h3><p>{item.text}</p></article>))}</div></div>
+      <div class="case-container"><p class="eyebrow">Constraints</p><h2 set:html={copy.constraintsTitle} /><div class="constraint-grid">{data.constraints.map((item) => (<article><h3>{item.title}</h3><p>{item.text}</p></article>))}</div></div>
     </section>
 
     <section class="work-section" id="work">
@@ -115,7 +124,7 @@ const articleSchema = {
     <section class="commercial-section">
       <div class="case-container commercial-card">
         <div><p class="eyebrow">Commercial meaning</p><h2>{data.commercialTitle}</h2>{data.commercial.map((paragraph) => <p>{paragraph}</p>)}</div>
-        <div class="case-summary-card"><h3>What matters here</h3><p>{data.whatMatters}</p></div>
+        <div class="case-summary-card"><h3>{copy.whatMattersTitle}</h3><p>{data.whatMatters}</p></div>
       </div>
     </section>
 
@@ -124,14 +133,14 @@ const articleSchema = {
     </section>
 
     <section class="related-services-section">
-      <div class="case-container"><p class="eyebrow">Related services</p><h2>Where this kind of <span>work fits</span></h2><div class="service-link-grid"><a href="/ai-search-optimization-services-philippines/"><span>AI search optimization</span>Improve entity clarity, source eligibility and AI answer visibility.</a><a href="/technical-seo-services-philippines/"><span>Technical SEO</span>Fix crawl, rendering, schema and accessibility issues.</a><a href="/content-seo-services-philippines/"><span>SEO content</span>Build pages and resources that answer buyer questions clearly.</a></div></div>
+      <div class="case-container"><p class="eyebrow">Related services</p><h2>Where this kind of <span>work fits</span></h2><div class="service-link-grid"><a href="/ai-search-optimization-services-philippines/"><span>AI search optimization</span>Make it obvious who you are and what you sell, so an AI answer has something accurate to quote.</a><a href="/technical-seo-services-philippines/"><span>Technical SEO</span>If a crawler cannot fetch or render the page, nothing else on this list matters.</a><a href="/content-seo-services-philippines/"><span>SEO content</span>Pages that answer the questions buyers actually ask before they get in touch.</a></div></div>
     </section>
 
     <section class="faq-section">
-      <div class="case-container faq-layout"><div><p class="eyebrow">FAQ</p><h2>Questions this <span>AI referral report review</span> should answer</h2></div><div class="faq-list">{data.faqs.map((faq) => (<details class="faq-item"><summary>{faq.question}</summary><p>{faq.answer}</p></details>))}</div></div>
+      <div class="case-container faq-layout"><div><p class="eyebrow">FAQ</p><h2 set:html={copy.faqTitle} /></div><div class="faq-list">{data.faqs.map((faq) => (<details class="faq-item"><summary>{faq.question}</summary><p>{faq.answer}</p></details>))}</div></div>
     </section>
 
-    <section class="case-cta-section"><div class="case-container"><div class="case-cta-card"><h2>Want to see how visible your business is in <span>AI search</span>?</h2><p>We review the pages buyers use to assess your offer, check that AI crawlers can reach them, and agree how AI referrals and real inquiries will be measured before any work starts.</p><div class="cta-actions"><ButtonPrimary href="/contact/" text="Request an AI Search Review" /><ButtonSecondary href="/case-studies/" text="View More Case Studies" /></div></div></div></section>
+    <section class="case-cta-section"><div class="case-container"><div class="case-cta-card"><h2 set:html={copy.ctaTitle} /><p>{copy.ctaText}</p><div class="cta-actions"><ButtonPrimary href="/contact/" text="Request an AI Search Review" /><ButtonSecondary href="/case-studies/" text="View More Case Studies" /></div></div></div></section>
   </main>
 
   {data.next && <CaseNext {...data.next} />}

@@ -11,7 +11,7 @@ metaTitle: Duplicate Title Tags at Scale: Fix the Template
 metaDescription: How duplicate titles appear across products, filters and pagination, and how we fix them at template level. Send a crawl if titles are colliding.
 ---
 
-**Short answer:** duplicate title tags are the same `<title>` text on URLs that are meant to be different pages. They are not a penalty, but they weaken snippets and split relevance. At scale they come from a template, a parameter or an empty-field fallback, so the durable fix is a title formula per template, not hand-editing an export.
+Duplicate title tags means the same `<title>` text sitting on URLs that are supposed to be different pages. Google does not penalize you for it. What you lose is quieter: weaker snippets and relevance split across pages. Once the count runs into the hundreds, the cause is almost always a template, a parameter or an empty field falling back to a default, which is why the fix that lasts is a title formula per template and not someone hand-editing an export.
 
 One duplicate title is an edit. A thousand duplicate titles is a generator. Every decent crawler will list the collision. The list is not the work. The work is finding which template, parameter, or fallback rule is minting the same string for URLs that are supposed to be different pages.
 
@@ -91,9 +91,9 @@ Search Console will lag. We watch the example lists, not a promise that the repo
 
 We also check H1 against title. They should agree without being a paste. If the H1 is unique and the title is not, the generator is ignoring the H1. If the title is unique and the H1 is "Welcome", the page still looks generic once the user lands.
 
-## How We Hand This To A Developer
+## One Brief Per Duplicate Group
 
-We do not send a spreadsheet of 800 titles. Each duplicate group becomes one fix brief: the URL pattern, the template or setting that generates the title, the formula to apply, and the test that proves it worked (a re-crawl of the same path set with the exact-match group gone). The change is logged with its owner and live date so that, if a later import brings the duplicates back, the team can see what was released and when. Title formulas themselves are part of our [on-page SEO service](/on-page-seo-services-philippines/), and the crawl that finds the groups is part of every [SEO audit](/seo-audit-services/).
+We do not send a developer a spreadsheet of 800 titles. Each duplicate group becomes one fix brief: the URL pattern, the template or setting that generates the title, the formula to apply, and the test that proves it worked (a re-crawl of the same path set with the exact-match group gone). The change is logged with its owner and live date so that, if a later import brings the duplicates back, the team can see what was released and when. Title formulas themselves are part of our [on-page SEO service](/on-page-seo-services-philippines/), and the crawl that finds the groups is part of every [SEO audit](/seo-audit-services/).
 
 ## Working Order When The Report Is Huge
 
@@ -103,7 +103,7 @@ If a catalog import is still live, lock the import mapping in the same change. O
 
 When the collision list is still growing after a theme or plugin update, the new layer is rewriting titles. That is a code change, not a copy deck. [Send a sample of the duplicate groups](/contact/) if you want the generator identified before anyone rewrites a thousand rows by hand.
 
-## Frequently asked questions
+## What People Ask About Duplicate Titles
 
 ### Do duplicate title tags hurt SEO?
 
