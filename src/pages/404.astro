@@ -2,545 +2,78 @@
 import LegacyHeader from '../components/LegacyHeader.astro';
 import Footer from '../components/Footer.astro';
 import MainLayout from '../layouts/MainLayout.astro';
-import Hero from '../components/Hero.astro';
-import ButtonPrimary from '../components/ButtonPrimary.astro';
-import ButtonSecondary from '../components/ButtonSecondary.astro';
+import PageHero from '../components/bf/PageHero.astro';
+import Breadcrumbs from '../components/bf/Breadcrumbs.astro';
+import Button from '../components/bf/Button.astro';
+import HeroTrust from '../components/bf/HeroTrust.astro';
+import Section from '../components/bf/Section.astro';
+import CtaBand from '../components/bf/CtaBand.astro';
+import { autoGrid, label } from '../components/bf/classes';
+
+const groups = [
+  { title: 'Popular Services', links: [
+    ['/', 'SEO Agency Philippines'],
+    ['/technical-seo-services-philippines/', 'Technical SEO'],
+    ['/content-seo-services-philippines/', 'Content SEO'],
+    ['/white-label-seo-services-philippines/', 'White Label SEO'],
+    ['/development/astro/', 'Astro Development'],
+  ] },
+  { title: 'Quick Links', links: [
+    ['/case-studies/', 'Case Studies'],
+    ['/blog/', 'SEO Blog'],
+    ['/about-us/', 'About Us'],
+    ['/contact/', 'Contact'],
+    ['/seo-audit-services/', 'SEO Audits'],
+  ] },
+  { title: 'Articles and Case Studies', links: [
+    ['/blog/google-business-profile-and-local-pack-work-in-the-philippines/', 'Google Business Profile and Local Pack Work'],
+    ['/blog/answer-engine-revolution/', 'The Answer Engine Revolution'],
+    ['/case-studies/speediance-uk-fitness-seo/', 'Speediance UK Case Study'],
+    ['/case-studies/consulting-firm-seo/', 'Consulting Firm Growth'],
+    ['/blog/', 'View All Articles'],
+  ] },
+];
 ---
 
 <MainLayout
+  bf
   title="404 - Page Not Found | Bright Forge SEO"
   description="The page you're looking for could not be found. Explore our SEO services and resources to find what you need."
   noindex={true}
 >
   <LegacyHeader slot="header" />
-  
-  <main class="error-page">
-    <!-- Hero Section -->
-    <Hero
-      title="Page <span>not found</span>"
-      breadcrumbCurrent="404 - Page Not Found"
-    >
-      <Fragment slot="story">
-        <p>We could not find the page at this address. It may have moved, or the link may be incorrect. Use the links below to find a service, article or contact details.</p>
 
-        <div class="search-container">
-          <a href="/site-index/" class="forge-read-link">Browse the site index</a>
+  <PageHero eyebrow="404 - Page Not Found">
+    <Breadcrumbs slot="above" items={[{ label: 'Home', href: '/' }, { label: '404 - Page Not Found' }]} />
+    <Fragment slot="title">Page <span>not found</span></Fragment>
+    <Fragment slot="body">
+      <p>We could not find the page at this address. It may have moved, or the link may be incorrect. Use the links below to find a service, article or contact details.</p>
+      <p><a href="/site-index/">Browse the site index</a></p>
+    </Fragment>
+    <Fragment slot="actions">
+      <Button href="/">Return Home</Button>
+      <Button href="/contact/" variant="ghost">Contact Us</Button>
+    </Fragment>
+    <Fragment slot="note"><HeroTrust context="Page not found" /><p class="m-0 mt-2">Based in the Philippines. Working across the world. British-led SEO. Clear priorities, experienced people and work you can see. <a href="/case-studies/" class="font-semibold text-ink underline hover:text-ember">Explore our work</a></p></Fragment>
+    <div aria-hidden="true" class="flex items-center justify-center rounded-[18px] border border-tint-line bg-tint py-12 font-display text-[clamp(96px,14vw,180px)] font-extrabold leading-none tracking-[-0.04em] text-ink">4<span class="text-forge-deep">0</span>4</div>
+  </PageHero>
+
+  <Section tone="tint">
+    <div class="grid gap-4" style={autoGrid(280)}>
+      {groups.map((g) => (
+        <div class="flex flex-col gap-3 rounded-[14px] border border-tint-line bg-white p-[22px]">
+          <h3 class:list={['m-0', label]}>{g.title}</h3>
+          <ul class="m-0 flex list-none flex-col gap-1 p-0">
+            {g.links.map(([href, text]) => (
+              <li><a href={href} class="flex min-h-11 items-center justify-between gap-3 border-b border-line py-2 text-[15px] font-semibold text-ink no-underline hover:text-ember">{text}<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M6 4h6v6" /></svg></a></li>
+            ))}
+          </ul>
         </div>
-      </Fragment>
+      ))}
+    </div>
+  </Section>
 
-      <Fragment slot="actions">
-        <ButtonPrimary href="/" text="Return Home" icon="fas fa-home" />
-        <ButtonSecondary href="/contact/" text="Contact Us" icon="fas fa-headset" />
-      </Fragment>
+  <CtaBand title="Still Can't Find <span>What You're Looking For</span>?" text="Tell us what you were looking for and we will point you to the right page or person." primary={{ label: 'Contact Us', href: '/contact/' }} />
 
-      <Fragment slot="visual">
-        <div class="error-visual-container">
-          <!-- Animated 404 -->
-          <div class="error-number">
-            <span class="digit digit-4">4</span>
-            <div class="digit digit-0">
-              <div class="seo-orbit">
-                <div class="planet planet-1"></div>
-                <div class="planet planet-2"></div>
-                <div class="planet planet-3"></div>
-              </div>
-              <span class="zero">0</span>
-            </div>
-            <span class="digit digit-4-2">4</span>
-          </div>
-        </div>
-      </Fragment>
-    </Hero>
-
-    <!-- Helpful Links Section -->
-    <section class="helpful-links">
-      <div class="container">
-        <div class="links-grid">
-          <!-- Popular Services -->
-          <div class="link-category">
-            <div class="category-header">
-              <div class="category-icon">
-                <i class="fas fa-rocket"></i>
-              </div>
-              <h3>Popular Services</h3>
-            </div>
-            <ul class="link-list">
-              <li><a href="/">SEO Agency Philippines</a></li>
-              <li><a href="/technical-seo-services-philippines/">Technical SEO</a></li>
-              <li><a href="/content-seo-services-philippines/">Content SEO</a></li>
-              <li><a href="/white-label-seo-services-philippines/">White Label SEO</a></li>
-              <li><a href="/development/astro/">Astro Development</a></li>
-            </ul>
-          </div>
-          
-          <!-- Quick Links -->
-          <div class="link-category">
-            <div class="category-header">
-              <div class="category-icon">
-                <i class="fas fa-compass"></i>
-              </div>
-              <h3>Quick Links</h3>
-            </div>
-            <ul class="link-list">
-              <li><a href="/case-studies/">Case Studies</a></li>
-              <li><a href="/blog/">SEO Blog</a></li>
-              <li><a href="/about-us/">About Us</a></li>
-              <li><a href="/contact/">Contact</a></li>
-              <li><a href="/seo-audit-services/">SEO Audits</a></li>
-            </ul>
-          </div>
-          
-          <!-- Recent Articles -->
-          <div class="link-category">
-            <div class="category-header">
-              <div class="category-icon">
-                <i class="fas fa-newspaper"></i>
-              </div>
-              <h3>Articles and Case Studies</h3>
-            </div>
-            <ul class="link-list">
-              <li><a href="/blog/google-business-profile-and-local-pack-work-in-the-philippines/">Google Business Profile and Local Pack Work</a></li>
-              <li><a href="/blog/answer-engine-revolution/">The Answer Engine Revolution</a></li>
-              <li><a href="/case-studies/speediance-uk-fitness-seo/">Speediance UK Case Study</a></li>
-              <li><a href="/case-studies/consulting-firm-seo/">Consulting Firm Growth</a></li>
-              <li><a href="/blog/">View All Articles</a></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact CTA -->
-    <section class="error-cta">
-      <div class="container">
-        <div class="cta-content">
-          <div class="cta-text">
-            <h2>Still Can't Find <span>What You're Looking For</span>?</h2>
-            <p>Tell us what you were looking for and we will point you to the right page or person.</p>
-          </div>
-          <div class="cta-action">
-            <a href="/contact/" class="cta-button">
-              <span>Contact Us</span>
-              <i class="fas fa-arrow-right"></i>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-  
   <Footer slot="footer" />
 </MainLayout>
-
-<style>
-/* Container Styles */
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 20px;
-}
-
-/* 404 Visual Styles (used in Hero visual slot) */
-.error-visual-container {
-  position: relative;
-  width: 100%;
-  max-width: 500px;
-}
-
-/* Animated 404 Number */
-.error-number {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 20px;
-  font-family: 'Arial Black', sans-serif;
-}
-
-.digit {
-  font-size: clamp(80px, 15vw, 200px);
-  font-weight: 900;
-  text-shadow: 0 10px 30px rgba(25, 33, 46, 0.09);
-  animation: bounce 2s ease-in-out infinite;
-}
-
-.digit-4 {
-  color: #b83e12;
-  animation-delay: 0s;
-}
-
-.digit-0 {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.digit-4-2 {
-  color: #b83e12;
-  animation-delay: 0.4s;
-}
-
-.zero {
-  font-size: clamp(80px, 15vw, 200px);
-  font-weight: 900;
-  color: #19212e;
-  text-shadow: 0 10px 30px rgba(25, 33, 46, 0.09);
-}
-
-/* SEO Orbit Animation */
-.seo-orbit {
-  position: absolute;
-  width: clamp(100px, 20vw, 250px);
-  height: clamp(100px, 20vw, 250px);
-  animation: rotate 10s linear infinite;
-}
-
-.planet {
-  position: absolute;
-  border-radius: 50%;
-  box-shadow: 0 5px 20px rgba(25, 33, 46, 0.09);
-}
-
-.planet-1 {
-  width: 12px;
-  height: 12px;
-  background: #f0622a;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  animation: planetPulse 3s ease-in-out infinite;
-}
-
-.planet-2 {
-  width: 8px;
-  height: 8px;
-  background: #4285F4;
-  top: 50%;
-  right: 0;
-  transform: translateY(-50%);
-  animation: planetPulse 2s ease-in-out infinite 0.5s;
-}
-
-.planet-3 {
-  width: 10px;
-  height: 10px;
-  background: #00d084;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  animation: planetPulse 2.5s ease-in-out infinite 1s;
-}
-
-/* Search Container */
-.search-container {
-  max-width: 500px;
-  margin: 0 auto;
-}
-
-.search-form {
-  display: flex;
-  background: rgba(255, 255, 255, 0.09);
-  border-radius: 50px;
-  padding: 5px;
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(25, 33, 46, 0.09);
-}
-
-.search-input {
-  flex: 1;
-  background: transparent;
-  border: none;
-  padding: 15px 25px;
-  color: #19212e;
-  font-size: 16px;
-  outline: none;
-}
-
-.search-input::placeholder {
-  color: #465365;
-}
-
-.search-btn {
-  background: linear-gradient(135deg, rgba(240, 98, 42, 0.1), rgba(240, 98, 42, 0.05));
-  border: 1px solid rgba(240, 98, 42, 0.15);
-  color: #b83e12;
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  color: #19212e;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.search-btn:hover {
-  background: #e63b2e;
-  transform: scale(1.05);
-}
-
-/* Helpful Links Section */
-.helpful-links {
-  padding: 100px 0;
-  background: #f7f8fa;
-}
-
-.links-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 50px;
-}
-
-.link-category {
-  background: linear-gradient(145deg, #f8f9fa, #ffffff);
-  border-radius: 20px;
-  padding: 40px;
-  box-shadow: var(--shadow-soft);
-  transition: all 0.3s ease;
-  border: 1px solid rgba(66, 133, 244, 0.1);
-}
-
-.link-category:hover {
-  transform: translateY(-10px);
-  box-shadow: var(--shadow-strong);
-}
-
-.category-header {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  margin-bottom: 25px;
-}
-
-.category-icon {
-  width: 50px;
-  height: 50px;
-  background: var(--gradient-primary);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #19212e;
-  font-size: 20px;
-}
-
-.category-header h3 {
-  font-size: 22px;
-  font-weight: 700;
-  color: var(--brand-text, #19212e);
-  margin: 0;
-}
-
-.link-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.link-list li {
-  margin-bottom: 12px;
-}
-
-.link-list a {
-  color: #19212e;
-  text-decoration: none;
-  font-weight: 500;
-  transition: all 0.3s ease;
-  display: flex;
-  align-items: center;
-  padding: 8px 0;
-  position: relative;
-}
-
-.link-list a::before {
-  content: '→';
-  margin-right: 10px;
-  color: var(--bf-link, #b83e12);
-  opacity: 0;
-  transform: translateX(-10px);
-  transition: all 0.3s ease;
-}
-
-.link-list a:hover {
-  color: var(--bf-link, #b83e12);
-  padding-left: 15px;
-}
-
-.link-list a:hover::before {
-  opacity: 1;
-  transform: translateX(0);
-}
-
-/* Error CTA Section */
-.error-cta {
-  padding: 80px 0;
-  background: var(--gradient-primary);
-  color: #19212e;
-}
-
-.cta-content {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 40px;
-  flex-wrap: wrap;
-}
-
-.cta-text h2 {
-  font-size: clamp(24px, 4vw, 36px);
-  font-weight: 700;
-  margin-bottom: 15px;
-  line-height: 1.2;
-}
-
-.cta-text p {
-  font-size: 18px;
-  opacity: 0.9;
-  line-height: 1.6;
-}
-
-.cta-button {
-  background: #f7f8fa;
-  color: var(--bf-link, #b83e12);
-  padding: 18px 35px;
-  border-radius: 50px;
-  text-decoration: none;
-  font-weight: 700;
-  font-size: 18px;
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  transition: all 0.3s ease;
-  box-shadow: var(--shadow-soft);
-  white-space: nowrap;
-}
-
-.cta-button:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-strong);
-}
-
-.cta-button i {
-  transition: transform 0.3s ease;
-}
-
-.cta-button:hover i {
-  transform: translateX(5px);
-}
-
-/* Animations */
-@keyframes bounce {
-  0%, 20%, 50%, 80%, 100% {
-    transform: translateY(0);
-  }
-  40% {
-    transform: translateY(-20px);
-  }
-  60% {
-    transform: translateY(-10px);
-  }
-}
-
-@keyframes rotate {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes planetPulse {
-  0%, 100% {
-    transform: scale(1);
-    opacity: 1;
-  }
-  50% {
-    transform: scale(1.3);
-    opacity: 0.7;
-  }
-}
-
-/* Responsive Design */
-@media (max-width: 768px) {
-  .error-number {
-    gap: 10px;
-  }
-
-  .helpful-links {
-    padding: 60px 0;
-  }
-
-  .links-grid {
-    grid-template-columns: 1fr;
-    gap: 30px;
-  }
-
-  .link-category {
-    padding: 30px 25px;
-  }
-
-  .cta-content {
-    flex-direction: column;
-    text-align: center;
-  }
-
-  .error-cta {
-    padding: 60px 0;
-  }
-}
-
-@media (max-width: 480px) {
-  .container {
-    padding: 0 15px;
-  }
-
-  .error-number {
-    gap: 5px;
-  }
-
-  .search-form {
-    padding: 3px;
-  }
-
-  .search-input {
-    padding: 12px 20px;
-    font-size: 14px;
-  }
-
-  .search-btn {
-    width: 44px;
-    height: 44px;
-  }
-}
-</style>
-
-<script>
-// Add some interactive animations
-document.addEventListener('DOMContentLoaded', function() {
-  // Parallax effect for floating elements
-  window.addEventListener('scroll', function() {
-    const scrolled = window.pageYOffset;
-    const rate = scrolled * -0.5;
-    
-    const orbitElements = document.querySelectorAll('.seo-orbit');
-    orbitElements.forEach(orbit => {
-      orbit.style.transform = `translateY(${rate}px) rotate(${scrolled * 0.1}deg)`;
-    });
-  });
-
-
-  // Add loading states to buttons
-  const buttons = document.querySelectorAll('.cta-primary, .cta-secondary, .cta-button');
-  buttons.forEach(button => {
-    button.addEventListener('click', function() {
-      // Add a subtle loading effect
-      this.style.transform = 'scale(0.98)';
-      setTimeout(() => {
-        this.style.transform = '';
-      }, 150);
-    });
-  });
-});
-</script> 
