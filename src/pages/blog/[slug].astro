@@ -36,6 +36,7 @@ if (!post) {
 // Process the content if it exists
 let htmlContent = '';
 let tableOfContents = [];
+let midCtaBeforeId = '';
 
 if (post.content || post.contentHtml) {
   /*
@@ -841,6 +842,10 @@ if (post.content || post.contentHtml) {
     };
   });
   
+  // The review prompt sits before the fourth top-level H2 of longer articles (five or more top-level H2s).
+  const topLevelH2 = [...dom.window.document.body.children].filter((el) => el.tagName === 'H2' && el.id);
+  if (topLevelH2.length >= 5) midCtaBeforeId = topLevelH2[3].id;
+
   // Update the HTML content with IDs
   htmlContent = dom.window.document.body.innerHTML;
 }
@@ -905,6 +910,7 @@ const templateProps = {
   featuredImage: post.featuredImage,
   content: htmlContent,
   tableOfContents: tableOfContents,
+  midCtaBeforeId,
   showInfographic: false,
   relatedArticles: pickRelatedPosts(await getAllBlogPosts(), post, 4)
 };
