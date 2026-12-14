@@ -13,6 +13,7 @@ import HeroFacts from "../components/bf/HeroFacts.astro";
 import HeroTrust from "../components/bf/HeroTrust.astro";
 import HeroMarketNote from "../components/bf/HeroMarketNote.astro";
 import ProofResults from "../components/bf/ProofResults.astro";
+import AnswerFirst from '../components/bf/AnswerFirst.astro';
 import DecisionSection from "../components/bf/DecisionSection.astro";
 import { autoGrid, card, eyebrow, h2 } from "../components/bf/classes";
 import { escapeHtml } from "../lib/escapeHtml";
@@ -120,7 +121,9 @@ const faqs = [
   {
     "question": "How will we know whether search brings players?",
     "answer": "Search Console shows website impressions and clicks. Analytics can record outbound store clicks or registrations where configured. Those actions are not proof of installs, active players or revenue, and SEO cannot guarantee those outcomes."
-  }
+  },
+  { question: "What is game SEO?", answer: "Search engine optimization for video games and gaming businesses. Before release it means making the game's pages clear about what the game is, which platforms it runs on and where to buy or wishlist it. After release it means making help, update and patch information easy to find, so players land on your pages rather than third-party sites." },
+  { question: "Do you provide SEO services for game developers and the gaming industry?", answer: "Yes, for game studios, publishers and gaming stores. The work covers title and platform pages, store pages, update and support content and technical SEO. We do not offer casino or gambling SEO." }
 ];
 const panel = pageProof['/gaming-seo-services/'];
 ---
@@ -143,6 +146,13 @@ const panel = pageProof['/gaming-seo-services/'];
     </Fragment>
     {!panel && <HeroFacts items={proof} />}
   </PageHero>
+
+  <AnswerFirst
+    title="Gaming SEO, <span>in short</span>"
+    answer="Our gaming SEO helps game studios, publishers and gaming stores get titles found before release and answers found after updates. We review game, platform, store and support pages so players can see what a game is, what it runs on and where to get it. Pricing is quoted after a preliminary review, and clear results usually take 3 to 6 months."
+    facts={[{"label": "What we do", "value": "Game and title pages, platform and requirement details, store pages, update and support content, technical SEO."}, {"label": "Who it is for", "value": "Game studios, gaming publishers and gaming stores. Not casino or gambling."}, {"label": "How it works", "value": "Preliminary review, written proposal, then page and technical fixes your product team confirms."}, {"label": "How pricing works", "value": "No rate card. Quoted after a preliminary review, by titles, pages and who implements."}, {"label": "Timeline", "value": "Most campaigns need 3 to 6 months; release dates shape the plan."}, {"label": "Closest published proof", "value": "TeamStats, a sports app: 200,000 to 268,000 organic clicks year on year. <a href=\"/case-studies/football-app-seo/\">Read the case</a>."}]}
+    related={[{"label": "SaaS SEO", "href": "/saas-seo-services/"}, {"label": "Ecommerce SEO", "href": "/ecommerce-seo-services/"}, {"label": "Technical SEO", "href": "/technical-seo-services-philippines/"}, {"label": "Content SEO", "href": "/content-seo-services-philippines/"}]}
+  />
   {panel && (
     <Section tone="tint" pad="py-12">
       <div class="grid gap-4" style={autoGrid(260)}>
@@ -205,7 +215,7 @@ const panel = pageProof['/gaming-seo-services/'];
     </div>
   </Section>
 
-  <ProofResults />
+  <ProofResults title="Published results <span>closest to gaming</span>" intro="We have no published gaming case yet. The nearest is TeamStats, an app with a large search audience, whose organic clicks rose from 200,000 to 268,000 year on year." />
 
   <Section>
     <div class="flex flex-wrap items-start gap-x-14 gap-y-8">

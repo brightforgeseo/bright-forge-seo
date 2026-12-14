@@ -15,6 +15,8 @@ import HeroTrust from '../components/bf/HeroTrust.astro';
 import ProofResults from '../components/bf/ProofResults.astro';
 import EvidenceSection from '../components/bf/EvidenceSection.astro';
 import ContactBand from '../components/bf/ContactBand.astro';
+import AnswerFirst from '../components/bf/AnswerFirst.astro';
+import PricingGuide from '../components/bf/PricingGuide.astro';
 import { escapeHtml } from '../lib/escapeHtml';
 import Tile from '../components/bf/Tile.astro';
 import Steps from '../components/bf/Steps.astro';
@@ -224,7 +226,10 @@ const faqs = [
   { question: 'Do you handle ecommerce migrations?', answer: 'Yes. Ecommerce migrations need extra care around product URLs, category pages, collections, filters, canonicals, discontinued products, faceted navigation, schema and internal links. We review each of those areas before and after launch.' },
   { question: 'What do you check after launch?', answer: 'We check live redirects, priority pages, crawl errors, robots.txt, noindex tags, canonicals, XML sitemaps, analytics, conversion tracking, Search Console coverage, ranking movement and organic landing-page behavior. The review cadence and the end date of monitoring are agreed in the scope.' },
   { question: 'Can you fix a migration that has already gone wrong?', answer: 'Yes, depending on the issue. We compare the old and new site data, identify lost URLs, redirect mistakes, indexation problems, content changes, tracking gaps and technical blockers, then list the recovery actions in priority order.' },
-  { question: 'Who implements the redirects, you or our developer?', answer: 'Your developer applies the permanent server-side redirects. We prepare the redirect map with implementation notes for the CMS, server or development team, the service owner approves the relevance of each destination, and we test the live redirects against the agreed plan after release.' }
+  { question: 'Who implements the redirects, you or our developer?', answer: 'Your developer applies the permanent server-side redirects. We prepare the redirect map with implementation notes for the CMS, server or development team, the service owner approves the relevance of each destination, and we test the live redirects against the agreed plan after release.' },
+  { question: "Are you a website migration agency in the Philippines?", answer: "Yes. We plan and check website migrations from our office in Quezon City for businesses in the Philippines and overseas, and we work alongside the developer or agency doing the build. If you also need the build, our development team can quote for it." },
+  { question: "Do you handle CMS migrations, such as WordPress to Shopify or to a custom build?", answer: "Yes. CMS migrations change URLs, templates, internal links and structured data at the same time, so we map every old URL, compare old and new templates for missing content and markup, and test the live redirects after release. We work on WordPress, Shopify and WooCommerce sites, and our development team builds on Astro, WordPress and JavaScript frameworks." },
+  { question: "How much does website migration SEO cost?", answer: "We quote by the size and risk of the move: the number of URLs, templates, languages or markets, and how long the site should be monitored after launch. The pricing guide shows the three stages, which can be bought together or separately." }
 ];
 ---
 
@@ -311,6 +316,13 @@ const faqs = [
       </div>
     </div>
   </PageHero>
+
+  <AnswerFirst
+    title="Website migration SEO, <span>in short</span>"
+    answer="Website migration SEO protects your rankings when you change domain, CMS, design or URL structure. We take a baseline, map every old URL to its best new destination, test redirects and templates on staging and after launch, then monitor Search Console until traffic settles. Bring us in before templates are final. Pricing is quoted by the size of the move."
+    facts={[{"label": "What we do", "value": "Baseline crawl, priority-page inventory, redirect map, staging checks, launch tests and post-launch monitoring."}, {"label": "Who it is for", "value": "Businesses in the Philippines and overseas changing domain, CMS, templates or site architecture, and agencies running the build."}, {"label": "How it works", "value": "Six stages from baseline to recovery, with every redirect matched page by page and tested after release."}, {"label": "How pricing works", "value": "Quoted by URL count, templates, markets and the length of monitoring. <a href=\"#pricing\">See the pricing guide</a>."}, {"label": "When to start", "value": "During planning, before URLs, navigation, templates and redirect logic are locked."}, {"label": "Already launched?", "value": "We also diagnose migrations that have gone wrong and set recovery priorities from the evidence."}]}
+    related={[{"label": "Technical SEO", "href": "/technical-seo-services-philippines/"}, {"label": "SEO audit", "href": "/seo-audit-services/"}, {"label": "Ecommerce SEO", "href": "/ecommerce-seo-services/"}, {"label": "Web development", "href": "/development/"}]}
+  />
 
   <Section pad="pt-2 pb-14">
     <div class="grid gap-4" style={autoGrid(240)}>
@@ -441,7 +453,16 @@ const faqs = [
 
   <EvidenceSection panel={serviceEvidence['website-migration-services']} />
 
-  <ProofResults />
+  <PricingGuide
+    eyebrow="Migration pricing"
+    title="How <span>migration SEO</span> is priced"
+    intro="A migration is priced by the size and risk of the move, not by a flat fee. The three stages below can be bought together or separately, and each quote states who implements the redirects and when monitoring ends."
+    tiers={[{"name": "Pre-launch migration plan", "bestFor": "Redesigns, CMS changes and domain moves that have not launched yet.", "includes": ["Baseline crawl and priority-page inventory", "Redirect map from every old URL to its new destination", "Template, canonical, robots and tracking checks on staging", "Launch checklist with owners"], "drivers": "Number of URLs, templates, languages or markets, and how much of the structure changes."}, {"name": "Launch and post-launch monitoring", "bestFor": "Teams that want the live site tested on release and watched until traffic settles.", "includes": ["Live redirect tests against the agreed map", "Search Console coverage, sitemap and crawl error checks", "Ranking and landing-page monitoring", "Fix briefs for anything that breaks"], "drivers": "Size of the site and the agreed monitoring period."}, {"name": "Migration recovery audit", "bestFor": "Sites that have already launched and lost traffic.", "includes": ["Comparison of old and new URLs and their traffic", "Missing, chained or wrong redirects", "Indexation and canonical faults", "Recovery priorities tied to evidence"], "drivers": "Size of the old site, how long ago the launch happened and the data still available."}]}
+    notes={["Redirecting everything to the homepage is the mistake a redirect map exists to prevent.", "Building the new site as well? Our <a href=\"/development/\">development team</a> works on Astro, WordPress and JavaScript frameworks."]}
+    ctaHref="/contact/?service=website-migration#contactForm"
+  />
+
+  <ProofResults title="Published results <span>from technical ecommerce work</span>" intro="A migration succeeds when traffic holds through the change, which a screenshot cannot show on its own. These published comparisons show how we report site-wide search figures, including what they cannot attribute." />
 
   <Section>
     <SectionHeading eyebrow="FAQ" title="<span>Website migration SEO</span> questions" text="Plain answers to the questions worth settling before a redesign, CMS move, domain change or replatforming project." />
@@ -456,7 +477,7 @@ const faqs = [
     secondary={{ label: 'Explore Technical SEO', href: '/technical-seo-services-philippines/' }}
   />
 
-  <ContactBand />
+  <ContactBand title="Launching a new site?" highlight="Talk to us before launch day." text="Send the current site, the planned launch date and the platform you are moving to. We will tell you what needs checking first." />
   <Footer slot="footer" />
 </MainLayout>
 

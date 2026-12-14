@@ -1,4 +1,5 @@
 ---
+import AnswerFirst from "../../components/bf/AnswerFirst.astro";
 import PageHero from "../../components/bf/PageHero.astro";
 import Breadcrumbs from "../../components/bf/Breadcrumbs.astro";
 import Button from "../../components/bf/Button.astro";
@@ -116,6 +117,18 @@ const faqs=[
   {
     "question": "Will the site be responsive?",
     "answer": "Yes. Phone, tablet and desktop layouts are designed together from the start. We test the inquiry path on a phone before we call a layout done."
+  },
+  {
+    "question": "Are you a web design company in the Philippines?",
+    "answer": "Yes. Bright Forge designs and builds websites from our office in Novaliches, Quezon City, for businesses in the Philippines and overseas. Design and development are planned with our SEO team, so the structure, metadata and launch checks are planned with search in mind from the first brief."
+  },
+  {
+    "question": "What web design services do you offer?",
+    "answer": "Design of the first screen, typography, service navigation and inquiry path; responsive layouts for phone, tablet and desktop; build on WordPress or a modern framework; content and URL planning; redirect mapping when a site is replaced; launch checks; and an agreed handover. You can outsource the whole project or one stage of it."
+  },
+  {
+    "question": "Do you redesign existing websites without losing rankings?",
+    "answer": "We plan a redesign to reduce that risk: every important old URL is mapped to its new address, titles, content and internal links are carried across, and the live release is crawled and monitored in Search Console after launch. No rebuild can guarantee unchanged rankings, so we watch for movement rather than assume it away. See our website migration SEO service for the full process."
   }
 ];
 const panel = pageProof['/development/'];
@@ -143,6 +156,12 @@ const panel = pageProof['/development/'];
     </Fragment>
     {!panel && <HeroFacts items={proof} />}
   </PageHero>
+  <AnswerFirst
+    title="Web design and development in the Philippines, <span>in short</span>"
+    answer="We design and build websites for Philippine and international businesses that need a site their team can edit, Google can crawl and buyers can use on a phone. We plan URLs, templates, redirects, schema and tracking before launch, then check the live release. Each build is quoted in a private proposal after we review the brief."
+    facts={[{"label": "What we build", "value": "Marketing sites, service sites and web applications on WordPress, Astro, Next.js, React or SvelteKit, chosen for the job."}, {"label": "Who it is for", "value": "Philippine and overseas businesses outsourcing a complete build, or teams that want us on one stage with their own developer."}, {"label": "How it works", "value": "Establish what to retain, agree review stages, build a testable preview, record release checks, verify the public site, hand over maintenance."}, {"label": "How pricing works", "value": "A private proposal after we review site size, design, content readiness, CMS or framework, integrations and migration risk. No fixed packages."}, {"label": "SEO built in", "value": "Crawlable pages, clean URLs, redirect mapping, metadata and schema in the templates, and inquiry tracking tested before launch."}, {"label": "Our own sites", "value": "This site is built on Astro. Shinobi, our own brand site, runs on TanStack Start."}]}
+    related={[{"label": "WordPress development", "href": "/development/wordpress/"}, {"label": "Astro development", "href": "/development/astro/"}, {"label": "Next.js development", "href": "/development/nextjs/"}, {"label": "Website migration SEO", "href": "/website-migration-services/"}, {"label": "Technical SEO", "href": "/technical-seo-services-philippines/"}]}
+  />
   {panel && (
     <Section tone="tint" pad="py-12">
       <div class="grid gap-4" style={autoGrid(260)}>

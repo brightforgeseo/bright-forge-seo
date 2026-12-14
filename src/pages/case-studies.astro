@@ -12,6 +12,8 @@ import Section from '../components/bf/Section.astro';
 import SectionHeading from '../components/bf/SectionHeading.astro';
 import Tile from '../components/bf/Tile.astro';
 import CasesFilterChips from '../components/bf/CasesFilterChips.astro';
+import AnswerFirst from '../components/bf/AnswerFirst.astro';
+import Faq from '../components/bf/Faq.astro';
 import { autoGrid, container, h2, label as labelCls } from '../components/bf/classes';
 import type { ProofItem } from '../components/bf/scripts/proof';
 
@@ -43,6 +45,23 @@ const industryOptions = [
   { value: 'bridal', label: 'Bridal' },
   { value: 'ai-search', label: 'AI Search' },
 ];
+// Content recovery, December 2026: one published case per type of work, figures copied from the case studies.
+const byService = [
+  ['Technical and local service SEO', 'ThermoPest, UK pest control', '10.3k to 23.5k clicks, six months against the previous six', '/case-studies/pest-control-core-update-seo/', '/technical-seo-services-philippines/'],
+  ['Ecommerce SEO', 'Lost Dutchman Leather, handmade wallets', '15.2k to 22.7k clicks, CTR 3.1% to 4.5%, year on year', '/case-studies/leather-wallet-ecommerce-seo/', '/ecommerce-seo-services/'],
+  ['Large-site SEO', 'TeamStats, UK football app', '200k to 268k clicks, year on year', '/case-studies/football-app-seo/', '/saas-seo-services/'],
+  ['B2B SEO', 'Conscient, UK consultancy', '13.2K to 15.7K clicks over six months; CTR fell from 3.3% to 2.1%', '/case-studies/consulting-firm-seo/', '/b2b-seo-services/'],
+  ['Legal SEO', 'Personal-injury law firm, anonymized', '1,000 to 2,065 clicks, two 90-day periods', '/case-studies/injury-law-organic-growth/', '/legal-seo-services/'],
+  ['Construction SEO', 'Custom home builder, anonymized', '7,201 to 9,634 clicks, two 90-day periods', '/case-studies/custom-home-builder-search-growth/', '/construction-seo-services/'],
+  ['International SEO', 'Speediance New Zealand', '927 to 2,570 clicks, six months against the previous six', '/case-studies/speediance-nz-fitness-seo/', '/international-seo-services/'],
+  ['AI search', 'Five AI referral report reviews', 'Report reviews, not click comparisons', '/case-studies/ai-bridal-ecommerce-geo/', '/ai-search-optimization-services-philippines/'],
+];
+const faqs = [
+  { question: 'Are these SEO case studies real?', answer: 'Yes. Each one is based on a Google Search Console comparison or an AI referral report for a real client site, and each states its comparison period, the figures shown and what the data cannot attribute. Named clients appear with their permission; the others are anonymized.' },
+  { question: 'Why are some case studies anonymized?', answer: 'Our editorial standards only allow us to name a client where we have written permission. Where we do not, we publish the figures and the type of business without the name, so the evidence is still available to check.' },
+  { question: 'Do the figures show sales or leads?', answer: 'No. Most figures are organic search clicks and impressions from Search Console. They show search visibility, not sales or inquiries, and each case study says so. Where a case reports calls, forms or AI referrals, those are labeled separately.' },
+  { question: 'Do you have case studies for large or enterprise sites?', answer: 'Our largest published comparison is TeamStats, a UK football team management app that went from 200k to 268k organic clicks across the same three months a year apart. For large catalogs, see the ecommerce cases such as Lost Dutchman Leather and the boiler and heating spares retailer.' },
+];
 const proofPoints = [
   { title: 'Diagnosis before activity', text: 'We separate technical blockers, intent gaps and weak page structure before any work begins.' },
   { title: 'Commercial pages first', text: 'Service, category and local pages usually carry more value than generic blog volume.' },
@@ -51,7 +70,7 @@ const proofPoints = [
 ---
 
 <MainLayout
-  bf title="SEO Case Studies | Bright Forge" description="Read 25 SEO and AI search case studies with the figures, comparison periods and limits behind each result, then send us your site for the same diagnosis.">
+  bf title="SEO Case Studies | Bright Forge" description="Read 25 SEO and AI search case studies with the figures, comparison periods and limits behind each result, then send us your site for the same diagnosis." faqs={faqs}>
   <LegacyHeader slot="header" />
 
   <PageHero proof={heroProof} eyebrow="Case Studies">
@@ -70,6 +89,38 @@ const proofPoints = [
       <p class="m-0 mt-2">Based in the Philippines. Working across the world. British-led SEO. Clear priorities, experienced people and work you can see. <a href="/case-studies/" class="font-semibold text-ink underline hover:text-ember">Explore our work</a></p>
     </Fragment>
   </PageHero>
+
+  <AnswerFirst
+    title="Our case studies, <span>in short</span>"
+    answer="We publish 25 case studies: 9 named clients, 11 anonymized Search Console comparisons and 5 reviews of AI referral reports. Each states the comparison period, the figures shown and what the data cannot attribute, and weaker figures such as a lower CTR are printed beside the stronger ones. Clicks are reported as search visibility, not sales."
+    facts={[
+      { label: 'Named clients', value: '9, including Emily Bridalwear, Lost Dutchman Leather, TeamStats, ThermoPest and Conscient.' },
+      { label: 'Anonymized comparisons', value: '11, across legal, construction, industrial and local service businesses.' },
+      { label: 'AI referral reviews', value: '5 reviews of AI referral reports for real client sites.' },
+      { label: 'Data source', value: 'Google Search Console comparisons with the period stated; AI reviews use the client report.' },
+      { label: 'What they do not claim', value: 'Sales, leads or a single change as the cause, unless the case shows that evidence.' },
+      { label: 'Standards', value: 'Named only with written permission. See our <a href="/editorial-standards/">editorial standards</a>.' },
+    ]}
+    related={[
+      { label: 'SEO services', href: '/seo-services-philippines/' },
+      { label: 'Technical SEO', href: '/technical-seo-services-philippines/' },
+      { label: 'Ecommerce SEO', href: '/ecommerce-seo-services/' },
+      { label: 'AI search optimization', href: '/ai-search-optimization-services-philippines/' },
+    ]}
+    relatedLabel="Services behind the cases"
+  />
+
+  <Section id="cases-by-service" pad="py-16">
+    <SectionHeading eyebrow="Find a relevant case" title="One published case <span>for each type of work</span>" text="Figures are copied from the case study each row links to." />
+    <div class="pf-table-wrap overflow-x-auto"><table class="w-full border-collapse text-left text-[15px]">
+      <thead><tr class="border-b border-line"><th scope="col" class="py-3 pr-4">Type of work</th><th scope="col" class="py-3 pr-4">Published case</th><th scope="col" class="py-3">What the data shows</th></tr></thead>
+      <tbody>
+        {byService.map(([type, name, figure, href, service]) => (
+          <tr class="border-b border-line align-top"><th scope="row" class="py-3 pr-4 font-semibold"><a href={service} class="text-ink underline underline-offset-4 hover:text-ember">{type}</a></th><td class="py-3 pr-4"><a href={href} class="font-semibold text-ink underline underline-offset-4 hover:text-ember">{name}</a></td><td class="py-3 text-ink-soft">{figure}</td></tr>
+        ))}
+      </tbody>
+    </table></div>
+  </Section>
 
   <!-- One filter across the bands: the chips (dark band) filter every card below; empty groups hide. -->
   <bf-filter class="block">
@@ -351,8 +402,13 @@ const proofPoints = [
   </section>
   </bf-filter>
 
+  <Section tone="tint" pad="py-16">
+    <SectionHeading eyebrow="Case study questions" title="How to <span>read our results</span>" />
+    <Faq items={faqs.map((f) => ({ q: f.question, a: `<p>${f.answer}</p>` }))} />
+  </Section>
+
   <!-- Contact CTA -->
-  <ContactBand />
+  <ContactBand title="Seen a case like yours?" highlight="Send us your site." text="Tell us which case study is closest to your situation, with your website and target market. We will tell you what we would check first." />
 
   <Footer slot="footer" />
 </MainLayout>

@@ -1,4 +1,5 @@
 ---
+import AnswerFirst from "../../components/bf/AnswerFirst.astro";
 import PageHero from "../../components/bf/PageHero.astro";
 import Breadcrumbs from "../../components/bf/Breadcrumbs.astro";
 import Button from "../../components/bf/Button.astro";
@@ -112,6 +113,14 @@ const faqs=[
   {
     "question": "Can you work alongside our developer, and will rankings improve?",
     "answer": "Yes to the first. We can provide SEO direction, implementation guidance and launch QA alongside your developer. On the second, redirects, content, metadata, links and indexation are all checked during a rebuild, but no framework and no launch checklist guarantees rankings."
+  },
+  {
+    "question": "Do you offer Next.js development services in the Philippines?",
+    "answer": "Yes. We build and repair Next.js sites from our office in Quezon City for businesses in the Philippines and overseas. Work can be a full build, a rebuild of an existing project, or SEO direction and launch QA alongside your own Next.js developer."
+  },
+  {
+    "question": "How do you make dynamic Next.js content crawlable?",
+    "answer": "We render public routes on the server or at build time so their content, title, canonical and internal links are in the HTML a crawler receives, then check a direct visit to each key URL on the deployed site. Content that only appears after client-side requests is reviewed route by route, and anything that must rank is moved into the delivered HTML."
   }
 ];
 const panel = pageProof['/development/nextjs/'];
@@ -135,6 +144,12 @@ const panel = pageProof['/development/nextjs/'];
     </Fragment>
     {!panel && <HeroFacts items={proof} />}
   </PageHero>
+  <AnswerFirst
+    title="Next.js development, <span>in short</span>"
+    answer="We build Next.js sites that mix public pages, CMS content and signed-in features, deciding route by route how each page is rendered. Public product and service pages get their content into the HTML; private account pages stay private. We agree the publishing path and the host before interface work starts. Each build is quoted after we review the routes and dependencies."
+    facts={[{"label": "What we build", "value": "Next.js marketing sites, product sites with CMS content, and applications with public and signed-in routes."}, {"label": "Who it is for", "value": "Businesses whose site is part content, part application, and teams rebuilding an existing Next.js project."}, {"label": "How it works", "value": "Rendering chosen per route, publishing path agreed and tested, host matched to the features the site needs."}, {"label": "How pricing works", "value": "Quoted after we see the repository or site, Next.js version, hosting, CMS, public routes and API dependencies."}, {"label": "Before quoting", "value": "We agree who approves releases and who owns dependency updates, hosting accounts and rollback."}, {"label": "SEO checks", "value": "Redirects, content, metadata, links and indexation are checked during a rebuild and on the live release."}]}
+    related={[{"label": "React development", "href": "/development/react/"}, {"label": "Web design and development", "href": "/development/"}, {"label": "Website migration SEO", "href": "/website-migration-services/"}, {"label": "Technical SEO", "href": "/technical-seo-services-philippines/"}]}
+  />
   {panel && (
     <Section tone="tint" pad="py-12">
       <div class="grid gap-4" style={autoGrid(260)}>

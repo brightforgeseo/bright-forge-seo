@@ -13,6 +13,7 @@ import HeroFacts from "../components/bf/HeroFacts.astro";
 import HeroTrust from "../components/bf/HeroTrust.astro";
 import HeroMarketNote from "../components/bf/HeroMarketNote.astro";
 import ProofResults from "../components/bf/ProofResults.astro";
+import AnswerFirst from '../components/bf/AnswerFirst.astro';
 import DecisionSection from "../components/bf/DecisionSection.astro";
 import { autoGrid, card, eyebrow, h2 } from "../components/bf/classes";
 import { escapeHtml } from "../lib/escapeHtml";
@@ -120,7 +121,9 @@ const faqs = [
   {
     "question": "When should we expect results?",
     "answer": "The starting pages, local competition, profile eligibility and the pace of approved changes all affect the plan. We distinguish completed fixes from later search movement and from booked work, so you can see progress at each stage. Rankings and call volumes are not guaranteed."
-  }
+  },
+  { question: "Do you offer HVAC SEO in the Philippines?", answer: "Yes. For HVAC businesses the work covers installation, repair and maintenance service pages, the areas you can actually send a team to, Google Business Profile and the call route. We do not create fake locations to reach more areas." },
+  { question: "What does a home service SEO company do?", answer: "It makes sure a customer with an urgent problem finds your business, understands the job you do and the area you cover, and can call or book easily. In practice that means service pages, coverage-area pages, Google Business Profile, reviews and call tracking, reported as profile actions and real inquiries kept apart." }
 ];
 const panel = pageProof['/home-services-seo/'];
 ---
@@ -143,6 +146,13 @@ const panel = pageProof['/home-services-seo/'];
     </Fragment>
     {!panel && <HeroFacts items={proof} />}
   </PageHero>
+
+  <AnswerFirst
+    title="Home services SEO, <span>in short</span>"
+    answer="Our home services SEO helps plumbers, HVAC teams, roofers, pest control firms and other trades get calls from the areas they actually serve. We work on service pages, real coverage areas, Google Business Profile and the inquiry route. Pricing is quoted after a preliminary review, and clear results usually take 3 to 6 months. ThermoPest rose from 10,300 to 23,500 organic clicks."
+    facts={[{"label": "What we do", "value": "Service pages, coverage-area pages, Google Business Profile, reviews and the call or booking route."}, {"label": "Who it is for", "value": "Plumbing, HVAC, roofing, pest control and other trade businesses."}, {"label": "How it works", "value": "Preliminary review, written proposal, then local, page and technical fixes in priority order."}, {"label": "How pricing works", "value": "No rate card. Quoted after a preliminary review, by service areas, services and who implements."}, {"label": "Timeline", "value": "Profile and page fixes can move within weeks; most campaigns need 3 to 6 months."}, {"label": "Published proof", "value": "ThermoPest, UK pest control: 10,300 to 23,500 organic clicks, six months against the previous six. <a href=\"/case-studies/pest-control-core-update-seo/\">Read the case</a>."}]}
+    related={[{"label": "Local SEO", "href": "/local-seo-for-google-maps-and-gbp/"}, {"label": "On-page SEO", "href": "/on-page-seo-services-philippines/"}, {"label": "Construction SEO", "href": "/construction-seo-services/"}, {"label": "Service area vs storefront guide", "href": "/blog/service-area-business-vs-storefront-on-google-maps/"}]}
+  />
   {panel && (
     <Section tone="tint" pad="py-12">
       <div class="grid gap-4" style={autoGrid(260)}>
@@ -205,7 +215,7 @@ const panel = pageProof['/home-services-seo/'];
     </div>
   </Section>
 
-  <ProofResults />
+  <ProofResults title="Trade and local-service <span>results you can check</span>" intro="ThermoPest went from 10,300 to 23,500 organic clicks across two six-month windows, and a pool-control systems business from 168 to 302 across two 90-day periods. Both are search clicks, not bookings." />
 
   <Section>
     <div class="flex flex-wrap items-start gap-x-14 gap-y-8">

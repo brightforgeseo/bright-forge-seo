@@ -3,6 +3,8 @@ import MainLayout from "../../layouts/MainLayout.astro";
 import LegacyHeader from "../../components/LegacyHeader.astro";
 import Footer from "../../components/Footer.astro";
 import ContactBand from "../../components/bf/ContactBand.astro";
+import CaseAnswer from "../../components/bf/CaseAnswer.astro";
+import CaseNext from "../../components/bf/CaseNext.astro";
 import CaseStudyHero from "../../components/bf/CaseStudyHero.astro";
 import { caseProofItems } from "../../lib/caseMetrics";
 import "../../styles/bf-case-study.css";
@@ -159,6 +161,8 @@ const proofItems = caseProofItems(metrics, 'Search Console, last six months vers
     <Fragment slot="actions"><ButtonPrimary href="#results" text="View Results" />
       <ButtonSecondary href="/contact/" text="Request an SEO Review" /></Fragment>
   </CaseStudyHero>
+
+  <CaseAnswer answer={"ThermoPest runs pest.co.uk, a UK pest control business that offers specialist bed bug heat treatment. Its Search Console comparison shows organic clicks up about 128%, from 10.3k to 23.5k, for the last six months against the previous six. It does not identify a core update or show which changes produced the movement."} />
 
   <main class="case-study-page" data-bf>
 
@@ -365,6 +369,9 @@ const proofItems = caseProofItems(metrics, 'Search Console, last six months vers
       </div>
     </section>
   </main>
+
+  <CaseNext {...{"title": "What this means for a <span>local service business</span>", "paragraphs": ["Local service searches split into two kinds: people who need a treatment now, and people trying to identify a problem first. Each needs its own page, and the treatment page has to answer suitability, preparation and coverage area before a visitor will call.", "We would review treatment and location pages separately from advice content, and check that calls and forms are tracked before judging results. The case reports search clicks, not bookings."], "links": [{"label": "Home services SEO", "href": "/home-services-seo/"}, {"label": "Local SEO for Google Maps", "href": "/local-seo-for-google-maps-and-gbp/"}, {"label": "Technical SEO", "href": "/technical-seo-services-philippines/"}, {"label": "SEO audit", "href": "/seo-audit-services/"}], "related": [{"label": "Boiler and heating spares retailer", "href": "/case-studies/boiler-heating-spares-seo/", "text": "A UK parts catalog where every search has to reach the right part."}, {"label": "Regional scaffolding contractor", "href": "/case-studies/regional-scaffolding-growth/", "text": "A contractor that earned more clicks from fewer, better-placed appearances."}]}} />
+
 
   <ContactBand />
   <Footer slot="footer" />

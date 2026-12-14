@@ -3,6 +3,8 @@ import MainLayout from "../../layouts/MainLayout.astro";
 import LegacyHeader from "../../components/LegacyHeader.astro";
 import Footer from "../../components/Footer.astro";
 import ContactBand from "../../components/bf/ContactBand.astro";
+import CaseAnswer from "../../components/bf/CaseAnswer.astro";
+import CaseNext from "../../components/bf/CaseNext.astro";
 import CaseStudyHero from "../../components/bf/CaseStudyHero.astro";
 import Section from "../../components/bf/Section.astro";
 import { caseProofItems, chartableResults } from "../../lib/caseMetrics";
@@ -64,6 +66,8 @@ const proofItems = caseProofItems(chartableResults(caseStudyData.results), `Sear
       <ButtonSecondary href="/contact/" text="Discuss Your Project" />
     </Fragment>
   </CaseStudyHero>
+
+  <CaseAnswer answer={"Speediance New Zealand sells smart home gyms at speediance.nz. Its Search Console comparison shows site-wide organic clicks up 177%, from 927 to 2,570, for the last six months against the previous six, with average position improving from 31.3 to 25.0. These are search observations for the storefront, not confirmed orders."} />
 
   <!-- Key Metrics Section -->
   <Section pad="pt-2 pb-14">
@@ -168,6 +172,8 @@ const proofItems = caseProofItems(chartableResults(caseStudyData.results), `Sear
       </ul>
     </div>
   </Section>
+
+  <CaseNext {...{"title": "What this means for a store in a <span>smaller market</span>", "paragraphs": ["A smaller market starts from a small base, so percentage gains look large. The useful reading is all four figures together: clicks, impressions, click-through rate and average position all improved here, which is rarer than a single rising number.", "For the regional storefront of an international brand, we would also check that the local site is not competing with the brand's other country sites for the same searches."], "links": [{"label": "International SEO", "href": "/international-seo-services/"}, {"label": "Ecommerce SEO", "href": "/ecommerce-seo-services/"}, {"label": "Keyword research", "href": "/keyword-research-services/"}], "related": [{"label": "Speediance Australia", "href": "/case-studies/speediance-au-fitness-seo/", "text": "The Australian storefront for the same home-gym range, with its six-month comparison."}, {"label": "Speediance UK", "href": "/case-studies/speediance-uk-fitness-seo/", "text": "The UK storefront: campaign scope for a considered home-gym purchase."}]}} />
 
   <ContactBand />
   <Footer slot="footer" />

@@ -3,6 +3,8 @@ import MainLayout from "../../layouts/MainLayout.astro";
 import LegacyHeader from "../../components/LegacyHeader.astro";
 import Footer from "../../components/Footer.astro";
 import ContactBand from "../../components/bf/ContactBand.astro";
+import CaseAnswer from "../../components/bf/CaseAnswer.astro";
+import CaseNext from "../../components/bf/CaseNext.astro";
 import CaseStudyHero from "../../components/bf/CaseStudyHero.astro";
 import { caseProofItems } from "../../lib/caseMetrics";
 import "../../styles/bf-case-study.css";
@@ -97,7 +99,9 @@ const faqs = [
   {
     question: "Does Bright Forge guarantee the same result for other bridal brands?",
     answer: "No. Results depend on the market, starting position, site quality, product range, competition and how much can be improved. This case study shows the type of diagnostic work and SEO thinking involved, not a guaranteed outcome."
-  }
+  },
+  { question: "How does SEO work for a wedding dress retailer?", answer: "Wedding dress SEO works best when each kind of search reaches the right page: designer and style searches to product and collection pages, local searches to an appointment page with the shop's location, and research questions to guides. For Emily Bridalwear, the published comparison shows clicks rising from 7.41k to 17.6k year on year; it does not show which of those page types contributed." },
+  { question: "Do you offer bridal shop SEO services?", answer: "Yes. We work with bridal and fashion retailers through our ecommerce SEO service, starting with a review of collection, designer and appointment pages and the searches each one should answer." }
 ];
 
 const caseStudySchema = {
@@ -159,6 +163,8 @@ const proofItems = caseProofItems(metrics, 'Search Console, last 3 months versus
     <Fragment slot="actions"><ButtonPrimary href="#results" text="View Results" />
       <ButtonSecondary href="/contact/" text="Request an SEO Review" /></Fragment>
   </CaseStudyHero>
+
+  <CaseAnswer answer={"Emily Bridalwear is a bridal shop in Sheffield, UK, selling wedding dresses online and by appointment. Its Search Console comparison shows organic clicks up about 137.5%, from 7.41k to 17.6k, for the last three months against the same three months a year earlier. It does not show which dress searches grew or whether visits became appointments."} />
 
   <main class="case-study-page" data-bf>
 
@@ -365,6 +371,9 @@ const proofItems = caseProofItems(metrics, 'Search Console, last 3 months versus
       </div>
     </section>
   </main>
+
+  <CaseNext {...{"title": "What this means for a <span>bridal or fashion retailer</span>", "paragraphs": ["Bridal searches mix inspiration, style research and shoppers ready to book a fitting. If you run a bridal shop or an image-led fashion store, the practical lesson is to give each of those searches its own page: collections for browsing, designer and style pages for research, and a clear appointment page for the visit.", "We would start with a keyword map that separates those intents, then review collection copy, image information and internal links. The case study does not credit any single change, so treat these as the checks we run, not a recipe."], "links": [{"label": "Ecommerce SEO", "href": "/ecommerce-seo-services/"}, {"label": "Keyword research", "href": "/keyword-research-services/"}, {"label": "On-page SEO", "href": "/on-page-seo-services-philippines/"}, {"label": "Content SEO", "href": "/content-seo-services-philippines/"}], "related": [{"label": "Emily Bridalwear's AI referral report", "href": "/case-studies/ai-bridal-ecommerce-geo/", "text": "Our review of which bridal pages AI tools sent visitors to."}, {"label": "Lost Dutchman Leather", "href": "/case-studies/leather-wallet-ecommerce-seo/", "text": "A US maker of handmade wallets, where click-through rate rose faster than impressions."}]}} />
+
 
   <ContactBand />
   <Footer slot="footer" />

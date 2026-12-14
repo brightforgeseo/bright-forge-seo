@@ -9,6 +9,8 @@ import { pickRelatedPosts } from '../../lib/relatedPosts';
 import { displayH1 } from '../../lib/blogDisplay';
 import { rewriteRetiredLinks } from '../../lib/retiredBlog.js';
 import cmsPostFixes from '../../data/cmsPostFixes.json';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 
 export async function getStaticPaths() {
   const posts = await getAllBlogPosts();
@@ -269,6 +271,19 @@ if (post.content || post.contentHtml) {
     for (const [from, to] of cmsPostFixes[slug]?.replace || []) {
       if (htmlContent.includes(from)) htmlContent = htmlContent.split(from).join(to);
       else console.warn(`[cmsPostFixes] ${slug}: text not found: ${String(from).slice(0, 70)}`);
+    }
+    // Content recovery, December 2026: additions for CMS articles live in
+    // src/data/cms-additions/<slug>.json as { "prepend": html, "append": html, "replace": [[from, to]],
+    // "updated": "YYYY-MM-DD" }. The CMS copy itself is unchanged.
+    const addPath = join(process.cwd(), 'src/data/cms-additions', `${slug}.json`);
+    if (existsSync(addPath)) {
+      const add = JSON.parse(readFileSync(addPath, 'utf8'));
+      for (const [from, to] of add.replace || []) {
+        if (htmlContent.includes(from)) htmlContent = htmlContent.split(from).join(to);
+        else console.warn(`[cms-additions] ${slug}: text not found: ${String(from).slice(0, 70)}`);
+      }
+      htmlContent = `${add.prepend || ''}${htmlContent}${add.append || ''}`;
+      if (add.updated && !post.updatedDate) post.updatedDate = new Date(add.updated);
     }
   }
 
@@ -904,6 +919,7 @@ const templateProps = {
     return { ...base, slug: getAuthorSlug(base.name) };
   })(),
   publishDate: formattedDate,
+  modifiedDate: post.updatedDate ? new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'long', day: 'numeric' }).format(post.updatedDate) : undefined,
   readTime: `${Math.max(1, Math.round(String(htmlContent || '').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length / 220))} min read`,
   category: 'SEO & Marketing',
   tags: post.tags || [],

@@ -15,6 +15,8 @@ import CtaBand from '../components/bf/CtaBand.astro';
 import ProofResults from '../components/bf/ProofResults.astro';
 import EvidenceSection from '../components/bf/EvidenceSection.astro';
 import ContactBand from '../components/bf/ContactBand.astro';
+import AnswerFirst from '../components/bf/AnswerFirst.astro';
+import PricingGuide from '../components/bf/PricingGuide.astro';
 import { autoGrid, card, eyebrow, eyebrowDark, h2 } from '../components/bf/classes';
 import { serviceProof } from '../lib/bfServiceProof';
 import '../styles/bf-service.css';
@@ -159,7 +161,10 @@ const faqs = [
   { question: 'Do you provide backlink reports?', answer: 'Yes. Each report shows the linking URL, target page, anchor text, placement type, relevance notes, quality checks and campaign impact where it can be measured. The linking URL is given for every placement, so each one can be opened and checked.' },
   { question: 'Should we build links before fixing content and technical SEO?', answer: 'Often not. If the target pages are thin, slow, poorly structured or misaligned with search intent, the links may be wasted. We check technical health, content quality and target-page readiness before scaling link acquisition, and we say so plainly when the pages need work first.' },
   { question: 'Who writes the content for a placement?', answer: 'Content support is agreed in the scope. Where outreach needs something worth referencing, we help shape the guide, data page, tool, case study or resource. The outreach brief names who approves brand claims and content before contact begins, and the publisher decides whether to cite the resource and how to describe it.' },
-  { question: 'Which link building tactics do you use?', answer: 'Editorial outreach, competitor link gap research, relevant resource and citation links, lost link and mention reclamation, and content-led link assets. We refuse private blog networks, link farms, bulk DA or DR packages, exact-match anchors as a condition of a mention, and placements on unrelated sites. Paid or sponsored links must carry rel="sponsored" or rel="nofollow".' }
+  { question: 'Which link building tactics do you use?', answer: 'Editorial outreach, competitor link gap research, relevant resource and citation links, lost link and mention reclamation, and content-led link assets. We refuse private blog networks, link farms, bulk DA or DR packages, exact-match anchors as a condition of a mention, and placements on unrelated sites. Paid or sponsored links must carry rel="sponsored" or rel="nofollow".' },
+  { question: "Are you a backlink SEO agency in the Philippines?", answer: "Yes. Link building is run by our team in Quezon City for businesses in the Philippines and overseas, and for agencies under their own brand. Every campaign starts with an audit of the links you already have, and every placement is reported with its linking URL so you can open and check it." },
+  { question: "Do you sell backlink packages?", answer: "No. A package with a fixed number of links per month has to be filled whether or not good placements exist, which is how sites end up with links on unrelated or low-quality pages. We scope the work after an audit and report every placement instead. See the <a href=\"#pricing\">pricing guide</a> for how campaigns are quoted." },
+  { question: "How much do backlink services cost in the Philippines?", answer: "We quote each campaign after reviewing your current profile, the competitors and the pages that need authority. The price reflects the research, outreach and reporting, not a per-link rate. Our article on <a href=\"/blog/why-cheap-link-building-in-the-philippines-fails/\">why cheap link building fails</a> explains what to look for in any quote." }
 ];
 ---
 
@@ -236,6 +241,13 @@ const faqs = [
       <p class="m-0 mt-2">Based in the Philippines. Working across the world. British-led SEO. Clear priorities, experienced people and work you can see. <a href="/case-studies/" class="font-semibold text-ink underline hover:text-ember">Explore our work</a></p>
     </Fragment>
   </PageHero>
+
+  <AnswerFirst
+    title="Backlink SEO services, <span>in short</span>"
+    answer="Our backlink SEO service builds links from sites your customers actually read. We start with a backlink audit and competitor gap review, agree every outreach target with you before contact, and record each placement with its URL, anchor and terms. We refuse private blog networks and bulk packages. Pricing is quoted per campaign after a review of your profile."
+    facts={[{"label": "What we do", "value": "Backlink audits, prospect research, editorial outreach, lost link reclamation and content-led link assets."}, {"label": "Who it is for", "value": "Businesses and agency partners whose pages are sound but sit below better-linked competitors."}, {"label": "How it works", "value": "Five steps: audit, prospect checks, approved outreach, placement, and a placement report with every linking URL."}, {"label": "How pricing works", "value": "Quoted per campaign or per month after the audit. We never promise a fixed number of links. <a href=\"#pricing\">See the pricing guide</a>."}, {"label": "Timeline", "value": "Outreach runs over months, and editors decide when and whether a mention goes live."}, {"label": "Link policy", "value": "No PBNs, link farms or bulk DA packages. Paid or sponsored placements carry rel=\"sponsored\" or rel=\"nofollow\"."}]}
+    related={[{"label": "SEO audit", "href": "/seo-audit-services/"}, {"label": "Content SEO", "href": "/content-seo-services-philippines/"}, {"label": "Technical SEO", "href": "/technical-seo-services-philippines/"}, {"label": "White label link building", "href": "/white-label-seo-services-philippines/"}]}
+  />
   <Section tone="tint">
     <div class="flex flex-wrap items-start gap-x-14 gap-y-10">
       <div class="flex min-w-0 flex-[1_1_520px] flex-col gap-4">
@@ -380,10 +392,19 @@ const faqs = [
     <SectionHeading eyebrow="Questions buyers ask" title="<span>Backlink and link building FAQs</span>" />
     <Faq items={faqs.map((f) => ({ q: f.question, a: f.answer }))} />
   </Section>
-  <ProofResults />
+  <PricingGuide
+    eyebrow="Backlink pricing"
+    title="How <span>link building</span> is priced"
+    intro="Link building priced per link rewards volume, which is how sites end up with links nobody can defend. We price by the work instead: the audit, the research, the outreach and the reporting. Every quote follows a review of the links you already have."
+    tiers={[{"name": "Backlink audit", "bestFor": "Domains with an unknown link history, a past paid-link campaign or a competitor authority gap nobody has measured.", "includes": ["Review of the current profile and risky links", "Competitor link gap review", "Recommendation on cleanup, reclamation or outreach", "Prospect criteria for any campaign that follows"], "drivers": "Size of the existing profile and the number of competitors compared."}, {"name": "Monthly outreach campaign", "bestFor": "Sites with sound pages that need sustained authority building around the pages that earn inquiries.", "includes": ["Prospects approved by you before contact", "Outreach handled by our team", "Placement report: linking URL, target page, anchor, placement type and terms", "Monthly review of target-page movement"], "drivers": "Market, number of target pages, content needed for placements and the authority gap."}, {"name": "Reclamation and link assets", "bestFor": "Brands with unlinked mentions, broken inbound links or data worth citing.", "includes": ["Lost link and unlinked mention reclamation", "A content asset built to earn citations", "Outreach for the asset", "Report of every link gained"], "drivers": "Number of mentions to reclaim and the research behind the asset."}]}
+    notes={["We do not sell backlink packages with a fixed link count.", "Agencies can buy the same work under their own brand through our <a href=\"/white-label-seo-services-philippines/\">white label SEO service</a>."]}
+    ctaHref="/contact/?service=link-building#contactForm"
+  />
+
+  <ProofResults title="Search results from <span>published client campaigns</span>" intro="We do not publish link counts as results, because a link is an input. These are the Search Console outcomes from published client campaigns, each with its comparison period." />
 
   <CtaBand eyebrow="Start with the audit" title="Find out what your <span>backlink profile</span> is doing for you" text="Send us the domain. We review your current links, anchor text, linked pages, the authority gap to your competitors and any obvious risk patterns, then show where link building fits in the wider SEO plan and which pages should be supported first." primary={{ label: 'Get a Backlink Audit', href: '/contact/' }} secondary={{ label: 'View Case Studies', href: '/case-studies/' }} />
 
-  <ContactBand />
+  <ContactBand title="Not sure your links are helping?" highlight="Send us the domain." text="We review the profile you already have before recommending a single new link." />
   <Footer slot="footer" />
 </MainLayout>

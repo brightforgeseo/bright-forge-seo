@@ -3,12 +3,15 @@ title: "How to Keep an SEO Change Log for Ranking Changes"
 slug: how-to-keep-an-seo-change-log-for-ranking-changes
 excerpt: "A useful SEO change log records exact URLs, dates, before-and-after evidence and deployment context so ranking movement can be investigated without invented causation."
 date: 2026-09-21
+updated: 2026-12-14
 author: Ben Lowe
 tags: [seo, reporting]
 image: /images/blog/how-to-keep-an-seo-change-log-for-ranking-changes.webp
 metaTitle: "How to Keep an SEO Change Log | Bright Forge"
 metaDescription: "Build an SEO change log with dates, URLs, before and after evidence, review points and rollbacks to investigate ranking changes without assuming causation."
 ---
+
+**Short answer:** keep one shared record with an entry for every change that went live: the exact URLs, the live date and time, the before and after state, the reason, proof that the live page matches, the owner, and the Search Console baseline and review date. When rankings move, you can then check what actually changed instead of relying on memory.
 
 When rankings move after a website update, the first useful question is not whether the update worked. It is what actually went live, where and when. An approved rewrite, a completed development ticket and a verified change on a public URL can represent different moments. Your ranking review needs the last of those, with enough detail to reconstruct the others.
 
@@ -26,7 +29,7 @@ Use one entry for a change you can meaningfully review or reverse. A title rewri
 
 This keeps the log manageable without disguising several interventions as one. When a title, main copy and internal links all change together, record that combination honestly. You can assess the release as a whole, but the log cannot isolate the contribution of each element.
 
-Include changes made outside the SEO team when they affect the same pages. A developer’s template update or an editor’s removal of content may be more relevant to a later investigation than the optimisation work everyone remembers.
+Include changes made outside the SEO team when they affect the same pages. A developer’s template update or an editor’s removal of content may be more relevant to a later investigation than the optimization work everyone remembers.
 
 ## Record Enough Detail to Reconstruct the Change
 
@@ -35,7 +38,7 @@ Start with a compact set of fields. Each should answer a question you will need 
 - Change reference and owner: a stable identifier and the person responsible for checking the implementation.
 - Live date and time zone: when the change became publicly available, not simply when someone approved it.
 - Affected URLs and scope: exact addresses, or an attached URL list for a wider release.
-- Before state and after state: what changed, expressed as specific text, settings or behaviour.
+- Before state and after state: what changed, expressed as specific text, settings or behavior.
 - Reason and expected observation: why the work was undertaken and what you intend to examine afterwards.
 - Verification evidence: a dated record showing that the live implementation matches the intended change.
 - Baseline and review details: the search data, filters and comparison periods to use.
@@ -65,7 +68,7 @@ Before a planned change, save the relevant Search Console view or export. [Recor
 
 A site-wide average can conceal a local problem. If the work concerns one landing page, begin with that URL and the queries relevant to it. If it concerns a section, retain a view of that group as well as the broader site context. This lets you see whether movement is concentrated around the change or appears elsewhere too.
 
-Keep clicks, impressions and average position together. A fall in clicks is not automatically a ranking loss. Search demand can change, and results can attract different click behaviour even when visibility remains similar. Position helps explain the pattern, but it should not replace the traffic measures.
+Keep clicks, impressions and average position together. A fall in clicks is not automatically a ranking loss. Search demand can change, and results can attract different click behavior even when visibility remains similar. Position helps explain the pattern, but it should not replace the traffic measures.
 
 Choose comparison periods that make sense for the business. Similar periods help avoid confusing different trading patterns with an implementation effect. Where seasonal demand matters, examine the previous year as well as the immediately preceding period.
 
@@ -95,7 +98,7 @@ Keep dated context notes for events that were not your own deployments. Relevant
 
 Check the evidence behind each possible explanation. Search Console’s indexing and crawl information can help investigate technical problems. Query-level comparisons and wider search-interest patterns can help assess demand. A known update occurring nearby is context, not enough on its own to assign a cause.
 
-Write review notes in three parts: observation, interpretation and next action. For example, a hypothetical review might record that clicks fell on the edited URL while impressions remained similar. The interpretation would remain open: inspect query-level position and click behaviour rather than declaring the rewrite unsuccessful. The next action should specify that inspection, with an owner.
+Write review notes in three parts: observation, interpretation and next action. For example, a hypothetical review might record that clicks fell on the edited URL while impressions remained similar. The interpretation would remain open: inspect query-level position and click behavior rather than declaring the rewrite unsuccessful. The next action should specify that inspection, with an owner.
 
 ## Make Rollbacks Part of the History
 
@@ -107,6 +110,10 @@ Where several changes went live together, confirm what the rollback will reverse
 
 After the rollback, verify the resulting live state rather than assuming the old version has been restored exactly. Keep monitoring against the original baseline and note intervening changes. Even a recovery after reversal does not, by itself, isolate a single cause if other conditions changed during the same period.
 
+## How We Keep Ours
+
+For every client we keep a shared SEO Management Sheet. Each action is logged with the person accountable for it, and technical work is sent to developers as fix briefs that state the affected URLs, the change required and the test that shows it worked. The live check result goes back into the same row. When a client asks why a page moved, we start from that history rather than from the chart. The method is the one described in our guide to [verifying an SEO fix on a live website](/blog/how-to-verify-an-seo-fix-on-a-live-website/), and it is how we approach a [ranking drop in Search Console](/blog/how-to-read-a-ranking-drop-in-search-console/).
+
 ## Keep the Routine Light Enough to Maintain
 
 Assign responsibility at the point of deployment. The person making the change supplies the implementation details; a named reviewer confirms the evidence and maintains the follow-up. A website owner should be able to see both responsibilities without searching through messages.
@@ -117,6 +124,16 @@ Do not turn the log into a diary of every conversation. Keep discussion in the r
 
 Our [SEO Command Centre](https://brightforge.com.ph/seo-command-centre/) connects search monitoring with delivery QA and evidence-led action. A maintained change log supports that work by giving page and query movement an implementation history, rather than leaving performance reports disconnected from completed tasks.
 
-Where the history points to unresolved technical or content questions, an [SEO audit](https://brightforge.com.ph/seo-audit-services/) can investigate crawlability, indexing, on-page content and internal linking, then prioritise the findings. Bring the affected URLs, deployment history and saved comparisons so the investigation starts with the actual sequence.
+Where the history points to unresolved technical or content questions, an [SEO audit](https://brightforge.com.ph/seo-audit-services/) can investigate crawlability, indexing, on-page content and internal linking, then prioritize the findings. Bring the affected URLs, deployment history and saved comparisons so the investigation starts with the actual sequence.
 
 The practical answer is to keep one shared record that survives both deployment and review. Begin with the next planned change: preserve its before state, record when it becomes live, verify the result and schedule a performance check with defined comparisons. Add observations and reversals without rewriting the past. That gives you a basis for deciding what to investigate or retain, instead of reacting to a ranking chart from memory.
+
+## Frequently asked questions
+
+### What should an SEO change log include?
+
+At minimum: a reference and owner, the live date and time zone, the affected URLs, the before and after state, the reason for the change, evidence from the live page, the Search Console baseline with its filters, a review date and any rollback. A spreadsheet is enough if everyone uses the same one.
+
+### Can a change log prove that a change caused a ranking improvement?
+
+On its own, no. It shows what changed and when, which lets you test whether the timing and the affected pages line up with the movement. Seasonality, Google updates and other releases can explain the same pattern, so record those as context notes too.

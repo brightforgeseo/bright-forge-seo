@@ -15,6 +15,8 @@ import CtaBand from '../components/bf/CtaBand.astro';
 import ProofResults from '../components/bf/ProofResults.astro';
 import EvidenceSection from '../components/bf/EvidenceSection.astro';
 import ContactBand from '../components/bf/ContactBand.astro';
+import AnswerFirst from '../components/bf/AnswerFirst.astro';
+import PricingGuide from '../components/bf/PricingGuide.astro';
 import { autoGrid, card, eyebrow, eyebrowDark, h2, cardDark } from '../components/bf/classes';
 import { serviceProof } from '../lib/bfServiceProof';
 import '../styles/bf-service.css';
@@ -197,7 +199,10 @@ const faqs = [
   { question: 'Will you rewrite all the copy on a page?', answer: 'Only if the page needs it. Some pages need a full rewrite. Others need a better title, a stronger introduction, clearer sections, improved FAQs, better internal links or more proof around the existing offer.' },
   { question: 'How long does on-page SEO take to work?', answer: 'We can check the published edits as soon as they are live. Search engines need time to process changes, and inquiries need enough data to assess. We agree the observation window around traffic levels and the scope, and we do not promise a fixed ranking date.' },
   { question: 'Does on-page SEO help AI search visibility?', answer: 'Clear service information, accessible text and accurate proof can make a page easier to interpret. They do not guarantee inclusion in an AI answer. If AI visibility is part of the scope, we agree a separate measurement method and do not count added FAQs as a result.' },
-  { question: 'What is the difference between on-page and off-page SEO?', answer: 'On-page SEO changes the page itself: its title, headings, copy, internal links, FAQs, proof and calls to action. Off-page SEO concerns references to your site from other websites, which is link building. Technical SEO covers how the site is crawled, indexed and rendered. We check that a page is ready before recommending links to it.' }
+  { question: 'What is the difference between on-page and off-page SEO?', answer: 'On-page SEO changes the page itself: its title, headings, copy, internal links, FAQs, proof and calls to action. Off-page SEO concerns references to your site from other websites, which is link building. Technical SEO covers how the site is crawled, indexed and rendered. We check that a page is ready before recommending links to it.' },
+  { question: "Are you an on-page SEO agency in the Philippines?", answer: "Yes. On-page SEO is done by our team in Quezon City for Philippine and overseas sites. Every revision is shown beside the current copy for your approval, and every released URL is recorded so the result can be checked later." },
+  { question: "How much does on-page SEO cost?", answer: "We quote per page or per batch after reviewing the pages you send. The price depends on how much each page needs rewriting, the research and fact checking involved and whether we publish the changes. The <a href=\"#pricing\">pricing guide</a> shows the usual shapes of the work." },
+  { question: "Do you offer conversion rate optimization services?", answer: "Yes, alongside SEO. Where a page already gets visits, we review the call to action, the proof, the form and the tracking, and report visibility, tracked actions and confirmed inquiries separately. See the SEO + CRO option in our <a href=\"/seo-services-philippines/#pricing\">SEO packages</a>." }
 ];
 ---
 
@@ -273,6 +278,13 @@ const faqs = [
       <p class="m-0 mt-2">Based in the Philippines. Working across the world. British-led SEO. Clear priorities, experienced people and work you can see. <a href="/case-studies/" class="font-semibold text-ink underline hover:text-ember">Explore our work</a></p>
     </Fragment>
   </PageHero>
+
+  <AnswerFirst
+    title="On-page SEO services, <span>in short</span>"
+    answer="Our on-page SEO service rewrites the titles, headings, copy and internal links on the pages that should bring you inquiries. You see the current and proposed versions side by side and approve every change before it goes live; then we check the published page and record what changed. Pricing is quoted per page or per batch of pages."
+    facts={[{"label": "What we change", "value": "Titles, meta descriptions, headings, introductions, sections, FAQs, proof, calls to action and internal links."}, {"label": "Who it is for", "value": "Businesses whose service, category or landing pages get visits but too few inquiries, or rank below weaker pages."}, {"label": "How it works", "value": "Page audit, proposed revision side by side, your approval, release, live check and measurement."}, {"label": "How pricing works", "value": "Quoted per page or per batch after a preliminary review. <a href=\"#pricing\">See the pricing guide</a>."}, {"label": "Timeline", "value": "Edits are checked the day they go live. The window for judging rankings and inquiries is agreed by traffic level."}, {"label": "Who does the work", "value": "Jewe O. Manalo handles on-page changes inside campaigns, with strategy and review by Ben Lowe."}]}
+    related={[{"label": "Keyword research", "href": "/keyword-research-services/"}, {"label": "Content SEO", "href": "/content-seo-services-philippines/"}, {"label": "Technical SEO", "href": "/technical-seo-services-philippines/"}, {"label": "SEO + CRO packages", "href": "/seo-services-philippines/#pricing"}]}
+  />
   <Section tone="tint">
     <div class="flex flex-wrap items-start gap-x-14 gap-y-10">
       <div class="flex min-w-0 flex-[1_1_520px] flex-col gap-4">
@@ -408,10 +420,19 @@ const faqs = [
     <Faq items={faqs.map((f) => ({ q: f.question, a: f.answer }))} />
   </Section>
 
-  <ProofResults />
+  <PricingGuide
+    eyebrow="On-page SEO pricing"
+    title="How <span>on-page SEO</span> is priced"
+    intro="On-page work is quoted per page or per batch, because a service page that needs a new title and one that needs a full rewrite are different jobs. Each quote follows a preliminary review of the pages you send."
+    tiers={[{"name": "Single priority page", "bestFor": "One page that should be winning inquiries and is not.", "includes": ["Page and query review", "Current and proposed copy side by side", "Title, description and internal link changes", "Live check after release"], "drivers": "How much of the page needs rewriting and whether we publish it."}, {"name": "Batch of money pages", "bestFor": "Service, category or location pages that share the same problems.", "includes": ["Priority order across the batch", "Side-by-side revisions for approval", "Internal link plan between the pages", "Change log of every URL released"], "drivers": "Number of pages, research and fact checking needed and who publishes."}, {"name": "On-page and CRO program", "bestFor": "Sites with traffic but weak conversion, as part of an <a href=\"/seo-services-philippines/#pricing\">SEO + CRO campaign</a>.", "includes": ["Landing page, form and proof review", "Call and form tracking checks", "Monthly page revisions", "Reports that keep visibility and inquiries apart"], "drivers": "Number of landing pages and forms, and tracking condition."}]}
+    notes={["Nothing is published without your approval.", "Prefer to publish yourself? Your team applies the approved copy and we check the live page."]}
+    ctaHref="/contact/?service=on-page-seo#contactForm"
+  />
+
+  <ProofResults title="Results where <span>more searchers chose the page</span>" intro="On-page work shows first in click-through rate. Lost Dutchman Leather's CTR rose from 3.1% to 4.5% across the same three months a year apart, and Emily Bridalwear's clicks rose from 7.41k to 17.6k. Each case study states what its data can and cannot attribute." />
 
   <CtaBand eyebrow="Start with one page" title="Send us an <span>underperforming page</span> and we’ll show what is holding it back" text="We review its search intent, structure, metadata, internal links, copy, proof and conversion path, then tell you which changes are likely to matter most and which can wait." primary={{ label: 'Get a Page SEO Audit', href: '/contact/?service=on-page-seo#contactForm' }} secondary={{ label: 'View Case Studies', href: '/case-studies/' }} />
 
-  <ContactBand href="/contact/?service=on-page-seo#contactForm" />
+  <ContactBand href="/contact/?service=on-page-seo#contactForm" title="One page not pulling its weight?" highlight="Send it to us." text="Send the URL and the inquiry it should be winning. We will show you what we would change first." />
   <Footer slot="footer" />
 </MainLayout>

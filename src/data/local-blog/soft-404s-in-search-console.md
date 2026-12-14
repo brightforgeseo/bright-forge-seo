@@ -3,12 +3,15 @@ title: Soft 404s in Search Console
 slug: soft-404s-in-search-console
 excerpt: A soft 404 is a page that looks empty or missing while the server still returns 200. Search Console lists it because Google will not treat that URL as a real result.
 date: 2026-09-17
+updated: 2026-12-14
 author: Ben Lowe
 tags: [seo, technical-seo]
 image: /images/blog/soft-404s-in-search-console.webp
 metaTitle: Soft 404s in Search Console: What They Mean | Bright Forge
 metaDescription: Why Google flags soft 404s, how to tell empty templates from real pages, and which status code to return. Send the URL if the report is growing.
 ---
+
+**Short answer:** a soft 404 is a URL that returns a 200 "success" status but looks empty, missing or useless to Google, so Search Console excludes it from the index. Fix it by deciding what the URL should be: return a real 404 or 410 if the content is gone, 301 to a close replacement if it moved, or restore real content if the page should exist.
 
 A soft 404 is not a broken server. It is a URL that tells a person the page is missing, empty, or useless, while the HTTP status still says success. Google's indexing pipeline then treats the document as an error page even though the response code was 200. Search Console surfaces that judgement in the Page Indexing report so you stop arguing with a green status code.
 
@@ -28,7 +31,7 @@ We do not treat those two failures as the same ticket. One needs a real 404 or 4
 
 ## Why The Report Hurts More Than Vanity
 
-Soft 404s waste crawl budget on URLs that cannot rank. Google has said for years that time spent on non-existent, duplicative URLs delays discovery of the URLs you actually care about. On a small brochure site that may not matter. On a catalogue, a publisher archive, or a site with parameterised search, it is how new products stay undiscovered while Googlebot re-fetches thousands of empty search result URLs.
+Soft 404s waste crawl budget on URLs that cannot rank. Google has said for years that time spent on non-existent, duplicative URLs delays discovery of the URLs you actually care about. On a small brochure site that may not matter. On a catalog, a publisher archive, or a site with parameterized search, it is how new products stay undiscovered while Googlebot re-fetches thousands of empty search result URLs.
 
 They also confuse reporting. A URL with impressions last quarter that now returns a 200 "not found" template can still look "live" in uptime monitors. Analytics records pageviews of the error template. Search Console, correctly, refuses to treat it as an indexed page. Teams then spend weeks chasing a ranking drop that is actually a status-code bug.
 
@@ -43,6 +46,10 @@ For each URL we record status code, cache headers, canonical, robots meta, word 
 Patterns matter more than single URLs. If every hit is `/search?q=`, the internal search template is the bug. If every hit is a deleted WooCommerce product, the product status mapping is the bug. If every hit is a JavaScript route, the app is serving an empty shell as 200. If the list is random old blog slugs, someone unpublished posts instead of deleting them or redirecting them.
 
 We also compare against [what a proper SEO audit should include](/blog/why-most-seo-audits-miss-the-real-problems/): log-file evidence that Googlebot is still requesting the URLs, sitemap membership that should have been removed, and internal links that still advertise the empty address. Fixing the template without removing those advertisements just recreates the report.
+
+## What We Hand Over
+
+For each template behind the report we write one fix brief: the URL pattern, the outcome we chose (404, 410, 301 to a named destination, or restore content), the change required in the CMS, server or CDN, and the test that proves it (the status code on a sample of URLs, then URL Inspection). The change is logged with its live date so the Page Indexing report can be read against it later. Soft 404s on empty filter pages are usually part of a wider [faceted navigation](/blog/faceted-navigation-seo-without-index-bloat/) problem, and a growing report is one of the first things we check in an [SEO audit](/seo-audit-services/).
 
 ## Choose An Outcome, Then Pick A Status Code
 
@@ -86,4 +93,18 @@ Export the example URLs. Group them by template. Fix the template's status code 
 
 Only then request reindexing on representative URLs. The Page Indexing report lags. A clean fetch today will not empty the bucket tomorrow. What you want is a declining example list and log files that show 404 or 301 instead of 200 on the old paths.
 
-[Technical SEO](/technical-seo-services-philippines/) work on this issue is mostly classification: missing versus moved versus empty-but-supposed-to-exist. Once that is decided, the codes are simple. If the report is still growing after a theme change or a catalogue import, [send us a sample of the flagged URLs](/contact/). We will tell you which template is lying about being a page.
+[Technical SEO](/technical-seo-services-philippines/) work on this issue is mostly classification: missing versus moved versus empty-but-supposed-to-exist. Once that is decided, the codes are simple. If the report is still growing after a theme change or a catalog import, [send us a sample of the flagged URLs](/contact/). We will tell you which template is lying about being a page.
+
+## Frequently asked questions
+
+### What does soft 404 mean?
+
+It means Google fetched a URL that answered "200 OK" but decided the content looks like an error page or an empty page. Google treats it as not found and leaves it out of the index, even though your server says it is fine.
+
+### How do I fix a soft 404 in Google Search Console?
+
+Export the example URLs from the Page Indexing report, group them by template, and decide per group: return a 404 or 410 if the content is gone, 301 to the closest replacement if it moved, or add real content if the page should exist. Remove the URLs from sitemaps and internal links, then use URL Inspection to confirm Google sees the new status.
+
+### Is a soft 404 bad for SEO?
+
+A few on genuinely empty pages are harmless. Many of them waste crawl time on URLs that cannot rank, can hide real pages that broke, and often point to a template or status-code bug that also affects users.
