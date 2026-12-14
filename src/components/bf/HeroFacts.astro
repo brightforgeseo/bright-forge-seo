@@ -1,0 +1,19 @@
+---
+// Right-hand hero panel for pages without a matching published case: the page's own short facts
+// (the old hero-proof strip) stacked in the redesign's tint panel. No figures are added.
+import { escapeHtml } from '../../lib/escapeHtml';
+interface Props { items: { title: string; text: string }[]; label?: string }
+const { items, label = 'What the work covers' } = Astro.props;
+---
+<div class="flex flex-col gap-1 rounded-[18px] border border-tint-line bg-tint p-6 text-ink">
+  <p class="m-0 pb-2 text-xs font-semibold uppercase tracking-[0.14em] text-ink-mute">{label}</p>
+  {items.map((item, i) => (
+    <div class:list={['flex gap-4 py-4', i > 0 && 'border-t border-tint-line']}>
+      <span class="font-display text-sm font-bold text-ember">{String(i + 1).padStart(2, '0')}</span>
+      <div class="flex flex-col gap-1">
+        <strong class="font-display text-lg font-bold leading-snug text-ink">{item.title}</strong>
+        <span class="text-[15px] leading-[1.55] text-ink-soft" set:html={escapeHtml(item.text)} />
+      </div>
+    </div>
+  ))}
+</div>
