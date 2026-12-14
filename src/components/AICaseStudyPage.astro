@@ -2,6 +2,8 @@
 import MainLayout from "../layouts/MainLayout.astro";
 import LegacyHeader from "./LegacyHeader.astro";
 import Footer from "./Footer.astro";
+import CaseAnswer from "./bf/CaseAnswer.astro";
+import CaseNext from "./bf/CaseNext.astro";
 import CaseStudyHero from "./bf/CaseStudyHero.astro";
 import { escapeHtml } from "../lib/escapeHtml";
 import "../styles/bf-case-study.css";
@@ -66,6 +68,8 @@ const articleSchema = {
     </Fragment>
   </CaseStudyHero>
 
+  {data.answer && <CaseAnswer answer={data.answer} />}
+
   <main class="case-study-page ai-case-study-page" data-bf>
     <section class="overview-section">
       <div class="case-container overview-grid">
@@ -129,6 +133,8 @@ const articleSchema = {
 
     <section class="case-cta-section"><div class="case-container"><div class="case-cta-card"><h2>Want to see how visible your business is in <span>AI search</span>?</h2><p>We review the pages buyers use to assess your offer, check that AI crawlers can reach them, and agree how AI referrals and real inquiries will be measured before any work starts.</p><div class="cta-actions"><ButtonPrimary href="/contact/" text="Request an AI Search Review" /><ButtonSecondary href="/case-studies/" text="View More Case Studies" /></div></div></div></section>
   </main>
+
+  {data.next && <CaseNext {...data.next} />}
   <Footer slot="footer" />
 </MainLayout>
 

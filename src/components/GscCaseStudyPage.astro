@@ -12,6 +12,8 @@ import CaseStudyHero from "./bf/CaseStudyHero.astro";
 import Section from "./bf/Section.astro";
 import SectionHeading from "./bf/SectionHeading.astro";
 import CtaBand from "./bf/CtaBand.astro";
+import CaseAnswer from "./bf/CaseAnswer.astro";
+import CaseNext from "./bf/CaseNext.astro";
 import { caseProofItems, chartableResults } from "../lib/caseMetrics";
 import { escapeHtml } from "../lib/escapeHtml";
 import { eyebrow, eyebrowDark, h2 } from "./bf/classes";
@@ -50,6 +52,8 @@ const tile = 'flex flex-col gap-1.5 rounded-[14px] border border-line bg-white p
     <p class="lede">{data.lede}</p>
     <Fragment slot="actions"><ButtonPrimary href="#results" text="View the evidence" /><ButtonSecondary href="/contact/" text="Discuss your search growth" /></Fragment>
   </CaseStudyHero>
+
+  {data.answer && <CaseAnswer answer={data.answer} />}
 
   <Section pad="pt-2 pb-14">
     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="Case study results">
@@ -90,6 +94,8 @@ const tile = 'flex flex-col gap-1.5 rounded-[14px] border border-line bg-white p
   <Section tone="dark">
     <div class="flex max-w-[780px] flex-col gap-3"><p class:list={['m-0', eyebrowDark]}>Evidence boundary</p><h2 class:list={[h2, 'text-white']}>What this case study does and does not prove</h2><p class="m-0 text-[17px] leading-[1.6] text-mist">{data.boundary}</p></div>
   </Section>
+
+  {data.next && <CaseNext {...data.next} />}
 
   <CtaBand eyebrow="Your next move" title="Find the search demand already within reach." text="Send us your site and we will review the pages, query patterns and technical barriers holding useful search visibility back, then tell you which to fix first." primary={{ label: 'Request an SEO review', href: '/contact/' }} />
   <ContactBand />

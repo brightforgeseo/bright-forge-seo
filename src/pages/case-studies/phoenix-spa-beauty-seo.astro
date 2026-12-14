@@ -3,6 +3,8 @@ import MainLayout from "../../layouts/MainLayout.astro";
 import LegacyHeader from "../../components/LegacyHeader.astro";
 import Footer from "../../components/Footer.astro";
 import ContactBand from "../../components/bf/ContactBand.astro";
+import CaseAnswer from "../../components/bf/CaseAnswer.astro";
+import CaseNext from "../../components/bf/CaseNext.astro";
 import CaseStudyHero from "../../components/bf/CaseStudyHero.astro";
 import Section from "../../components/bf/Section.astro";
 import { caseProofItems, chartableResults } from "../../lib/caseMetrics";
@@ -64,6 +66,8 @@ const proofItems = caseProofItems(chartableResults(caseStudyData.results), `Sear
       <ButtonSecondary href="/contact/" text="Discuss Your Project" />
     </Fragment>
   </CaseStudyHero>
+
+  <CaseAnswer answer={"Phoenix is a spa in Brighton and Hove, UK, at phoenixbrighton.co.uk, offering massages, facials and vegan treatments. Its Search Console comparison shows clicks up about 70%, from 5,570 to 9,480, across two six-month windows, while average position and CTR weakened. It records search performance, not booked appointments."} />
 
   <!-- Key Metrics Section -->
   <Section pad="pt-2 pb-14">
@@ -169,6 +173,8 @@ const proofItems = caseProofItems(chartableResults(caseStudyData.results), `Sear
       </ul>
     </div>
   </Section>
+
+  <CaseNext {...{"title": "What this means for a <span>spa, salon or clinic</span>", "paragraphs": ["Before booking, a visitor chooses a treatment, a location and an available time. Search has done its job only when all three are easy to find, so treatment pages need clear descriptions, location details and a direct route to booking.", "We would review treatment pages against the searches they receive and check that bookings from organic visits are tracked before judging the result."], "links": [{"label": "Local SEO for Google Maps", "href": "/local-seo-for-google-maps-and-gbp/"}, {"label": "On-page SEO", "href": "/on-page-seo-services-philippines/"}, {"label": "Content SEO", "href": "/content-seo-services-philippines/"}], "related": [{"label": "Emily Bridalwear", "href": "/case-studies/bridal-dress-designer-seo/", "text": "A UK bridal retailer's year-on-year Search Console comparison."}, {"label": "ThermoPest", "href": "/case-studies/pest-control-core-update-seo/", "text": "A UK pest control business, compared across two six-month windows."}]}} />
 
   <ContactBand />
   <Footer slot="footer" />
