@@ -12,19 +12,24 @@ interface Props {
   title: string;
   /** Breadcrumb label and eyebrow, as the previous hero showed them */
   current: string;
+  /** Eyebrow above the H1; defaults to `current` */
+  eyebrow?: string;
   /** Short facts shown as chips; HTML allowed (links) */
   meta?: string[];
-  items: ProofItem[];
+  /** Published before/after rows for the metric switcher; empty = no chart (use the `stage` slot for static tiles) */
+  items?: ProofItem[];
 }
-const { title, current, meta = [], items } = Astro.props;
+const { title, current, eyebrow, meta = [], items = [] } = Astro.props;
 const plainTitle = title.replace(/<[^>]*>/g, '');
+// Same rule as the previous hero (ForgeHero): with no <span> given, the last one or two words carry the accent.
+const titleHtml = title.includes('<span') ? title : title.replace(/(\S+(?:\s+\S+)?)$/, '<span>$1</span>');
 ---
 <section class="relative overflow-hidden bg-white text-ink">
   <div aria-hidden="true" class="bf-grid bf-grid-fade pointer-events-none absolute inset-0"></div>
   <div class:list={[container, 'relative flex flex-col gap-5 pb-12 pt-11']}>
     <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Case Studies', href: '/case-studies/' }, { label: current }]} />
-    <p class:list={['m-0', eb]}>{current}</p>
-    <h1 class:list={[h1, 'max-w-[900px] [&_span]:text-forge-deep']} set:html={title} />
+    <p class:list={['m-0', eb]}>{eyebrow ?? current}</p>
+    <h1 class:list={[h1, 'max-w-[900px] [&_span]:text-forge-deep']} set:html={titleHtml} />
     {meta.length > 0 && (
       <ul class="m-0 flex list-none flex-wrap gap-2 p-0">
         {meta.map((m) => <li class="rounded-full border border-line-strong bg-white px-3.5 py-1.5 text-[13px] font-semibold text-ink [&_a]:text-ember [&_a]:underline" set:html={m} />)}
@@ -35,7 +40,8 @@ const plainTitle = title.replace(/<[^>]*>/g, '');
     </div>
     {Astro.slots.has('actions') && <div class="mt-1 flex flex-wrap gap-3"><slot name="actions" /></div>}
     <HeroTrust context={plainTitle} />
-    <CaseMetricStage items={items} />
-    <p class="m-0 text-[13px] text-ink-mute">Start and end figures are the published Search Console totals; the line between them is illustrative. Based in the Philippines, working across the world. British-led SEO. Clear priorities, experienced people and work you can see. <a href="/case-studies/" class="font-semibold text-ink underline hover:text-ember">Explore our work</a></p>
+    {items.length > 0 && <CaseMetricStage items={items} />}
+    <slot name="stage" />
+    <p class="m-0 text-[13px] text-ink-mute">{items.length > 0 && 'Start and end figures are the published Search Console totals; the line between them is illustrative. '}Based in the Philippines, working across the world. British-led SEO. Clear priorities, experienced people and work you can see. <a href="/case-studies/" class="font-semibold text-ink underline hover:text-ember">Explore our work</a></p>
   </div>
 </section>

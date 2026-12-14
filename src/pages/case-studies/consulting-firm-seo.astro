@@ -2,8 +2,10 @@
 import MainLayout from '../../layouts/MainLayout.astro';
 import LegacyHeader from '../../components/LegacyHeader.astro';
 import Footer from '../../components/Footer.astro';
-import ContactSection from '../../components/ContactSection.astro';
-import Hero from '../../components/Hero.astro';
+import ContactBand from '../../components/bf/ContactBand.astro';
+import CaseStudyHero from "../../components/bf/CaseStudyHero.astro";
+import Section from "../../components/bf/Section.astro";
+import { caseProofItems, chartableResults } from "../../lib/caseMetrics";
 import ButtonPrimary from '../../components/ButtonPrimary.astro';
 import ButtonSecondary from '../../components/ButtonSecondary.astro';
 
@@ -99,99 +101,96 @@ const caseStudyData = {
     "The next useful check is which pages gained impressions and which generated inquiries. Additional visibility is not all of equal value."
   ]
 };
+// Metric switcher: only published rows that rose (see chartableResults); the curve between start and end is stylised.
+const proofItems = caseProofItems(chartableResults(caseStudyData.results), `Search Console, ${caseStudyData.duration}`, 'Previous 6 months');
+
 ---
 
-<MainLayout title="Conscient SEO Case Study: 19% More Clicks | Bright Forge" description="Conscient recorded 19% more organic clicks and 86% more impressions in a six-month Search Console comparison, with CTR falling from 3.3% to 2.1%.">
+<MainLayout bf title="Conscient SEO Case Study: 19% More Clicks | Bright Forge" description="Conscient recorded 19% more organic clicks and 86% more impressions in a six-month Search Console comparison, with CTR falling from 3.3% to 2.1%.">
   <LegacyHeader slot="header" />
 
   <!-- Hero Section -->
-  <Hero
+  <CaseStudyHero
     title={caseStudyData.client}
-    breadcrumbCurrent="Conscient"
+    current="Conscient"
+    meta={[caseStudyData.industry, caseStudyData.duration]}
+    items={proofItems}
   >
-    <Fragment slot="story">
-      <div class="case-meta">
-        <span class="meta-item">{caseStudyData.industry}</span>
-        <span class="meta-divider">•</span>
-        <span class="meta-item">{caseStudyData.duration}</span>
-      </div>
-      <p>We worked on <a href="https://www.conscient.co.uk/" rel="noopener">conscient.co.uk</a>. The starting point was 13.2K organic clicks and 398K impressions in the previous six months. The published comparison shows 19% more organic clicks and 86% more impressions. CTR fell from 3.3% to 2.1%; the figures do not measure inquiry quality.</p>
-    </Fragment>
-
+    <p>We worked on <a href="https://www.conscient.co.uk/" rel="noopener">conscient.co.uk</a>. The starting point was 13.2K organic clicks and 398K impressions in the previous six months. The published comparison shows 19% more organic clicks and 86% more impressions. CTR fell from 3.3% to 2.1%; the figures do not measure inquiry quality.</p>
     <Fragment slot="actions">
       <ButtonPrimary href="#results" text="View Full Results" />
       <ButtonSecondary href="/contact/" text="Discuss Your Project" />
     </Fragment>
-  </Hero>
+  </CaseStudyHero>
 
   <!-- Key Metrics Section -->
-  <section class="metrics-section">
-    <div class="max-w-6xl mx-auto px-6 py-20">
-      <div class="metrics-grid">
+  <Section pad="pt-2 pb-14">
+    <div class="flex flex-col gap-5">
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {caseStudyData.keyMetrics.map((metric) => (
-          <div class="metric-card">
-            <div class="metric-value">{metric.value}</div>
-            <div class="metric-label">{metric.label}</div>
-            <div class="metric-description">{metric.description}</div>
+          <div class="flex flex-col gap-1.5 rounded-[14px] border border-line bg-white p-[22px]">
+            <div class="font-display text-[30px] font-extrabold leading-none tracking-[-0.02em] text-forge-deep">{metric.value}</div>
+            <div class="text-[15px] font-semibold text-ink">{metric.label}</div>
+            <div class="text-sm text-ink-mute">{metric.description}</div>
           </div>
         ))}
       </div>
     </div>
-  </section>
+  </Section>
 
   <!-- Hero Image Section -->
-  <section class="image-section">
-    <div class="max-w-6xl mx-auto px-6 py-12">
-      <div class="case-image-container">
+  <Section pad="pt-0 pb-14">
+    <div class="flex flex-col gap-5">
+      <div class="flex flex-col gap-3 overflow-hidden rounded-[18px] border border-tint-line bg-white p-2.5 [&_img]:block [&_img]:h-auto [&_img]:w-full [&_img]:rounded-xl [&_p]:px-2 [&_p]:pb-1 [&_p]:text-sm [&_p]:text-ink-mute">
         <img src={caseStudyData.heroImage} alt={`${caseStudyData.client} Performance Dashboard`} />
       </div>
     </div>
-  </section>
+  </Section>
 
   <!-- Challenge Section -->
-  <section class="content-section">
-    <div class="max-w-4xl mx-auto px-6 py-20">
-      <h2 class="section-title">The <span>business question</span></h2>
-      <p class="section-text">{caseStudyData.challenge}</p>
-      <p class="section-text mt-6">The search challenge was making that consultancy work discoverable without reducing the website to a generic agency brochure. This page reports the search comparison and credits no single action with the result.</p>
+  <Section>
+    <div class="flex flex-col gap-5">
+      <h2 class="section-title m-0 max-w-[780px] font-display text-[clamp(28px,2.8vw,38px)] font-bold leading-[1.1] tracking-[-0.02em] text-ink text-balance [&_span]:text-forge-deep">The <span>business question</span></h2>
+      <p class="m-0 max-w-[780px] text-[17px] leading-[1.6] text-ink-soft">{caseStudyData.challenge}</p>
+      <p class="m-0 max-w-[780px] text-[17px] leading-[1.6] text-ink-soft">The search challenge was making that consultancy work discoverable without reducing the website to a generic agency brochure. This page reports the search comparison and credits no single action with the result.</p>
     </div>
-  </section>
+  </Section>
 
   <!-- Solution Section -->
-  <section class="content-section gray">
-    <div class="max-w-4xl mx-auto px-6 py-20">
-      <h2 class="section-title">What the <span>comparison shows</span></h2>
-      <p class="section-text">{caseStudyData.solution}</p>
-      <p class="section-text mt-6">What the data shows: on the rounded totals, about 2,500 more clicks and 344,000 more impressions, with average position 1.6 places better. What it does not show: which services or queries account for the extra appearances. Impressions nearly doubled while clicks rose by a fifth, so much of the new visibility came from searches that rarely produced a click. Some of that will be research queries far from a buying decision. The query report would show how much.</p>
+  <Section tone="tint">
+    <div class="flex flex-col gap-5">
+      <h2 class="section-title m-0 max-w-[780px] font-display text-[clamp(28px,2.8vw,38px)] font-bold leading-[1.1] tracking-[-0.02em] text-ink text-balance [&_span]:text-forge-deep">What the <span>comparison shows</span></h2>
+      <p class="m-0 max-w-[780px] text-[17px] leading-[1.6] text-ink-soft">{caseStudyData.solution}</p>
+      <p class="m-0 max-w-[780px] text-[17px] leading-[1.6] text-ink-soft">What the data shows: on the rounded totals, about 2,500 more clicks and 344,000 more impressions, with average position 1.6 places better. What it does not show: which services or queries account for the extra appearances. Impressions nearly doubled while clicks rose by a fifth, so much of the new visibility came from searches that rarely produced a click. Some of that will be research queries far from a buying decision. The query report would show how much.</p>
     </div>
-  </section>
+  </Section>
 
   <!-- Strategy Section -->
-  <section class="content-section">
-    <div class="max-w-4xl mx-auto px-6 py-20">
-      <h2 class="section-title"><span>Recommended follow-up checks</span></h2>
-      <p class="section-text">This is what we would check next. Exact calendar dates and query filters are not displayed in the screenshot, so these review priorities start from the query report.</p>
+  <Section>
+    <div class="flex flex-col gap-5">
+      <h2 class="section-title m-0 max-w-[780px] font-display text-[clamp(28px,2.8vw,38px)] font-bold leading-[1.1] tracking-[-0.02em] text-ink text-balance [&_span]:text-forge-deep"><span>Recommended follow-up checks</span></h2>
+      <p class="m-0 max-w-[780px] text-[17px] leading-[1.6] text-ink-soft">This is what we would check next. Exact calendar dates and query filters are not displayed in the screenshot, so these review priorities start from the query report.</p>
 
-      <div class="strategy-list">
+      <div class="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))]">
         {caseStudyData.strategySteps.map((step, index) => (
-          <div class="strategy-item">
-            <div class="strategy-number">{index + 1}</div>
-            <div class="strategy-content">
-              <h3 class="strategy-title">{step.title}</h3>
-              <p class="strategy-description">{step.description}</p>
+          <div class="flex flex-col gap-2.5 rounded-[14px] border border-line bg-white p-[22px]">
+            <div class="font-display text-sm font-bold text-ember">{index + 1}</div>
+            <div class="flex flex-col gap-2">
+              <h3 class="m-0 font-display text-xl font-bold leading-tight text-ink">{step.title}</h3>
+              <p class="m-0 text-[15px] leading-[1.55] text-ink-soft">{step.description}</p>
             </div>
           </div>
         ))}
       </div>
     </div>
-  </section>
+  </Section>
 
   <!-- Results Section -->
-  <section class="content-section gray" id="results">
-    <div class="max-w-4xl mx-auto px-6 py-20">
-      <h2 class="section-title"><span>Results</span></h2>
+  <Section tone="tint" id="results">
+    <div class="flex flex-col gap-5">
+      <h2 class="section-title m-0 max-w-[780px] font-display text-[clamp(28px,2.8vw,38px)] font-bold leading-[1.1] tracking-[-0.02em] text-ink text-balance [&_span]:text-forge-deep"><span>Results</span></h2>
 
-      <div class="results-table">
+      <div class="overflow-x-auto rounded-[14px] border border-tint-line bg-white [&_table]:w-full [&_table]:border-collapse [&_th]:border-b [&_th]:border-line [&_th]:px-5 [&_th]:py-3.5 [&_th]:text-left [&_th]:text-xs [&_th]:font-semibold [&_th]:uppercase [&_th]:tracking-[0.14em] [&_th]:text-ink-mute [&_td]:border-b [&_td]:border-line [&_td]:px-5 [&_td]:py-4 [&_td]:text-[15px] [&_td]:text-ink-soft [&_tr:last-child_td]:border-b-0">
         <table>
           <thead>
             <tr>
@@ -204,296 +203,32 @@ const caseStudyData = {
           <tbody>
             {caseStudyData.results.map((result) => (
               <tr>
-                <td class="metric-name">{result.metric}</td>
+                <td class="metric-name font-display font-semibold !text-ink">{result.metric}</td>
                 <td>{result.before}</td>
                 <td>{result.after}</td>
-                <td class="improvement">{result.improvement}</td>
+                <td class="improvement font-display font-bold !text-forge-deep">{result.improvement}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
     </div>
-  </section>
+  </Section>
 
   <!-- Key Takeaways Section -->
-  <section class="content-section">
-    <div class="max-w-4xl mx-auto px-6 py-20">
-      <h2 class="section-title"><span>Key Takeaways</span></h2>
+  <Section tone="dark">
+    <div class="flex flex-col gap-5 [&_.section-title]:text-white [&_.section-title_span]:text-glow">
+      <h2 class="section-title m-0 max-w-[780px] font-display text-[clamp(28px,2.8vw,38px)] font-bold leading-[1.1] tracking-[-0.02em] text-ink text-balance [&_span]:text-forge-deep"><span>Key Takeaways</span></h2>
 
-      <ul class="takeaways-list">
+      <ul class="m-0 grid list-none gap-4 p-0 [grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))] [&_li]:rounded-[14px] [&_li]:border [&_li]:border-white/15 [&_li]:bg-white/5 [&_li]:p-[22px] [&_li]:text-[15px] [&_li]:leading-[1.55] [&_li]:text-mist">
         {caseStudyData.keyTakeaways.map((takeaway) => (
           <li>{takeaway}</li>
         ))}
       </ul>
     </div>
-  </section>
+  </Section>
 
-  <ContactSection />
+  <ContactBand />
   <Footer slot="footer" />
 </MainLayout>
 
-<style>
-/* Case Study Meta */
-.case-meta {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 24px;
-  font-size: 16px;
-  font-weight: 500;
-  color: #19212e;
-}
-
-.meta-item {
-  color: #19212e;
-}
-
-.meta-divider {
-  opacity: 0.5;
-}
-
-/* Metrics Section */
-.metrics-section {
-  background: #f7f8fa;
-  border-bottom: 1px solid rgba(25, 33, 46, 0.07);
-}
-
-.metrics-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 48px;
-}
-
-.metric-card {
-  text-align: center;
-  padding: 24px 0;
-}
-
-.metric-value {
-  font-size: 3rem;
-  font-weight: 800;
-  color: #b83e12;
-  margin-bottom: 12px;
-  letter-spacing: -0.02em;
-}
-
-.metric-label {
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: #19212e;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-bottom: 8px;
-}
-
-.metric-description {
-  font-size: 0.875rem;
-  color: #19212e;
-}
-
-/* Image Section */
-.image-section {
-  background: #f7f8fa;
-}
-
-.case-image-container {
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 4px 20px rgba(25, 33, 46, 0.08);
-}
-
-.case-image-container img {
-  width: 100%;
-  height: auto;
-  display: block;
-  object-fit: contain;
-  background: #ffffff;
-}
-
-/* Content Sections */
-.content-section {
-  background: #f7f8fa;
-  border-bottom: 1px solid rgba(25, 33, 46, 0.07);
-}
-
-.content-section.gray {
-  background: #ffffff;
-}
-
-.section-title {
-  font-size: 2rem;
-  font-weight: 700;
-  color: #19212e;
-  margin-bottom: 24px;
-  letter-spacing: -0.01em;
-}
-
-.section-text {
-  font-size: 1.125rem;
-  line-height: 1.8;
-  color: #19212e;
-}
-
-/* Strategy List */
-.strategy-list {
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
-  margin-top: 32px;
-}
-
-.strategy-item {
-  display: flex;
-  gap: 24px;
-  align-items: flex-start;
-}
-
-.strategy-number {
-  flex-shrink: 0;
-  width: 48px;
-  height: 48px;
-  background: #f0622a;
-  color: #19212e;
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.25rem;
-  font-weight: 700;
-}
-
-.strategy-content {
-  flex: 1;
-}
-
-.strategy-title {
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: #19212e;
-  margin-bottom: 8px;
-}
-
-.strategy-description {
-  font-size: 1rem;
-  line-height: 1.6;
-  color: #19212e;
-}
-
-/* Results Table */
-.results-table {
-  margin-top: 32px;
-  overflow-x: auto;
-}
-
-.results-table table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-.results-table th {
-  text-align: left;
-  padding: 16px 20px;
-  background: rgba(255, 255, 255, 0.05);
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: #19212e;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  border-bottom: 2px solid #e2e8f0;
-}
-
-.results-table td {
-  padding: 20px;
-  font-size: 1rem;
-  color: #19212e;
-  border-bottom: 1px solid rgba(25, 33, 46, 0.07);
-}
-
-.results-table tr:last-child td {
-  border-bottom: none;
-}
-
-.results-table .metric-name {
-  font-weight: 600;
-}
-
-.results-table .improvement {
-  color: #b83e12;
-  font-weight: 600;
-}
-
-/* Takeaways List */
-.takeaways-list {
-  list-style: none;
-  padding: 0;
-  margin: 32px 0 0 0;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.takeaways-list li {
-  font-size: 1.125rem;
-  line-height: 1.7;
-  color: #19212e;
-  padding-left: 32px;
-  position: relative;
-}
-
-.takeaways-list li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 10px;
-  width: 6px;
-  height: 6px;
-  background: #f0622a;
-  border-radius: 50%;
-}
-
-/* Responsive Design */
-@media (max-width: 768px) {
-  .hero-title {
-    font-size: 2.5rem;
-  }
-
-  .metrics-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 32px;
-  }
-
-  .metric-value {
-    font-size: 2rem;
-  }
-
-  .section-title {
-    font-size: 1.75rem;
-  }
-
-  .strategy-item {
-    gap: 16px;
-  }
-
-  .strategy-number {
-    width: 40px;
-    height: 40px;
-    font-size: 1rem;
-  }
-
-  .results-table {
-    font-size: 0.875rem;
-  }
-
-  .results-table th,
-  .results-table td {
-    padding: 12px;
-  }
-}
-
-@media (max-width: 480px) {
-  .metrics-grid {
-    grid-template-columns: 1fr;
-  }
-}
-</style>
