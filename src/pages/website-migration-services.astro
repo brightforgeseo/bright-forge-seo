@@ -1,13 +1,25 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
-import ServiceEvidencePanel from '../components/ServiceEvidencePanel.astro';
 import serviceEvidence from '../data/serviceEvidence.json';
 import LegacyHeader from '../components/LegacyHeader.astro';
 import Footer from '../components/Footer.astro';
-import ContactSection from '../components/ContactSection.astro';
-import Hero from '../components/Hero.astro';
-import ButtonPrimary from '../components/ButtonPrimary.astro';
-import ButtonSecondary from '../components/ButtonSecondary.astro';
+import Section from '../components/bf/Section.astro';
+import SectionHeading from '../components/bf/SectionHeading.astro';
+import Faq from '../components/bf/Faq.astro';
+import CtaBand from '../components/bf/CtaBand.astro';
+import PageHero from '../components/bf/PageHero.astro';
+import Breadcrumbs from '../components/bf/Breadcrumbs.astro';
+import ProofPanel from '../components/bf/ProofPanel.astro';
+import Button from '../components/bf/Button.astro';
+import HeroTrust from '../components/bf/HeroTrust.astro';
+import ProofResults from '../components/bf/ProofResults.astro';
+import EvidenceSection from '../components/bf/EvidenceSection.astro';
+import ContactBand from '../components/bf/ContactBand.astro';
+import { escapeHtml } from '../lib/escapeHtml';
+import Tile from '../components/bf/Tile.astro';
+import Steps from '../components/bf/Steps.astro';
+import { autoGrid, card } from '../components/bf/classes';
+import { technicalProof } from '../lib/bfProof';
 
 const proofItems = [
   {
@@ -217,6 +229,7 @@ const faqs = [
 ---
 
 <MainLayout
+  bf
   title="Website Migration SEO Services Philippines | Bright Forge"
   description="Changing domain, CMS or design? Our website migration SEO maps every URL, plans the redirects, tests the staging site and monitors search after launch."
   keywords="website migration SEO, SEO migration services, site migration SEO, website migration services Philippines, domain migration SEO, ecommerce migration SEO"
@@ -273,752 +286,178 @@ const faqs = [
 
   <LegacyHeader slot="header" />
 
-  <Hero
-    badgeIcon="fas fa-route"
-    badgeText="Migration SEO"
-    title="Website Migration SEO Services for <span>Safer Site Launches</span>"
-    breadcrumbCurrent="Website Migration Services"
-  >
-    <Fragment slot="story">
+  <PageHero eyebrow="Migration SEO">
+    <Breadcrumbs slot="above" items={[{ label: 'Home', href: '/' }, { label: 'Website Migration Services' }]} />
+    <Fragment slot="title">Website Migration SEO Services for <span>Safer Site Launches</span></Fragment>
+    <Fragment slot="body">
       <p>A redesign, a change of CMS or a new domain can cost a site much of its search traffic when the old URLs, redirects and page content are not carried across properly. The damage usually comes from the things handled late: redirect rules, templates, tracking and indexation controls.</p>
       <p>We plan that part of the move, test it before launch and watch the results afterwards. We work with businesses in the Philippines and around the world to review the old site, map its URLs to the new structure and test the pages that must survive the move. Bring us in before navigation, templates and redirect rules are locked.</p>
     </Fragment>
-
     <Fragment slot="actions">
-      <ButtonPrimary href="/contact/" text="Plan a Safer Migration" />
-      <ButtonSecondary href="#migration-process" text="Review the Process" />
+      <Button href="/contact/">Plan a Safer Migration</Button>
+      <Button href="#migration-process" variant="ghost">Review the Process</Button>
     </Fragment>
-
-    <Fragment slot="stats">
-      <div class="migration-hero-stats">
-        <div>
-          <strong>Before</strong>
-          <span>crawl, baseline and full URL inventory</span>
+    <Fragment slot="note"><HeroTrust context="Website Migration SEO Services for Safer Site Launches" /></Fragment>
+    <div class="flex flex-col gap-4">
+      <ProofPanel items={technicalProof} />
+      <div class="flex flex-col gap-3 rounded-[14px] border border-line bg-white p-4" aria-label="Website migration SEO workflow">
+        <div class="grid grid-cols-3 gap-2 text-center text-sm font-semibold">
+          <div class="rounded-[10px] border border-line px-2 py-2.5 text-ink-soft">Old site</div>
+          <div class="rounded-[10px] border border-forge bg-tint px-2 py-2.5 text-ember">SEO controls</div>
+          <div class="rounded-[10px] bg-ink px-2 py-2.5 text-white">New site</div>
         </div>
-        <div>
-          <strong>During</strong>
-          <span>redirect map, staging review and launch checks</span>
-        </div>
-        <div>
-          <strong>After</strong>
-          <span>live crawl, Search Console and traffic monitoring</span>
+        <div class="flex flex-wrap gap-2 text-xs font-semibold text-ink-soft">
+          {['URL inventory', 'Redirect map', 'Staging crawl', 'Launch QA'].map((t) => <span class="rounded-full border border-line px-3 py-1">{t}</span>)}
         </div>
       </div>
-    </Fragment>
+    </div>
+  </PageHero>
 
-    <Fragment slot="visual">
-      <div class="migration-visual" aria-label="Website migration SEO workflow">
-        <div class="migration-node old-site">Old site</div>
-        <div class="migration-line"></div>
-        <div class="migration-node controls">SEO controls</div>
-        <div class="migration-line"></div>
-        <div class="migration-node new-site">New site</div>
-        <div class="migration-checklist">
-          <span>URL inventory</span>
-          <span>Redirect map</span>
-          <span>Staging crawl</span>
-          <span>Launch QA</span>
-        </div>
-      </div>
-    </Fragment>
-  </Hero>
-
-  <section class="proof-strip" style="content-visibility: visible !important;">
-    <div class="container-narrow">
-      {proofItems.map((item) => (
-        <article class="proof-card">
-          <h2>{item.title}</h2>
-          <p>{item.copy}</p>
+  <Section pad="pt-2 pb-14">
+    <div class="grid gap-4" style={autoGrid(240)}>
+      {[['Before', 'crawl, baseline and full URL inventory'], ['During', 'redirect map, staging review and launch checks'], ['After', 'live crawl, Search Console and traffic monitoring']].map(([k, v]) => (
+        <div class="flex flex-col gap-1 border-l-2 border-forge pl-4"><strong class="font-display text-lg font-bold text-ink">{k}</strong><span class="text-sm text-ink-soft">{v}</span></div>
+      ))}
+    </div>
+    <div class="grid gap-4" style={autoGrid(280)}>
+      {proofItems.map((item, i) => (
+        <article class="flex flex-col gap-2 rounded-[14px] border border-tint-line bg-tint p-[22px]">
+          <p class="m-0 font-display text-sm font-bold text-ember">{String(i + 1).padStart(2, '0')}</p>
+          <h2 class="m-0 font-display text-xl font-bold leading-tight text-ink">{item.title}</h2>
+          <p class="m-0 text-[15px] leading-[1.55] text-ink-soft">{item.copy}</p>
         </article>
       ))}
     </div>
-  </section>
+  </Section>
 
-  <section class="intro-section" style="content-visibility: visible !important;">
-    <div class="container-grid two-col">
-      <div>
-        <span class="section-kicker">What you get, and who needs it</span>
-        <h2>What our <span>website migration SEO</span> covers, and when to call us</h2>
+  <Section tone="tint">
+    <div class="flex flex-wrap items-start gap-x-14 gap-y-8">
+      <div class="min-w-0 flex-[1_1_380px]">
+        <SectionHeading eyebrow="What you get, and who needs it" title="What our <span>website migration SEO</span> covers, and when to call us" />
       </div>
-      <div class="rich-copy">
+      <div class="flex min-w-0 flex-[1.4_1_520px] flex-col gap-4 text-[17px] leading-[1.6] text-ink-soft [&_p]:m-0">
         <p>Every engagement starts from the current domain, staging access if available, the proposed launch date and the name of your development lead. Before work begins, we agree the release window, the sign-off owner, the rollback options and the post-launch monitoring period with you.</p>
         <p>If you are redesigning, changing CMS, restructuring URLs or moving domain, and organic search brings you inquiries or sales, this service is for you. You receive a risk review, a URL inventory and redirect map, a staging review, a launch-day checklist, post-launch monitoring and notes your developer can implement. One named person on your side approves the release.</p>
         <p>Search engines never see your project plan. They see changed URLs, new templates, different internal links, altered content, new status codes and different indexation signals. When a migration is run purely as a design or development project, the SEO risk surfaces after launch, when fixing the damage costs more than preventing it would have. We identify the pages and signals that already bring you visibility and protect them before the new site goes live.</p>
         <p>We have done this for ourselves. This website moved from brightforgeseo.com to brightforge.com.ph, and requests for the old domain are still redirected to the matching address here.</p>
       </div>
     </div>
-  </section>
+  </Section>
 
-  <section class="risk-section" style="content-visibility: visible !important;">
-    <div class="container-wide">
-      <div class="section-heading">
-        <span class="section-kicker">What can go wrong</span>
-        <h2>Six <span>migration risks</span> that cost a site its search traffic</h2>
-        <p>Each of these has its own check in our process. We look for all six whether the business is redesigning, replatforming, restructuring URLs or moving domain.</p>
-      </div>
-      <div class="card-grid three-col">
-        {migrationRisks.map((risk) => (
-          <article class="content-card">
-            <h3>{risk.title}</h3>
-            <p>{risk.copy}</p>
-          </article>
-        ))}
-      </div>
+  <Section>
+    <SectionHeading eyebrow="What can go wrong" title="Six <span>migration risks</span> that cost a site its search traffic" text="Each of these has its own check in our process. We look for all six whether the business is redesigning, replatforming, restructuring URLs or moving domain." />
+    <div class="grid gap-4" style={autoGrid(320)}>
+      {migrationRisks.map((risk, i) => <Tile kicker={String(i + 1).padStart(2, '0')} title={risk.title} text={risk.copy} />)}
     </div>
-  </section>
+  </Section>
 
-  <section class="types-section" style="content-visibility: visible !important;">
-    <div class="container-wide">
-      <div class="section-heading">
-        <span class="section-kicker">Migration scenarios</span>
-        <h2>Six kinds of <span>site migration</span> we plan and check</h2>
-        <p>A domain change and a redesign fail in different ways. We build the checks around the move you are making: its platform, its URL changes and the constraints on its launch.</p>
-      </div>
-      <div class="card-grid three-col">
-        {migrationTypes.map((type) => (
-          <article class="content-card subtle-card">
-            <h3>{type.title}</h3>
-            <p>{type.copy}</p>
-          </article>
-        ))}
-      </div>
+  <Section tone="dark">
+    <SectionHeading dark eyebrow="Migration scenarios" title="Six kinds of <span>site migration</span> we plan and check" text="A domain change and a redesign fail in different ways. We build the checks around the move you are making: its platform, its URL changes and the constraints on its launch." />
+    <div class="grid gap-4" style={autoGrid(320)}>
+      {migrationTypes.map((type) => <Tile tone="dark" title={type.title} text={type.copy} />)}
     </div>
-  </section>
+  </Section>
 
-  <section class="checklist-section" style="content-visibility: visible !important;">
-    <div class="container-grid two-col align-start">
-      <div>
-        <span class="section-kicker">Illustrative redirect-map entry</span>
-        <h2>One <span>redirect-map entry</span>, from old URL to launch test</h2>
-        <p class="section-lede">Example, not a completed client migration: an old /services/office-fitout/ page becomes /commercial-fitouts/offices/. We would confirm that the new page still covers office fit-outs, then record the redirect, the approval and the test as shown here. A real map records the same points for each priority URL. These illustrative paths are not links on this site.</p>
+  <Section>
+    <div class="flex flex-wrap items-start gap-x-14 gap-y-8">
+      <div class="min-w-0 flex-[1_1_440px]">
+        <SectionHeading eyebrow="Illustrative redirect-map entry" title="One <span>redirect-map entry</span>, from old URL to launch test" text="Example, not a completed client migration: an old /services/office-fitout/ page becomes /commercial-fitouts/offices/. We would confirm that the new page still covers office fit-outs, then record the redirect, the approval and the test as shown here. A real map records the same points for each priority URL. These illustrative paths are not links on this site." />
       </div>
-      <div class="checklist-panel">
+      <div class="flex min-w-0 flex-[1_1_440px] flex-col gap-2.5 rounded-[18px] bg-ink p-7">
         {preMigrationChecks.map((check) => (
-          <div class="check-row">
-            <span class="check-icon">✓</span>
+          <div class="flex items-start gap-3 border-b border-white/10 pb-2.5 text-[15px] leading-[1.5] text-mist last:border-0 last:pb-0">
+            <span class="font-bold text-glow" aria-hidden="true">✓</span>
             <span>{check}</span>
           </div>
         ))}
       </div>
     </div>
-  </section>
+  </Section>
 
-  <section id="migration-process" class="process-section" style="content-visibility: visible !important;">
-    <div class="container-wide">
-      <div class="section-heading">
-        <span class="section-kicker">Migration process</span>
-        <h2>Six stages of <span>migration SEO</span>, from baseline to recovery</h2>
-        <p>We work before, during and after launch, so the SEO requirements are clear to the people building the site at every stage. Tell us the launch date as early as you can, because the stages before launch are where losses are prevented.</p>
+  <Section tone="tint" id="migration-process">
+    <SectionHeading eyebrow="Migration process" title="Six stages of <span>migration SEO</span>, from baseline to recovery" text="We work before, during and after launch, so the SEO requirements are clear to the people building the site at every stage. Tell us the launch date as early as you can, because the stages before launch are where losses are prevented." />
+    <div class="grid gap-4" style={autoGrid(320)}>
+      {launchChecks.map((step) => <Tile kicker={step.label} title={step.title} text={step.copy} />)}
+    </div>
+  </Section>
+
+  <Section>
+    <SectionHeading eyebrow="What you get" title="Six <span>migration deliverables</span> your developer can act on" text="Each document answers a question someone on the project has to decide: what to protect, where each URL goes, whether staging is ready, what to check on the day and what to fix afterwards." />
+    <div class="grid gap-4" style={autoGrid(320)}>
+      {deliverables.map((item, i) => <Tile tone="tint" kicker={String(i + 1).padStart(2, '0')} title={item.title} text={item.copy} />)}
+    </div>
+  </Section>
+
+  <Section tone="tint" id="who-does-what">
+    <SectionHeading eyebrow="Responsibilities" title="Who does what in a <span>website migration</span>" text="A migration fails in the gaps between teams. This is how the work divides between your side and ours, including who implements the redirects." />
+    <div class="overflow-x-auto rounded-[14px] border border-tint-line bg-white"><table class="w-full min-w-[640px] border-collapse text-left text-[15px] leading-[1.5] [&_td]:border-t [&_td]:border-line [&_td]:p-4 [&_td]:align-top [&_td]:text-ink-soft [&_th]:p-4 [&_th]:text-left [&_th]:align-top [&_tbody_th]:border-t [&_tbody_th]:border-line [&_tbody_th]:font-semibold [&_tbody_th]:text-ink [&_thead_th]:font-display [&_thead_th]:text-sm [&_thead_th]:font-bold [&_thead_th]:text-ink">
+      <thead><tr><th scope="col">Task</th><th scope="col">Your team or developer</th><th scope="col" class="bg-tint !text-ember">Bright Forge</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">URL inventory and baseline</th><td>Provides the current domain, staging access if available and existing search data.</td><td class="bg-tint/60">Crawls the current site, exports the priority URLs and identifies the pages with traffic and rankings.</td></tr>
+        <tr><th scope="row">Redirect map</th><td>The service owner approves the relevance of each destination.</td><td class="bg-tint/60">Prepares the map, flags weak matches and writes implementation notes for the CMS, server or development team.</td></tr>
+        <tr><th scope="row">Implementing redirects</th><td>The developer applies permanent server-side redirects.</td><td class="bg-tint/60">Tests that each old URL redirects directly to the approved destination, which returns 200 with no unintended noindex.</td></tr>
+        <tr><th scope="row">Staging review</th><td>Fixes the defects raised before launch.</td><td class="bg-tint/60">Crawls staging and compares templates, metadata, canonicals, structured data, internal links, sitemaps and indexation controls.</td></tr>
+        <tr><th scope="row">Go-live decision</th><td>The named release owner decides against the agreed acceptance criteria.</td><td class="bg-tint/60">Reports passed checks, unresolved defects and their impact.</td></tr>
+        <tr><th scope="row">Tracking</th><td>Verifies receipt of the agreed form, call and purchase events.</td><td class="bg-tint/60">Agrees with you which events need testing, and checks that analytics, Search Console and Tag Manager carry across to the new site.</td></tr>
+        <tr><th scope="row">After launch</th><td>Deploys the fixes; the release owner can pause or roll back.</td><td class="bg-tint/60">Tests old URLs and new destinations on the live site, compares crawl and search data, and ranks fixes by risk and commercial impact.</td></tr>
+      </tbody>
+    </table></div>
+  </Section>
+
+  <Section tone="dark">
+    <div class="flex flex-wrap items-start gap-x-14 gap-y-8">
+      <div class="min-w-0 flex-[1_1_380px]">
+        <SectionHeading dark eyebrow="Launch decisions" title="Four decisions to settle before <span>go-live</span>" text="Before launch, your development and marketing teams need agreed answers on search changes, URL exceptions, tracking tests and release authority. We record these decisions alongside the redirect map and QA notes, so nobody is settling them during an incident." />
       </div>
-      <div class="process-grid">
-        {launchChecks.map((step) => (
-          <article class="process-card">
-            <span class="process-label">{step.label}</span>
-            <h3>{step.title}</h3>
-            <p>{step.copy}</p>
-          </article>
-        ))}
+      <div class="grid min-w-0 flex-[1.3_1_520px] gap-4" style={autoGrid(240)}>
+        {noPromiseItems.map((item) => <Tile tone="dark" title={item.title} text={item.copy} />)}
       </div>
     </div>
-  </section>
+  </Section>
 
-  <section class="deliverables-section" style="content-visibility: visible !important;">
-    <div class="container-wide">
-      <div class="section-heading">
-        <span class="section-kicker">What you get</span>
-        <h2>Six <span>migration deliverables</span> your developer can act on</h2>
-        <p>Each document answers a question someone on the project has to decide: what to protect, where each URL goes, whether staging is ready, what to check on the day and what to fix afterwards.</p>
-      </div>
-      <div class="card-grid three-col">
-        {deliverables.map((item) => (
-          <article class="content-card deliverable-card">
-            <h3>{item.title}</h3>
-            <p>{item.copy}</p>
-          </article>
-        ))}
-      </div>
+  <Section id="how-to-start">
+    <SectionHeading eyebrow="How to start" title="Four things to agree before <span>migration work</span> begins" text="The earlier we see the plan, the more of it can still be changed. This is what we ask for and what we settle with you first." />
+    <Steps steps={[
+      { title: 'Send the basics', text: 'The current domain, staging access if available, the proposed launch date and the name of your development lead.' },
+      { title: 'Agree the release terms', text: 'The release window, the sign-off owner, the rollback options and the post-launch monitoring period.' },
+      { title: 'Baseline the old site', text: 'We crawl it, export the priority URLs and record the pages that hold traffic and rankings.' },
+      { title: 'Bring us in before the lock', text: 'We review the old site and map its URLs to the new structure before navigation, templates and redirect rules are locked.' },
+    ]} />
+  </Section>
+
+  <Section tone="tint">
+    <SectionHeading eyebrow="Connected SEO work" title="Services that connect to <span>migration SEO</span>, before and after launch">
+      <p>A safe launch depends on more than redirects. These six services feed the migration plan or take over once the new site has settled. For a self-serve starting point, read our <a href="/blog/website-migration-seo-checklist/">website migration SEO checklist</a>.</p>
+    </SectionHeading>
+    <div class="grid gap-4" style={autoGrid(300)}>
+      {connectedServices.map((service) => (
+        <a class:list={[card, 'flex flex-col gap-2.5']} href={service.href}>
+          <h3 class="m-0 font-display text-xl font-bold leading-tight text-ink">{service.title}</h3>
+          <p class="m-0 text-[15px] leading-[1.55] text-ink-soft">{service.copy}</p>
+          <span class="mt-auto text-[15px] font-semibold text-ink underline underline-offset-4">View service</span>
+        </a>
+      ))}
     </div>
-  </section>
+  </Section>
 
-  <section class="pf-section" id="who-does-what">
-    <div class="pf-wrap">
-      <p class="eyebrow">Responsibilities</p>
-      <h2>Who does what in a <span>website migration</span></h2>
-      <p class="pf-lede">A migration fails in the gaps between teams. This is how the work divides between your side and ours, including who implements the redirects.</p>
-      <div class="pf-table-wrap"><table class="pf-table">
-        <thead><tr><th scope="col">Task</th><th scope="col">Your team or developer</th><th scope="col" class="pf-us">Bright Forge</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">URL inventory and baseline</th><td>Provides the current domain, staging access if available and existing search data.</td><td class="pf-us">Crawls the current site, exports the priority URLs and identifies the pages with traffic and rankings.</td></tr>
-          <tr><th scope="row">Redirect map</th><td>The service owner approves the relevance of each destination.</td><td class="pf-us">Prepares the map, flags weak matches and writes implementation notes for the CMS, server or development team.</td></tr>
-          <tr><th scope="row">Implementing redirects</th><td>The developer applies permanent server-side redirects.</td><td class="pf-us">Tests that each old URL redirects directly to the approved destination, which returns 200 with no unintended noindex.</td></tr>
-          <tr><th scope="row">Staging review</th><td>Fixes the defects raised before launch.</td><td class="pf-us">Crawls staging and compares templates, metadata, canonicals, structured data, internal links, sitemaps and indexation controls.</td></tr>
-          <tr><th scope="row">Go-live decision</th><td>The named release owner decides against the agreed acceptance criteria.</td><td class="pf-us">Reports passed checks, unresolved defects and their impact.</td></tr>
-          <tr><th scope="row">Tracking</th><td>Verifies receipt of the agreed form, call and purchase events.</td><td class="pf-us">Agrees with you which events need testing, and checks that analytics, Search Console and Tag Manager carry across to the new site.</td></tr>
-          <tr><th scope="row">After launch</th><td>Deploys the fixes; the release owner can pause or roll back.</td><td class="pf-us">Tests old URLs and new destinations on the live site, compares crawl and search data, and ranks fixes by risk and commercial impact.</td></tr>
-        </tbody>
-      </table></div>
-    </div>
-  </section>
+  <ProofResults />
 
-  <section class="honest-section" style="content-visibility: visible !important;">
-    <div class="container-grid two-col align-start">
-      <div>
-        <span class="section-kicker">Launch decisions</span>
-        <h2>Four decisions to settle before <span>go-live</span></h2>
-        <p class="section-lede">Before launch, your development and marketing teams need agreed answers on search changes, URL exceptions, tracking tests and release authority. We record these decisions alongside the redirect map and QA notes, so nobody is settling them during an incident.</p>
-      </div>
-      <div class="honest-grid">
-        {noPromiseItems.map((item) => (
-          <article class="honest-card">
-            <h3>{item.title}</h3>
-            <p>{item.copy}</p>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
+  <EvidenceSection panel={serviceEvidence['website-migration-services']} />
 
-  <section class="pf-section" id="how-to-start">
-    <div class="pf-wrap">
-      <p class="eyebrow">How to start</p>
-      <h2>Four things to agree before <span>migration work</span> begins</h2>
-      <p class="pf-lede">The earlier we see the plan, the more of it can still be changed. This is what we ask for and what we settle with you first.</p>
-      <ol class="pf-steps">
-        <li><strong>Send the basics</strong><span>The current domain, staging access if available, the proposed launch date and the name of your development lead.</span></li>
-        <li><strong>Agree the release terms</strong><span>The release window, the sign-off owner, the rollback options and the post-launch monitoring period.</span></li>
-        <li><strong>Baseline the old site</strong><span>We crawl it, export the priority URLs and record the pages that hold traffic and rankings.</span></li>
-        <li><strong>Bring us in before the lock</strong><span>We review the old site and map its URLs to the new structure before navigation, templates and redirect rules are locked.</span></li>
-      </ol>
-    </div>
-  </section>
+  <Section>
+    <SectionHeading eyebrow="FAQ" title="<span>Website migration SEO</span> questions" text="Plain answers to the questions worth settling before a redesign, CMS move, domain change or replatforming project." />
+    <Faq items={faqs.map((faq) => ({ q: faq.question, a: `<p>${escapeHtml(faq.answer)}</p>` }))} />
+  </Section>
 
-  <section class="connected-section" style="content-visibility: visible !important;">
-    <div class="container-wide">
-      <div class="section-heading">
-        <span class="section-kicker">Connected SEO work</span>
-        <h2>Services that connect to <span>migration SEO</span>, before and after launch</h2>
-        <p>A safe launch depends on more than redirects. These six services feed the migration plan or take over once the new site has settled. For a self-serve starting point, read our <a href="/blog/website-migration-seo-checklist/">website migration SEO checklist</a>.</p>
-      </div>
-      <div class="connected-grid">
-        {connectedServices.map((service) => (
-          <a class="connected-card" href={service.href}>
-            <h3>{service.title}</h3>
-            <p>{service.copy}</p>
-            <span>View service</span>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
+  <CtaBand
+    eyebrow="Planning a move?"
+    title="<span>Get SEO involved</span> before launch day"
+    text="If your site is being redesigned, replatformed, moved to a new domain or restructured, we can review the migration risk before developers lock in the launch plan. Send the domain, the launch date and staging access if you have it. Each migration is scoped and quoted in a written proposal."
+    primary={{ label: 'Request a Migration SEO Review', href: '/contact/' }}
+    secondary={{ label: 'Explore Technical SEO', href: '/technical-seo-services-philippines/' }}
+  />
 
-  <section class="faq-section" style="content-visibility: visible !important;">
-    <div class="container-narrow single-column">
-      <div class="section-heading">
-        <span class="section-kicker">FAQ</span>
-        <h2><span>Website migration SEO</span> questions</h2>
-        <p>Plain answers to the questions worth settling before a redesign, CMS move, domain change or replatforming project.</p>
-      </div>
-      <div class="faq-list">
-        {faqs.map((faq) => (
-          <details class="faq-item">
-            <summary>{faq.question}</summary>
-            <p>{faq.answer}</p>
-          </details>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="final-cta" style="content-visibility: visible !important;">
-    <div class="container-narrow single-column">
-      <span class="section-kicker">Planning a move?</span>
-      <h2><span>Get SEO involved</span> before launch day</h2>
-      <p>If your site is being redesigned, replatformed, moved to a new domain or restructured, we can review the migration risk before developers lock in the launch plan. Send the domain, the launch date and staging access if you have it. Each migration is scoped and quoted in a written proposal.</p>
-      <div class="cta-actions">
-        <ButtonPrimary href="/contact/" text="Request a Migration SEO Review" />
-        <ButtonSecondary href="/technical-seo-services-philippines/" text="Explore Technical SEO" />
-      </div>
-    </div>
-  </section>
-
-  <ServiceEvidencePanel panel={serviceEvidence['website-migration-services']} />
-
-  <ContactSection id="contact" />
+  <ContactBand />
   <Footer slot="footer" />
 </MainLayout>
 
-<style>
-  :root {
-    --migration-bg: #ffffff;
-    --migration-panel: #f7f8fa;
-    --migration-panel-soft: #f7f8fa;
-    --migration-border: rgba(25, 33, 46, 0.08);
-    --migration-text: #19212e;
-    --migration-muted: #465365;
-    --migration-accent: #f0622a;
-    --migration-accent-dark: #ec5a20;
-  }
-
-  section {
-    background: var(--migration-bg);
-    color: var(--migration-text);
-    padding: 5rem 0;
-  }
-
-  .container-wide,
-  .container-narrow,
-  .container-grid {
-    width: min(1180px, calc(100% - 2rem));
-    margin: 0 auto;
-  }
-
-  .container-narrow {
-    width: min(960px, calc(100% - 2rem));
-  }
-
-  .single-column {
-    text-align: center;
-  }
-
-  .container-grid {
-    display: grid;
-    gap: 3rem;
-  }
-
-  .two-col {
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    align-items: center;
-  }
-
-  .align-start {
-    align-items: start;
-  }
-
-  .section-kicker {
-    display: inline-flex;
-    color: var(--bf-link, #b83e12);
-    font-size: 0.78rem;
-    font-weight: 800;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    margin-bottom: 0.9rem;
-  }
-
-  h2 {
-    color: #19212e;
-    font-size: clamp(2rem, 4vw, 3.2rem);
-    line-height: 1.1;
-    letter-spacing: -0.03em;
-    margin: 0;
-  }
-
-  h3 {
-    color: #19212e;
-    margin: 0 0 0.75rem;
-    font-size: 1.18rem;
-    line-height: 1.25;
-  }
-
-  p {
-    color: var(--migration-muted);
-    line-height: 1.7;
-  }
-
-  .section-heading {
-    max-width: 780px;
-    margin: 0 auto 3rem;
-    text-align: center;
-  }
-
-  .section-heading p,
-  .section-lede {
-    font-size: 1.08rem;
-    margin-top: 1rem;
-  }
-
-  .rich-copy p:first-child {
-    margin-top: 0;
-  }
-
-  .migration-hero-stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0.75rem;
-    margin-top: 1.5rem;
-  }
-
-  .migration-hero-stats div {
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(25, 33, 46, 0.09);
-    border-radius: 16px;
-    padding: 1rem;
-  }
-
-  .migration-hero-stats strong {
-    display: block;
-    color: #19212e;
-    font-size: 0.95rem;
-    margin-bottom: 0.35rem;
-  }
-
-  .migration-hero-stats span {
-    display: block;
-    color: #465365;
-    font-size: 0.82rem;
-    line-height: 1.45;
-  }
-
-  :global(body .hero-visual) {
-    display: flex !important;
-    visibility: visible !important;
-  }
-
-  :global(body .hero-visual *) {
-    display: revert !important;
-    visibility: visible !important;
-  }
-
-  :global(body .migration-visual),
-  :global(body .migration-visual *) {
-    visibility: visible !important;
-  }
-
-  .migration-visual {
-    display: flex !important;
-    width: min(420px, 100%);
-    min-height: 420px;
-    border: 1px solid rgba(240, 98, 42, 0.25);
-    background: radial-gradient(circle at 50% 20%, rgba(240, 98, 42, 0.22), rgba(25, 33, 46, 0.09) 45%, rgba(25, 33, 46, 0.09));
-    border-radius: 28px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 2rem;
-    box-shadow: 0 24px 70px rgba(25, 33, 46, 0.09);
-  }
-
-  .migration-node {
-    width: 160px;
-    text-align: center;
-    border-radius: 999px;
-    padding: 0.85rem 1rem;
-    color: #19212e;
-    font-weight: 800;
-    border: 1px solid rgba(25, 33, 46, 0.09);
-    background: rgba(255, 255, 255, 0.09);
-  }
-
-  .migration-node.controls {
-    background: linear-gradient(135deg, var(--migration-accent), var(--migration-accent-dark));
-  }
-
-  .migration-line {
-    width: 2px;
-    height: 34px;
-    background: linear-gradient(180deg, transparent, rgba(240, 98, 42, 0.8), transparent);
-  }
-
-  .migration-checklist {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.6rem;
-    margin-top: 1.5rem;
-    width: 100%;
-  }
-
-  .migration-checklist span {
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(25, 33, 46, 0.09);
-    color: #19212e;
-    border-radius: 12px;
-    padding: 0.7rem;
-    font-size: 0.82rem;
-    text-align: center;
-  }
-
-  .proof-strip {
-    background: #f7f8fa;
-    padding: 2.5rem 0;
-  }
-
-  .proof-strip .container-narrow {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
-  }
-
-  .proof-card,
-  .content-card,
-  .process-card,
-  .honest-card,
-  .connected-card,
-  .faq-item {
-    background: var(--migration-panel);
-    border: 1px solid var(--migration-border);
-    border-radius: 20px;
-    box-shadow: 0 18px 45px rgba(25, 33, 46, 0.09);
-  }
-
-  .proof-card {
-    padding: 1.4rem;
-  }
-
-  .proof-card h2 {
-    font-size: 1.08rem;
-    letter-spacing: 0;
-    margin-bottom: 0.6rem;
-  }
-
-  .proof-card p {
-    margin: 0;
-    font-size: 0.95rem;
-  }
-
-  .intro-section,
-  .types-section,
-  .deliverables-section,
-  .connected-section,
-  .final-cta {
-    background: #ffffff;
-  }
-
-  .risk-section,
-  .process-section,
-  .faq-section,
-  .honest-section {
-    background: #f7f8fa;
-  }
-
-  .checklist-section {
-    background: linear-gradient(135deg, #ffffff 0%, #f7f8fa 100%);
-  }
-
-  .card-grid {
-    display: grid;
-    gap: 1.2rem;
-  }
-
-  .three-col {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .content-card {
-    padding: 1.65rem;
-    transition: transform 0.2s ease, border-color 0.2s ease;
-  }
-
-  .content-card:hover,
-  .connected-card:hover {
-    transform: translateY(-3px);
-    border-color: rgba(240, 98, 42, 0.4);
-  }
-
-  .content-card p,
-  .honest-card p,
-  .process-card p,
-  .connected-card p {
-    margin: 0;
-  }
-
-  .subtle-card {
-    background: var(--migration-panel-soft);
-  }
-
-  .deliverable-card {
-    position: relative;
-    overflow: hidden;
-  }
-
-  .deliverable-card::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 4px;
-    height: 100%;
-    background: linear-gradient(180deg, var(--migration-accent), var(--migration-accent-dark));
-  }
-
-  .checklist-panel {
-    background: var(--migration-panel);
-    border: 1px solid var(--migration-border);
-    border-radius: 22px;
-    padding: 1rem;
-  }
-
-  .check-row {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 0.8rem;
-    align-items: center;
-    padding: 0.85rem;
-    border-bottom: 1px solid rgba(25, 33, 46, 0.07);
-    color: #19212e;
-  }
-
-  .check-row:last-child {
-    border-bottom: 0;
-  }
-
-  .check-icon {
-    width: 24px;
-    height: 24px;
-    border-radius: 999px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(240, 98, 42, 0.16);
-    color: var(--bf-link, #b83e12);
-    font-weight: 900;
-  }
-
-  .process-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.2rem;
-  }
-
-  .process-card {
-    padding: 1.6rem;
-  }
-
-  .process-label {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    border-radius: 14px;
-    background: linear-gradient(135deg, var(--migration-accent), var(--migration-accent-dark));
-    color: #19212e;
-    font-weight: 900;
-    margin-bottom: 1rem;
-  }
-
-  .honest-grid {
-    display: grid;
-    gap: 1rem;
-  }
-
-  .honest-card {
-    padding: 1.35rem;
-    background: rgba(240, 98, 42, 0.06);
-    border-color: rgba(240, 98, 42, 0.18);
-  }
-
-  .connected-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1rem;
-  }
-
-  .connected-card {
-    display: block;
-    text-decoration: none;
-    padding: 1.4rem;
-    transition: transform 0.2s ease, border-color 0.2s ease;
-  }
-
-  .connected-card span {
-    display: inline-flex;
-    margin-top: 1rem;
-    color: var(--bf-link, #b83e12);
-    font-weight: 800;
-  }
-
-  .faq-list {
-    display: grid;
-    gap: 1rem;
-    text-align: left;
-  }
-
-  .faq-item {
-    padding: 0;
-    overflow: hidden;
-  }
-
-  .faq-item summary {
-    color: #19212e;
-    cursor: pointer;
-    font-weight: 800;
-    list-style: none;
-    padding: 1.25rem 1.4rem;
-  }
-
-  .faq-item summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .faq-item summary::after {
-    content: '+';
-    float: right;
-    color: var(--bf-link, #b83e12);
-    font-size: 1.2rem;
-  }
-
-  .faq-item[open] summary::after {
-    content: '-';
-  }
-
-  .faq-item p {
-    margin: 0;
-    padding: 0 1.4rem 1.35rem;
-  }
-
-  .final-cta {
-    text-align: center;
-  }
-
-  .final-cta p {
-    max-width: 760px;
-    margin: 1rem auto 0;
-    font-size: 1.08rem;
-  }
-
-  .cta-actions {
-    display: flex;
-    justify-content: center;
-    gap: 1rem;
-    flex-wrap: wrap;
-    margin-top: 2rem;
-  }
-
-  @media (max-width: 980px) {
-    .two-col,
-    .proof-strip .container-narrow,
-    .three-col,
-    .process-grid,
-    .connected-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .migration-hero-stats {
-      grid-template-columns: 1fr;
-    }
-
-    .section-heading,
-    .single-column {
-      text-align: left;
-    }
-  }
-
-  @media (max-width: 640px) {
-    section {
-      padding: 3.5rem 0;
-    }
-
-    .migration-visual {
-      min-height: 340px;
-      padding: 1.2rem;
-    }
-
-    .migration-checklist {
-      grid-template-columns: 1fr;
-    }
-
-    .cta-actions {
-      justify-content: flex-start;
-    }
-  }
-</style>

@@ -2,9 +2,18 @@
 import MainLayout from "../layouts/MainLayout.astro";
 import LegacyHeader from "../components/LegacyHeader.astro";
 import Footer from "../components/Footer.astro";
-import Hero from "../components/Hero.astro";
-import ButtonPrimary from "../components/ButtonPrimary.astro";
-import ButtonSecondary from "../components/ButtonSecondary.astro";
+import Section from '../components/bf/Section.astro';
+import SectionHeading from '../components/bf/SectionHeading.astro';
+import Faq from '../components/bf/Faq.astro';
+import CtaBand from '../components/bf/CtaBand.astro';
+import PageHero from '../components/bf/PageHero.astro';
+import Breadcrumbs from '../components/bf/Breadcrumbs.astro';
+import ProofPanel from '../components/bf/ProofPanel.astro';
+import Button from '../components/bf/Button.astro';
+import HeroTrust from '../components/bf/HeroTrust.astro';
+import ProofResults from '../components/bf/ProofResults.astro';
+import { escapeHtml } from '../lib/escapeHtml';
+import type { ProofItem } from '../components/bf/scripts/proof';
 
 const canonical = "https://brightforge.com.ph/legal-seo-services/";
 const faqs = [
@@ -29,30 +38,37 @@ const faqs = [
     answer: "No. We can identify page gaps, agree changes and check the released result. Rankings depend on competition and search systems as well as the site, and legal markets are among the most contested. Our reporting distinguishes completed work from search movement and from consultations, so you can see what we did even in a month when positions did not move.",
   },
 ];
+// Hero proof: the published injury-law case (Search Console, two 90-day periods). Curve stylised.
+const heroProof: ProofItem[] = [
+  { name: 'Personal-injury law firm', from: 1000, to: 2065, fromLabel: '1,000', toLabel: '2,065', chip: '+106.5%', period: 'Two 90-day periods in Search Console', href: '/case-studies/injury-law-organic-growth/' },
+];
 ---
 
-<MainLayout title="Legal SEO | SEO for Law Firms | Bright Forge" description="SEO for lawyers and law firms: practice-area pages, lawyer profiles and consultation intake approved by your reviewer, backed by a published injury-law case." canonical={canonical} type="service" breadcrumbs={[{ name: "Home", url: "https://brightforge.com.ph/" }, { name: "Legal SEO", url: canonical }]} faqs={faqs}>
+<MainLayout bf title="Legal SEO | SEO for Law Firms | Bright Forge" description="SEO for lawyers and law firms: practice-area pages, lawyer profiles and consultation intake approved by your reviewer, backed by a published injury-law case." canonical={canonical} type="service" breadcrumbs={[{ name: "Home", url: "https://brightforge.com.ph/" }, { name: "Legal SEO", url: canonical }]} faqs={faqs}>
   <LegacyHeader slot="header" />
-  <Hero title="Legal SEO for <span>law firms</span>" breadcrumbCurrent="Legal SEO">
-    <Fragment slot="story">
-      <p class="hero-subtitle">SEO for lawyers who need consultations from the practice areas they actually handle.</p>
+  <PageHero eyebrow="Legal SEO">
+    <Breadcrumbs slot="above" items={[{ label: 'Home', href: '/' }, { label: 'Legal SEO' }]} />
+    <Fragment slot="title" set:html={'Legal SEO for <span>law firms</span>'} />
+    <Fragment slot="body">
+      <p class="font-semibold text-ink">SEO for lawyers who need consultations from the practice areas they actually handle.</p>
       <p>Someone looking for help with an injury claim wants three answers before they call: does this firm handle my type of matter, can it act where I am, and what happens at first contact? We review practice-area pages, lawyer profiles and intake routes so those answers are easy to find. Our published legal case is a personal-injury firm whose organic clicks rose from 1,000 to 2,065 across two 90-day periods.</p>
     </Fragment>
     <Fragment slot="actions">
-      <ButtonPrimary href="/contact/" text="Request an SEO Review" />
-      <ButtonSecondary href="#results" text="See Published Results" />
+      <Button href="/contact/">Request an SEO Review</Button>
+      <Button href="#results" variant="ghost">See Published Results</Button>
     </Fragment>
-  </Hero>
-  <main class="service-page">
-    <section>
-      <div class="page-container intro-grid">
-        <div>
-          <p class="eyebrow">Who this is for</p>
-          <h2><span>SEO for lawyers</span> starts with the matters the firm accepts</h2>
+    <Fragment slot="note"><HeroTrust context="Legal SEO for law firms" /></Fragment>
+    <ProofPanel items={heroProof} />
+  </PageHero>
+    <section class="bg-white text-ink">
+      <div class="mx-auto w-full max-w-[1200px] px-6 py-[72px] flex flex-wrap items-start gap-x-14 gap-y-10">
+        <div class="min-w-0 flex-[1_1_560px] flex flex-col gap-4 text-[17px] leading-[1.6] text-ink-soft [&_p_a]:text-ink [&_p]:m-0 [&_p_a]:font-semibold [&_p_a]:underline [&_p_a]:underline-offset-4">
+          <p class="m-0 text-xs font-semibold uppercase tracking-[0.14em] text-ember">Who this is for</p>
+          <h2 class="m-0 max-w-[880px] font-display text-[clamp(28px,2.8vw,38px)] font-bold leading-[1.1] tracking-[-0.02em] text-balance text-ink [&_span]:text-forge-deep"><span>SEO for lawyers</span> starts with the matters the firm accepts</h2>
           <p>We begin with three facts: the matters you accept, the jurisdictions you can act in and the lawyers responsible. Those facts shape the practice-page map, the biographies that matter and the location information. We assess the pages you already have before proposing another practice or city URL.</p>
           <p>Before anything is published, you name the person who approves legal accuracy, advertising claims and intake wording. Law firms in different countries, and in different practice areas, can face different requirements. You tell us which rules apply and we scope the SEO changes with that reviewer. An SEO review is not legal or regulatory clearance.</p>
         </div>
-        <aside class="panel">
+        <aside class="flex min-w-0 flex-[0_1_380px] flex-col gap-3 rounded-[18px] bg-ink p-7 text-white [&_h3]:m-0 [&_h3]:font-display [&_h3]:text-lg [&_h3]:font-bold [&_h3]:text-white [&_ul]:m-0 [&_ul]:flex [&_ul]:flex-col [&_ul]:gap-2.5 [&_ul]:list-disc [&_ul]:pl-5 [&_li]:marker:text-glow [&_li]:text-[15px] [&_li]:leading-[1.5] [&_li]:text-mist [&_p]:text-[15px] [&_p]:text-mist">
           <h3>What we check first</h3>
           <ul>
             <li>Each distinct practice inquiry has a page that answers it</li>
@@ -65,14 +81,14 @@ const faqs = [
       </div>
     </section>
 
-    <section id="results">
-      <div class="page-container">
-        <p class="eyebrow">Published proof</p>
-        <h2>A legal campaign you can <span>check in public</span></h2>
-        <p class="lead">The case study compares two 90-day periods in Search Console for an anonymized personal-injury firm. It records search performance rather than signed matters, and we present it as this firm's result, not a forecast for every legal market.</p>
-        <div class="results-grid single">
-          <article class="result-card">
-            <p class="result-tag">Legal · Personal injury</p>
+    <section id="results" class="bg-tint text-ink">
+      <div class="mx-auto w-full max-w-[1200px] px-6 py-[72px] flex flex-col gap-4 text-[17px] leading-[1.6] text-ink-soft [&_p_a]:text-ink [&_p]:m-0 [&_p_a]:font-semibold [&_p_a]:underline [&_p_a]:underline-offset-4 gap-6">
+        <p class="m-0 text-xs font-semibold uppercase tracking-[0.14em] text-ember">Published proof</p>
+        <h2 class="m-0 max-w-[880px] font-display text-[clamp(28px,2.8vw,38px)] font-bold leading-[1.1] tracking-[-0.02em] text-balance text-ink [&_span]:text-forge-deep">A legal campaign you can <span>check in public</span></h2>
+        <p class="m-0 max-w-[780px]">The case study compares two 90-day periods in Search Console for an anonymized personal-injury firm. It records search performance rather than signed matters, and we present it as this firm's result, not a forecast for every legal market.</p>
+        <div class="mt-3 grid max-w-[760px] gap-4" style="grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))">
+          <article class="flex flex-col gap-2.5 rounded-[14px] border p-[22px] border-tint-line bg-white [&_h3]:text-ink [&_p]:text-ink-soft [&_h3]:m-0 [&_h3]:font-display [&_h3]:text-xl [&_h3]:font-bold [&_h3]:leading-tight [&_p]:m-0 [&_p]:text-[15px] [&_p]:leading-[1.55] [&_h3]:text-forge-deep [&_h3]:text-2xl [&_a]:mt-auto [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center [&_a]:text-[15px] [&_a]:font-semibold [&_a]:text-ink [&_a]:underline [&_a]:underline-offset-4">
+            <p class="!text-xs font-semibold uppercase tracking-[0.1em] !text-ember">Legal · Personal injury</p>
             <h3>+106.5% organic clicks</h3>
             <p>A personal-injury law firm rose from 1,000 to 2,065 organic clicks (31 May to 28 August 2026 against the previous 90 days) on impressions up only 11.6%. CTR rose from 0.33% to 0.60% and average position improved from 20.0 to 17.3, so more of the people who saw the firm chose to click. The published case does not identify the jurisdiction or isolate the effect of individual page changes.</p>
             <a href="/case-studies/injury-law-organic-growth/">Read the case study</a>
@@ -81,45 +97,45 @@ const faqs = [
       </div>
     </section>
 
-    <section class="pf-section" id="legal-start">
-      <div class="pf-wrap">
-        <p class="eyebrow">How to start</p>
-        <h2>Three steps, with <span>your reviewer in control</span></h2>
-        <p class="pf-lede">Nothing about the law is published until a lawyer at the firm has approved it. The process is built around that rule.</p>
-        <ol class="pf-steps">
-          <li><strong>Send the site and the practice areas</strong><span>Your priority practice areas, the jurisdictions you serve and the name of the person who will review the copy. We need no confidential client files.</span></li>
-          <li><strong>We assess the pages and the first contact</strong><span>We check whether each practice inquiry has a page that answers it, whether biographies match the lawyers doing the work, and whether calls, forms and consultations can be tracked.</span></li>
-          <li><strong>We draft, your reviewer approves, then it goes live</strong><span>Legal accuracy, advertising claims and intake wording are cleared by the firm before publication. The work is scoped in a written proposal.</span></li>
+    <section id="legal-start" class="bg-white text-ink">
+      <div class="mx-auto w-full max-w-[1200px] px-6 py-[72px] flex flex-col gap-4 text-[17px] leading-[1.6] text-ink-soft [&_p_a]:text-ink [&_p]:m-0 [&_p_a]:font-semibold [&_p_a]:underline [&_p_a]:underline-offset-4">
+        <p class="m-0 text-xs font-semibold uppercase tracking-[0.14em] text-ember">How to start</p>
+        <h2 class="m-0 max-w-[880px] font-display text-[clamp(28px,2.8vw,38px)] font-bold leading-[1.1] tracking-[-0.02em] text-balance text-ink [&_span]:text-forge-deep">Three steps, with <span>your reviewer in control</span></h2>
+        <p class="m-0 max-w-[780px]">Nothing about the law is published until a lawyer at the firm has approved it. The process is built around that rule.</p>
+        <ol class="m-0 mt-3 grid list-none gap-5 p-0 [counter-reset:step]" style="grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))">
+          <li class="relative flex flex-col gap-2 border-t-2 border-forge pt-4 [counter-increment:step] before:font-display before:text-sm before:font-bold before:text-ember before:content-[counter(step,decimal-leading-zero)] [&_strong]:font-display [&_strong]:text-lg [&_strong]:leading-snug [&_strong]:text-ink [&_span]:text-ink-soft [&_span]:text-[15px] [&_span]:leading-[1.55]"><strong>Send the site and the practice areas</strong><span>Your priority practice areas, the jurisdictions you serve and the name of the person who will review the copy. We need no confidential client files.</span></li>
+          <li class="relative flex flex-col gap-2 border-t-2 border-forge pt-4 [counter-increment:step] before:font-display before:text-sm before:font-bold before:text-ember before:content-[counter(step,decimal-leading-zero)] [&_strong]:font-display [&_strong]:text-lg [&_strong]:leading-snug [&_strong]:text-ink [&_span]:text-ink-soft [&_span]:text-[15px] [&_span]:leading-[1.55]"><strong>We assess the pages and the first contact</strong><span>We check whether each practice inquiry has a page that answers it, whether biographies match the lawyers doing the work, and whether calls, forms and consultations can be tracked.</span></li>
+          <li class="relative flex flex-col gap-2 border-t-2 border-forge pt-4 [counter-increment:step] before:font-display before:text-sm before:font-bold before:text-ember before:content-[counter(step,decimal-leading-zero)] [&_strong]:font-display [&_strong]:text-lg [&_strong]:leading-snug [&_strong]:text-ink [&_span]:text-ink-soft [&_span]:text-[15px] [&_span]:leading-[1.55]"><strong>We draft, your reviewer approves, then it goes live</strong><span>Legal accuracy, advertising claims and intake wording are cleared by the firm before publication. The work is scoped in a written proposal.</span></li>
         </ol>
       </div>
     </section>
 
-    <section id="included">
-      <div class="page-container">
-        <p class="eyebrow">What the work covers</p>
-        <h2>What <span>law firm SEO</span> should cover</h2>
-        <div class="fit-grid">
-          <article class="fit-card">
+    <section id="included" class="bg-ink text-white">
+      <div class="mx-auto w-full max-w-[1200px] px-6 py-[72px] flex flex-col gap-4 text-[17px] leading-[1.6] text-mist [&_p_a]:text-white [&_p]:m-0 [&_p_a]:font-semibold [&_p_a]:underline [&_p_a]:underline-offset-4 gap-6">
+        <p class="m-0 text-xs font-semibold uppercase tracking-[0.14em] text-glow">What the work covers</p>
+        <h2 class="m-0 max-w-[880px] font-display text-[clamp(28px,2.8vw,38px)] font-bold leading-[1.1] tracking-[-0.02em] text-balance text-white [&_span]:text-glow">What <span>law firm SEO</span> should cover</h2>
+        <div class="mt-3 grid gap-4" style="grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))">
+          <article class="flex flex-col gap-2.5 rounded-[14px] border p-[22px] border-white/15 bg-white/5 [&_h3]:text-white [&_p]:text-mist [&_h3]:m-0 [&_h3]:font-display [&_h3]:text-xl [&_h3]:font-bold [&_h3]:leading-tight [&_p]:m-0 [&_p]:text-[15px] [&_p]:leading-[1.55]">
             <h3>Practice-area pages first</h3>
             <p>We compare the questions behind injury, family, employment or property searches with your existing coverage. A practice page should say which matters you take, who they are for, what happens first and how fees work. Separate pages make sense where the service and the client's decision differ; closely related questions are often better answered together.</p>
           </article>
-          <article class="fit-card">
+          <article class="flex flex-col gap-2.5 rounded-[14px] border p-[22px] border-white/15 bg-white/5 [&_h3]:text-white [&_p]:text-mist [&_h3]:m-0 [&_h3]:font-display [&_h3]:text-xl [&_h3]:font-bold [&_h3]:leading-tight [&_p]:m-0 [&_p]:text-[15px] [&_p]:leading-[1.55]">
             <h3>Lawyer pages that do a job</h3>
             <p>A prospective client should see who handles the matter, their role and their current credentials. The firm supplies and checks admissions, memberships, experience and contact details. We connect each biography to the practice pages that lawyer is responsible for.</p>
           </article>
-          <article class="fit-card">
+          <article class="flex flex-col gap-2.5 rounded-[14px] border p-[22px] border-white/15 bg-white/5 [&_h3]:text-white [&_p]:text-mist [&_h3]:m-0 [&_h3]:font-display [&_h3]:text-xl [&_h3]:font-bold [&_h3]:leading-tight [&_p]:m-0 [&_p]:text-[15px] [&_p]:leading-[1.55]">
             <h3>Offices and jurisdiction coverage</h3>
             <p>An office address and a jurisdiction served mean different things. Pages should say where the firm is based and where it can act. Google Business Profile eligibility is assessed separately; representing clients in a city does not create an office there.</p>
           </article>
-          <article class="fit-card">
+          <article class="flex flex-col gap-2.5 rounded-[14px] border p-[22px] border-white/15 bg-white/5 [&_h3]:text-white [&_p]:text-mist [&_h3]:m-0 [&_h3]:font-display [&_h3]:text-xl [&_h3]:font-bold [&_h3]:leading-tight [&_p]:m-0 [&_p]:text-[15px] [&_p]:leading-[1.55]">
             <h3>Trust on the page</h3>
             <p>Approved credentials, relevant experience and contact details belong beside the service explanation. Testimonials and case examples need permission and review under the rules that apply to the firm. We will not write promises about outcomes or comparisons with other firms that cannot be supported.</p>
           </article>
-          <article class="fit-card">
+          <article class="flex flex-col gap-2.5 rounded-[14px] border p-[22px] border-white/15 bg-white/5 [&_h3]:text-white [&_p]:text-mist [&_h3]:m-0 [&_h3]:font-display [&_h3]:text-xl [&_h3]:font-bold [&_h3]:leading-tight [&_p]:m-0 [&_p]:text-[15px] [&_p]:leading-[1.55]">
             <h3>Intake that can be measured</h3>
             <p>We agree the minimum information needed for first contact and who receives it. An ordinary marketing form should not ask for a detailed, sensitive case history. The firm approves privacy notices, handling and any tracking before the route goes live.</p>
           </article>
-          <article class="fit-card">
+          <article class="flex flex-col gap-2.5 rounded-[14px] border p-[22px] border-white/15 bg-white/5 [&_h3]:text-white [&_p]:text-mist [&_h3]:m-0 [&_h3]:font-display [&_h3]:text-xl [&_h3]:font-bold [&_h3]:leading-tight [&_p]:m-0 [&_p]:text-[15px] [&_p]:leading-[1.55]">
             <h3>Technical and schema basics</h3>
             <p>We check crawl access, speed and mobile usability, and recommend LegalService or FAQ markup only where the visible page supports it.</p>
           </article>
@@ -127,95 +143,39 @@ const faqs = [
       </div>
     </section>
 
-    <section>
-      <div class="page-container two-column">
-        <div>
-          <p class="eyebrow">Fit</p>
-          <h2>Right when the firm can name its <span>practice areas</span></h2>
+    <section class="bg-white text-ink">
+      <div class="mx-auto w-full max-w-[1200px] px-6 py-[72px] flex flex-wrap items-start gap-x-14 gap-y-10">
+        <div class="min-w-0 flex-[1_1_560px] flex flex-col gap-4 text-[17px] leading-[1.6] text-ink-soft [&_p_a]:text-ink [&_p]:m-0 [&_p_a]:font-semibold [&_p_a]:underline [&_p_a]:underline-offset-4">
+          <p class="m-0 text-xs font-semibold uppercase tracking-[0.14em] text-ember">Fit</p>
+          <h2 class="m-0 max-w-[880px] font-display text-[clamp(28px,2.8vw,38px)] font-bold leading-[1.1] tracking-[-0.02em] text-balance text-ink [&_span]:text-forge-deep">Right when the firm can name its <span>practice areas</span></h2>
           <p>Take an employment practice. An illustrative page brief might distinguish employee advice from employer support, explain the initial consultation and link the responsible lawyer. The firm supplies the accurate scope, fee information where appropriate and approved next-step wording. That page will do more for the firm than another general employment-law article.</p>
         </div>
-        <div class="panel">
+        <div class="flex min-w-0 flex-[0_1_380px] flex-col gap-3 rounded-[18px] bg-ink p-7 text-white [&_h3]:m-0 [&_h3]:font-display [&_h3]:text-lg [&_h3]:font-bold [&_h3]:text-white [&_ul]:m-0 [&_ul]:flex [&_ul]:flex-col [&_ul]:gap-2.5 [&_ul]:list-disc [&_ul]:pl-5 [&_li]:marker:text-glow [&_li]:text-[15px] [&_li]:leading-[1.5] [&_li]:text-mist [&_p]:text-[15px] [&_p]:text-mist">
           <h3>Not the right fit when</h3>
           <p>the firm cannot assign a legal reviewer or approve how inquiries are collected. Those responsibilities need settling before we publish new service claims or add tracking to intake.</p>
         </div>
       </div>
     </section>
 
-    <section>
-      <div class="page-container">
-        <p class="eyebrow">Related work</p>
-        <h2><span>Useful next steps</span> from here</h2>
-        <div class="link-grid">
-          <a href="/construction-seo-services/"><span>Construction SEO</span>Separate support for a construction business, as distinct from a law firm advising one.</a>
-          <a href="/local-seo-for-google-maps-and-gbp/"><span>Local SEO</span>Maps, listings and location pages that match the offices you really have.</a>
-          <a href="/case-studies/injury-law-organic-growth/"><span>Injury-law case</span>The Search Console evidence behind this page, with its periods and limits.</a>
+    <section class="bg-tint text-ink">
+      <div class="mx-auto w-full max-w-[1200px] px-6 py-[72px] flex flex-col gap-4 text-[17px] leading-[1.6] text-ink-soft [&_p_a]:text-ink [&_p]:m-0 [&_p_a]:font-semibold [&_p_a]:underline [&_p_a]:underline-offset-4 gap-6">
+        <p class="m-0 text-xs font-semibold uppercase tracking-[0.14em] text-ember">Related work</p>
+        <h2 class="m-0 max-w-[880px] font-display text-[clamp(28px,2.8vw,38px)] font-bold leading-[1.1] tracking-[-0.02em] text-balance text-ink [&_span]:text-forge-deep"><span>Useful next steps</span> from here</h2>
+        <div class="mt-3 grid gap-4" style="grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))">
+          <a href="/construction-seo-services/" class="flex flex-col gap-1.5 rounded-[14px] border p-[22px] text-[15px] font-normal no-underline transition duration-200 hover:-translate-y-[3px] hover:border-forge border-tint-line bg-white text-ink-soft"><span class="font-display text-lg font-bold text-ink">Construction SEO</span>Separate support for a construction business, as distinct from a law firm advising one.</a>
+          <a href="/local-seo-for-google-maps-and-gbp/" class="flex flex-col gap-1.5 rounded-[14px] border p-[22px] text-[15px] font-normal no-underline transition duration-200 hover:-translate-y-[3px] hover:border-forge border-tint-line bg-white text-ink-soft"><span class="font-display text-lg font-bold text-ink">Local SEO</span>Maps, listings and location pages that match the offices you really have.</a>
+          <a href="/case-studies/injury-law-organic-growth/" class="flex flex-col gap-1.5 rounded-[14px] border p-[22px] text-[15px] font-normal no-underline transition duration-200 hover:-translate-y-[3px] hover:border-forge border-tint-line bg-white text-ink-soft"><span class="font-display text-lg font-bold text-ink">Injury-law case</span>The Search Console evidence behind this page, with its periods and limits.</a>
         </div>
       </div>
     </section>
 
-    <section>
-      <div class="page-container faq-layout">
-        <div>
-          <p class="eyebrow">FAQ</p>
-          <h2><span>Legal SEO</span> questions</h2>
-        </div>
-        <div class="faq-list">
-          {faqs.map((faq) => (
-            <details class="faq-item">
-              <summary>{faq.question}</summary>
-              <p>{faq.answer}</p>
-            </details>
-          ))}
-        </div>
-      </div>
-    </section>
+    <ProofResults />
 
-    <section>
-      <div class="page-container">
-        <div class="cta-card">
-          <h2>Want practice-area pages that bring <span>consultations</span>?</h2>
-          <p>Send the site, your priority practice areas, the jurisdictions you serve and the name of the person who will review the copy. We can assess the relevant pages and the first-contact route without needing confidential client files, and the work is then scoped in a written proposal.</p>
-          <div class="cta-actions">
-            <ButtonPrimary href="/contact/" text="Request an SEO Review" />
-            <ButtonSecondary href="/case-studies/" text="View Case Studies" />
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
+    <Section tone="white">
+      <SectionHeading eyebrow="FAQ" title="<span>Legal SEO</span> questions" />
+      <Faq items={faqs.map((faq) => ({ q: faq.question, a: `<p>${escapeHtml(faq.answer)}</p>` }))} />
+    </Section>
+    <CtaBand title="Want practice-area pages that bring <span>consultations</span>?" text="Send the site, your priority practice areas, the jurisdictions you serve and the name of the person who will review the copy. We can assess the relevant pages and the first-contact route without needing confidential client files, and the work is then scoped in a written proposal." primary={{ label: 'Request an SEO Review', href: '/contact/' }} secondary={{ label: 'View Case Studies', href: '/case-studies/' }} />
   <Footer slot="footer" />
 </MainLayout>
 
-<style>
-.service-page { background:#ffffff; color:#19212e; }
-.page-container { width:min(100% - 40px,1120px); margin:0 auto; }
-.service-page section { padding:78px 0; content-visibility:visible !important; }
-.service-page section:nth-child(even) { background:#ffffff; }
-.eyebrow { display:block; color:#b83e12; font-size:.78rem; font-weight:900; letter-spacing:.12em; text-transform:uppercase; margin-bottom:10px; }
-h2 { color:#19212e; font-size:clamp(2rem,4vw,3rem); line-height:1.05; margin:0 0 22px; }
-h3 { color:#19212e; font-size:1.16rem; margin:0 0 10px; }
-p, li { color:#465365; font-size:1.02rem; line-height:1.72; }
-a { color:#b83e12; }
-.lead { max-width:68ch; margin:0 0 28px; }
-.intro-grid, .two-column, .faq-layout { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr); gap:clamp(30px,5vw,60px); align-items:start; }
-.panel, .fit-card, .result-card, .faq-item, .cta-card { border:1px solid rgba(25, 33, 46, 0.09); background:rgba(255, 255, 255, 0.045); border-radius:24px; box-shadow:0 18px 48px rgba(25, 33, 46, 0.09); }
-.panel { padding:28px; }
-.panel ul { margin:0; padding-left:20px; }
-.fit-grid, .results-grid, .link-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
-.results-grid.single { grid-template-columns:1fr; max-width:720px; }
-.fit-card, .result-card, .link-grid a { padding:24px; }
-.result-tag { color:#b83e12; font-size:.78rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; margin:0 0 10px; }
-.result-card a { font-weight:800; }
-.link-grid a { color:inherit; text-decoration:none; border:1px solid rgba(25, 33, 46, 0.09); background:rgba(255, 255, 255, 0.045); border-radius:24px; }
-.link-grid span { display:block; color:#19212e; font-weight:900; margin-bottom:8px; }
-.faq-list { display:grid; gap:14px; }
-.faq-item summary { cursor:pointer; padding:22px 24px; color:#19212e; font-weight:900; list-style:none; }
-.faq-item summary::-webkit-details-marker { display:none; }
-.faq-item p { padding:0 24px 24px; margin:0; }
-.cta-card { text-align:center; padding:clamp(36px,6vw,68px); background:radial-gradient(circle at top left,rgba(240,98,42,.22),rgba(255, 255, 255, 0.045)); }
-.cta-actions { display:flex; justify-content:center; flex-wrap:wrap; gap:14px; margin-top:28px; }
-:global(.service-page .btn-primary), :global(.service-page .btn-secondary) { min-height:48px; }
-@media (max-width:920px){
-  .intro-grid,.two-column,.fit-grid,.results-grid,.link-grid,.faq-layout{grid-template-columns:1fr;}
-}
-</style>
