@@ -11,13 +11,13 @@ metaTitle: Website Cost in the Philippines | Bright Forge
 metaDescription: Philippine website costs run from freelancer templates to agency builds. Compare scope, CMS ownership and conversion, not one price for “a website”.
 ---
 
-**Short answer:** A website in the Philippines can cost anywhere from a basic freelancer brochure to several hundred thousand pesos for ecommerce or custom builds, using the market bands below. The price follows scope: templates, content, integrations, QA, redirects and who maintains it after launch. Compare written scopes, not headline numbers, and budget for upkeep.
+Anything from a basic freelancer brochure site to several hundred thousand pesos for ecommerce or a custom build. The market bands are below. What moves the price is scope: how many templates, who writes the content, which integrations, how much testing, whether anyone maps the redirects, and who maintains the site after launch. Compare written scopes, not headline numbers, and budget for upkeep from day one.
 
 Quotes for “a website” in the Philippines can be 15,000 PHP or 400,000 PHP and still sound like the same brief on the phone. They are not the same product. One is often a theme, five pages, and a handover PDF. The other is templates, content models, QA, redirects, and a site that can take an inquiry on a mid-range phone. Comparing those numbers without naming the scope is how businesses buy a brochure and then wonder why ads and SEO feel expensive.
 
 Treat the bands below as market ranges, not as a public rate card. Freelancers and agencies overlap. A senior freelancer can outrun a junior agency. A cheap agency can still be a freelancer with a logo. The decision is what has to exist on launch day, who owns the CMS, and what happens when something breaks.
 
-## What You Are Actually Buying
+## What The Quote Is Really For
 
 A website is not a design file. It is hosting, a CMS or a static build, templates, copy, forms, analytics, and the ability to change a page without calling a stranger. Price follows the number of unique templates, the complexity of the catalog or booking logic, the quality of the content, and how much testing anyone does before DNS cuts over.
 
@@ -95,7 +95,7 @@ A custom app is not a website quote with extra zeros. It is product work: users,
 
 Write the commercial job. Who must inquire or buy. Which devices they use. Which languages. Which URLs already earn clicks. Who will edit the site. What must work on day one versus phase two.
 
-Ask every vendor for the same artefacts. Sitemap. Template list. CMS and who owns the licenses. Staging URL. Redirect plan if you have an old site. Form and payment testing. Analytics and Search Console ownership in your accounts. A launch checklist. Warranty window for bugs.
+Ask every vendor for the same deliverables. Sitemap. Template list. CMS and who owns the licenses. Staging URL. Redirect plan if you have an old site. Form and payment testing. Analytics and Search Console ownership in your accounts. A launch checklist. Warranty window for bugs.
 
 Ask what they will not do. Vendors who promise SEO rankings, unlimited revisions, and a custom app inside a brochure fee are telling you the scope is fiction.
 
@@ -105,7 +105,7 @@ Do not pay the balance before you have production access in your name. Domain, h
 
 A cheaper quote that omits redirects, mobile form testing, and content is not cheaper. You will buy those later, often after rankings drop. A dearer quote that names those items is easier to audit.
 
-## What We Check Before Anyone Quotes A Rebuild
+## Before Anyone Quotes You A Rebuild
 
 Our own [development team](/development/) builds on Astro, WordPress and JavaScript frameworks, and our SEO work regularly starts where a rebuild went wrong. Before a business commissions a new site, we check which URLs already earn search clicks and inquiries, because those pages need a redirect map and launch tests whoever builds the replacement. Skipping that step is how a new website becomes a traffic incident.
 
@@ -121,7 +121,7 @@ When the current site is the constraint on marketing, putting budget into templa
 
 If you want a private read on whether the next peso belongs in a freelancer brief, an agency project, or a repair of what you already have, send the live URL, the old URL list if you have one, and the job the site must do. We can tell you which market band matches that job. [Get in touch](/contact/) with the brief rather than a request for a package price.
 
-## Frequently asked questions
+## Website Cost Questions
 
 ### How much does a website cost in the Philippines?
 

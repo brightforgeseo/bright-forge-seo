@@ -4,12 +4,12 @@
 // Figures must already be published on the same case page.
 import Section from './Section.astro';
 import { eyebrow } from './classes';
-interface Props { answer: string }
-const { answer } = Astro.props;
+interface Props { answer: string; label?: string }
+const { answer, label = 'The case in one paragraph' } = Astro.props;
 ---
 <Section pad="pt-10 pb-4" id="case-in-brief">
   <div class="flex max-w-[860px] flex-col gap-3 border-l-4 border-forge pl-5">
-    <p class:list={['m-0', eyebrow]}>This case in brief</p>
+    <p class:list={['m-0', eyebrow]}>{label}</p>
     <p class="m-0 text-[19px] leading-[1.6] text-ink [&_a]:font-semibold [&_a]:underline [&_a]:underline-offset-4 hover:[&_a]:text-ember" set:html={answer} />
   </div>
 </Section>

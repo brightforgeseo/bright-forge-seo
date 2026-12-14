@@ -13,7 +13,7 @@ metaDescription: Postcard, email, and video verification for Philippine Google B
 
 An unverified Google Business Profile is not a local SEO campaign. You cannot reliably edit the public details, answer reviews, or treat the listing as a commercial asset until Google accepts that you manage the business. In the Philippines that step often fails for boring reasons: the postcard never reaches the unit, the email in the prompt is an unused Gmail, or the video was filmed on the wrong kind of premises. We treat verification as operations, not as a ranking trick.
 
-**The short answer:** Google decides which verification methods a Philippine profile sees: phone or SMS, email, video recording, live video call or postcard. Use only the methods on screen, freeze the business name, address and category until it finishes, make sure mail can actually reach the address, and film one unedited take that proves location, existence and management.
+You do not get to choose how your Philippine profile is verified. Google picks the options: phone or SMS, email, a recorded video, a live video call or a postcard. Use whichever ones appear on screen. Then leave the business name, address and category alone until verification finishes, check that mail really reaches the address, and shoot one unedited video that shows the location, the business existing and you managing it.
 
 Google, not an agency, decides which method you see. The official [Google Business Profile Help](https://support.google.com/business/answer/7107242) page is the source for the current options. We do not invent a Philippines-only policy, and we do not tell you to force a method that the profile does not offer.
 
@@ -85,7 +85,7 @@ If Get verified returns, Google says it could not completely verify the business
 
 Do not let an agency, a freelancer, or a staff member keep the only login. After the profile is verified, add the people who should manage it as owners or managers, and keep the primary owner in the business. Google’s Help covers adding managers and working with third parties. We can operate a listing for you, but the proof of the business should stay with the business.
 
-## Frequently Asked Questions
+## GBP Verification Questions
 
 ### What do Google Business Profile services in the Philippines usually include?
 

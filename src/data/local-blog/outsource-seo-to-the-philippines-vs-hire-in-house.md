@@ -13,7 +13,7 @@ metaDescription: Compare outsourcing SEO to the Philippines with hiring in-house
 
 Companies frame this as a budget question and then act surprised when the cheaper option fails or the hire stalls. Cost matters. It is not the decision. The decision is whether you need a person on your payroll who owns search, or a delivery team that already has writers, technical specialists, and a reporting rhythm, while someone in your company still owns the strategy.
 
-**The short answer:** outsource SEO to the Philippines when you need several skills at once (technical, content, on-page and reporting) and can name one person on your side who owns strategy and approvals. Hire in-house when search is core to the product and someone must sit in engineering meetings every week. Many companies do best with both.
+Outsource SEO to the Philippines when you need several skills at once (technical, content, on-page, reporting) and you have one person on your side who owns the strategy and signs off changes. Hire in-house when search is core to the product and someone has to sit in engineering meetings every week. Plenty of companies end up doing both, and that is often the right call.
 
 We work from Quezon City with clients at home and overseas, so we see both models up close: businesses that should have hired, and businesses that hired too early and now have one overloaded generalist plus a tool stack nobody else can log into.
 
@@ -131,13 +131,13 @@ Run a 90-day test with a finite scope: one section of the site, a technical punc
 
 Keep strategy named. If that name is internal, budget for their time. If that name is the vendor, budget for your review time anyway.
 
-## How We Set Up an Outsourced Engagement
+## What That Split Looks Like With Us
 
-Our own setup follows the split above. Strategy on client accounts is led by Ben Lowe, our SEO Director, who has more than 15 years in SEO. Every engagement starts with a preliminary review of the site, then a written proposal that states the work, the reporting, the billing currency and the term. Once work starts, every action goes into a shared SEO Management Sheet with the person accountable for it, so an overseas client can see what was done overnight without waiting for a call. Technical work arrives as fix briefs naming the affected URLs, the change and the test that shows it worked.
+We run outsourced work the way this article describes. Ben Lowe, our SEO Director, owns strategy on client accounts, with more than 15 years in SEO behind him. Every engagement starts with a preliminary review of the site, then a written proposal that states the work, the reporting, the billing currency and the term. Once work starts, every action goes into a shared SEO Management Sheet with the person accountable for it, so an overseas client can see what was done overnight without waiting for a call. Developers get technical work as briefs they can act on without a meeting: the URLs, the change and the test.
 
 If you are an agency rather than an end client, the same team can deliver under your brand through our [white label SEO services](/white-label-seo-services-philippines/), where you keep the client relationship and we handle delivery with senior review.
 
-## Frequently Asked Questions
+## Outsourcing Questions
 
 ### Is it safe to outsource SEO to the Philippines?
 

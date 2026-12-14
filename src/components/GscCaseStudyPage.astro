@@ -35,6 +35,15 @@ const proofItems = caseProofItems(
   `Search Console, ${data.period}`,
   'Previous 90 days'
 );
+const copy = {
+  answerLabel: data.answerLabel ?? 'The case in one paragraph',
+  problemLabel: data.problemLabel ?? 'The search problem',
+  readingLabel: data.readingLabel ?? 'How we read it',
+  tableTitle: data.tableTitle ?? 'Two 90-day periods, side by side',
+  boundaryTitle: data.boundaryTitle ?? 'What these numbers cannot tell you',
+  ctaTitle: data.ctaTitle ?? 'Find the search demand already within reach.',
+  ctaText: data.ctaText ?? 'Send us the site. We will look at the pages, the queries and whatever is technically in the way, then tell you what we would fix first.',
+};
 const tile = 'flex flex-col gap-1.5 rounded-[14px] border border-line bg-white p-[22px]';
 ---
 
@@ -53,7 +62,7 @@ const tile = 'flex flex-col gap-1.5 rounded-[14px] border border-line bg-white p
     <Fragment slot="actions"><ButtonPrimary href="#results" text="View the evidence" /><ButtonSecondary href="/contact/" text="Discuss your search growth" /></Fragment>
   </CaseStudyHero>
 
-  {data.answer && <CaseAnswer answer={data.answer} />}
+  {data.answer && <CaseAnswer answer={data.answer} label={copy.answerLabel} />}
 
   <Section pad="pt-2 pb-14">
     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="Case study results">
@@ -65,20 +74,20 @@ const tile = 'flex flex-col gap-1.5 rounded-[14px] border border-line bg-white p
     <SectionHeading eyebrow="Redacted Search Console evidence" title={escapeHtml(data.evidenceHeading)} text={data.evidenceIntro} />
     <figure class="m-0 flex flex-col gap-3 overflow-hidden rounded-[18px] border border-tint-line bg-white p-2.5">
       <img src={data.evidenceImage} alt={data.evidenceAlt} width="1600" height="900" loading="eager" decoding="async" class="block h-auto w-full rounded-xl" />
-      <figcaption class="px-2 pb-1 text-sm text-ink-mute">Google Search Console performance evidence. The property, the queries and the client identity are redacted.</figcaption>
+      <figcaption class="px-2 pb-1 text-sm text-ink-mute">A Search Console screenshot with the property, the queries and the client name blacked out.</figcaption>
     </figure>
   </Section>
 
   <Section tone="tint">
     <div class="flex flex-wrap gap-x-14 gap-y-6">
-      <div class="flex min-w-0 flex-[1_1_320px] flex-col gap-3"><p class:list={['m-0', eyebrow]}>The search problem</p><h2 class:list={[h2, 'text-ink']}>{data.problemHeading}</h2></div>
+      <div class="flex min-w-0 flex-[1_1_320px] flex-col gap-3"><p class:list={['m-0', eyebrow]}>{copy.problemLabel}</p><h2 class:list={[h2, 'text-ink']}>{data.problemHeading}</h2></div>
       <div class="flex min-w-0 flex-[1.4_1_440px] flex-col gap-4 text-[17px] leading-[1.6] text-ink-soft [&_p]:m-0">{data.problem.map((paragraph) => <p>{paragraph}</p>)}</div>
     </div>
   </Section>
 
   <Section>
     <div class="flex flex-wrap gap-x-14 gap-y-6">
-      <div class="flex min-w-0 flex-[1_1_320px] flex-col gap-3"><p class:list={['m-0', eyebrow]}>Reading the result properly</p><h2 class:list={[h2, 'text-ink']}>{data.readingHeading}</h2></div>
+      <div class="flex min-w-0 flex-[1_1_320px] flex-col gap-3"><p class:list={['m-0', eyebrow]}>{copy.readingLabel}</p><h2 class:list={[h2, 'text-ink']}>{data.readingHeading}</h2></div>
       <div class="flex min-w-0 flex-[1.4_1_440px] flex-col gap-4 text-[17px] leading-[1.6] text-ink-soft [&_p]:m-0">{data.reading.map((paragraph) => <p>{paragraph}</p>)}</div>
     </div>
     <ul class="m-0 grid list-none gap-4 p-0 [grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))]">
@@ -87,17 +96,17 @@ const tile = 'flex flex-col gap-1.5 rounded-[14px] border border-line bg-white p
   </Section>
 
   <Section tone="tint">
-    <SectionHeading eyebrow="Before and after" title="90-day Search Console comparison" />
+    <SectionHeading eyebrow="Before and after" title={copy.tableTitle} />
     <div class="overflow-x-auto rounded-[14px] border border-tint-line bg-white"><table class="w-full min-w-[700px] border-collapse text-left [&_td]:border-b [&_td]:border-line [&_td]:px-5 [&_td]:py-4 [&_td]:text-[15px] [&_td]:text-ink-soft [&_tbody_th]:border-b [&_tbody_th]:border-line [&_tbody_th]:px-5 [&_tbody_th]:py-4 [&_tbody_th]:font-display [&_tbody_th]:font-semibold [&_tbody_th]:text-ink [&_thead_th]:border-b [&_thead_th]:border-line [&_thead_th]:px-5 [&_thead_th]:py-3.5 [&_thead_th]:text-xs [&_thead_th]:font-semibold [&_thead_th]:uppercase [&_thead_th]:tracking-[0.14em] [&_thead_th]:text-ink-mute [&_tr:last-child>*]:border-b-0"><thead><tr><th>Metric</th><th>Previous 90 days</th><th>Latest 90 days</th><th>Readout</th></tr></thead><tbody>{data.results.map((row) => <tr><th>{row.metric}</th><td>{row.before}</td><td>{row.after}</td><td>{row.note}</td></tr>)}</tbody></table></div>
   </Section>
 
   <Section tone="dark">
-    <div class="flex max-w-[780px] flex-col gap-3"><p class:list={['m-0', eyebrowDark]}>Evidence boundary</p><h2 class:list={[h2, 'text-white']}>What this case study does and does not prove</h2><p class="m-0 text-[17px] leading-[1.6] text-mist">{data.boundary}</p></div>
+    <div class="flex max-w-[780px] flex-col gap-3"><p class:list={['m-0', eyebrowDark]}>Evidence boundary</p><h2 class:list={[h2, 'text-white']}>{copy.boundaryTitle}</h2><p class="m-0 text-[17px] leading-[1.6] text-mist">{data.boundary}</p></div>
   </Section>
 
   {data.next && <CaseNext {...data.next} />}
 
-  <CtaBand eyebrow="Your next move" title="Find the search demand already within reach." text="Send us your site and we will review the pages, query patterns and technical barriers holding useful search visibility back, then tell you which to fix first." primary={{ label: 'Request an SEO review', href: '/contact/' }} />
+  <CtaBand eyebrow="Similar problem?" title={copy.ctaTitle} text={copy.ctaText} primary={{ label: 'Request an SEO review', href: '/contact/' }} />
   <ContactBand />
   <Footer slot="footer" />
 </MainLayout>

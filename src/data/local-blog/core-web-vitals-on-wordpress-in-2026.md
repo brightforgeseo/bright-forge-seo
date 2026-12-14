@@ -11,7 +11,7 @@ metaTitle: Core Web Vitals on WordPress in 2026 | Bright Forge
 metaDescription: LCP, INP and CLS on WordPress: field thresholds, theme and plugin causes, and how we measure without inventing scores. Send the URL to check field data.
 ---
 
-**Short answer:** to pass Core Web Vitals on WordPress in 2026, fix the three field metrics Google actually uses: LCP under 2.5 seconds, INP under 200 milliseconds and CLS under 0.1, measured on real Chrome visits. On most WordPress sites that means a lighter hero image, fewer plugin scripts and reserved space for ads, embeds and banners.
+Google scores WordPress sites on three field metrics, and only three: LCP under 2.5 seconds, INP under 200 milliseconds and CLS under 0.1, all taken from real Chrome visits. On most of the WordPress sites we open, passing them comes down to a lighter hero image, fewer plugin scripts, and space reserved for the ads, embeds and banners that shove the layout around.
 
 Core Web Vitals in 2026 are still three field metrics: Largest Contentful Paint, Interaction to Next Paint, and Cumulative Layout Shift. Google Search uses the Chrome User Experience Report, at the 75th percentile of real visits over a roughly 28-day window. A lab Lighthouse run is a debugger. It is not the ranking dataset.
 
@@ -99,7 +99,7 @@ If the origin has no CrUX data yet, we still fix the same causes, and we say pla
 
 ## Where This Fits In A Wider Speed Review
 
-Vitals are one part of how a service site performs. For the customer journey around them (which pages to test first, which features to keep, how to protect the inquiry form while scripts are delayed) read our guide to [site speed optimization for service businesses](/blog/site-speed-optimisation-for-service-businesses/). If the slow template is also showing security warnings, treat that separately: [site security issues that can hurt SEO](/blog/site-security-issues-that-can-hurt-seo/) explains how to tell the two apart.
+Vitals are one part of how a service site performs. For everything around them (which pages to test first, which features to keep, how to protect the inquiry form while scripts are delayed) read our guide to [site speed optimization for service businesses](/blog/site-speed-optimisation-for-service-businesses/). If the slow template is also showing security warnings, treat that separately: [site security issues that can hurt SEO](/blog/site-security-issues-that-can-hurt-seo/) explains how to tell the two apart.
 
 When we take on a WordPress performance problem, each finding goes to the developer as a fix brief: the URL group, the element or script responsible, the change required and the test that will show it worked. We check the live page after release rather than accepting a lab screenshot, and a [technical SEO audit](/seo-audit-services/) is the usual starting point when the cause is not yet clear.
 
@@ -111,7 +111,7 @@ Page experience is a quality signal among others. A fast page that is the wrong 
 
 If mobile LCP, INP, or CLS is in the red in Search Console, [send the URL](/contact/). We will read the field report you already have, name the element or script that is in the way, and only then talk about theme, hosting, or plugins.
 
-## Frequently asked questions
+## WordPress Vitals Questions
 
 ### What is the best way to optimize Core Web Vitals on WordPress in 2026?
 

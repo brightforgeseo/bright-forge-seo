@@ -11,7 +11,7 @@ metaTitle: SEO for BPO Firms in the Philippines | Bright Forge
 metaDescription: SEO for Philippine BPO and IT-BPM firms: buyer queries, capability pages, compliance proof, and the difference between hiring traffic and client demand.
 ---
 
-**Short answer:** SEO for a Philippine BPO has to serve two audiences on one domain: job seekers and overseas buyers. Separate the careers pages from the capability pages, build service pages procurement teams can evaluate, keep office and entity facts consistent across sites, and measure qualified sales inquiries rather than total traffic, because careers searches will always dominate volume.
+A BPO site has two audiences fighting over one domain: job seekers and overseas buyers. Keep the careers pages apart from the capability pages. Write service pages a procurement team can actually evaluate. Keep office and entity facts identical across sites. And measure qualified sales inquiries, not total traffic, because careers searches will outnumber buyer searches every single month.
 
 Philippine BPO search is two markets sharing one domain. One market is talent: people looking for shifts, sites, and salaries. The other is buyers: operations, procurement, and founders in the US, UK, Australia, and the region who need a partner for customer experience, back office, IT, healthcare information, or a specialized process. SEO that treats those as the same job will fill the careers inbox and starve the sales pipeline.
 
@@ -41,7 +41,7 @@ Case studies should name the problem, the constraint, the operating model, and t
 
 People pages help when they are true. A delivery lead, a security owner, a workforce lead, and a named commercial contact beat a stock photo labeled “Our Experts”. If the site is anonymous, the RFP will treat you as interchangeable.
 
-Careers can stay on the domain. They should not cannibalise the commercial templates. Separate titles, separate hubs, and internal links that send applicants to jobs and buyers to capabilities. If every blog post is a recruiting story, Google will believe you are a jobs board. That belief is hard to unwind.
+Careers can stay on the domain. They should not cannibalize the commercial templates. Separate titles, separate hubs, and internal links that send applicants to jobs and buyers to capabilities. If every blog post is a recruiting story, Google will believe you are a jobs board. That belief is hard to unwind.
 
 ## Technical And Entity Hygiene For A Multi-Site Operator
 
@@ -73,9 +73,9 @@ Sales has to define a qualified inquiry. A student asking for a plant tour, a ve
 
 [SEO services for Philippine businesses](/seo-services-philippines/) still apply at the foundation: crawl, titles, internal links, and pages that match intent. The BPO layer on top is buyer language, proof, and not letting recruitment own the domain.
 
-## How We Approach A B2B Site Like This
+## Sorting Buyers From Job Seekers First
 
-For B2B sites with long sales cycles, our first job is to separate the searches that come from buyers from the ones that do not, then check whether the capability pages answer what a buyer needs to shortlist a partner. Each finding goes into a 90-day roadmap with its evidence and priority, and each change is logged in the SEO Management Sheet so movement can be checked later against what shipped.
+On a B2B site with a long sales cycle, our first job is to separate the searches that come from buyers from the ones that do not, then check whether the capability pages answer what a buyer needs to shortlist a partner. Each finding goes into a 90-day roadmap with its evidence and priority, and each change is logged in the SEO Management Sheet so movement can be checked later against what shipped.
 
 Our published B2B case shows why reporting has to separate visibility from value. [Conscient](/case-studies/consulting-firm-seo/), a UK B2B consultancy, recorded 13.2K to 15.7K organic clicks across two six-month windows while click-through rate fell from 3.3% to 2.1%. Impressions nearly doubled, and the case study says plainly that much of the new visibility came from searches that rarely produced a click.
 

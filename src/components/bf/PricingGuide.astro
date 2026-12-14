@@ -6,7 +6,7 @@ import Section from './Section.astro';
 import SectionHeading from './SectionHeading.astro';
 import Button from './Button.astro';
 import { autoGrid } from './classes';
-interface Tier { name: string; bestFor: string; includes: string[]; drivers: string; timeline?: string }
+interface Tier { name: string; bestFor: string; includes: string[]; drivers: string; timeline?: string; /** Price line; defaults to a written quote */ price?: string }
 interface Props {
   id?: string;
   eyebrow?: string;
@@ -36,7 +36,7 @@ const { id = 'pricing', eyebrow = 'Pricing', title, intro, tiers, notes = [], ct
         <p class="m-0 text-[15px] leading-[1.55] text-ink-soft"><strong class="text-ink">What moves the price:</strong> {t.drivers}</p>
         {t.timeline && <p class="m-0 text-[15px] leading-[1.55] text-ink-soft"><strong class="text-ink">Timeline:</strong> {t.timeline}</p>}
         <div class="mt-auto flex flex-col gap-3 border-t border-line pt-4">
-          <p class="m-0 font-display text-lg font-bold text-ink">Price: written quote after a preliminary review</p>
+          <p class="m-0 font-display text-lg font-bold text-ink">{t.price ?? 'Price: quoted in writing once we have seen the site'}</p>
           <div><Button href={ctaHref}>Request a quote</Button></div>
         </div>
       </article>

@@ -11,7 +11,7 @@ metaTitle: Soft 404s in Search Console: What They Mean | Bright Forge
 metaDescription: Why Google flags soft 404s, how to tell empty templates from real pages, and which status code to return. Send the URL if the report is growing.
 ---
 
-**Short answer:** a soft 404 is a URL that returns a 200 "success" status but looks empty, missing or useless to Google, so Search Console excludes it from the index. Fix it by deciding what the URL should be: return a real 404 or 410 if the content is gone, 301 to a close replacement if it moved, or restore real content if the page should exist.
+A soft 404 is a URL that answers "200 OK" but looks empty, missing or useless to Google, so Search Console leaves it out of the index. The fix is a decision about what that URL is supposed to be. Gone? Return a real 404 or 410. Moved? 301 it to the closest replacement. Meant to exist? Put real content back on it.
 
 A soft 404 is not a broken server. It is a URL that tells a person the page is missing, empty, or useless, while the HTTP status still says success. Google's indexing pipeline then treats the document as an error page even though the response code was 200. Search Console surfaces that judgement in the Page Indexing report so you stop arguing with a green status code.
 
@@ -47,9 +47,9 @@ Patterns matter more than single URLs. If every hit is `/search?q=`, the interna
 
 We also compare against [what a proper SEO audit should include](/blog/why-most-seo-audits-miss-the-real-problems/): log-file evidence that Googlebot is still requesting the URLs, sitemap membership that should have been removed, and internal links that still advertise the empty address. Fixing the template without removing those advertisements just recreates the report.
 
-## What We Hand Over
+## One Brief Per Template, Not Per URL
 
-For each template behind the report we write one fix brief: the URL pattern, the outcome we chose (404, 410, 301 to a named destination, or restore content), the change required in the CMS, server or CDN, and the test that proves it (the status code on a sample of URLs, then URL Inspection). The change is logged with its live date so the Page Indexing report can be read against it later. Soft 404s on empty filter pages are usually part of a wider [faceted navigation](/blog/faceted-navigation-seo-without-index-bloat/) problem, and a growing report is one of the first things we check in an [SEO audit](/seo-audit-services/).
+We write one fix brief for each template behind the report: the URL pattern, the outcome we chose (404, 410, 301 to a named destination, or restore content), the change required in the CMS, server or CDN, and the test that proves it (the status code on a sample of URLs, then URL Inspection). The change is logged with its live date so the Page Indexing report can be read against it later. Soft 404s on empty filter pages are usually part of a wider [faceted navigation](/blog/faceted-navigation-seo-without-index-bloat/) problem, and a growing report is one of the first things we check in an [SEO audit](/seo-audit-services/).
 
 ## Choose An Outcome, Then Pick A Status Code
 
@@ -95,7 +95,7 @@ Only then request reindexing on representative URLs. The Page Indexing report la
 
 [Technical SEO](/technical-seo-services-philippines/) work on this issue is mostly classification: missing versus moved versus empty-but-supposed-to-exist. Once that is decided, the codes are simple. If the report is still growing after a theme change or a catalog import, [send us a sample of the flagged URLs](/contact/). We will tell you which template is lying about being a page.
 
-## Frequently asked questions
+## Soft 404 Questions
 
 ### What does soft 404 mean?
 

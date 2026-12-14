@@ -14,7 +14,7 @@ Local businesses want new Google reviews on a regular rhythm. That rhythm is rev
 
 We help clients build a request habit after real jobs. We do not write reviews, we do not pay for them, we do not filter by star rating, and we do not run devices or emulators to look like many customers. If a vendor offers a package of Google reviews, the answer is no.
 
-**The short answer:** review velocity is the steady pace of new, genuine Google reviews. Build it by asking every customer after a completed job, with a direct review link, no reward, no mention of stars and no filtering by mood. Respond to every review, report only policy violations, and never buy, script or gate reviews.
+Review velocity is just the steady pace at which new, genuine Google reviews arrive. You build it by asking every customer after a finished job. Send a direct review link. Offer no reward, say nothing about stars, and do not pick only the happy ones. Reply to every review. Report only the ones that break policy. Never buy, script or gate reviews.
 
 ## Why A Steady Flow Beats A One-Off Dump
 
@@ -84,7 +84,7 @@ If Google restricts the profile, follow their email and the appeal path. Do not 
 
 Extortion scams that threaten negative reviews have a separate reporting path in Google’s Help. Pay the scammer and you teach them the business works. We will not negotiate that for you.
 
-## How We Run This Without Theater
+## We Ask For Our Own Reviews The Same Way
 
 We set a simple process: after a completed job, send a neutral Google review invitation, no reward, no star mention, no required phrases. We train who is allowed to send it. We watch the live review feed for genuine new posts, not for a quota chart. We reply. We report only policy violations. We align the rest of [local SEO services](/local-seo-for-google-maps-and-gbp/) so the profile, NAP, and landing pages match the business those reviews describe.
 
