@@ -23,6 +23,41 @@
   background: radial-gradient(520px circle at var(--mx, 82%) var(--my, 72%), rgba(242, 101, 34, 0.16) 0%, rgba(242, 101, 34, 0) 70%);
 }
 
+/* The same grid and highlight behind the band directly under a hero (GridSpotlight, section variant).
+   The layer sits behind the band's content and takes no space. The highlight only shows while a mouse
+   is over the band; touch screens and reduced-motion visitors keep the static grid.
+   Bands can be far taller than a hero (a whole article), so here the lit grid and the glow are
+   fixed-size squares moved to the cursor instead of full-height masked layers: the same look, and the
+   repaint stays small whatever the band's height. */
+.bf-spot-host { position: relative; isolation: isolate; }
+.bf-section-spot { z-index: -1; overflow: hidden; --mx: -999px; --my: -999px; --bf-glow-a: 0.12; }
+.bf-section-spot[data-tone="tint"] { --bf-glow-a: 0.08; }
+.bf-section-spot[data-tone="dark"] { --bf-glow-a: 0.16; }
+.bf-section-spot[data-tone="dark"] .bf-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+}
+.bf-section-spot .bf-spot, .bf-section-spot .bf-glow { display: none; inset: auto; top: 0; left: 0; }
+.bf-section-spot .bf-spot {
+  width: 840px;
+  height: 840px;
+  transform: translate(calc(var(--mx) - 420px), calc(var(--my) - 420px));
+  background-position: calc(420px - var(--mx)) calc(420px - var(--my));
+  -webkit-mask-image: radial-gradient(420px circle at center, #000 0%, transparent 70%);
+  mask-image: radial-gradient(420px circle at center, #000 0%, transparent 70%);
+}
+.bf-section-spot .bf-glow {
+  width: 1040px;
+  height: 1040px;
+  transform: translate(calc(var(--mx) - 520px), calc(var(--my) - 520px));
+  background: radial-gradient(520px circle at center, rgba(242, 101, 34, var(--bf-glow-a)) 0%, rgba(242, 101, 34, 0) 70%);
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .bf-section-spot .bf-spot, .bf-section-spot .bf-glow { display: block; opacity: 0; transition: opacity 0.35s ease; }
+  .bf-spot-host:hover > .bf-section-spot .bf-spot, .bf-spot-host:hover > .bf-section-spot .bf-glow { opacity: 1; }
+}
+
 /* Hollow headline text */
 .bf-hollow {
   color: transparent;

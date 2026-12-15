@@ -2,18 +2,27 @@
 // markup, so every page still reads correctly with JavaScript off.
 
 // <bf-spotlight>: feeds the cursor position to the .bf-spot and .bf-glow layers.
+// The hero is itself the element. With data-host="parent" (GridSpotlight, section variant) the element
+// is only the layer behind a band, so it listens on the band and stays still for reduced-motion visitors.
 class BfSpotlight extends HTMLElement {
   connectedCallback() {
     if (window.matchMedia('(pointer: coarse)').matches) return;
+    const band = this.dataset.host === 'parent' ? this.parentElement : null;
+    const still = band ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
     let frame = 0;
-    this.addEventListener('pointermove', (ev) => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        const r = this.getBoundingClientRect();
-        this.style.setProperty('--mx', `${Math.round(ev.clientX - r.left)}px`);
-        this.style.setProperty('--my', `${Math.round(ev.clientY - r.top)}px`);
-      });
-    });
+    (band ?? this).addEventListener(
+      'pointermove',
+      (ev) => {
+        if (still?.matches || (band && ev.pointerType === 'touch')) return;
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => {
+          const r = this.getBoundingClientRect();
+          this.style.setProperty('--mx', `${Math.round(ev.clientX - r.left)}px`);
+          this.style.setProperty('--my', `${Math.round(ev.clientY - r.top)}px`);
+        });
+      },
+      { passive: true },
+    );
   }
 }
 

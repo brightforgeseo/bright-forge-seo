@@ -6,6 +6,7 @@
 // "actions" (buttons in place of primary/secondary), "note" (small lines under the trust strip),
 // default (extra content in the text column) and "aside" (right column when a page has no published figures).
 import Button from './Button.astro';
+import GridSpotlight from './GridSpotlight.astro';
 import ProofStage from './ProofStage.astro';
 import { container, eyebrow as eb, label } from './classes';
 import type { ProofItem } from './scripts/proof';
@@ -29,9 +30,7 @@ const pick = pickerLabel ?? (items.length > 1 ? 'Pick a client, see the data' : 
 const hasAside = Astro.slots.has('aside');
 ---
 <bf-spotlight class="relative block overflow-hidden bg-white text-ink">
-  <div aria-hidden="true" class="bf-grid pointer-events-none absolute inset-0 opacity-45"></div>
-  <div aria-hidden="true" class="bf-grid bf-spot pointer-events-none absolute inset-0"></div>
-  <div aria-hidden="true" class="bf-glow pointer-events-none absolute inset-0"></div>
+  <GridSpotlight />
   <bf-proof data-variant="wide" data-items={JSON.stringify(items)} class:list={[container, 'relative flex flex-col gap-4 pt-9', items.length ? 'pb-7' : 'pb-16']}>
     <div class="flex flex-wrap items-start gap-x-10 gap-y-8">
       <div class="flex min-w-0 flex-[1_1_640px] flex-col gap-[18px]">
