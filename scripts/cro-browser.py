@@ -4,6 +4,7 @@ import json
 import time
 import traceback
 import mimetypes
+import os
 from pathlib import Path
 from urllib.parse import urlparse, parse_qs
 from playwright.sync_api import sync_playwright, expect
@@ -265,15 +266,28 @@ def sharedforms(browser):
                     route.fulfill(status=500 if len(posts)==1 else 200,body='Local mock only')
                 else:guard(route)
             c.route('**/*',intercept)
-            if name=='popup-contact':p.clock.install()
             visit(p,'/')
             if name=='popup-contact':
-                p.clock.fast_forward(45000)
-                expect(p.get_by_role('dialog')).to_be_visible()
+                p.locator('.cl-primary[data-seo-plan]').first.click()
+                dialog=p.locator('dialog#contact-popup-overlay')
+                expect(dialog).to_be_visible()
+                dialog.locator('#popup-website').fill('https://example.invalid/about/')
+                dialog.locator('#popup-market').select_option('PH')
+                dialog.locator('[data-plan-next]').click()
+                choices=dialog.locator('label:has(input[type=checkbox][name=service])')
+                selected=[]
+                for i in range(2):
+                    choice=choices.nth(i)
+                    choice.click()
+                    expect(choice.locator('input')).to_be_checked()
+                    selected.append(choice.locator('input').input_value())
+                dialog.locator('[data-plan-next]').click()
+                expect(dialog.locator('#popup-email')).to_be_visible()
+                assert not posts, 'Going to the next step must not submit the form'
             f=fill(p,f'form[name="{name}"]')
             f.locator('button[type=submit]').click()
-            expect(f.locator('[role=alert]')).to_contain_text('try again')
-            expect(f.locator('[role=alert]')).to_be_focused()
+            expect(f.locator('[data-submit-error]')).to_contain_text('try again')
+            expect(f.locator('[data-submit-error]')).to_be_focused()
             expect(f.locator('input[name=email]')).to_have_value('local-cro@example.invalid')
             assert p.evaluate('window.__events.filter(e=>e[1]==="generate_lead").length')==0
             f.locator('button[type=submit]').click()
@@ -282,63 +296,87 @@ def sharedforms(browser):
             assert len([e for e in events if e[1]=='generate_lead'])==1
             assert len(posts)==2
             assert all(parse_qs(body)['form-name']==[name] for body in posts)
+            if name=='popup-contact':
+                for body in posts:
+                    payload=parse_qs(body)
+                    assert payload['website']==['https://example.invalid/about/']
+                    assert payload['market']==['PH']
+                    assert payload['service']==selected
+                    assert payload['services']
+                    assert payload['email']==['local-cro@example.invalid']
+                    assert payload['page_path']==['/']
+                assert 'local-cro@example.invalid' not in json.dumps(events)
             record(f'shared-form-retry:{name}:{size[0]}',{'status':'PASS','intercepted_posts':2,'real_posts':0,'accepted_leads':1})
             c.close()
 
 def popup(browser):
     for size in VIEWPORTS:
-        c=context(browser,size);p=c.new_page();visit(p,'/')
-        anchor=p.locator('.forge-actions a').first;anchor.focus()
-        start=time.monotonic()
-        assert p.locator('#contact-popup-overlay').get_attribute('aria-hidden')=='true'
-        p.wait_for_timeout(43500)
-        assert p.locator('#contact-popup-overlay').get_attribute('aria-hidden')=='true'
-        expect(p.locator('#contact-popup-overlay')).to_have_attribute('aria-hidden','false',timeout=6000)
-        elapsed=time.monotonic()-start
-        d=p.get_by_role('dialog');expect(d).to_be_visible();expect(p.locator('#popup-close')).to_be_focused()
-        assert d.get_attribute('aria-modal')=='true';assert d.get_attribute('aria-labelledby')=='popup-title'
-        assert p.evaluate('document.body.style.overflow')=='hidden'
-        for name in ['popup-name','popup-email','popup-phone','popup-message']:
-            expect(d.locator(f'label[for="{name}"]')).to_be_visible()
-        last=d.locator('.popup-privacy a');last.focus();p.keyboard.press('Tab');expect(p.locator('#popup-close')).to_be_focused()
-        p.keyboard.press('Shift+Tab');expect(last).to_be_focused()
-        # Actual keyboard traversal remains confined and focused controls scroll into view.
-        for _ in range(12):
-            p.keyboard.press('Tab')
-            assert p.evaluate('document.querySelector("[role=dialog]").contains(document.activeElement)')
-            r=p.evaluate('(()=>{const r=document.activeElement.getBoundingClientRect();return {top:r.top,bottom:r.bottom}})()')
-            assert r['top']>=0 and r['bottom']<=size[1],r
-        p.screenshot(path=str(OUT/'screenshots'/f'popup-45sec-{size[0]}.png'))
-        box=d.evaluate('(el)=>({height:el.clientHeight,scrollHeight:el.scrollHeight,top:el.getBoundingClientRect().top,bottom:el.getBoundingClientRect().bottom})')
-        assert box['top']>=0 and box['bottom']<=size[1],box
-        # Force a shorter viewport after the genuine timer observation to prove scrolling.
+        c=context(browser,size)
+        p=c.new_page()
+        p.clock.install()
+        visit(p,'/')
+        dialog=p.locator('dialog#contact-popup-overlay')
+        trigger=p.locator('.sm-review[data-seo-plan]' if size[0]>1000 else '.cl-primary[data-seo-plan]').first
+        trigger.focus()
+        # Passing the old 45-second threshold cannot open a dialog or steal focus.
+        p.clock.fast_forward(60000)
+        expect(dialog).to_be_hidden()
+        expect(trigger).to_be_focused()
+        trigger.press('Enter')
+        expect(dialog).to_be_visible()
+        assert dialog.evaluate("el => el.matches(':modal') && el.contains(document.activeElement)")
+        expect(dialog.locator('button[type=submit]')).to_be_hidden()
+        website=dialog.locator('#popup-website')
+        market=dialog.locator('#popup-market')
+        next_step=dialog.locator('[data-plan-next]')
+        back=dialog.locator('[data-plan-back]')
+        website.fill('https://example.invalid/about/')
+        market.select_option('APAC')
+        market.press('Tab')
+        assert dialog.evaluate('el => el.contains(document.activeElement)')
+        next_step.click()
+        choice=dialog.locator('label:has(input[type=checkbox][name=service])').first
+        choice.click()
+        service=choice.locator('input')
+        expect(service).to_be_checked()
+        back.click()
+        expect(website).to_have_value('https://example.invalid/about/')
+        expect(market).to_have_value('APAC')
+        next_step.click()
+        expect(service).to_be_checked()
+        next_step.click()
+        expect(next_step).to_be_hidden()
+        for field in ['popup-name','popup-email','popup-phone','popup-message']:
+            expect(dialog.locator('#'+field)).to_be_visible()
+        submit=dialog.locator('button[type=submit]')
+        expect(submit).to_be_visible()
+        # A short viewport must still let the visitor reach the final controls.
         p.set_viewport_size({'width':size[0],'height':500})
-        d.evaluate('(el)=>el.scrollTop=el.scrollHeight')
-        assert d.evaluate('(el)=>el.scrollTop')>0
-        last.focus();expect(last).to_be_in_viewport()
-        p.screenshot(path=str(OUT/'screenshots'/f'popup-scroll-{size[0]}.png'))
-        p.keyboard.press('Escape');expect(d).not_to_be_visible();expect(anchor).to_be_focused()
-        assert p.evaluate('document.body.style.overflow')==''
-        assert not p.locator('main').evaluate('(el)=>el.inert')
-        # New contexts retain real close and backdrop paths, fast-forwarding only timer.
-        record(f'popup-real45-keyboard-scroll:{size[0]}',{'status':'PASS','elapsed_since_load_seconds':elapsed,'initial_box':box,'short_height_scroll':True})
-        c.close()
-        for action in ['close','backdrop']:
-            c=context(browser,size);p=c.new_page();p.clock.install();visit(p,'/');p.clock.fast_forward(45000)
-            expect(p.get_by_role('dialog')).to_be_visible()
-            if action=='close':p.locator('#popup-close').click()
-            else:p.locator('#contact-popup-overlay').click(position={'x':2,'y':2})
-            expect(p.get_by_role('dialog')).not_to_be_visible()
-            record(f'popup-{action}:{size[0]}',{'status':'PASS','timer':'virtual'})
-            c.close()
-        c=context(browser,size);p=c.new_page();p.clock.install();visit(p,'/contact/');p.clock.fast_forward(46000)
-        assert p.locator('#contact-popup-overlay').count()==0
+        submit.scroll_into_view_if_needed()
+        expect(submit).to_be_in_viewport()
+        assert dialog.evaluate('el => el.scrollWidth <= el.clientWidth + 1')
+        p.keyboard.press('Escape')
+        expect(dialog).to_be_hidden()
+        expect(trigger).to_be_focused()
+        p.set_viewport_size({'width':size[0],'height':size[1]})
+        trigger.click()
+        dialog.locator('#popup-close').click()
+        expect(dialog).to_be_hidden()
+        if size[0]>1000:
+            trigger.click()
+            expect(dialog).to_be_visible()
+            p.mouse.click(2,2)
+            expect(dialog).to_be_hidden()
+        record(f'popup-click-only:{size[0]}',{'status':'PASS','steps':3,'short_viewport':True})
+        visit(p,'/contact/')
+        expect(p.locator('#contactForm')).to_be_visible()
+        expect(p.locator('#contact-popup-overlay')).to_have_count(0)
         record(f'popup-contact-excluded:{size[0]}',{'status':'PASS'})
         c.close()
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('phase',choices=['matrix','forms','popup','sharedforms','baseline']);args=parser.parse_args()
     with sync_playwright() as pw:
-        browser=pw.chromium.launch(executable_path='/usr/sbin/chromium',headless=True,args=['--no-sandbox'])
+        browser=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH','/usr/sbin/chromium'),headless=True,args=['--no-sandbox'])
         try:globals()[args.phase](browser)
         finally:browser.close()

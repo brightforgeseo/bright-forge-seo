@@ -1,4 +1,5 @@
 ---
+import { socialImage } from '../lib/socialImage';
 import '../styles/global.css';
 import '../styles/light-theme.css';
 // This template renders its own document rather than MainLayout, so it loads the redesign stylesheets itself.
@@ -16,6 +17,8 @@ import Section from './bf/Section.astro';
 import SectionHeading from './bf/SectionHeading.astro';
 import { autoGrid, container, eyebrow as eyebrowCls, h1 as h1Cls, h2 as h2Cls } from './bf/classes';
 import ActionBar from './ActionBar.astro';
+import ContactPopup from './ContactPopup.astro';
+import LeadTracking from './LeadTracking.astro';
 
 export interface Props {
   title: string;
@@ -78,6 +81,7 @@ const {
 // Use SEO-optimized versions for meta tags, fall back to regular title/excerpt
 const pageTitle = metaTitle || title;
 const pageDescription = metaDescription || excerpt;
+const share = socialImage(featuredImage, title);
 
 // Preserve inherited templates; the engine-cleared investment article uses team authorship.
 const isSearchInvestment = Astro.url.pathname === '/blog/why-invest-in-seo-and-ai-search/';
@@ -88,7 +92,7 @@ const articleSchema = {
   "@type": "BlogPosting",
   "headline": title,
   "description": excerpt,
-  "image": featuredImage ? (featuredImage.startsWith('http') ? featuredImage : `https://brightforge.com.ph${featuredImage}`) : undefined,
+  "image": share.url,
   "author": {
     "@type": isSearchInvestment ? "Organization" : "Person",
     "name": author.name,
@@ -100,7 +104,7 @@ const articleSchema = {
     "name": "Bright Forge SEO",
     "logo": {
       "@type": "ImageObject",
-      "url": "https://brightforge.com.ph/images/logo.png"
+      "url": "https://brightforge.com.ph/images/logo-bright-forge.png"
     }
   },
   "datePublished": isSearchInvestment ? new Date(publishDate).toISOString() : publishDate,
@@ -182,8 +186,8 @@ if (content && midCtaBeforeId) {
   <meta property="og:url" content={canonicalUrl} />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Bright Forge SEO" />
-  {featuredImage && <meta property="og:image" content={featuredImage.startsWith('http') ? featuredImage : `https://brightforge.com.ph${featuredImage}`} />}
-  {featuredImage && <meta property="og:image:alt" content={`Featured image for ${title}`} />}
+  <meta property="og:image" content={share.url} />
+  <meta property="og:image:alt" content={share.alt} />
   {publishDate && <meta property="article:published_time" content={publishDate} />}
   {modifiedDate && <meta property="article:modified_time" content={modifiedDate} />}
   {author && <meta property="article:author" content={author.name} />}
@@ -196,8 +200,8 @@ if (content && midCtaBeforeId) {
   <meta name="twitter:creator" content="@BrightForgeSEO" />
   <meta name="twitter:title" content={pageTitle} />
   <meta name="twitter:description" content={pageDescription} />
-  {featuredImage && <meta name="twitter:image" content={featuredImage.startsWith('http') ? featuredImage : `https://brightforge.com.ph${featuredImage}`} />}
-  {featuredImage && <meta name="twitter:image:alt" content={`Featured image for ${title}`} />}
+  <meta name="twitter:image" content={share.url} />
+  <meta name="twitter:image:alt" content={share.alt} />
   <!-- SEO Schema Markup -->
   <script type="application/ld+json" set:html={JSON.stringify(articleSchema)}></script>
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)}></script>
@@ -1329,6 +1333,8 @@ if (newsletterForm) {
   <slot name="footer" />
 
   <!-- Same call / SEO review bar as the rest of the site -->
+  <ContactPopup />
+  <LeadTracking />
   <ActionBar />
 
 </body>

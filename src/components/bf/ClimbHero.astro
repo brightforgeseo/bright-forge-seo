@@ -58,10 +58,10 @@ const tourLabel = kind === 'article' ? 'Explore this article' : kind === 'case' 
           )}
           <div class="cl-actions flex flex-wrap items-center">
             {isHome && (
-              <button type="button" class="cl-btn cl-primary" data-plan data-analytics-event="hero_primary_cta" aria-haspopup="dialog">
+              <a href={review} class="cl-btn cl-primary" data-seo-plan data-analytics-event="hero_primary_cta" aria-haspopup="dialog">
                 <svg aria-hidden="true" class="ic"><use href="#climb-map" /></svg>
-                {primary?.label ?? 'Get my SEO plan'}
-              </button>
+                {primary?.label ?? 'Get My SEO Plan'}
+              </a>
             )}
             {Astro.slots.has('actions') && <div class="cl-links contents"><slot name="actions" /></div>}
             <button type="button" class="tour-link inline-flex items-center font-bold" data-tour data-analytics-event="hero_explore_climb">
@@ -70,7 +70,6 @@ const tourLabel = kind === 'article' ? 'Explore this article' : kind === 'case' 
             </button>
           </div>
           {secondary && <a href={secondary.href} data-analytics-event="hero_secondary_cta" class="cl-secondary inline-flex items-center gap-2 font-semibold underline underline-offset-4 hover:text-ember">{secondary.label}</a>}
-          {isHome && <noscript><a class="underline" href={review}>Request an SEO Review</a></noscript>}
         </div>
         <div class="tour" hidden>
           <div class="tour-heading flex items-center gap-5">
@@ -84,7 +83,7 @@ const tourLabel = kind === 'article' ? 'Explore this article' : kind === 'case' 
           </div>
           <div class="cl-actions flex flex-wrap items-center">
             <button type="button" class="cl-btn cl-primary next">Next step</button>
-            {!isHome && kind !== 'article' && <a class="cl-btn cl-primary cl-finish" data-analytics-event="hero_climb_cta" hidden></a>}
+            {kind !== 'article' && <a class="cl-btn cl-primary cl-finish" data-analytics-event="hero_climb_cta" hidden></a>}
             <button type="button" class="tour-link inline-flex items-center font-bold end"><span class="play rounded-full"><svg aria-hidden="true" class="ic"><use href="#climb-cross" /></svg></span>End tour</button>
           </div>
         </div>
