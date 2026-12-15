@@ -5,7 +5,7 @@ interface Props {
 const { items } = Astro.props;
 ---
 <section id="bf-faq" class="fh" aria-labelledby="bf-faq-title">
-  <div class="fh-wrap faq-layout">
+  <div class="fh-wrap fh-questions-columns">
     <div class="faq-intro">
       <p class="fh-tag">Frequently asked questions</p>
       <h2 class="fh-title" id="bf-faq-title">Your SEO <span>Questions Answered</span></h2>
@@ -91,9 +91,9 @@ const { items } = Astro.props;
 
 <style>
   #bf-faq [hidden] { display: none; }
-  .faq-layout { display: grid; grid-template-columns: 34fr 58fr; align-items: start; gap: 8%; }
+  .fh-questions-columns { display: grid; grid-template-columns: 34fr 58fr; align-items: start; gap: 8%; }
   .faq-intro { min-width: 0; }
-  .faq-intro .fh-title { max-width: 13ch; }
+  .faq-intro .fh-title { max-width: 15ch; }
   .faq-tools { margin-top: 1.75rem; }
   .faq-search { position: relative; color: var(--fh-soft); }
   .faq-search > svg { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); pointer-events: none; }
@@ -130,7 +130,7 @@ const { items } = Astro.props;
     .faq-intro { position: sticky; top: 7rem; }
   }
   @media (max-width: 1024px) {
-    .faq-layout { grid-template-columns: 1fr; gap: 1rem; }
+    .fh-questions-columns { grid-template-columns: 1fr; gap: 1rem; }
     .faq-intro .fh-title { max-width: none; }
     .faq-tools { margin-top: 1.25rem; }
   }
