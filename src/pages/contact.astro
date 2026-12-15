@@ -1,4 +1,5 @@
 ---
+import ClimbHero from '../components/bf/ClimbHero.astro';
 import Layout from '../layouts/MainLayout.astro';
 import LegacyHeader from '../components/LegacyHeader.astro';
 import Footer from '../components/Footer.astro';
@@ -9,7 +10,7 @@ import Section from '../components/bf/Section.astro';
 import SectionHeading from '../components/bf/SectionHeading.astro';
 import AnswerFirst from '../components/bf/AnswerFirst.astro';
 import Faq from '../components/bf/Faq.astro';
-import { autoGrid, container, eyebrow, h1, h2, label } from '../components/bf/classes';
+import { autoGrid, container, eyebrow, h2, label } from '../components/bf/classes';
 
 const title = "Request an SEO Review | Contact Bright Forge";
 const description = "Contact Bright Forge SEO for a practical SEO review covering rankings, technical issues, service pages, AI search visibility and conversion blockers.";
@@ -62,21 +63,23 @@ const faqs = [
   <LegacyHeader slot="header" />
   <Footer slot="footer" />
 
+  <ClimbHero eyebrow="SEO Review">
+    <Breadcrumbs slot="above" items={[{ label: 'Home', href: '/' }, { label: 'Contact' }]} />
+    <Fragment slot="headline" set:html={heroTitle} />
+    <Fragment slot="body">
+      <p class="m-0">Tell us what you want SEO to fix: rankings, inquiries, technical issues, AI search visibility, weak service pages, a messy migration or traffic that is not turning into enough leads.</p>
+      <p class="m-0">Before we reply, we look at your site's main search and conversion signals, then recommend the most sensible next step. If more SEO work is not the answer yet, we will say so.</p>
+    </Fragment>
+    <Fragment slot="actions">
+      <Button href="#contactForm">Request an SEO Review</Button>
+      <Button href="tel:+639696206182" variant="ghost">Call +63 969 620 6182</Button>
+    </Fragment>
+  </ClimbHero>
+
   <section id="contact-form" class="relative overflow-hidden bg-white text-ink">
     <div aria-hidden="true" class="bf-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_60%_80%_at_15%_20%,#000_0%,transparent_75%)]"></div>
-    <div class:list={[container, 'relative flex flex-wrap items-start gap-x-16 gap-y-10 pb-20 pt-14']}>
+    <div class:list={[container, 'relative flex flex-wrap items-start gap-x-16 gap-y-10 pb-20 pt-10']}>
       <div class="flex min-w-0 flex-[1_1_420px] flex-col gap-5">
-        <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Contact' }]} />
-        <p class:list={['m-0', eyebrow]}>SEO Review</p>
-        <h1 class:list={[h1, '[&_span]:text-forge-deep']} set:html={heroTitle} />
-        <div class="flex [max-width:680px] flex-col gap-3 text-[17px] leading-[1.55] text-ink-soft">
-          <p class="m-0">Tell us what you want SEO to fix: rankings, inquiries, technical issues, AI search visibility, weak service pages, a messy migration or traffic that is not turning into enough leads.</p>
-          <p class="m-0">Before we reply, we look at your site's main search and conversion signals, then recommend the most sensible next step. If more SEO work is not the answer yet, we will say so.</p>
-        </div>
-        <div class="mt-1.5 flex flex-wrap gap-3">
-          <Button href="#contactForm">Request an SEO Review</Button>
-          <Button href="tel:+639696206182" variant="ghost">Call +63 969 620 6182</Button>
-        </div>
         <ul class="m-0 flex list-none flex-wrap gap-2 p-0" aria-label="What we review first">
           {['Technical blockers', 'Buyer-intent pages', 'Search visibility'].map((t) => (
             <li class="rounded-full border border-line px-4 py-2 text-sm font-semibold text-ink">{t}</li>

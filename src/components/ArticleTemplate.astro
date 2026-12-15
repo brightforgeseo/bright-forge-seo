@@ -5,7 +5,7 @@ import '../styles/light-theme.css';
 import '../styles/bf-effects.css';
 import AnalyticsScope from './AnalyticsScope.astro';
 import HeroTrust from './bf/HeroTrust.astro';
-import HomeHero from './bf/HomeHero.astro';
+import HomeHero from './bf/ClimbHero.astro';
 import GridSpotlight from './bf/GridSpotlight.astro';
 import ProofResults from './bf/ProofResults.astro';
 import Breadcrumbs from './bf/Breadcrumbs.astro';
@@ -254,7 +254,7 @@ if (content && midCtaBeforeId) {
   <article class="blog-article">
   <!-- Article header: the bundle's blog-post header with the article's real data -->
   <!-- Article header: the homepage hero (HomeHero) with the article's real data -->
-  <HomeHero eyebrow={category}>
+  <HomeHero eyebrow={category} chapters={tableOfContents ?? []}>
     <Breadcrumbs slot="above" items={[{ label: 'Home', href: '/' }, { label: 'Blog', href: '/blog/' }, { label: category }]} />
     <Fragment slot="headline">{titleHead}{titleHead && ' '}<span>{titleTail}</span></Fragment>
     <Fragment slot="body">
