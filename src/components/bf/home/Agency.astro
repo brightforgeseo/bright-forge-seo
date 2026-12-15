@@ -1,0 +1,114 @@
+---
+import CityPrint from './CityPrint.astro';
+const facts = [
+  ['Led by', 'Ben Lowe, SEO Director, 15+ years in SEO'],
+  ['Markets', 'Philippine and international search'],
+  ['Reporting', 'Rankings, Search Console, calls, forms and leads'],
+  ['Recognition', 'Clutch Top SEO Company, Philippines and Manila 2025'],
+];
+const more = [
+  { title: 'What our results show', copy: "Don't take our word for it. We have published 25 case studies. Emily Bridalwear went from 7.41k to 17.6k organic clicks, Lost Dutchman Leather from 15.2k to 22.7k, and TeamStats, a UK football app, from 200k to 268k. Each of those compares three months of Google Search Console data with the same three months a year earlier. Our Clutch listings and Google reviews from named reviewers are linked further down this page." },
+  { title: 'How to check our work', copy: "A lot of people who contact us have paid for SEO before and got a monthly ranking report they could not tie to a single phone call. We set the agency up so it can be checked instead. You know who leads your account and what we changed on your site, and you can see what Search Console did afterwards. Meet the team on our <a href=\"/about-us/\">about page</a>." },
+  { title: 'Working with us from overseas', copy: "We work from the Quezon City office, Monday to Friday. Some clients are Philippine companies, some are overseas, and some are agencies reselling our work under their own brand. They all start in the same place. We review the site, then send a written proposal with the work, the reporting and the currency you will be billed in." },
+  { title: 'Our specialist services', copy: "Already know what you need? Go straight to our <a href=\"/seo-services-philippines/\">Philippine SEO services and packages</a>, <a href=\"/local-seo-for-google-maps-and-gbp/\">local SEO for Maps and Google Business Profile</a> or our <a href=\"/ai-search-optimization-services-philippines/\">AI search agency work</a>. If you are an agency and the work has to carry your name, look at our <a href=\"/white-label-seo-services-philippines/\">white label SEO team</a>." },
+];
+---
+<section id="bf-agency" class="fh" aria-labelledby="agency-heading">
+  <div class="fh-wrap agency">
+    <div class="intro">
+      <p class="fh-tag">The agency</p>
+      <h2 class="fh-title" id="agency-heading">A <span>named SEO team</span> in Quezon City, working for clients at home and overseas.</h2>
+      <p class="fh-lead">You will know who is working on your site. Ben Lowe (SEO Director) sets the strategy on client work. Sassin Lowe (Owner &amp; Founder), Jani A. Cañonero (Head of Team) and Jewe O. Manalo (SEO Expert) make up the rest of the core team, British-led and based in the Philippines. Scope, reporting and billing currency go into your proposal before any work starts.</p>
+    </div>
+    <aside class="office" aria-label="Bright Forge SEO agency at a glance">
+      <div class="print">
+        <CityPrint/>
+        <div class="local">
+          <div class="city">Quezon City</div>
+          <div class="local-time"><span id="bf-local-time">Philippines</span> <span>PHT</span></div>
+        </div>
+      </div>
+      <dl>
+        {facts.map(([title,value]) => (
+          <div><dt>{title}</dt><dd>{value}</dd></div>
+        ))}
+      </dl>
+    </aside>
+    <div class="reading">
+      {more.map(item => (
+        <details name="agency-overview">
+          <summary>{item.title}<span aria-hidden="true"></span></summary>
+          <p class="fh-copy" set:html={item.copy}/>
+        </details>
+      ))}
+      <div class="actions">
+        <a class="fh-btn" href="/contact/#contactForm" data-seo-plan>Get My SEO Plan
+          <svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 10h14m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a class="fh-btn fh-outline" href="/case-studies/">View case studies</a>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  const clock = document.getElementById('bf-local-time');
+  if (clock) {
+    const local = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Manila', hour: 'numeric', minute: '2-digit' });
+    const tick = () => {
+      clock.textContent = local.format(new Date());
+      if (clock.isConnected) window.setTimeout(tick, 60000 - Date.now() % 60000);
+    };
+    tick();
+  }
+</script>
+<style>
+  #bf-agency { border-bottom: 1px solid var(--fh-line); }
+  .agency { display: grid; grid-template-columns: minmax(0,1.08fr) minmax(0,.95fr); gap: 1.7rem 7%; align-items: start; }
+  .agency .fh-title { font-size: clamp(2.12rem,3.16vw,3.25rem); text-wrap: pretty; }
+  .agency .fh-lead { font-size: clamp(1.02rem,1.18vw,1.17rem); }
+  .office { grid-column: 2; grid-row: 1 / 3; align-self: center; background: var(--fh-paper); border-radius: 1.35rem; overflow: hidden; }
+  .print { position: relative; background: #f5f0de; }
+  .print :global(.city-print) { display: block; width: 100%; height: auto; }
+  .local { position: absolute; left: 6.5%; top: 11%; }
+  .city { font-weight: 710; font-size: clamp(1.42rem,2.15vw,2.28rem); letter-spacing: -.055em; line-height: 1.1; }
+  .local-time { margin-top: .54em; display: flex; align-items: center; gap: .5em; font: 580 clamp(.72rem,1vw,1rem)/1 var(--fh-mono); }
+  .local-time::before { content: ""; background: #ff5119; border-radius: 50%; width: .62em; height: .62em; }
+  .local-time span + span { color: #5a5347; font-weight: 400; }
+  dl { padding: .6rem 6.5% 1rem; }
+  dl div { display: grid; grid-template-columns: 28% 1fr; gap: 4%; padding: 1.18rem 0; }
+  dl div + div { border-top: 1px solid var(--fh-line); }
+  dt { font: 550 clamp(.75rem,.88vw,.855rem)/1.5 var(--fh-mono); letter-spacing: .048em; text-transform: uppercase; color: var(--fh-soft); padding-top: .22em; }
+  dd { font-size: clamp(1rem,1.14vw,1.16rem); line-height: 1.4; font-weight: 570; letter-spacing: -.027em; }
+  details { border-top: 1px solid var(--fh-line); }
+  details:last-of-type { border-bottom: 1px solid var(--fh-line); }
+  summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .95rem 0; font-size: clamp(1.015rem,1.17vw,1.17rem); line-height: 1.35; font-weight: 610; letter-spacing: -.027em; }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover, details[open] summary { color: var(--fh-rust); }
+  summary span { color: var(--fh-rust); position: relative; flex: none; width: 16px; height: 16px; }
+  summary span::before,summary span::after { content: ""; position: absolute; inset: 7px 0; background: currentColor; }
+  details:not([open]) summary span::after { transform: rotate(90deg); }
+  details p { padding-bottom: 1.25rem; }
+  details :global(a) { color: var(--fh-ink); text-decoration: underline; text-underline-offset: .19em; font-weight: 560; }
+  details :global(a:hover) { color: var(--fh-rust); }
+  .actions { display: flex; flex-wrap: wrap; gap: .68rem; margin-top: 1.8rem; }
+  @media(max-width:1100px) {
+    .agency { column-gap: 4%; }
+    .actions a { font-size: .95rem; padding-inline: 1rem; }
+    dl div { grid-template-columns: 31% 1fr; }
+  }
+  @media(max-width:890px) {
+    .agency { grid-template-columns: minmax(0,1fr); gap: 1.5rem; }
+    .agency .fh-title { font-size: clamp(1.88rem,7.8vw,2.65rem); }
+    .office { grid-column: auto; grid-row: auto; align-self: stretch; }
+    .city { font-size: clamp(1.27rem,5.35vw,2rem); }
+    .local-time { font-size: clamp(.677rem,2.9vw,.97rem); }
+    dl div { padding-block: .9rem; grid-template-columns: max(6rem,26%) 1fr; }
+    dl { padding-block: .25rem .5rem; }
+    dd { font-size: .97rem; }
+    dt { font-size: .716rem; }
+  }
+  @media(max-width:490px) {
+    .actions { display: grid; grid-template-columns: 1fr; }
+    .actions a { font-size: 1rem; }
+  }
+</style>

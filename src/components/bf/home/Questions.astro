@@ -1,0 +1,142 @@
+---
+interface Props {
+  items: { question: string; answer: string }[];
+}
+const { items } = Astro.props;
+---
+<section id="bf-faq" class="fh" aria-labelledby="bf-faq-title">
+  <div class="fh-wrap faq-layout">
+    <div class="faq-intro">
+      <p class="fh-tag">Frequently asked questions</p>
+      <h2 class="fh-title" id="bf-faq-title">Your SEO <span>Questions Answered</span></h2>
+      <p class="fh-lead">What buyers ask us before they sign, from how long SEO takes to what happens after you send an inquiry.</p>
+      <div class="faq-tools" hidden>
+        <div class="faq-search">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input type="search" aria-label="Search questions and answers" aria-controls="bf-faq-list" placeholder="Search questions and answers" autocomplete="off" />
+          <button type="button" aria-label="Clear search" class="faq-clear" hidden>
+            <svg aria-hidden="true" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m5 5 10 10M5 15 15 5"/></svg>
+          </button>
+        </div>
+        <div class="faq-status">
+          <span role="status" aria-atomic="true">{items.length} questions</span>
+          <button type="button" aria-controls="bf-faq-list" class="faq-expand">Expand all</button>
+        </div>
+      </div>
+    </div>
+    <div id="bf-faq-list">
+      {items.map(({question, answer}, i) => (
+        <details open={i === 0}>
+          <summary>
+            <span>{question}</span>
+            <svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" fill="none">
+              <path d="M10 17h14"/><path class="faq-stem" d="M17 10v14"/>
+            </svg>
+          </summary>
+          <div class="faq-response fh-copy" set:html={answer} />
+        </details>
+      ))}
+      <p hidden class="faq-empty fh-copy">Try a shorter search or clear it to see all questions.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  const faq = document.querySelector('#bf-faq');
+  if (faq) {
+    const tools = faq.querySelector<HTMLElement>('.faq-tools')!;
+    const search = tools.querySelector('input')!;
+    const count = tools.querySelector('[role="status"]')!;
+    const clear = tools.querySelector<HTMLButtonElement>('.faq-clear')!;
+    const expand = tools.querySelector<HTMLButtonElement>('.faq-expand')!;
+    const empty = faq.querySelector<HTMLElement>('.faq-empty')!;
+    const words = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    const rows = Array.from(faq.querySelectorAll('details'), (row) => ({
+      row, text: words(row.textContent ?? '')
+    }));
+    let visible = rows;
+    const expanded = () => visible.every(({ row }) => row.open);
+    function updateButton() {
+      expand.textContent = expanded() ? 'Collapse all' : 'Expand all';
+    }
+    function filterQuestions() {
+      const query = words(search.value).split(' ');
+      visible = rows.filter(({ row, text }) => {
+        row.hidden = !query.every(word => text.includes(word));
+        return !row.hidden;
+      });
+      const n = visible.length;
+      count.textContent = n === 1 ? '1 question' : n + ' questions';
+      clear.hidden = search.value.length === 0;
+      empty.hidden = n > 0;
+      expand.hidden = n === 0;
+      updateButton();
+    }
+    expand.addEventListener('click', () => {
+      const open = !expanded();
+      visible.forEach(({ row }) => { row.open = open; });
+      updateButton();
+    });
+    rows.forEach(({ row }) => row.addEventListener('toggle', updateButton));
+    search.addEventListener('input', filterQuestions);
+    clear.addEventListener('click', () => {
+      search.value = '';
+      filterQuestions();
+      search.focus();
+    });
+    filterQuestions();
+    tools.hidden = false;
+  }
+</script>
+
+<style>
+  #bf-faq [hidden] { display: none; }
+  .faq-layout { display: grid; grid-template-columns: 34fr 58fr; align-items: start; gap: 8%; }
+  .faq-intro { min-width: 0; }
+  .faq-intro .fh-title { max-width: 13ch; }
+  .faq-tools { margin-top: 1.75rem; }
+  .faq-search { position: relative; color: var(--fh-soft); }
+  .faq-search > svg { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); pointer-events: none; }
+  .faq-search input {
+    display: block; width: 100%; min-height: 3.5rem; padding: .9rem 2.7rem .9rem 3rem;
+    color: var(--fh-ink); background: var(--fh-paper); border: 1px solid #babbb3;
+    border-radius: .7rem; font: inherit; font-size: 1rem; appearance: none;
+  }
+  .faq-search input::placeholder { color: #60615b !important; opacity: 1; }
+  .faq-search input::-webkit-search-cancel-button { appearance: none; }
+  .faq-tools button { border: 0; padding: 0; background: none; cursor: pointer; font: inherit; min-height: 44px; }
+  .faq-tools .faq-clear { position: absolute; inset: 0 0 0 auto; width: 44px; display: grid; place-items: center; }
+  .faq-status { display: flex; align-items: center; justify-content: space-between; gap: .65rem; color: var(--fh-soft); font-size: .875rem; margin-top: .3rem; }
+  .faq-tools .faq-expand { color: var(--fh-rust); font-weight: 650; }
+  .faq-expand:hover { text-decoration: underline; text-underline-offset: .3em; }
+  #bf-faq-list { border-top: 1px solid var(--fh-ink); min-width: 0; }
+  details { border-bottom: 1px solid var(--fh-line); }
+  summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 1.2rem;
+    min-height: 4.75rem; padding: 1.2rem 0; cursor: pointer; list-style: none;
+    color: var(--fh-ink); font-size: clamp(1.0625rem, 1.45vw, 1.3125rem);
+    font-weight: 640; line-height: 1.35; letter-spacing: -.025em;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary svg { flex: none; border-radius: 50%; background: var(--fh-paper); transition: background .16s; }
+  summary:hover svg { background: #ffdfcd; }
+  details[open] svg { background: var(--fh-accent); color: #191a17; }
+  details[open] .faq-stem { display: none; }
+  .faq-response.fh-copy { max-width: 70ch; padding: 0 3rem 1.65rem 0; margin: 0; color: var(--fh-soft); line-height: 1.7; }
+  .faq-response :global(a) { color: var(--fh-rust); font-weight: 600; text-decoration: underline; text-underline-offset: .22em; }
+  .faq-response :global(a:hover) { color: var(--fh-ink); }
+  .faq-empty { padding: 1.25rem 0; }
+  @media (min-width: 1025px) and (min-height: 740px) {
+    .faq-intro { position: sticky; top: 7rem; }
+  }
+  @media (max-width: 1024px) {
+    .faq-layout { grid-template-columns: 1fr; gap: 1rem; }
+    .faq-intro .fh-title { max-width: none; }
+    .faq-tools { margin-top: 1.25rem; }
+  }
+  @media (max-width: 640px) {
+    summary { gap: .8rem; min-height: 4.25rem; padding: 1rem 0; }
+    summary svg { width: 30px; height: 30px; }
+    .faq-response.fh-copy { padding: 0 0 1.4rem; }
+  }
+</style>

@@ -1,0 +1,400 @@
+---
+const fits = [
+  {
+    id: "ph",
+    title: "Philippine businesses",
+    blurb: "Local and national companies whose service pages are found too rarely, or found and then not acted on.",
+    next: [
+      { n: "01", t: "We check the pages people already search for.", d: "Service pages, location pages and your Google Business Profile, plus one basic test: can a visitor on a phone call you from the page they land on?" },
+      { n: "02", t: "We find where the inquiry is being lost.", d: "A title that says nothing, missing proof, a contact form that fails on mobile, or the wrong page ranking for the search." },
+      { n: "03", t: "We map the next 90 days.", d: "What to fix first, what can wait, and where we have no evidence yet and will say so." },
+      { n: "04", t: "We only scope the work if there is a fit.", d: "The proposal covers what this site needs. If that is one technical fix and two rewritten pages, that is what we quote." },
+    ],
+  },
+  {
+    id: "intl",
+    title: "International companies",
+    blurb: "Brands targeting the Philippines, and overseas companies that want a Philippines-based team while keeping control of the brief.",
+    next: [
+      { n: "01", t: "We check the market before the website.", d: "Which country the searchers are in, which URLs should answer that demand, and whether your tracking counts real inquiries." },
+      { n: "02", t: "We separate delivery from ownership.", d: "You keep the brief, the approvals and the final say on what goes live. We do the technical, content and reporting work." },
+      { n: "03", t: "We weigh organic search against what you already pay for.", d: "If ads already buy the click, SEO has to earn the same inquiry for less over time. We plan the work with that comparison in view." },
+      { n: "04", t: "We quote the actual workload.", d: "The proposal follows the size of the site and the strength of the competition, in a billing currency agreed with you. There is no public rate card." },
+    ],
+  },
+  {
+    id: "agency",
+    title: "Agency partners",
+    blurb: "White-label SEO for agencies that need delivery capacity without hiring a full in-house team.",
+    next: [
+      { n: "01", t: "We review the client site as part of your team.", d: "An audit, the gaps and a plan you can put in front of your client under your own brand." },
+      { n: "02", t: "We keep the reporting usable.", d: "Rankings, Search Console, calls and forms, plus the work completed and what should happen next, ready for you to present." },
+      { n: "03", t: "We stay inside your process.", d: "Your channels, your sheet, your client call. Client contact stays with your agency unless we both agree otherwise." },
+      { n: "04", t: "We scope each client separately.", d: "One stretched retainer spread across five sites is how white label goes wrong, so every site gets its own brief." },
+    ],
+  },
+  {
+    id: "commerce",
+    title: "Service and ecommerce teams",
+    blurb: "Businesses that judge search by calls, quotes, bookings and orders.",
+    next: [
+      { n: "01", t: "We start with the pages that take the money.", d: "Service, category and product pages come first. A content calendar comes later, if at all." },
+      { n: "02", t: "We check the path after the click.", d: "The offer, the proof, stock, forms, and whether a visitor can complete a purchase or an inquiry without help." },
+      { n: "03", t: "We keep catalog crawling under control.", d: "Filter pages and duplicates should never crowd out the pages that sell, so we decide which URLs Google is asked to index." },
+      { n: "04", t: "We report against the action.", d: "A click total with no add-to-cart, quote or call tracking beside it is an incomplete report, so tracking is checked early." },
+    ],
+  },
+];
+
+const problems = [
+  {
+    id: "buried",
+    label: "We do not rank",
+    kicker: "Visibility",
+    title: "The page is not in the fight yet.",
+    copy: "If Google cannot crawl the page, trust it or tell it apart from weaker URLs on your own site, strangers never see you. We repair those foundations first. Writing more pages comes after.",
+    work: ["Crawl and indexation checks", "One URL chosen to answer each search", "Service-page structure", "Content gaps confirmed in Search Console", "Links from sites your customers read"],
+  },
+  {
+    id: "ignored",
+    label: "We rank, no clicks",
+    kicker: "Selection",
+    title: "People see you. They choose someone else.",
+    copy: "Ranking sixth and still getting few clicks is a question to investigate before anything is rewritten. We compare query mix, device and SERP features, then check whether your title and description answer what the searcher asked.",
+    work: ["A title and description that say what the page offers", "A brand name people can recognize", "Reviews and proof visible beside the result", "The specific page ranking, in place of the homepage"],
+  },
+  {
+    id: "bounce",
+    label: "Clicks, no leads",
+    kicker: "Conversion",
+    title: "The visit happened. The inquiry did not.",
+    copy: "A vague landing page wastes the visit you worked to win. The offer, the proof and a clear next step have to sit on the same screen as the promise that earned the click.",
+    work: ["What you sell, stated at the top of the page", "Proof placed next to the decision", "A call, form or quote path that works on a phone", "Tracking that separates organic visits from ads"],
+  },
+];
+---
+<div id="search-to-lead" data-lab>
+  <section class="fh fh-paper" aria-labelledby="business-title">
+    <div class="fh-wrap">
+      <div class="diagnosis-intro">
+        <div>
+          <p class="fh-tag">How we diagnose</p>
+          <h2 id="business-title" class="fh-title">Pick your kind of business. See <span>what we check first</span>.</h2>
+        </div>
+        <p class="fh-lead">A diagnosis for a Manila service company starts in a different place from one for an overseas brand, an agency partner or an online shop. Choose the description closest to you to see the four checks we run before we propose any work. Below that, choose the symptom you recognize to see what usually causes it.</p>
+      </div>
+      <div class="diagnosis">
+        <div class="business-choices" role="tablist" aria-label="Who we help" aria-orientation="vertical" hidden>
+          {fits.map((fit, i) => (
+            <button type="button" role="tab" id={'industry-' + fit.id} aria-controls={'checks-' + fit.id} aria-selected={i === 0 ? "true" : "false"} data-fit={fit.id}>
+              <svg class="ink-drawing" aria-hidden="true" viewBox="0 0 82 64" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" fill="none">
+                {fit.id === 'ph' && <>
+                  <circle cx="62" cy="18" r="12" class="sun" />
+                  <path d="M4 56h74m-66 0V35l9-14h28l9 14v21M12 35h46M24 56V42h9v14m8-14h10v8H41zM20 35l5-8m5 8 3-8m7 8-1-8m10 8-4-8M12 35a6 6 0 0 0 11.5 0 6 6 0 0 0 11.5 0 6 6 0 0 0 11.5 0 6 6 0 0 0 11.5 0" />
+                  <path d="M68 33v23m0-7q-13-4-4-14 6-11 10 5 2 7-6 9Z" />
+                </>}
+                {fit.id === 'intl' && <>
+                  <g transform="rotate(20 40 32)">
+                    <circle cx="40" cy="32" r="24" />
+                    <ellipse cx="40" cy="32" rx="11" ry="24" />
+                    <path d="M16 32h48m-44-13q20 7 40 0M20 45q20-7 40 0" />
+                  </g>
+                  <path d="M13 32C-10 58 40 41 57 30S79 11 63 14" />
+                  <path class="sun" d="m49 11 29-5-14 26-3-14Z" />
+                  <path d="M61 18 78 6" />
+                </>}
+                {fit.id === 'agency' && <>
+                  <g transform="rotate(-12 34 24)">
+                    <rect x="9" y="8" width="49" height="32" rx="3"/>
+                    <circle cx="22" cy="20" r="4"/>
+                    <path d="M15 31q6-12 14 0M34 16h17m-17 6h11"/>
+                  </g>
+                  <g transform="rotate(9 46 41)">
+                    <rect class="sun" x="25" y="25" width="49" height="32" rx="3"/>
+                    <circle cx="38" cy="37" r="4"/>
+                    <path d="M31 48q6-12 14 0M50 33h17m-17 6h12m-12 6h9"/>
+                  </g>
+                </>}
+                {fit.id === 'commerce' && <>
+                  <path d="M8 24 32 12l24 12-24 12ZM8 24v23l24 12V36m-12-6v9l5 2v-9m-5-2 24-12m-19 14 24-12M14 44l7 3"/>
+                  <path class="sun" d="m32 36 24-12v23L32 59Z"/>
+                  <path d="M63 41h9m-9-8h14m-14-8h7" />
+                </>}
+              </svg>
+              <span>{fit.title}</span>
+              <svg class="choice-arrow" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12h19m-8-8 8 8-8 8"/></svg>
+            </button>
+          ))}
+        </div>
+        {fits.map((fit) => (
+          <div class="checks" data-fit-panel={fit.id} id={'checks-' + fit.id}>
+            <h3 class="fallback-label">{fit.title}</h3>
+            <p class="fit-summary">{fit.blurb}</p>
+            {fit.id === 'intl' && (
+              <p class="fh-copy">Selling in more than one country? See our <a href="/international-seo-services/">international SEO services</a>.</p>
+            )}
+            <ol>
+              {fit.next.map((step) => (
+                <li>
+                  <span class="step-id">{step.n}</span>
+                  <div>
+                    <strong>{step.t}</strong>
+                    <p>{step.d}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="fh fh-ink" aria-labelledby="symptoms-title">
+    <div class="fh-wrap">
+      <p class="fh-tag">Three symptoms, three causes</p>
+      <h2 class="fh-title" id="symptoms-title">Where the route from search to inquiry <span>breaks</span></h2>
+      <div class="symptoms" role="tablist" aria-label="Search problem" hidden>
+        {problems.map((problem, i) => (
+          <button type="button" role="tab" id={'symptom-' + problem.id} aria-controls={'solution-' + problem.id} aria-selected={i === 0 ? "true" : "false"} data-problem={problem.id}>
+            <svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none">
+              {i === 0 && <><circle cx="12" cy="12" r="8.5" /><path d="M18 18l7 7M8 12a4 4 0 0 1 4-4"/></>}
+              {i === 1 && <path d="M9 9 15 26l2-8 8-2ZM6 8H2m6-2V2m-2 4L3 3m4 9-3 3m8-8 3-3"/>}
+              {i === 2 && <path d="M5 4h18q2 0 2 2v12q0 2-2 2H12l-7 5v-5q-2 0-2-2V6q0-2 2-2ZM9 10h10M9 14h5"/>}
+            </svg>
+            {problem.label}
+          </button>
+        ))}
+      </div>
+      {problems.map((problem) => (
+        <div class="solution" id={'solution-' + problem.id}>
+          <div class="resolution" data-explain={problem.id}>
+            <h3 class="fallback-label">{problem.label}</h3>
+            <p class="lab-label">{problem.kicker}</p>
+            <h3>{problem.title}</h3>
+            <p class="fh-copy">{problem.copy}</p>
+            <ul>
+              {problem.work.map((item) => (
+                <li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5" /></svg>{item}</li>
+              ))}
+            </ul>
+            <a href="/contact/" data-seo-plan class="fh-btn">Get My SEO Plan <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+          </div>
+          <div class="search-preview" data-scene={problem.id}>
+            <div class="preview-caption">
+              <span aria-hidden="true"></span>
+              <p>{({
+                buried: 'What the searcher sees first',
+                ignored: 'Same position. Different reason to click.',
+                bounce: 'Build the result one layer at a time.'
+              })[problem.id as 'buried' | 'ignored' | 'bounce']}</p>
+            </div>
+            {problem.id === 'buried' && (
+              <ol class="serp">
+                <li><b>A competitor the searcher has already heard of</b><p>Their service page, near the top</p></li>
+                <li><b>A directory listing with star ratings</b><p>Dozens of reviews shown beside it</p></li>
+                <li class="identified"><b>Your service page, if it ranks at all</b><p>Several results further down</p><strong>Too far down to get the click.</strong></li>
+              </ol>
+            )}
+            {problem.id === 'ignored' && (
+              <div class="snippets">
+                <article>
+                  <p>A title that could belong to any agency</p>
+                  <h3>Home | Growth &amp; Digital Solutions</h3>
+                  <p>Welcome to our website. We help brands grow online with a full range of digital services.</p>
+                  <strong>Vague. Could be anyone, selling anything.</strong>
+                </article>
+                <article class="identified">
+                  <p>brightforge.com.ph</p>
+                  <h3>SEO Agency Philippines | Bright Forge</h3>
+                  <p>SEO built around what you sell, not just keyword rankings. We improve how buyers find your website and inquire. Request an SEO review.</p>
+                  <strong>This page's own title and description. It says what the work is for and what to do next.</strong>
+                </article>
+              </div>
+            )}
+            {problem.id === 'bounce' && (
+              <div class="layers" data-landing>
+                <div class="layer-choices" role="group" aria-label="Landing page layers" hidden>
+                  <button type="button" aria-pressed="true" data-layer="offer">Offer</button>
+                  <button type="button" aria-pressed="false" data-layer="proof">Proof</button>
+                  <button type="button" aria-pressed="false" data-layer="cta">Next step</button>
+                </div>
+                <div class="landing-page" aria-live="polite">
+                  <p data-layer-copy="offer">An offer on its own: "We do SEO."</p>
+                  <p data-layer-copy="proof">With proof: 25 published case studies, a named team and Search Console figures in the open.</p>
+                  <p data-layer-copy="cta">With a next step: request a review, and we will tell you whether there is a fit.</p>
+                  <a href="/contact/" data-seo-plan class="fh-btn" data-cta>Get a review</a>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+</div>
+
+<script>
+  const lab = document.querySelector<HTMLElement>('#search-to-lead');
+  if (lab) {
+    function tabs(root: HTMLElement, key: string) {
+      const tabButtons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-' + key + ']'));
+      const group = tabButtons[0].parentElement!;
+      function select(selected: HTMLButtonElement) {
+        for (const button of tabButtons) {
+          const active = button === selected;
+          button.setAttribute('aria-selected', String(active));
+          button.classList.toggle('is-on', active);
+          button.tabIndex = active ? 0 : -1;
+          const panel = document.getElementById(button.getAttribute('aria-controls')!)!;
+          panel.setAttribute('role', 'tabpanel');
+          panel.setAttribute('aria-labelledby', button.id);
+          panel.hidden = !active;
+          panel.tabIndex = 0;
+          panel.classList.toggle('is-on', active);
+          panel.querySelectorAll<HTMLElement>('[data-explain], [data-scene]').forEach((item) => {
+            item.classList.toggle('is-on', active);
+            item.hidden = !active;
+          });
+        }
+      }
+      tabButtons.forEach((button, index) => {
+        button.addEventListener('click', () => select(button));
+        button.addEventListener('keydown', (event) => {
+          const { key: pressed } = event;
+          const vertical = group.getAttribute('aria-orientation') === 'vertical';
+          let next;
+          if (pressed === 'Home') next = 0;
+          else if (pressed === 'End') next = tabButtons.length - 1;
+          else if (pressed === 'ArrowRight' || (vertical && pressed === 'ArrowDown')) next = index + 1;
+          else if (pressed === 'ArrowLeft' || (vertical && pressed === 'ArrowUp')) next = index - 1;
+          else return;
+          event.preventDefault();
+          const chosen = tabButtons[(next + tabButtons.length) % tabButtons.length];
+          select(chosen);
+          chosen.focus();
+        });
+      });
+      select(tabButtons[0]);
+      group.hidden = false;
+    }
+    tabs(lab, 'fit');
+    tabs(lab, 'problem');
+    const buttons = lab.querySelectorAll<HTMLButtonElement>('[data-layer]');
+    function setLayer(selected: HTMLButtonElement) {
+      buttons.forEach((btn) => btn.setAttribute('aria-pressed', String(btn === selected)));
+      lab!.querySelectorAll<HTMLElement>('[data-layer-copy]').forEach((line) => {
+        line.hidden = line.dataset.layerCopy !== selected.dataset.layer;
+      });
+      lab!.querySelector<HTMLElement>('[data-cta]')!.hidden = selected.dataset.layer !== 'cta';
+    }
+    buttons.forEach((btn) => btn.addEventListener('click', () => setLayer(btn)));
+    setLayer(buttons[0]);
+    buttons[0].parentElement!.hidden = false;
+  }
+</script>
+
+<style>
+  #search-to-lead { scroll-margin-top: 90px; }
+  [hidden], [role="tabpanel"] .fallback-label { display: none !important; }
+  button { background: none; color: inherit; cursor: pointer; border: 0; font: inherit; }
+  button:focus-visible, [role="tabpanel"]:focus-visible { outline: 3px solid var(--fh-accent); outline-offset: 4px; }
+  ol, ul { padding: 0; margin: 0; list-style: none; }
+  .diagnosis-intro { display: grid; grid-template-columns: 1fr .97fr; gap: 6%; align-items: center; }
+  .diagnosis-intro .fh-lead { margin: 0; }
+  .diagnosis, .solution { display: grid; gap: clamp(2rem,5vw,5.5rem); align-items: start; margin-top: clamp(2rem,3.5vw,3.5rem); }
+  .diagnosis { grid-template-columns: minmax(0, .8fr) minmax(0, 1.25fr); }
+  .business-choices { border-top: 1px solid var(--fh-line); }
+  .business-choices button {
+    width: 100%; display: grid; grid-template-columns: 20% 1fr auto; gap: 5%; align-items: center; padding: 1rem 4%;
+    text-align: left; border-bottom: 1px solid var(--fh-line); font-size: clamp(1.05rem,1.42vw,1.42rem);
+    font-weight: 640; letter-spacing: -.036em; line-height: 1.22; min-height: 5.8rem;
+  }
+  .ink-drawing { width: 100%; max-width: 5rem; }
+  .sun { fill: #d6d6ce; }
+  .choice-arrow { color: var(--fh-soft); opacity: .55; }
+  .business-choices button[aria-selected="true"] { background: white; box-shadow: inset 3px 0 var(--fh-accent); }
+  .business-choices button:is(:hover, [aria-selected="true"]) .sun { fill: var(--fh-accent); }
+  .business-choices button:is(:hover, [aria-selected="true"]) .choice-arrow { opacity: 1; color: var(--fh-rust); transform: translateX(.14rem); }
+  .checks { min-width: 0; }
+  .checks:not([role]) { grid-column: 1 / -1; }
+  .checks .fit-summary { font-size: clamp(1.25rem,1.65vw,1.58rem); font-weight: 590; letter-spacing: -.032em; line-height: 1.3; margin: 0 0 1rem; text-wrap: pretty; }
+  .checks a { font-weight: 610; text-decoration: underline; text-underline-offset: .2em; color: var(--fh-rust); }
+  .checks ol { margin-top: 1.45rem; }
+  .checks li { border-top: 1px solid var(--fh-line); padding: 1rem 0; display: grid; grid-template-columns: auto 1fr; gap: 1.3rem; }
+  .checks li:last-child { padding-bottom: 0; }
+  .checks strong { display: block; font-size: clamp(1rem,1.15vw,1.16rem); line-height: 1.33; letter-spacing: -.024em; font-weight: 670; }
+  .checks li p { font-size: .965rem; line-height: 1.53; color: var(--fh-soft); margin: .32rem 0 0; }
+  .step-id, .lab-label { color: var(--fh-rust); font: 650 .87rem/1.6 var(--fh-mono); letter-spacing: .08em; }
+  #symptoms-title { max-width: 24ch; }
+  .symptoms { margin-top: 2.2rem; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); border-bottom: 1px solid var(--fh-line); }
+  .symptoms button {
+    position: relative; display: flex; gap: .85rem; justify-content: center; align-items: center;
+    padding: 1.2rem .45rem; font-weight: 620; font-size: clamp(1rem,1.55vw,1.4rem); line-height: 1.22;
+    letter-spacing: -.026em; color: var(--fh-soft); text-wrap: balance;
+  }
+  .symptoms button[aria-selected="true"] { color: #fff; box-shadow: 0 2px var(--fh-accent); }
+  .symptoms button:is([aria-selected="true"],:hover) svg { color: var(--fh-accent); }
+  .symptoms button + button::before { content:""; position:absolute; top: calc(50% - 5px); left: -4px; width: 10px; height: 10px; border: solid var(--fh-soft); border-width: 1px 1px 0 0; transform: rotate(45deg); }
+  .solution { grid-template-columns: 1fr 1.05fr; align-items: center; }
+  .resolution .lab-label { color: #ff865d; font-size: .78rem; line-height: 1.3; margin: 0; text-transform: uppercase; }
+  .resolution h3 { font-size: clamp(1.55rem,2.4vw,2.32rem); font-weight: 660; line-height: 1.1; letter-spacing: -.044em; margin: .65rem 0 1rem; text-wrap: balance; }
+  .resolution ul { margin: 1.35rem 0 1.8rem; }
+  .resolution li { display: flex; gap: .64rem; align-items: flex-start; margin: .55rem 0; font-size: .96rem; line-height: 1.42; }
+  .resolution li svg { flex-shrink: 0; color: var(--fh-accent); margin-top: .1rem; }
+  .search-preview {
+    --gutter: clamp(1rem,2.3vw,2.5rem); color: #191a17; background: white;
+    border-radius: 1rem; overflow: hidden; font-size: .94rem; line-height: 1.48;
+  }
+  .search-preview p { margin: 0; color: #575953; }
+  .preview-caption {
+    display: flex; align-items: center; gap: 1.5rem; background: #f0f0eb; border-bottom: 1px solid #dfdfdb;
+    padding: 1rem var(--gutter); font-size: .85rem; letter-spacing: -.015em; line-height: 1.36; font-weight: 600;
+  }
+  .preview-caption span { flex: none; margin-inline: 14px; width: 9px; height: 9px; border-radius: 50%; background: #b8b9b1; box-shadow: -14px 0 var(--fh-accent),14px 0 #b8b9b1; }
+  .serp, .snippets, .layers { padding: var(--gutter); }
+  .serp li, .snippets article { position: relative; padding-bottom: 1.15rem; }
+  .serp li:first-child { border-bottom: 1px solid #e4e4df; margin-bottom: 1.15rem; }
+  .serp b, .snippets h3 { display: block; color: #233e99; font-weight: 570; font-size: clamp(1.05rem,1.36vw,1.3rem); letter-spacing: -.022em; margin: .23rem 0; line-height: 1.29; }
+  .serp strong, .snippets strong { display: block; font-weight: 630; font-size: .89rem; margin-top: .5rem; }
+  .search-preview .identified { padding: 1rem 1.2rem; border-left: 3px solid var(--fh-accent); background: #fff3ed; }
+  .identified strong { color: #a9360d; }
+  .serp .identified { margin-top: 2.6rem; }
+  .serp .identified::before {
+    content:""; position:absolute; left: 1rem; top: -1.8rem; width: 4px; height: 4px; border-radius: 50%;
+    background: #a3a49d; box-shadow: 0 -8px #a3a49d, 0 8px #a3a49d;
+  }
+  .snippets p:first-child { font-size: .8rem; }
+  .layer-choices { display: flex; gap: .3rem; margin-bottom: 1rem; }
+  .layer-choices button { flex: 1; min-height: 2.8rem; border-radius: .45rem; font-size: .9rem; font-weight: 570; padding: .4rem; }
+  .layer-choices button[aria-pressed="true"] { background: #191a17; color: white; }
+  .layer-choices button[aria-pressed="false"]:hover { background: #f2f2ef; }
+  .landing-page { padding: var(--gutter); display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; justify-content: center; min-height: 15rem; background: var(--fh-paper); border-radius: .7rem; }
+  .landing-page p { color: #191a17; font-size: clamp(1.2rem,1.8vw,1.75rem); font-weight: 630; line-height: 1.22; letter-spacing: -.036em; }
+  @media (prefers-reduced-motion:no-preference) {
+    .ink-drawing .sun, .choice-arrow, .symptoms button { transition: all .2s ease; }
+    [role="tabpanel"]:not([hidden]), .landing-page p:not([hidden]) { animation: lab-reveal .24s ease-out; }
+    @keyframes lab-reveal { from { transform: translateY(.3rem); opacity: .45; } }
+  }
+  @media (max-width: 940px) {
+    .diagnosis-intro, .diagnosis, .solution { grid-template-columns: minmax(0,1fr); gap: 1.65rem; }
+    .business-choices { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .business-choices button { min-height: 4.8rem; }
+    .solution { align-items: start; }
+    .search-preview { --gutter: 1.45rem; }
+  }
+  @media (max-width: 620px) {
+    .diagnosis-intro { gap: 1rem; }
+    .business-choices button { display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; font-size: .93rem; padding: .75rem; }
+    .business-choices button:nth-child(odd) { border-right: 1px solid var(--fh-line); }
+    .ink-drawing { width: 3.5rem; }
+    .choice-arrow { display: none; }
+    .checks li { gap: .85rem; }
+    .symptoms { margin-top: 1.4rem; }
+    .symptoms button { flex-direction: column; gap: .6rem; font-size: .88rem; padding-inline: .55rem; }
+    .symptoms button + button::before { width: 7px; height: 7px; }
+    .search-preview { --gutter: 1rem; }
+    .search-preview .identified { padding: .85rem; }
+    .layer-choices button { font-size: .84rem; padding: .2rem; }
+    .search-preview .preview-caption { gap: 1rem; }
+  }
+</style>

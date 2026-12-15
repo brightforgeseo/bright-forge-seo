@@ -1,0 +1,73 @@
+---
+interface Props {
+  team: { img: string; name: string; role: string; href: string; bio: string }[];
+}
+const { team } = Astro.props;
+---
+<section class="fh" id="team" aria-labelledby="fh-team-title">
+  <div class="fh-wrap">
+    <div class="team-top">
+      <div>
+        <p class="fh-tag">The team</p>
+        <h2 class="fh-title" id="fh-team-title">The four people <span>behind your SEO campaign</span></h2>
+      </div>
+      <p class="fh-lead">Four people in the Quezon City office, each owning one part of the work: strategy, operations, campaign delivery or specialist SEO. Click a name for that person's profile and articles.</p>
+    </div>
+    <ul role="list">
+      {team.map(m => (
+        <li>
+          <div class="portrait">
+            <img src={m.img} alt={m.name} width="300" height="300" loading="lazy" decoding="async" />
+            <div class="mark" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 19 19 5M5 5h14v14"/></svg>
+            </div>
+          </div>
+          <h3><a href={m.href}>{m.name}</a></h3>
+          <div class="role" set:html={m.role}/>
+          <p class="fh-copy">{m.bio}</p>
+        </li>
+      ))}
+    </ul>
+    <div class="standards">
+      <svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 2c3.5 2.4 6 3.8 9 4v5c0 4.7-2.3 8.2-9 11-6.7-2.8-9-6.3-9-11V6c3-.2 5.5-1.6 9-4Z"/><path d="m8.5 12 2.5 2.5L16 9"/></svg>
+      <p>How we check work and what we will not claim is set out in our <a href="/editorial-standards/">editorial standards</a>.</p>
+    </div>
+  </div>
+</section>
+<style>
+  .team-top { display: grid; grid-template-columns: 1.1fr .9fr; align-items: end; gap: 7%; }
+  ul { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: clamp(1.25rem,2.05vw,2.25rem); padding: 0; list-style: none; margin: clamp(2rem,3.15vw,3.3rem) 0 0; }
+  li { position: relative; }
+  .portrait { position: relative; overflow: hidden; border-radius: 1rem; aspect-ratio: 1; background: var(--fh-paper); }
+  img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); transition: filter .3s ease, transform .5s ease; }
+  .mark { position: absolute; bottom: 1rem; right: 1rem; width: 2.7rem; height: 2.7rem; border-radius: 50%; background: white; color: var(--fh-ink); display: grid; place-items: center; transition: background-color .2s; }
+  li:is(:hover,:focus-within) img { filter: none; transform: scale(1.04); }
+  li:is(:hover,:focus-within) .mark { background: var(--fh-accent); }
+  li:is(:hover,:focus-within) h3 { color: var(--fh-rust); }
+  h3 { margin-top: 1.35rem; font-size: clamp(1.34rem,1.75vw,1.91rem); letter-spacing: -.045em; font-weight: 680; line-height: 1.18; }
+  h3 a { color: inherit; text-decoration: none; }
+  h3 a::after { content: ""; position: absolute; inset: 0 0 auto; aspect-ratio: 1; }
+  .role { color: var(--fh-rust); margin: .48rem 0 .85rem; font: 570 .804rem/1.5 var(--fh-mono); letter-spacing: .055em; text-transform: uppercase; }
+  .fh-copy { font-size: clamp(.94rem,1.09vw,1rem); line-height: 1.55; }
+  .standards { display: flex; align-items: center; gap: .8rem; margin-top: 2.45rem; padding-top: 1.35rem; border-top: 1px solid var(--fh-line); color: var(--fh-soft); font-size: .95rem; }
+  .standards svg { flex: none; color: var(--fh-rust); }
+  .standards a { color: var(--fh-ink); font-weight: 600; text-decoration: underline; text-underline-offset: .22em; }
+  .standards a:hover { color: var(--fh-rust); }
+  @media (max-width: 960px) {
+    ul { grid-template-columns: 1fr 1fr; row-gap: 2.15rem; }
+    .team-top { grid-template-columns: 1fr; gap: 1.1rem; }
+  }
+  @media (max-width: 560px) {
+    ul { grid-template-columns: 1fr; gap: 1.3rem; }
+    li { display: grid; grid-template-columns: 5.4rem 1fr; grid-template-rows: auto auto auto; gap: 0 1.05rem; border-top: 1px solid var(--fh-line); padding-top: 1.3rem; }
+    h3 { align-self: end; margin: 0; }
+    h3 a::after { inset: 0; aspect-ratio: auto; }
+    .role { margin: .28rem 0 0; font-size: .765rem; }
+    .portrait { grid-row: span 2; border-radius: 50%; }
+    img { filter: none; }
+    .mark { display: none; }
+    .fh-copy { grid-column: span 2; margin-top: .88rem; font-size: 1rem; }
+    h3 a::before { content: '↗'; float: right; padding-left: .35rem; font-weight: 450; color: var(--fh-rust); }
+    .standards { align-items: start; margin-top: 1.35rem; }
+  }
+</style>

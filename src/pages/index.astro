@@ -4,26 +4,28 @@ import MainLayout from '../layouts/MainLayout.astro';
 import homepageFaqs from '../data/homepageFaqs.json';
 import LegacyHeader from '../components/LegacyHeader.astro';
 import Footer from '../components/Footer.astro';
-import TestimonialsMarquee from '../components/TestimonialsMarquee.astro';
-import AwardsSection from '../components/AwardsSection.astro';
-import ProcessSection from '../components/ProcessSection.astro';
-import PackagesSection from '../components/PackagesSection.astro';
-import RevenueSection from '../components/RevenueSection.astro';
-import WhyChooseUs from '../components/WhyChooseUs.astro';
-import TrustedBySection from '../components/TrustedBySection.astro';
-import FeaturedTestimonial from '../components/FeaturedTestimonial.astro';
-import HomepageSearchLab from '../components/HomepageSearchLab.astro';
 import HomeHero from '../components/bf/ClimbHero.astro';
-import Section from '../components/bf/Section.astro';
-import SectionHeading from '../components/bf/SectionHeading.astro';
-import Button from '../components/bf/Button.astro';
-import Faq from '../components/bf/Faq.astro';
 import ServiceFinder from '../components/bf/ServiceFinder.astro';
 import AnswerFirst from '../components/bf/AnswerFirst.astro';
-import { autoGrid, eyebrow, eyebrowDark, h2, label } from '../components/bf/classes';
 import { homeProof } from '../lib/bfProof';
 import { getAllBlogPosts } from '../lib/contentful.js';
- 
+import '../components/bf/home/home.css';
+import '../components/bf/home/footer.css';
+import Agency from '../components/bf/home/Agency.astro';
+import Industries from '../components/bf/home/Industries.astro';
+import Proof from '../components/bf/home/Proof.astro';
+import Stories from '../components/bf/home/Stories.astro';
+import Why from '../components/bf/home/Why.astro';
+import Team from '../components/bf/home/Team.astro';
+import Process from '../components/bf/home/Process.astro';
+import Deliverables from '../components/bf/home/Deliverables.astro';
+import Measurement from '../components/bf/home/Measurement.astro';
+import Reviews from '../components/bf/home/Reviews.astro';
+import Offers from '../components/bf/home/Offers.astro';
+import Terms from '../components/bf/home/Terms.astro';
+import Questions from '../components/bf/home/Questions.astro';
+import Guides from '../components/bf/home/Guides.astro';
+import Contact from '../components/bf/home/Contact.astro';
 
 // Fetch latest blog posts from Contentful
 const allPosts = await getAllBlogPosts();
@@ -47,49 +49,42 @@ const breadcrumbs = [
   { name: 'Home', url: '/' }
 ];
 
-const servicesArt = "<svg viewBox=\"0 0 600 400\" class=\"block h-full w-full\" role=\"img\" aria-label=\"Illustration of a search result leading to a tracked phone inquiry\" preserveAspectRatio=\"xMidYMid slice\"> <rect width=\"600\" height=\"400\" fill=\"#f7f8fa\"/> <g stroke=\"#dce2e8\" stroke-width=\"1\"><path d=\"M0 100h600M0 200h600M0 300h600M150 0v400M300 0v400M450 0v400\" fill=\"none\"/></g> <rect x=\"60\" y=\"48\" width=\"480\" height=\"304\" rx=\"14\" fill=\"#f1f3f5\" stroke=\"#dce2e8\"/> <path d=\"M60 92h480v-30a14 14 0 0 0-14-14H74a14 14 0 0 0-14 14z\" fill=\"#1f2440\"/> <circle cx=\"88\" cy=\"70\" r=\"5\" fill=\"#f0622a\"/> <circle cx=\"106\" cy=\"70\" r=\"5\" fill=\"#3c4569\"/> <circle cx=\"124\" cy=\"70\" r=\"5\" fill=\"#3c4569\"/> <rect x=\"150\" y=\"58\" width=\"246\" height=\"24\" rx=\"12\" fill=\"#f7f8fa\" stroke=\"#dce2e8\"/> <circle cx=\"167\" cy=\"70\" r=\"6\" fill=\"none\" stroke=\"#f0622a\" stroke-width=\"2\"/> <path d=\"M171.5 74.5l5 5\" stroke=\"#f0622a\" stroke-width=\"2\" stroke-linecap=\"round\"/> <rect x=\"186\" y=\"66\" width=\"130\" height=\"8\" rx=\"4\" fill=\"#323a5e\"/> <rect x=\"84\" y=\"116\" width=\"200\" height=\"42\" rx=\"9\" fill=\"#f0622a\" opacity=\"0.14\"/> <rect x=\"84\" y=\"116\" width=\"200\" height=\"42\" rx=\"9\" fill=\"none\" stroke=\"#f0622a\" stroke-width=\"1.5\"/> <circle cx=\"107\" cy=\"137\" r=\"10\" fill=\"#f0622a\"/> <rect x=\"127\" y=\"127\" width=\"118\" height=\"7\" rx=\"3.5\" fill=\"#19212e\" opacity=\"0.92\"/> <rect x=\"127\" y=\"140\" width=\"78\" height=\"6\" rx=\"3\" fill=\"#3c4569\"/> <rect x=\"84\" y=\"170\" width=\"200\" height=\"42\" rx=\"9\" fill=\"#1d2238\"/> <circle cx=\"107\" cy=\"191\" r=\"10\" fill=\"#323a5e\"/> <rect x=\"127\" y=\"181\" width=\"106\" height=\"7\" rx=\"3.5\" fill=\"#3c4569\"/> <rect x=\"127\" y=\"194\" width=\"66\" height=\"6\" rx=\"3\" fill=\"#dce2e8\"/> <rect x=\"84\" y=\"224\" width=\"200\" height=\"42\" rx=\"9\" fill=\"#1d2238\"/> <circle cx=\"107\" cy=\"245\" r=\"10\" fill=\"#323a5e\"/> <rect x=\"127\" y=\"235\" width=\"112\" height=\"7\" rx=\"3.5\" fill=\"#3c4569\"/> <rect x=\"127\" y=\"248\" width=\"58\" height=\"6\" rx=\"3\" fill=\"#dce2e8\"/> <rect x=\"84\" y=\"278\" width=\"200\" height=\"42\" rx=\"9\" fill=\"#1d2238\"/> <circle cx=\"107\" cy=\"299\" r=\"10\" fill=\"#323a5e\"/> <rect x=\"127\" y=\"289\" width=\"98\" height=\"7\" rx=\"3.5\" fill=\"#3c4569\"/> <rect x=\"127\" y=\"302\" width=\"72\" height=\"6\" rx=\"3\" fill=\"#dce2e8\"/> <rect x=\"312\" y=\"116\" width=\"204\" height=\"146\" rx=\"10\" fill=\"#1d2238\"/> <g stroke=\"#dce2e8\" stroke-width=\"1\"><path d=\"M330 226h170M330 192h170M330 158h170\" fill=\"none\"/></g> <path d=\"M330 238L368 218L406 224L444 190L478 198L500 154\" fill=\"none\" stroke=\"#f0622a\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/> <path d=\"M330 238L368 218L406 224L444 190L478 198L500 154L500 246L330 246Z\" fill=\"#f0622a\" opacity=\"0.08\"/> <circle cx=\"500\" cy=\"154\" r=\"5\" fill=\"#f0622a\"/> <circle cx=\"500\" cy=\"154\" r=\"9\" fill=\"#f0622a\" opacity=\"0.25\"/> <rect x=\"312\" y=\"276\" width=\"204\" height=\"44\" rx=\"10\" fill=\"#1d2238\"/> <circle cx=\"336\" cy=\"298\" r=\"12\" fill=\"#f0622a\" opacity=\"0.16\"/> <path d=\"M331.5 293.2c-.7.7-.8 2.7.9 5s3.8 4 5.6 4.4c1 .2 2-.1 2.5-.7l1-1.2c.4-.5.3-1.3-.2-1.7l-2-1.5c-.5-.4-1.2-.3-1.6.2l-.5.6c-.6-.3-1.4-.9-2.1-1.8-.7-.9-1.1-1.8-1.3-2.4l.7-.4c.6-.3.8-1 .5-1.6l-1-2.2c-.3-.6-1-.9-1.6-.6l-1.4.7c-.2.1-.4.3-.5.5z\" fill=\"#f0622a\"/> <rect x=\"358\" y=\"288\" width=\"96\" height=\"8\" rx=\"4\" fill=\"#3c4569\"/> <rect x=\"358\" y=\"302\" width=\"64\" height=\"6\" rx=\"3\" fill=\"#dce2e8\"/> <path d=\"M488 306v-16M482 296l6-6 6 6\" fill=\"none\" stroke=\"#f0622a\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/> </svg>";
 const services = [
   {
     "title": "SEO Audits and the 90-Day Roadmap",
     "text": "You receive a written diagnosis and a 90-day roadmap. We crawl the site, set the crawl against your Search Console data, and review content, authority and the route to an inquiry. Each finding comes with its evidence, a priority and implementation detail, and a senior member of the team walks you through the result and the recommended next step.",
     "href": "/seo-audit-services/",
     "link": "SEO audit services",
-    "art": "<svg viewBox=\"0 0 600 338\" class=\"block h-full w-full\" role=\"img\" aria-label=\"Illustration of an audit checklist beside a progress dial\"> <rect width=\"600\" height=\"338\" fill=\"#f7f8fa\"/> <g stroke=\"#dce2e8\" stroke-width=\"1\"><path d=\"M0 85h600M0 169h600M0 253h600M150 0v338M300 0v338M450 0v338\" fill=\"none\"/></g> <rect x=\"76\" y=\"58\" width=\"232\" height=\"222\" rx=\"12\" fill=\"#f1f3f5\" stroke=\"#dce2e8\"/> <rect x=\"100\" y=\"84\" width=\"110\" height=\"9\" rx=\"4.5\" fill=\"#3c4569\"/> <g> <rect x=\"100\" y=\"116\" width=\"22\" height=\"22\" rx=\"6\" fill=\"#f0622a\" opacity=\"0.16\"/> <path d=\"M105 127l4 4 8-8\" fill=\"none\" stroke=\"#f0622a\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/> <rect x=\"134\" y=\"122\" width=\"120\" height=\"8\" rx=\"4\" fill=\"#323a5e\"/> <rect x=\"100\" y=\"154\" width=\"22\" height=\"22\" rx=\"6\" fill=\"#f0622a\" opacity=\"0.16\"/> <path d=\"M105 165l4 4 8-8\" fill=\"none\" stroke=\"#f0622a\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/> <rect x=\"134\" y=\"160\" width=\"142\" height=\"8\" rx=\"4\" fill=\"#323a5e\"/> <rect x=\"100\" y=\"192\" width=\"22\" height=\"22\" rx=\"6\" fill=\"#f0622a\" opacity=\"0.16\"/> <path d=\"M105 203l4 4 8-8\" fill=\"none\" stroke=\"#f0622a\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/> <rect x=\"134\" y=\"198\" width=\"98\" height=\"8\" rx=\"4\" fill=\"#323a5e\"/> <rect x=\"100\" y=\"230\" width=\"22\" height=\"22\" rx=\"6\" fill=\"#1d2238\" stroke=\"#323a5e\"/> <rect x=\"134\" y=\"236\" width=\"128\" height=\"8\" rx=\"4\" fill=\"#dce2e8\"/> </g> <rect x=\"336\" y=\"58\" width=\"188\" height=\"222\" rx=\"12\" fill=\"#f1f3f5\" stroke=\"#dce2e8\"/> <circle cx=\"430\" cy=\"148\" r=\"52\" fill=\"none\" stroke=\"#dce2e8\" stroke-width=\"10\"/> <path d=\"M430 96a52 52 0 1 1-44.6 78.7\" fill=\"none\" stroke=\"#f0622a\" stroke-width=\"10\" stroke-linecap=\"round\"/> <circle cx=\"430\" cy=\"148\" r=\"30\" fill=\"#1d2238\"/> <path d=\"M420 152l7 7 14-16\" fill=\"none\" stroke=\"#f0622a\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/> <rect x=\"376\" y=\"228\" width=\"108\" height=\"8\" rx=\"4\" fill=\"#3c4569\"/> <rect x=\"394\" y=\"246\" width=\"72\" height=\"7\" rx=\"3.5\" fill=\"#dce2e8\"/> </svg>"
   },
   {
     "title": "Keyword Research",
     "text": "You receive a keyword map: each group of searches assigned to one existing or proposed page, with the reason and the priority. A category comparison, a repair request and a branded product search each need a different page, so the map shows which URL should answer which search and where competitors cover ground you do not.",
     "href": "/keyword-research-services/",
     "link": "Keyword research services",
-    "art": "<svg viewBox=\"0 0 600 338\" class=\"block h-full w-full\" role=\"img\" aria-label=\"Illustration of a magnifying glass over keyword demand bars\"> <rect width=\"600\" height=\"338\" fill=\"#f7f8fa\"/> <g stroke=\"#dce2e8\" stroke-width=\"1\"><path d=\"M0 85h600M0 169h600M0 253h600M150 0v338M300 0v338M450 0v338\" fill=\"none\"/></g> <circle cx=\"200\" cy=\"152\" r=\"86\" fill=\"#f1f3f5\" stroke=\"#f0622a\" stroke-width=\"5\"/> <path d=\"M263 215l52 52\" stroke=\"#f0622a\" stroke-width=\"14\" stroke-linecap=\"round\"/> <rect x=\"148\" y=\"112\" width=\"104\" height=\"18\" rx=\"9\" fill=\"#f0622a\" opacity=\"0.18\"/> <rect x=\"148\" y=\"112\" width=\"104\" height=\"18\" rx=\"9\" fill=\"none\" stroke=\"#f0622a\"/> <rect x=\"148\" y=\"144\" width=\"78\" height=\"16\" rx=\"8\" fill=\"#dce2e8\"/> <rect x=\"148\" y=\"174\" width=\"92\" height=\"16\" rx=\"8\" fill=\"#dce2e8\"/> <rect x=\"350\" y=\"64\" width=\"186\" height=\"210\" rx=\"12\" fill=\"#f1f3f5\" stroke=\"#dce2e8\"/> <g> <rect x=\"376\" y=\"92\" width=\"64\" height=\"9\" rx=\"4.5\" fill=\"#3c4569\"/> <rect x=\"376\" y=\"108\" width=\"134\" height=\"12\" rx=\"6\" fill=\"#dce2e8\"/> <rect x=\"376\" y=\"108\" width=\"112\" height=\"12\" rx=\"6\" fill=\"#f0622a\"/> <rect x=\"376\" y=\"140\" width=\"52\" height=\"9\" rx=\"4.5\" fill=\"#3c4569\"/> <rect x=\"376\" y=\"156\" width=\"134\" height=\"12\" rx=\"6\" fill=\"#dce2e8\"/> <rect x=\"376\" y=\"156\" width=\"84\" height=\"12\" rx=\"6\" fill=\"#ff9a62\"/> <rect x=\"376\" y=\"188\" width=\"70\" height=\"9\" rx=\"4.5\" fill=\"#3c4569\"/> <rect x=\"376\" y=\"204\" width=\"134\" height=\"12\" rx=\"6\" fill=\"#dce2e8\"/> <rect x=\"376\" y=\"204\" width=\"58\" height=\"12\" rx=\"6\" fill=\"#323a5e\"/> <rect x=\"376\" y=\"236\" width=\"46\" height=\"9\" rx=\"4.5\" fill=\"#3c4569\"/> <rect x=\"376\" y=\"252\" width=\"134\" height=\"12\" rx=\"6\" fill=\"#dce2e8\"/> <rect x=\"376\" y=\"252\" width=\"38\" height=\"12\" rx=\"6\" fill=\"#323a5e\"/> </g> </svg>"
   },
   {
     "title": "On-Page SEO",
     "text": "You receive revised titles, headings, copy and internal links for the pages you most need to rank, agreed with you before they go live. We write each title and description to say what the page offers, so the searcher has a reason to choose your result, then check the published page and record the changed URLs.",
     "href": "/on-page-seo-services-philippines/",
     "link": "On-page SEO services",
-    "art": "<svg viewBox=\"0 0 600 338\" class=\"block h-full w-full\" role=\"img\" aria-label=\"Illustration of a page with its title, headings and meta description labeled\"> <rect width=\"600\" height=\"338\" fill=\"#f7f8fa\"/> <g stroke=\"#dce2e8\" stroke-width=\"1\"><path d=\"M0 85h600M0 169h600M0 253h600M150 0v338M300 0v338M450 0v338\" fill=\"none\"/></g> <rect x=\"170\" y=\"46\" width=\"260\" height=\"246\" rx=\"12\" fill=\"#f1f3f5\" stroke=\"#dce2e8\"/> <rect x=\"196\" y=\"74\" width=\"150\" height=\"14\" rx=\"7\" fill=\"#f0622a\"/> <rect x=\"196\" y=\"100\" width=\"92\" height=\"8\" rx=\"4\" fill=\"#3c4569\"/> <rect x=\"196\" y=\"126\" width=\"208\" height=\"7\" rx=\"3.5\" fill=\"#dce2e8\"/> <rect x=\"196\" y=\"141\" width=\"186\" height=\"7\" rx=\"3.5\" fill=\"#dce2e8\"/> <rect x=\"196\" y=\"156\" width=\"198\" height=\"7\" rx=\"3.5\" fill=\"#dce2e8\"/> <rect x=\"196\" y=\"182\" width=\"96\" height=\"12\" rx=\"6\" fill=\"#ff9a62\" opacity=\"0.85\"/> <rect x=\"196\" y=\"206\" width=\"208\" height=\"7\" rx=\"3.5\" fill=\"#dce2e8\"/> <rect x=\"196\" y=\"221\" width=\"164\" height=\"7\" rx=\"3.5\" fill=\"#dce2e8\"/> <rect x=\"196\" y=\"247\" width=\"118\" height=\"7\" rx=\"3.5\" fill=\"#f0622a\" opacity=\"0.7\"/> <path d=\"M196 258h118\" stroke=\"#f0622a\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/> <rect x=\"100\" y=\"86\" width=\"64\" height=\"26\" rx=\"13\" fill=\"#1d2238\" stroke=\"#f0622a\"/> <text x=\"132\" y=\"103\" text-anchor=\"middle\" font-family=\"ui-monospace, monospace\" font-size=\"13\" font-weight=\"700\" fill=\"#f0622a\">H1</text> <rect x=\"100\" y=\"126\" width=\"64\" height=\"26\" rx=\"13\" fill=\"#1d2238\" stroke=\"#323a5e\"/> <text x=\"132\" y=\"143\" text-anchor=\"middle\" font-family=\"ui-monospace, monospace\" font-size=\"13\" font-weight=\"700\" fill=\"#8b93b8\">H2</text> <rect x=\"438\" y=\"106\" width=\"84\" height=\"26\" rx=\"13\" fill=\"#1d2238\" stroke=\"#323a5e\"/> <text x=\"480\" y=\"123\" text-anchor=\"middle\" font-family=\"ui-monospace, monospace\" font-size=\"12\" font-weight=\"700\" fill=\"#8b93b8\">meta</text> <rect x=\"438\" y=\"146\" width=\"84\" height=\"26\" rx=\"13\" fill=\"#1d2238\" stroke=\"#f0622a\"/> <text x=\"480\" y=\"163\" text-anchor=\"middle\" font-family=\"ui-monospace, monospace\" font-size=\"12\" font-weight=\"700\" fill=\"#f0622a\">title</text> <path d=\"M164 99h32M164 139h32M438 119h-30M438 159h-30\" stroke=\"#3c4569\" stroke-width=\"1.5\" stroke-dasharray=\"3 3\"/> </svg>"
   },
   {
     "title": "Technical SEO",
     "text": "Your developer receives fix briefs they can act on: the affected URLs, the change required and the test that shows it worked. We cover indexation, redirects, canonicals, page speed and structured data, and we check that a visitor on a phone can load the page and reach your contact details.",
     "href": "/technical-seo-services-philippines/",
     "link": "Technical SEO services",
-    "art": "<svg viewBox=\"0 0 600 338\" class=\"block h-full w-full\" role=\"img\" aria-label=\"Illustration of a browser window with code, a cog and a passed check\"> <rect width=\"600\" height=\"338\" fill=\"#f7f8fa\"/> <g stroke=\"#dce2e8\" stroke-width=\"1\"><path d=\"M0 85h600M0 169h600M0 253h600M150 0v338M300 0v338M450 0v338\" fill=\"none\"/></g> <rect x=\"80\" y=\"58\" width=\"300\" height=\"222\" rx=\"12\" fill=\"#f1f3f5\" stroke=\"#dce2e8\"/> <path d=\"M80 96h300v-26a12 12 0 0 0-12-12H92a12 12 0 0 0-12 12z\" fill=\"#1f2440\"/> <circle cx=\"102\" cy=\"77\" r=\"4.5\" fill=\"#f0622a\"/> <circle cx=\"118\" cy=\"77\" r=\"4.5\" fill=\"#3c4569\"/> <circle cx=\"134\" cy=\"77\" r=\"4.5\" fill=\"#3c4569\"/> <path d=\"M124 132l-20 20 20 20M156 132l20 20-20 20M148 124l-16 58\" fill=\"none\" stroke=\"#f0622a\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/> <rect x=\"208\" y=\"126\" width=\"118\" height=\"8\" rx=\"4\" fill=\"#323a5e\"/> <rect x=\"208\" y=\"146\" width=\"86\" height=\"8\" rx=\"4\" fill=\"#dce2e8\"/> <rect x=\"208\" y=\"166\" width=\"104\" height=\"8\" rx=\"4\" fill=\"#dce2e8\"/> <rect x=\"104\" y=\"206\" width=\"252\" height=\"22\" rx=\"6\" fill=\"#1d2238\"/> <rect x=\"104\" y=\"206\" width=\"178\" height=\"22\" rx=\"6\" fill=\"#f0622a\" opacity=\"0.2\"/> <rect x=\"112\" y=\"213\" width=\"58\" height=\"8\" rx=\"4\" fill=\"#f0622a\"/> <rect x=\"104\" y=\"240\" width=\"252\" height=\"22\" rx=\"6\" fill=\"#1d2238\"/> <rect x=\"112\" y=\"247\" width=\"84\" height=\"8\" rx=\"4\" fill=\"#3c4569\"/> <g transform=\"translate(448 132)\"> <g fill=\"#1f2440\" stroke=\"#f0622a\" stroke-width=\"3\"> <path d=\"M-9 -52h18l4 14a40 40 0 0 1 9 5l14-5 9 16-11 10a40 40 0 0 1 0 10l11 10-9 16-14-5a40 40 0 0 1-9 5l-4 14h-18l-4-14a40 40 0 0 1-9-5l-14 5-9-16 11-10a40 40 0 0 1 0-10l-11-10 9-16 14 5a40 40 0 0 1 9-5z\"/> </g> <circle r=\"17\" fill=\"#f7f8fa\" stroke=\"#f0622a\" stroke-width=\"3\"/> </g> <circle cx=\"448\" cy=\"244\" r=\"22\" fill=\"#1d2238\" stroke=\"#dce2e8\"/> <path d=\"M440 244l6 6 11-13\" fill=\"none\" stroke=\"#f0622a\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/> <path d=\"M448 190v32\" stroke=\"#dce2e8\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/> </svg>"
   },
   {
     "title": "Link Building",
     "text": "You receive a list of outreach targets you approve in advance, then a record of every placement. We assess publications, directories and partner sites for whether your customers read them and for the quality of the placement on offer. Link counts on their own are never the brief.",
     "href": "/backlink-seo-services-philippines/",
     "link": "Link building services",
-    "art": "<svg viewBox=\"0 0 600 338\" class=\"block h-full w-full\" role=\"img\" aria-label=\"Illustration of a central site connected to linking websites\"> <rect width=\"600\" height=\"338\" fill=\"#f7f8fa\"/> <g stroke=\"#dce2e8\" stroke-width=\"1\"><path d=\"M0 85h600M0 169h600M0 253h600M150 0v338M300 0v338M450 0v338\" fill=\"none\"/></g> <g stroke=\"#3c4569\" stroke-width=\"2\" fill=\"none\"> <path d=\"M300 169L150 92M300 169L132 218M300 169L452 86M300 169L468 232M150 92L132 218M452 86L468 232\"/> </g> <path d=\"M300 169L452 86M300 169L150 92\" stroke=\"#f0622a\" stroke-width=\"2.5\" opacity=\"0.7\" fill=\"none\"/> <circle cx=\"300\" cy=\"169\" r=\"40\" fill=\"#f0622a\" opacity=\"0.14\"/> <circle cx=\"300\" cy=\"169\" r=\"28\" fill=\"#f1f3f5\" stroke=\"#f0622a\" stroke-width=\"3\"/> <g transform=\"translate(300 169) rotate(-45)\" fill=\"none\" stroke=\"#f0622a\" stroke-width=\"3\" stroke-linecap=\"round\"> <path d=\"M-4 -6h-5a8 8 0 0 0 0 16h5M4 -6h5a8 8 0 0 1 0 16h-5M-5 2h10\"/> </g> <circle cx=\"150\" cy=\"92\" r=\"22\" fill=\"#f1f3f5\" stroke=\"#f0622a\" stroke-width=\"2.5\"/> <rect x=\"141\" y=\"85\" width=\"18\" height=\"14\" rx=\"3\" fill=\"none\" stroke=\"#f0622a\" stroke-width=\"2\"/> <circle cx=\"452\" cy=\"86\" r=\"22\" fill=\"#f1f3f5\" stroke=\"#f0622a\" stroke-width=\"2.5\"/> <path d=\"M444 92c2-8 14-8 16 0M452 80v6\" stroke=\"#f0622a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/> <circle cx=\"132\" cy=\"218\" r=\"18\" fill=\"#f1f3f5\" stroke=\"#323a5e\" stroke-width=\"2.5\"/> <rect x=\"125\" y=\"212\" width=\"14\" height=\"12\" rx=\"2.5\" fill=\"none\" stroke=\"#8b93b8\" stroke-width=\"2\"/> <circle cx=\"468\" cy=\"232\" r=\"18\" fill=\"#f1f3f5\" stroke=\"#323a5e\" stroke-width=\"2.5\"/> <rect x=\"461\" y=\"226\" width=\"14\" height=\"12\" rx=\"2.5\" fill=\"none\" stroke=\"#8b93b8\" stroke-width=\"2\"/> <circle cx=\"240\" cy=\"280\" r=\"5\" fill=\"#323a5e\"/> <circle cx=\"372\" cy=\"58\" r=\"5\" fill=\"#323a5e\"/> <circle cx=\"520\" cy=\"160\" r=\"5\" fill=\"#323a5e\"/> <circle cx=\"84\" cy=\"156\" r=\"5\" fill=\"#323a5e\"/> </svg>"
   },
   {
     "title": "Content Writing and Strategy",
     "text": "You receive service pages, guides and refreshed articles written from an approved brief. Each one explains what you sell in plain terms, answers the questions buyers ask before they commit, and ends with a clear next step: an inquiry form, a call or a product to buy.",
     "href": "/content-seo-services-philippines/",
     "link": "SEO content services",
-    "art": "<svg viewBox=\"0 0 600 338\" class=\"block h-full w-full\" role=\"img\" aria-label=\"Illustration of an article page with a pen and a call to action button\"> <rect width=\"600\" height=\"338\" fill=\"#f7f8fa\"/> <g stroke=\"#dce2e8\" stroke-width=\"1\"><path d=\"M0 85h600M0 169h600M0 253h600M150 0v338M300 0v338M450 0v338\" fill=\"none\"/></g> <rect x=\"96\" y=\"52\" width=\"252\" height=\"234\" rx=\"12\" fill=\"#f1f3f5\" stroke=\"#dce2e8\"/> <rect x=\"122\" y=\"80\" width=\"146\" height=\"13\" rx=\"6.5\" fill=\"#19212e\" opacity=\"0.85\"/> <rect x=\"122\" y=\"103\" width=\"92\" height=\"9\" rx=\"4.5\" fill=\"#f0622a\"/> <rect x=\"122\" y=\"132\" width=\"200\" height=\"7\" rx=\"3.5\" fill=\"#dce2e8\"/> <rect x=\"122\" y=\"147\" width=\"182\" height=\"7\" rx=\"3.5\" fill=\"#dce2e8\"/> <rect x=\"122\" y=\"162\" width=\"194\" height=\"7\" rx=\"3.5\" fill=\"#dce2e8\"/> <rect x=\"122\" y=\"177\" width=\"142\" height=\"7\" rx=\"3.5\" fill=\"#dce2e8\"/> <rect x=\"122\" y=\"204\" width=\"200\" height=\"7\" rx=\"3.5\" fill=\"#dce2e8\"/> <rect x=\"122\" y=\"219\" width=\"168\" height=\"7\" rx=\"3.5\" fill=\"#dce2e8\"/> <rect x=\"122\" y=\"246\" width=\"118\" height=\"26\" rx=\"13\" fill=\"#f0622a\"/> <rect x=\"136\" y=\"256\" width=\"90\" height=\"6\" rx=\"3\" fill=\"#f7f8fa\" opacity=\"0.55\"/> <g transform=\"translate(322 196) rotate(40)\"> <rect x=\"-11\" y=\"-78\" width=\"22\" height=\"92\" rx=\"6\" fill=\"#1f2440\" stroke=\"#f0622a\" stroke-width=\"2.5\"/> <path d=\"M-11 14L0 40L11 14Z\" fill=\"#1f2440\" stroke=\"#f0622a\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/> <path d=\"M0 24v12\" stroke=\"#f0622a\" stroke-width=\"3\" stroke-linecap=\"round\"/> </g> <rect x=\"388\" y=\"84\" width=\"136\" height=\"108\" rx=\"12\" fill=\"#f1f3f5\" stroke=\"#dce2e8\"/> <path d=\"M406 164L434 140L458 148L506 106\" fill=\"none\" stroke=\"#f0622a\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/> <path d=\"M492 104l14 2-2 14\" fill=\"none\" stroke=\"#f0622a\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/> <rect x=\"388\" y=\"208\" width=\"136\" height=\"64\" rx=\"12\" fill=\"#f1f3f5\" stroke=\"#dce2e8\"/> <circle cx=\"412\" cy=\"240\" r=\"11\" fill=\"#f0622a\" opacity=\"0.16\"/> <path d=\"M407 240l3.5 3.5 7-8\" fill=\"none\" stroke=\"#f0622a\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/> <rect x=\"432\" y=\"228\" width=\"74\" height=\"8\" rx=\"4\" fill=\"#3c4569\"/> <rect x=\"432\" y=\"244\" width=\"52\" height=\"7\" rx=\"3.5\" fill=\"#dce2e8\"/> </svg>"
   }
 ];
 const homeCases = [
@@ -206,289 +201,28 @@ const terms = [
     relatedLabel="Looking for one service"
   />
 
-  <!-- The agency -->
-  <Section tone="tint" pad="py-[72px]">
-    <div class="flex flex-wrap items-start gap-x-14 gap-y-10">
-      <div class="flex min-w-0 flex-[1_1_560px] flex-col gap-4">
-        <p class:list={['m-0', eyebrow]}>The agency</p>
-        <h2 class:list={[h2, 'text-ink']}>A <span class="text-forge-deep">named SEO team</span> in Quezon City, working for clients at home and overseas.</h2>
-        <div class="flex flex-col gap-4 text-[17px] leading-[1.6] text-ink-soft [&_a]:font-semibold [&_a]:text-ink [&_a]:underline [&_a]:underline-offset-4 hover:[&_a]:text-ember">
-          <p class="m-0 font-semibold text-ink">You will know who is working on your site. Ben Lowe (SEO Director) sets the strategy on client work. Sassin Lowe (Owner &amp; Founder), Jani A. Cañonero (Head of Team) and Jewe O. Manalo (SEO Expert) make up the rest of the core team, British-led and based in the Philippines. Scope, reporting and billing currency go into your proposal before any work starts.</p>
-          <p class="m-0">Don't take our word for it. We have published 25 case studies. Emily Bridalwear went from 7.41k to 17.6k organic clicks, Lost Dutchman Leather from 15.2k to 22.7k, and TeamStats, a UK football app, from 200k to 268k. Each of those compares three months of Google Search Console data with the same three months a year earlier. Our Clutch listings and Google reviews from named reviewers are linked further down this page.</p>
-          <p class="m-0">A lot of people who contact us have paid for SEO before and got a monthly ranking report they could not tie to a single phone call. We set the agency up so it can be checked instead. You know who leads your account and what we changed on your site, and you can see what Search Console did afterwards. Meet the team on our <a href="/about-us/">about page</a>.</p>
-          <p class="m-0">We work from the Quezon City office, Monday to Friday. Some clients are Philippine companies, some are overseas, and some are agencies reselling our work under their own brand. They all start in the same place. We review the site, then send a written proposal with the work, the reporting and the currency you will be billed in.</p>
-          <p class="m-0">Already know what you need? Go straight to our <a href="/seo-services-philippines/">Philippine SEO services and packages</a>, <a href="/local-seo-for-google-maps-and-gbp/">local SEO for Maps and Google Business Profile</a> or our <a href="/ai-search-optimization-services-philippines/">AI search agency work</a>. If you are an agency and the work has to carry your name, look at our <a href="/white-label-seo-services-philippines/">white label SEO team</a>.</p>
-        </div>
-        <div class="mt-2 flex flex-wrap gap-3">
-          <Button href="/contact/#contactForm">Request an SEO Review</Button>
-          <Button href="/case-studies/" variant="ghost">View case studies</Button>
-        </div>
-      </div>
-      <dl class="m-0 flex min-w-0 flex-[0_1_380px] flex-col gap-0 rounded-[18px] bg-ink p-7 text-white" aria-label="Bright Forge SEO agency at a glance">
-        {[
-          ['Led by', 'Ben Lowe, SEO Director, 15+ years in SEO'],
-          ['Markets', 'Philippine and international search'],
-          ['Reporting', 'Rankings, Search Console, calls, forms and leads'],
-          ['Recognition', 'Clutch Top SEO Company, Philippines and Manila 2025'],
-        ].map(([k, v], i) => (
-          <div class:list={['flex flex-col gap-1 py-4', i > 0 && 'border-t border-white/15']}>
-            <dt class:list={[eyebrowDark]}>{k}</dt>
-            <dd class="m-0 font-display text-lg font-bold leading-snug text-white">{v}</dd>
-          </div>
-        ))}
-      </dl>
-    </div>
-  </Section>
+  <Agency />
 
   <!-- Service finder: exact-match routes to each service page -->
   <ServiceFinder items={serviceFinder} />
 
-  <HomepageSearchLab />
-
-  <!-- Trusted By Section -->
-  <TrustedBySection />
-
-  <!-- Awards Section -->
-  <AwardsSection />
-
-  <!-- Featured Testimonial -->
-  <FeaturedTestimonial />
-
-  <!-- Published results -->
-  <Section pad="py-[72px]">
-    <SectionHeading eyebrow="Published Results" title="Case Studies With the <span>Search Console Figures</span> Shown" wide>
-      <p>Every one of our 25 case studies gives its comparison period and says what the data cannot show. The three below compare a three-month Search Console total with the same three months a year earlier. They report clicks, impressions and click-through rate. None of them claims a sale.</p>
-      <p>Some cover longer windows. <a href="/case-studies/pest-control-core-update-seo/">ThermoPest</a> went from 10.3k to 23.5k clicks between two six-month windows, and <a href="/case-studies/speediance-au-fitness-seo/">Speediance Australia</a> from 6,550 to 10,900.</p>
-    </SectionHeading>
-    <div class="grid gap-4" style={autoGrid(300)}>
-      {homeCases.map((c) => (
-        <article class="flex flex-col overflow-hidden rounded-[14px] border border-line bg-white transition duration-200 hover:-translate-y-[3px] hover:border-forge hover:shadow-[0_14px_34px_rgba(26,31,43,0.10)]">
-          <div class="relative">
-            <img src={c.img} alt={c.alt} width="400" height="300" loading="lazy" decoding="async" class="block aspect-[16/10] w-full border-b border-line object-cover object-left-top" />
-            <span class="absolute left-3 top-3 rounded-full bg-white px-3 py-1 text-xs font-semibold uppercase tracking-[0.1em] text-ember">{c.badge}</span>
-          </div>
-          <div class="flex flex-1 flex-col gap-4 p-[22px]">
-            <h3 class="m-0 font-display text-lg font-bold leading-snug text-ink">{c.title}</h3>
-            <div class="grid grid-cols-3 gap-3 border-y border-line py-4">
-              {c.stats.map(([v, l], i) => (
-                <div class="flex flex-col gap-1">
-                  <span class:list={['font-display font-extrabold leading-none tracking-[-0.02em]', i === 0 ? 'text-[28px] text-forge-deep' : 'text-xl text-ink']}>{v}</span>
-                  <span class="text-xs text-ink-mute">{l}</span>
-                </div>
-              ))}
-            </div>
-            <a href={c.href} class="mt-auto inline-flex min-h-11 items-center gap-2 text-[15px] font-semibold text-ink underline underline-offset-4 hover:text-ember">{c.link}<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M6 4h6v6" /></svg></a>
-          </div>
-        </article>
-      ))}
-    </div>
-    <div class="mt-8"><Button href="/case-studies/">View All 25 Case Studies</Button></div>
-  </Section>
-
-  <!-- Why Choose Us Section -->
-  <WhyChooseUs />
-
-  <!-- Team row -->
-  <Section id="team" pad="py-[72px]">
-    <SectionHeading eyebrow="The team" title="The four people <span>behind your SEO campaign</span>" text="Four people in the Quezon City office, each owning one part of the work: strategy, operations, campaign delivery or specialist SEO. Click a name for that person's profile and articles." />
-    <ul class="m-0 grid list-none gap-4 p-0" style={autoGrid(240)}>
-      {team.map((m) => (
-        <li class="flex flex-col overflow-hidden rounded-[14px] border border-line bg-white">
-          <img src={m.img} alt={m.name} width="300" height="300" loading="lazy" decoding="async" class="block aspect-square w-full object-cover" />
-          <div class="flex flex-col gap-1.5 p-[22px]">
-            <strong class="font-display text-lg font-bold text-ink"><a href={m.href} class="text-ink no-underline hover:text-ember">{m.name}</a></strong>
-            <span class="text-xs font-semibold uppercase tracking-[0.14em] text-ember" set:html={m.role} />
-            <p class="m-0 text-[15px] leading-[1.55] text-ink-soft">{m.bio}</p>
-          </div>
-        </li>
-      ))}
-    </ul>
-    <p class="m-0 mt-6 text-[15px] text-ink-soft">How we check work and what we will not claim is set out in our <a href="/editorial-standards/" class="font-semibold text-ink underline underline-offset-4 hover:text-ember">editorial standards</a>.</p>
-  </Section>
-
-  <!-- Our Process Steps Section (red) -->
-  <ProcessSection />
-
-
-  <!-- Services -->
-  <Section tone="dark" pad="py-[72px]">
-    <div class="flex flex-wrap items-center gap-x-14 gap-y-10">
-      <div class="flex min-w-0 flex-[1_1_520px] flex-col gap-4">
-        <p class:list={['m-0', eyebrowDark]}>What we deliver</p>
-        <h2 class:list={[h2, 'text-white']}>What Each Service <span class="text-glow">Puts in Your Hands</span></h2>
-        <p class="m-0 text-[17px] leading-[1.6] text-mist">Any agency can list audits, keywords, content and links. The better question is what you actually get at the end of each one. Our SEO consulting starts with the commercial problem rather than a checklist. We take what the market, your competitors and your own site tell us and turn it into an SEO strategy and commercial roadmap your team can carry out. So below, each service is described by what lands on your desk and who acts on it.</p>
-        <p class="m-0 text-[17px] leading-[1.6] text-mist">We plan the six together. The audit decides which keywords get a page. The keyword map decides what gets written. Technical work clears the way for the rest. The scope of each, the monthly routine and how proposals are built are set out on our services page.</p>
-        <ul class="m-0 flex list-none flex-col gap-3 p-0 pt-2">
-          {['Every recommendation carries its evidence, its priority and the check that shows whether the change worked.', 'Every action is logged in a shared SEO Management Sheet with the person accountable for it.'].map((t) => (
-            <li class="flex items-start gap-3 text-[15px] font-medium text-white"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#FF8A4C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 flex-none"><path d="M4 10.5l4 4 8-9" /></svg><p class="m-0">{t}</p></li>
-          ))}
-        </ul>
-        <div class="pt-2"><Button href="/seo-services-philippines/">SEO services and packages</Button></div>
-      </div>
-      <figure class="m-0 flex min-w-0 flex-[0_1_460px] flex-col gap-4 rounded-[18px] border border-white/15 bg-white/5 p-6">
-        <div class="overflow-hidden rounded-xl" set:html={servicesArt} />
-        <h3 class="m-0 font-display text-lg font-bold text-white">Six services, one accountable plan</h3>
-      </figure>
-    </div>
-    <div class="grid gap-4" style={autoGrid(320)}>
-      {services.map((s, i) => (
-        <article class="flex flex-col gap-3 rounded-[14px] border border-white/15 bg-white/5 p-[22px]">
-          <div class="aspect-video overflow-hidden rounded-lg" set:html={s.art} />
-          <p class="m-0 font-display text-sm font-bold text-glow">{String(i + 1).padStart(2, '0')}</p>
-          <h3 class="m-0 font-display text-xl font-bold leading-tight text-white">{s.title}</h3>
-          <p class="m-0 text-[15px] leading-[1.6] text-mist">{s.text}</p>
-          <a href={s.href} class="mt-auto inline-flex min-h-11 items-center gap-2 text-[15px] font-semibold text-white underline underline-offset-4 hover:text-glow">{s.link}<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M6 4h6v6" /></svg></a>
-        </article>
-      ))}
-    </div>
-  </Section>
-
-  <!-- Revenue Boosting SEO Section -->
-  <RevenueSection
+  <Industries />
+  <Proof />
+  <Stories homeCases={homeCases} />
+  <Why />
+  <Team team={team} />
+  <Process />
+  <Deliverables services={services} />
+  <Measurement
     title="HOW WE MEASURE SEO"
     subtitle="From the Search Click to the Tracked Inquiry"
     description="A rise in clicks tells you search visibility improved. It does not tell you the phone rang. Our case studies say so in plain words, and our reporting is built the same way: search visibility, tracked actions such as calls and forms, and confirmed business outcomes are kept apart, so you can see which one moved."
   />
-
-  <!-- What Our Clients Say - Scrolling Marquee -->
-  <TestimonialsMarquee />
-
-  <!-- Packages Section -->
-  <PackagesSection />
-
-  <!-- Commercial terms -->
-  <Section id="terms" pad="py-[72px]">
-    <SectionHeading eyebrow="Commercial terms" title="What your <span>proposal puts in writing</span>" text="No rate card and no standard contract. Each proposal is written for one site and one market. Whichever of the four routes you take, you get these points in writing before you commit." />
-    <ul class="m-0 grid list-none gap-4 p-0" style={autoGrid(300)}>
-      {terms.map(([k, v], i) => (
-        <li class="flex flex-col gap-2 rounded-[14px] border border-line bg-white p-[22px]">
-          <span class="font-display text-sm font-bold text-ember">{String(i + 1).padStart(2, '0')}</span>
-          <p class="m-0 text-[15px] leading-[1.55] text-ink-soft"><strong class="font-display text-[17px] text-ink">{k}</strong> {v}</p>
-        </li>
-      ))}
-    </ul>
-    <p class="m-0 text-[15px] text-ink-soft">Starting with the diagnostic does not commit you to a monthly program: you can take the roadmap and implement it with your own team.</p>
-  </Section>
-
-  <!-- FAQ -->
-  <Section pad="py-[72px]">
-    <SectionHeading eyebrow="Frequently asked questions" title="Your SEO <span>Questions Answered</span>" text="What buyers ask us before they sign, from how long SEO takes to what happens after you send an inquiry." />
-    <Faq items={homepageFaqs.map((f) => ({ q: f.question, a: f.answer }))} />
-  </Section>
-
-  <!-- From the blog -->
-  <Section tone="tint" pad="py-[72px]">
-    <SectionHeading eyebrow="From the blog" title="Guides for <span>Choosing and Budgeting</span> SEO" text="Written for the person about to commission SEO in the Philippines: what it costs, how to compare agencies, and when a consultant is the better choice." />
-    <div class="grid gap-4" style={autoGrid(300)}>
-      {latestPosts.map((post) => (
-        <article class="flex flex-col overflow-hidden rounded-[14px] border border-tint-line bg-white transition duration-200 hover:-translate-y-[3px] hover:border-forge hover:shadow-[0_14px_34px_rgba(26,31,43,0.10)]">
-          <img src={post.featuredImage || '/images/blog/default-blog.png'} alt={post.title} width="400" height="250" loading="lazy" decoding="async" class="block aspect-[16/10] w-full border-b border-line object-cover" />
-          <div class="flex flex-1 flex-col gap-2.5 p-[22px]">
-            <div class="flex flex-wrap items-center gap-3 text-[13px] text-ink-mute">
-              <span class="rounded-full bg-tint px-3 py-1 text-xs font-semibold text-ember">{post.tags && post.tags.length > 0 ? post.tags[0] : 'SEO'}</span>
-              <span>{new Date(post.publishDate).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
-            </div>
-            <h3 class="m-0 font-display text-lg font-bold leading-snug"><a href={`/blog/${post.slug}/`} class="text-ink no-underline hover:text-ember">{post.title}</a></h3>
-            <p class="m-0 line-clamp-2 text-[15px] leading-[1.55] text-ink-soft">{post.excerpt}</p>
-            <a href={`/blog/${post.slug}/`} class="mt-auto inline-flex min-h-11 items-center gap-2 text-[15px] font-semibold text-ink underline underline-offset-4 hover:text-ember">Read Article<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M6 4h6v6" /></svg></a>
-          </div>
-        </article>
-      ))}
-    </div>
-    <div><Button href="/blog/" variant="ghost">View All Blog Posts</Button></div>
-  </Section>
-
-  <!-- Contact -->
-  <Section pad="py-[72px]">
-    <div class="flex flex-wrap items-start gap-x-14 gap-y-10">
-      <div class="flex min-w-0 flex-[1_1_380px] flex-col gap-5">
-        <p class:list={['m-0', eyebrow]}>Contact Bright Forge SEO Agency</p>
-        <h2 class:list={[h2, 'text-ink']}>Send us your <span class="text-forge-deep">website and the problem</span></h2>
-        <p class="m-0 text-[17px] leading-[1.6] text-ink-soft">Send us the site, your market and what a good inquiry looks like to you. We start with a preliminary SEO review of the search and conversion signals that stand out, then recommend one of the four starting points above. If SEO is not the right next step, we will tell you. We usually reply within one business day.</p>
-        <div class="flex flex-col gap-5 border-t border-line pt-6">
-          <h3 class:list={['m-0', label]}>Get in Touch</h3>
-          <div class="flex flex-col gap-1"><h4 class="m-0 text-sm font-semibold text-ink-mute">Email Us</h4><a href="mailto:seo@brightforgeseo.com" class="font-display text-lg font-bold text-ink no-underline hover:text-ember">seo@brightforgeseo.com</a></div>
-          <div class="flex flex-col gap-1"><h4 class="m-0 text-sm font-semibold text-ink-mute">Call Us</h4><a href="tel:+639696206182" class="font-display text-lg font-bold text-ink no-underline hover:text-ember">(+63) 969 620 6182</a></div>
-          <div class="flex flex-col gap-1"><h4 class="m-0 text-sm font-semibold text-ink-mute">Visit Our Office</h4><p class="m-0 text-[15px] leading-relaxed text-ink-soft">Kathleen Place 4, Block 16, Lot 37<br />Armani Street, 75 S Francisco<br />Novaliches, Quezon City<br />1116 Metro Manila, Philippines</p></div>
-        </div>
-        <div class="flex flex-col gap-3 rounded-[14px] border border-tint-line bg-tint p-[22px]">
-          <h3 class:list={['m-0', label]}>Office Hours</h3>
-          <div class="flex justify-between gap-4 text-[15px] text-ink-soft"><span>Monday - Friday:</span><span class="font-semibold text-ink">9:00 AM - 6:00 PM</span></div>
-          <div class="flex justify-between gap-4 text-[15px] text-ink-soft"><span>Saturday - Sunday:</span><span class="font-semibold text-ink">Closed</span></div>
-        </div>
-      </div>
-      <div class="min-w-0 flex-[1_1_520px] rounded-[18px] border border-line bg-white p-7 shadow-[0_24px_60px_rgba(26,31,43,0.10)]">
-        <form name="homepage-contact" method="POST" data-netlify="true" data-lead-form="homepage-contact" netlify-honeypot="bot-field" action="/thanks/" class="flex flex-col gap-5">
-        <input type="hidden" name="form-name" value="homepage-contact" />
-        <input type="hidden" name="subject" value="New Contact Form Submission from Website" />
-        <input type="hidden" name="notification-email" value="seo@brightforgeseo.com" />
-        <input type="hidden" name="landing_page" value="" />
-        <input type="hidden" name="page_path" value="" />
-        <input type="hidden" name="referrer" value="" />
-        <input type="hidden" name="utm_source" value="" />
-        <input type="hidden" name="utm_medium" value="" />
-        <input type="hidden" name="utm_campaign" value="" />
-        <input type="hidden" name="utm_term" value="" />
-        <input type="hidden" name="utm_content" value="" />
-        <input type="hidden" name="first_touch_landing_page" value="" />
-        <input type="hidden" name="first_touch_referrer" value="" />
-        <input type="hidden" name="first_touch_utm_source" value="" />
-        <input type="hidden" name="first_touch_utm_medium" value="" />
-        <input type="hidden" name="first_touch_utm_campaign" value="" />
-        <p class="hidden"><label>Do not fill this out: <input name="bot-field" /></label></p>
-
-        <div class="grid gap-5 sm:grid-cols-2">
-        <div>
-        <label for="firstName" class="mb-1.5 block text-sm font-semibold text-ink">First Name *</label>
-        <input type="text" id="firstName" name="firstName" placeholder="Enter your first name" required class="min-h-12 w-full rounded-[10px] border border-line-strong bg-white px-4 py-3 text-base text-ink focus:border-forge focus:outline-none focus:ring-4 focus:ring-forge/15" />
-        </div>
-        <div>
-        <label for="lastName" class="mb-1.5 block text-sm font-semibold text-ink">Last Name *</label>
-        <input type="text" id="lastName" name="lastName" placeholder="Enter your last name" required class="min-h-12 w-full rounded-[10px] border border-line-strong bg-white px-4 py-3 text-base text-ink focus:border-forge focus:outline-none focus:ring-4 focus:ring-forge/15" />
-        </div>
-        </div>
-
-        <div class="grid gap-5 sm:grid-cols-2">
-        <div>
-        <label for="email" class="mb-1.5 block text-sm font-semibold text-ink">Email Address *</label>
-        <input type="email" id="email" name="email" placeholder="your@email.com" required class="min-h-12 w-full rounded-[10px] border border-line-strong bg-white px-4 py-3 text-base text-ink focus:border-forge focus:outline-none focus:ring-4 focus:ring-forge/15" />
-        </div>
-        <div>
-        <label for="phone" class="mb-1.5 block text-sm font-semibold text-ink">Phone Number</label>
-        <input type="tel" id="phone" name="phone" placeholder="(+63) 912 345 6789" class="min-h-12 w-full rounded-[10px] border border-line-strong bg-white px-4 py-3 text-base text-ink focus:border-forge focus:outline-none focus:ring-4 focus:ring-forge/15" />
-        </div>
-        </div>
-
-        <div>
-        <label for="website" class="mb-1.5 block text-sm font-semibold text-ink">Website URL</label>
-        <input type="url" id="website" name="website" placeholder="https://yourwebsite.com" class="min-h-12 w-full rounded-[10px] border border-line-strong bg-white px-4 py-3 text-base text-ink focus:border-forge focus:outline-none focus:ring-4 focus:ring-forge/15" />
-        </div>
-
-        <div>
-        <label for="services" class="mb-1.5 block text-sm font-semibold text-ink">Services Interested In</label>
-        <select id="services" name="services" required class="min-h-12 w-full rounded-[10px] border border-line-strong bg-white px-4 py-3 text-base text-ink focus:border-forge focus:outline-none focus:ring-4 focus:ring-forge/15">
-        <option value="">Select a service...</option>
-        <option value="seo-review">Preliminary SEO review</option>
-        <option value="seo-services">SEO Services Philippines</option>
-        <option value="local-seo">Local SEO and Google Business Profile</option>
-        <option value="technical-seo">Technical SEO</option>
-        <option value="cro">SEO + CRO / Lead Generation Improvements</option>
-        <option value="ai-search">AI Search Readiness</option>
-        <option value="white-label">White Label SEO Services Philippines</option>
-        <option value="not-sure">Not sure yet</option>
-        </select>
-        </div>
-
-        <div>
-        <label for="message" class="mb-1.5 block text-sm font-semibold text-ink">Tell us about your project</label>
-        <textarea id="message" name="message" rows="5" placeholder="Tell us your website, target market, SEO goals and what a good inquiry or sale looks like..." class="min-h-12 w-full rounded-[10px] border border-line-strong bg-white px-4 py-3 text-base text-ink focus:border-forge focus:outline-none focus:ring-4 focus:ring-forge/15"></textarea>
-        </div>
-
-        <button type="submit" class="inline-flex min-h-[52px] cursor-pointer items-center justify-center gap-2.5 self-start rounded-[10px] border-0 bg-forge px-6 text-base font-semibold text-ink transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(242,101,34,0.35)]">Request an SEO Review<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M6 4h6v6" /></svg></button>
-        <p class="m-0 text-sm text-ink-mute">Read our <a href="/privacy-policy/" class="font-semibold text-ink underline underline-offset-4">privacy policy</a> before sending your inquiry.</p>
-        </form>
-      </div>
-    </div>
-  </Section>
+  <Reviews />
+  <Offers />
+  <Terms terms={terms} />
+  <Questions items={homepageFaqs} />
+  <Guides latestPosts={latestPosts} />
+  <Contact />
   <Footer slot="footer" />
 </MainLayout>
