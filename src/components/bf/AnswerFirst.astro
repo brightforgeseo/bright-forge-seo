@@ -22,10 +22,8 @@ interface Props {
   /** Small label above the heading; vary it per page */
   eyebrow?: string;
   tone?: 'white' | 'tint';
-  /** Grid and cursor highlight behind the block. On by default because the block sits under the hero; turn off where it does not. */
-  spotlight?: boolean;
 }
-const { title, answer, facts, related = [], relatedLabel = 'Related services', reviewer = 'ben-lowe', reviewed = '2026-12-14', id = 'short-answer', eyebrow: kicker = 'Before you read on', tone = 'white', spotlight = true } = Astro.props;
+const { title, answer, facts, related = [], relatedLabel = 'Related services', reviewer = 'ben-lowe', reviewed = '2026-12-14', id = 'short-answer', eyebrow: kicker = 'Before you read on', tone = 'white' } = Astro.props;
 const person = authors[reviewer];
 const personLd = person && {
   '@context': 'https://schema.org',
@@ -41,7 +39,7 @@ const personLd = person && {
   workLocation: { '@type': 'Place', name: person.location },
 };
 ---
-<Section tone={tone} id={id} pad="py-14" spotlight={spotlight}>
+<Section tone={tone} id={id} pad="py-14">
   <div class="flex flex-wrap items-start gap-x-14 gap-y-8">
     <div class="flex min-w-0 flex-[1_1_520px] flex-col gap-4">
       <p class:list={['m-0', eyebrow]}>{kicker}</p>
