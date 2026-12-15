@@ -299,6 +299,7 @@ const recentPosts = [...blogPosts]
     const filter = () => {
       const words = normalize(query.value).split(' ').filter(Boolean);
       const topic = archive.querySelector<HTMLButtonElement>('[data-filter][aria-pressed=true]')?.dataset.value || 'all';
+      archive.toggleAttribute('data-ed-filtered', topic !== 'all' || words.length > 0);
       let total = 0;
       for (const { el, tags, text } of items) {
         el.hidden = !(topic === 'all' || tags.includes(topic)) || !words.every(word => text.includes(word));

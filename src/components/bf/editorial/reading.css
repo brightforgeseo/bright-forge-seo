@@ -268,3 +268,14 @@ bf-topic-filter [hidden], #article-reading .ed-contents [hidden] { display: none
   .ed-story .ed-story-meta { justify-content: start; }
   .ed-expertise, .industries-section .industries-cloud { grid-template-columns: minmax(0,1fr); }
 }
+/* Tighten the vertical spacing when search leaves only a few matches in each group. */
+bf-topic-filter[data-ed-filtered] .ed-section[data-group] { background:#fff; }
+bf-topic-filter[data-ed-filtered] .ed-section[data-group] > .ed-wrap { padding-block:0; }
+bf-topic-filter[data-ed-filtered] #blog-posts { margin-bottom:1.5rem; }
+bf-topic-filter[data-ed-filtered] .ed-posts.ed-list { grid-template-columns:minmax(0,1fr); }
+@media (min-width:800px) {
+  bf-topic-filter[data-ed-filtered] .ed-list .ed-story { grid-template-columns:minmax(10rem,19%) minmax(0,1fr); gap:2rem; }
+  bf-topic-filter[data-ed-filtered] .ed-list .ed-story-art { aspect-ratio:16/10; }
+  bf-topic-filter[data-ed-filtered] .ed-story-info { max-width:55rem; }
+}
+html #blog-posts .ed-article-search input:focus-visible { outline:none; }

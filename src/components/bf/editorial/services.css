@@ -81,8 +81,7 @@
 .ed-section[data-ed-service] .pf-ticks > li, .ed-section[data-ed-service] .pf-steps > li { border-radius:.85rem; border-color:var(--ed-line); background: none; color:var(--ed-soft); }
 .ed-section[data-ed-service] .pf-ticks > li strong, .ed-section[data-ed-service] .pf-steps > li strong { font-family:var(--ed-font); letter-spacing:-.024em; color:var(--ed-ink); }
 .ed-section[data-ed-service] .pf-steps > li::before { color:var(--ed-rust); font-family:var(--ed-mono); }
-.ed-section .ed-table-hint { color:var(--ed-rust); font-size:.88rem; margin-top:-.9rem; }
-.ed-section .ed-wrap :where(.ed-reader [hidden],.ed-table-hint[hidden]) { display:none !important; }
+.ed-section .ed-wrap .ed-reader [hidden] { display:none !important; }
 .ed-reader { display:grid; grid-template-columns:minmax(0,41fr) minmax(0,55fr); gap:1.2rem 5.5%; align-items:start; }
 .ed-reader button { font-family:var(--ed-font); color:var(--ed-ink); font-size:1rem; background:none; border:0; padding:0; cursor:pointer; letter-spacing:-.022em; }
 .ed-tools { display:flex; justify-content:space-between; align-items:center; padding-bottom:.65rem; border-bottom:1px solid var(--ed-line); }
@@ -151,4 +150,22 @@
   .ed-reader { display:block; }
   .ed-reader :is(.ed-tools,.ed-drawing,.ed-navigate,.ed-select,.ed-choices) { display:none; }
   .ed-section .ed-reader .ed-stage .grid > [hidden] { display:block !important; }
+}
+@media(max-width:760px) {
+  .ed-section[data-ed-service] .ed-wrap .ed-comparison {
+    display:block; width:100%; min-width:0; table-layout:fixed; background:white;
+  }
+  .ed-section .ed-comparison thead { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden; }
+  .ed-section .ed-comparison :is(tbody,tr) { display:block; }
+  .ed-section[data-ed-service] .ed-wrap .ed-comparison tbody :is(th,td) {
+    display:block; width:100%; min-width:0; padding:1rem 1.15rem;
+    text-align:left; white-space:normal; overflow-wrap:anywhere;
+  }
+  .ed-section[data-ed-service] .ed-wrap .ed-comparison tbody tr th {
+    background:#191a17; color:white;
+  }
+  .ed-section .ed-comparison td::before {
+    content:attr(data-ed-column); display:block; margin-bottom:.5rem;
+    font:610 .77rem/1.45 var(--ed-mono); text-transform:uppercase; letter-spacing:.035em; color:#ad330a;
+  }
 }
