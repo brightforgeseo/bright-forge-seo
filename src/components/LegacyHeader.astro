@@ -1,5 +1,5 @@
 ---
-// LegacyHeader.astro – Professional mega-menu for SEO agency
+// The link list is shared by desktop and mobile and rendered in the static HTML.
 import { currentLogo, regularLogo, halloweenLogo, halloweenStarts, halloweenEnds } from '../utils/seasonalLogo';
 import "../styles/legacy.css";
 import "../styles/mega-menu.css";
@@ -7,6 +7,96 @@ import { spell, spellingFor, type Spelling } from '../lib/marketSpelling';
 // Country pages in British-style spelling pass their market; everything else is American English.
 const { spelling = spellingFor(Astro.url.pathname) } = Astro.props as { spelling?: Spelling };
 const t = (text: string) => spell(text, spelling);
+const items = [
+  { label: 'Home', href: '/' },
+  { label: 'SEO Services', id: 'seo', groups: [
+    { title: 'Core SEO', links: [
+      { name: 'Technical SEO', href: '/technical-seo-services-philippines/', icon: 'settings-2', intro: "Find and fix the crawl, indexing and speed issues holding your site back." },
+      { name: 'On-Page SEO', href: '/on-page-seo-services-philippines/', icon: 'panels-top-left', intro: "Improve titles, headings and internal links on the pages that bring in inquiries." },
+      { name: 'Content SEO', href: '/content-seo-services-philippines/', icon: 'pen-line', intro: "Turn the questions customers ask into useful pages and guides." },
+      { name: 'Local SEO', href: '/local-seo-for-google-maps-and-gbp/', icon: 'map-pin', intro: "Reach nearby customers through Google Maps, your Business Profile and local pages." },
+      { name: 'Keyword Research', href: '/keyword-research-services/', icon: 'search', intro: "Match the terms your customers search for to the right pages on your site." },
+    ] },
+    { title: 'Growth & reach', links: [
+      { name: 'Link Building', href: '/backlink-seo-services-philippines/', icon: 'link', intro: "Find relevant sites for outreach and see every backlink your campaign earns." },
+      { name: 'AI Search Agency', href: '/ai-search-optimization-services-philippines/', icon: 'sparkles', intro: "See where your brand appears in ChatGPT and Google AI Overviews, and what they miss." },
+      { name: 'International SEO', href: '/international-seo-services/', icon: 'globe', intro: "Give each country its own search strategy and landing pages." },
+      { name: 'B2B SEO', href: '/b2b-seo-services/', icon: 'briefcase-business', intro: "Help decision makers find your services while they compare suppliers." },
+    ] },
+    { title: 'Specialist services', links: [
+      { name: 'SEO Audits & Consultancy', href: '/seo-audit-services/', icon: 'clipboard-check', intro: "Get a diagnosis and a 90-day plan for what to change first." },
+      { name: 'Website Migration', href: '/website-migration-services/', icon: 'shuffle', intro: "Protect search traffic when you change domains, redesign or move platforms." },
+      { name: 'White Label SEO', href: '/white-label-seo-services-philippines/', icon: 'handshake', intro: "Add SEO capacity to your agency with delivery and reporting under your brand." },
+      { name: 'SEO Command Centre', href: '/seo-command-centre/', icon: 'chart-no-axes-combined', intro: "Monitor search performance, spot opportunities and check work as it goes live." },
+    ] },
+  ], extras: [
+    { name: 'All SEO services', href: '/seo-services-philippines/', icon: 'layout-grid' },
+    { name: 'Packages & pricing', href: '/seo-services-philippines/#pricing', icon: 'tags' },
+  ] },
+  { label: 'Development', id: 'dev', groups: [
+    { title: 'Frameworks', links: [
+      { name: 'Astro Development', href: '/development/astro/', icon: 'rocket', intro: "Build fast content sites that only load JavaScript where you need it." },
+      { name: 'Next.js Development', href: '/development/nextjs/', icon: 'square-terminal', intro: "Bring content, forms and dynamic data into one React website." },
+      { name: 'SvelteKit Development', href: '/development/sveltekit/', icon: 'braces', intro: "Build lightweight interactive pages with SvelteKit." },
+    ] },
+    { title: 'Technologies', links: [
+      { name: 'React Development', href: '/development/react/', icon: 'atom', intro: "Build a custom interface around how your customers use your site." },
+      { name: 'WordPress Development', href: '/development/wordpress/', icon: 'panels-top-left', intro: "Give editors a familiar publishing workflow with a custom website." },
+    ] },
+    { title: 'Planning a build', links: [
+      { name: 'Website Migration', href: '/website-migration-services/', icon: 'shuffle', intro: "Protect search traffic when you change domains, redesign or move platforms." },
+      { name: 'Technical SEO', href: '/technical-seo-services-philippines/', icon: 'settings-2', intro: "Find and fix the crawl, indexing and speed issues holding your site back." },
+      { name: 'SEO Audits & Consultancy', href: '/seo-audit-services/', icon: 'clipboard-check', intro: "Get a diagnosis and a 90-day plan for what to change first." },
+    ] },
+  ], extras: [
+    { name: 'All development services', href: '/development/', icon: 'blocks' },
+    { name: 'Case Studies', href: '/case-studies/', icon: 'folders' },
+  ] },
+  { label: 'Industries', id: 'industries', groups: [
+    { title: 'Business & commerce', links: [
+      { name: 'Finance & Crypto', href: '/finance-crypto-seo-services/', icon: 'landmark', intro: "Help customers find financial advice, fintech solutions and crypto services." },
+      { name: 'Real Estate', href: '/real-estate-seo-services/', icon: 'building-2', intro: "Connect local searches with listings, area guides and agent pages." },
+      { name: 'SaaS', href: '/saas-seo-services/', icon: 'cloud', intro: "Reach software buyers with use cases, integrations and comparisons." },
+      { name: 'Ecommerce', href: '/ecommerce-seo-services/', icon: 'shopping-bag', intro: "Help customers discover your categories and products through organic search." },
+    ] },
+    { title: 'Trades & professions', links: [
+      { name: 'Home Services', href: '/home-services-seo/', icon: 'house', intro: "Reach nearby homeowners looking for trades and repair services." },
+      { name: 'Construction', href: '/construction-seo-services/', icon: 'hard-hat', intro: "Show the projects, locations and services your team can deliver." },
+      { name: 'Legal', href: '/legal-seo-services/', icon: 'scale', intro: "Connect people with the right practice area and local office." },
+      { name: 'Pet Services', href: '/pet-seo-services/', icon: 'paw-print', intro: "Help pet owners find nearby veterinary clinics and care providers." },
+    ] },
+    { title: 'Sports & gaming', links: [
+      { name: 'Gaming Industry', href: '/gaming-seo-services/', icon: 'gamepad-2', intro: "Make games, product news and studio pages easier for players to discover." },
+      { name: 'Football (Soccer)', href: '/football-soccer-seo-services/', icon: 'trophy', intro: "Connect players and fans with clubs, academies and football apps." },
+    ] },
+  ], extras: [
+    { name: 'Case Studies', href: '/case-studies/', icon: 'folders' },
+    { name: 'All SEO services', href: '/seo-services-philippines/', icon: 'layout-grid' },
+  ] },
+  { label: 'Case Studies', href: '/case-studies/' },
+  { label: 'Blog', href: '/blog/' },
+  { label: 'Company', id: 'company', groups: [
+    { title: 'Bright Forge', links: [
+      { name: 'About Us', href: '/about-us/', icon: 'users', intro: "Meet the people who plan and deliver your SEO campaign." },
+      { name: 'Contact', href: '/contact/', icon: 'messages-square', intro: "Tell us about your website and the inquiries you want it to bring in." },
+      { name: 'Editorial Standards', href: '/editorial-standards/', icon: 'book-open', intro: "See how Bright Forge prepares and reviews its published content." },
+    ] },
+    { title: 'Meet the team', links: [
+      { name: 'Sassin Lowe', href: '/authors/sassin-lowe/', icon: 'user-round', intro: "Meet the founder and owner of Bright Forge." },
+      { name: 'Ben Lowe', href: '/authors/ben-lowe/', icon: 'user-round', intro: "Meet the SEO Director who leads client strategy." },
+      { name: 'Jani A. Cañonero', href: '/authors/jani-a-canonero/', icon: 'user-round', intro: "Meet the head of the team in Quezon City." },
+      { name: 'Jewe O. Manalo', href: '/authors/jewe-o-manalo/', icon: 'user-round', intro: "Meet one of the SEO experts behind the work." },
+    ] },
+    { title: 'Our work', links: [
+      { name: 'Case Studies', href: '/case-studies/', icon: 'folders', intro: "Explore campaigns with published Search Console figures." },
+      { name: 'Blog', href: '/blog/', icon: 'newspaper', intro: "Read practical articles from our SEO team." },
+    ] },
+  ], extras: [
+    { name: 'About Us', href: '/about-us/', icon: 'users' },
+    { name: 'Contact', href: '/contact/', icon: 'messages-square' },
+  ] },
+] as const;
+const sprite = '/images/summit-menu.svg#';
 ---
 
 <!-- Seasonal logos also expire in cached pages and tabs left open overnight. -->
@@ -53,898 +143,117 @@ const t = (text: string) => spell(text, spelling);
   </div>
 </div>
 
-<!-- Main Navigation with Professional Mega Menu -->
-<nav class="navbar-professional">
-  <div class="nav-container">
-    <!-- Logo -->
-    <div class="nav-logo">
-      <a href="/">
-        <img src={currentLogo} data-seasonal-logo data-regular-logo={regularLogo} data-halloween-logo={halloweenLogo} data-season-start={halloweenStarts} data-season-end={halloweenEnds} alt="Bright Forge SEO" width="261" height="54" loading="eager" fetchpriority="high" decoding="async">
-      </a>
-    </div>
-
-    <!-- Desktop Navigation -->
-    <ul class="nav-menu-professional">
-      <li class="nav-item-professional">
-        <a href="/" class="nav-link-professional">
-          <span>Home</span>
-        </a>
-      </li>
-      
-      <li class="nav-item-professional has-dropdown">
-        <a href="/seo-services-philippines/" class="nav-link-professional">
-          <span>SEO Services</span>
-          <i class="fas fa-chevron-down nav-arrow"></i>
-        </a>
-        <div class="mega-menu-professional">
-          <div class="mega-menu-container">
-            <div class="mega-menu-content">
-              <!-- Core SEO Column -->
-              <div class="mega-column">
-                <h3 class="column-title">Core SEO</h3>
-                <div class="service-links">
-                  <a href="/technical-seo-services-philippines/" class="service-link">
-                    <i class="fas fa-cog"></i>
-                    <div class="service-info">
-                      <strong>Technical SEO</strong>
-                      <span>Fix technical issues and improve site performance</span>
-                    </div>
-                  </a>
-                  <a href="/on-page-seo-services-philippines/" class="service-link">
-                    <i class="fas fa-file-alt"></i>
-                    <div class="service-info">
-                      <strong>On-Page SEO</strong>
-                      <span>{t('Optimize content and page elements')}</span>
-                    </div>
-                  </a>
-                  <a href="/content-seo-services-philippines/" class="service-link">
-                    <i class="fas fa-pen"></i>
-                    <div class="service-info">
-                      <strong>Content SEO</strong>
-                      <span>{t('Strategic content creation and optimization')}</span>
-                    </div>
-                  </a>
-                  <a href="/local-seo-for-google-maps-and-gbp/" class="service-link">
-                    <i class="fas fa-map-marker-alt"></i>
-                    <div class="service-info">
-                      <strong>Local SEO</strong>
-                      <span>Dominate local search & Google Business Profile</span>
-                    </div>
-                  </a>
-                </div>
-              </div>
-
-              <!-- Specialized Services Column -->
-              <div class="mega-column">
-                <h3 class="column-title">Strategy & Growth</h3>
-                <div class="service-links">
-                  <a href="/international-seo-services/" class="service-link"><svg class="menu-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a18 18 0 0 1 0 18 18 18 0 0 1 0-18Z"/></svg><div class="service-info"><strong>International SEO</strong><span>Country research and regional page ownership</span></div></a>
-                  <a href="/b2b-seo-services/" class="service-link"><svg class="menu-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V3h8v4M3 12a24 24 0 0 0 18 0M12 11v4"/></svg><div class="service-info"><strong>B2B SEO</strong><span>Consultancy and professional-service search</span></div></a>
-                  <a href="/seo-audit-services/" class="service-link">
-                    <i class="fas fa-search"></i>
-                    <div class="service-info">
-                      <strong>SEO Audits &amp; Consultancy</strong>
-                      <span>Diagnosis, strategy and implementation priorities</span>
-                    </div>
-                  </a>
-                  <a href="/keyword-research-services/" class="service-link">
-                    <i class="fas fa-key"></i>
-                    <div class="service-info">
-                      <strong>Keyword Research</strong>
-                      <span>Strategic keyword planning and analysis</span>
-                    </div>
-                  </a>
-                  <a href="/backlink-seo-services-philippines/" class="service-link">
-                    <i class="fas fa-link"></i>
-                    <div class="service-info">
-                      <strong>Link Building</strong>
-                      <span>High-quality backlink acquisition</span>
-                    </div>
-                  </a>
-                  <a href="/ai-search-optimization-services-philippines/" class="service-link">
-                    <i class="fas fa-brain"></i>
-                    <div class="service-info">
-                      <strong>AI Search Agency</strong>
-                      <span>Google AI Overviews, ChatGPT and answer engines. SEO first.</span>
-                    </div>
-                  </a>
-                </div>
-              </div>
-
-              <!-- Development Services Column -->
-              <div class="mega-column">
-                <h3 class="column-title">Partnerships & Other Services</h3>
-                <div class="service-links">
-                  <a href="/website-migration-services/" class="service-link">
-                    <i class="fas fa-rocket"></i>
-                    <div class="service-info">
-                      <strong>Website Migration</strong>
-                      <span>Safe and SEO-friendly site moves</span>
-                    </div>
-                  </a>
-                  <a href="/white-label-seo-services-philippines/" class="service-link">
-                    <i class="fas fa-handshake"></i>
-                    <div class="service-info">
-                      <strong>White Label SEO</strong>
-                      <span>Partner with us for your client projects</span>
-                    </div>
-                  </a>
-                  <a href="/seo-command-centre/" class="service-link">
-                    <i class="fas fa-network-wired"></i>
-                    <div class="service-info">
-                      <strong>SEO Command Centre</strong>
-                      <span>Monitoring, opportunity detection and delivery QA</span>
-                    </div>
-                  </a>
-                </div>
-                
-              </div>
-            </div>
-            <div class="mega-highlight">
-              <h4>Ready to Get Started?</h4>
-              <p>Get a free SEO consultation and discover how we can help your business grow.</p>
-              <a href="/contact/" class="cta-button-mega">Free Consultation</a>
-            </div>
-          </div>
-        </div>
-      </li>
-
-      <li class="nav-item-professional has-dropdown">
-        <a href="/development/" class="nav-link-professional">
-          <span>Development</span>
-          <i class="fas fa-chevron-down nav-arrow"></i>
-        </a>
-        <div class="mega-menu-professional">
-          <div class="mega-menu-container">
-            <div class="mega-menu-content">
-              <div class="mega-column">
-                <h3 class="column-title">Modern Frameworks</h3>
-                <div class="service-links">
-                  <a href="/development/astro/" class="service-link">
-                    <i class="fas fa-rocket"></i>
-                    <div class="service-info">
-                      <strong>Astro Development</strong>
-                      <span>Lightning-fast static sites</span>
-                    </div>
-                  </a>
-                  <a href="/development/nextjs/" class="service-link">
-                    <i class="fas fa-bolt"></i>
-                    <div class="service-info">
-                      <strong>Next.js Development</strong>
-                      <span>Full-stack React framework</span>
-                    </div>
-                  </a>
-                  <a href="/development/sveltekit/" class="service-link">
-                    <i class="fas fa-fire"></i>
-                    <div class="service-info">
-                      <strong>SvelteKit Development</strong>
-                      <span>Compiler-based framework</span>
-                    </div>
-                  </a>
-                </div>
-              </div>
-
-              <div class="mega-column">
-                <h3 class="column-title">Core Technologies</h3>
-                <div class="service-links">
-                  <a href="/development/react/" class="service-link">
-                    <i class="fab fa-react"></i>
-                    <div class="service-info">
-                      <strong>React Development</strong>
-                      <span>Interactive web applications</span>
-                    </div>
-                  </a>
-                  <a href="/development/wordpress/" class="service-link">
-                    <i class="fab fa-wordpress"></i>
-                    <div class="service-info">
-                      <strong>WordPress Development</strong>
-                      <span>Headless CMS solutions</span>
-                    </div>
-                  </a>
-                </div>
-              </div>
-
-              <div class="mega-column">
-                <h3 class="column-title">Get Started</h3>
-                <div class="service-links">
-                  <a href="/development/" class="service-link">
-                    <i class="fas fa-laptop-code"></i>
-                    <div class="service-info">
-                      <strong>All Development Services</strong>
-                      <span>View our complete development offerings</span>
-                    </div>
-                  </a>
-                </div>
-
-              </div>
-            </div>
-            <div class="mega-highlight">
-              <h4>Need a Custom Build?</h4>
-              <p>{t('Let us build a fast, SEO-optimized website tailored to your business.')}</p>
-              <a href="/contact/" class="cta-button-mega">Free Consultation</a>
-            </div>
-          </div>
-        </div>
-      </li>
-
-      <li class="nav-item-professional has-dropdown">
-        <a href="/gaming-seo-services/" class="nav-link-professional">
-          <span>Industries</span>
-          <i class="fas fa-chevron-down nav-arrow"></i>
-        </a>
-        <div class="mega-menu-professional industries-mega-menu">
-          <div class="mega-menu-container">
-            <div class="mega-menu-content">
-              <div class="mega-column">
-                <h3 class="column-title">Business & Commerce</h3>
-                <div class="service-links">
-                  <a href="/finance-crypto-seo-services/" class="service-link">
-                    <i class="fas fa-coins"></i>
-                    <div class="service-info">
-                      <strong>Finance & Crypto</strong>
-                      <span>Fintech, crypto, and financial advisors</span>
-                    </div>
-                  </a>
-                  <a href="/real-estate-seo-services/" class="service-link">
-                    <i class="fas fa-home"></i>
-                    <div class="service-info">
-                      <strong>Real Estate</strong>
-                      <span>Agents, brokers, and property companies</span>
-                    </div>
-                  </a>
-                  <a href="/saas-seo-services/" class="service-link">
-                    <i class="fas fa-rocket"></i>
-                    <div class="service-info">
-                      <strong>SaaS</strong>
-                      <span>Software, apps, and product-led growth</span>
-                    </div>
-                  </a>
-                  <a href="/ecommerce-seo-services/" class="service-link">
-                    <i class="fas fa-shopping-cart"></i>
-                    <div class="service-info">
-                      <strong>Ecommerce</strong>
-                      <span>{t('Catalogs, categories, and product SEO')}</span>
-                    </div>
-                  </a>
-                </div>
-              </div>
-
-              <div class="mega-column">
-                <h3 class="column-title">Trades & Professional</h3>
-                <div class="service-links">
-                  <a href="/home-services-seo/" class="service-link">
-                    <i class="fas fa-tools"></i>
-                    <div class="service-info">
-                      <strong>Home Services</strong>
-                      <span>HVAC, plumbing, landscaping, roofing</span>
-                    </div>
-                  </a>
-                  <a href="/construction-seo-services/" class="service-link">
-                    <i class="fas fa-layer-group"></i>
-                    <div class="service-info">
-                      <strong>Construction</strong>
-                      <span>Builders, contractors, and industrial suppliers</span>
-                    </div>
-                  </a>
-                  <a href="/legal-seo-services/" class="service-link">
-                    <i class="fas fa-balance-scale"></i>
-                    <div class="service-info">
-                      <strong>Legal</strong>
-                      <span>Law firms and practice-area pages</span>
-                    </div>
-                  </a>
-                  <a href="/pet-seo-services/" class="service-link">
-                    <i class="fas fa-paw"></i>
-                    <div class="service-info">
-                      <strong>Pet Services</strong>
-                      <span>Veterinarians and pet businesses</span>
-                    </div>
-                  </a>
-                </div>
-              </div>
-
-              <div class="mega-column">
-                <h3 class="column-title">Entertainment & Sports</h3>
-                <div class="service-links">
-                  <a href="/gaming-seo-services/" class="service-link">
-                    <i class="fas fa-gamepad"></i>
-                    <div class="service-info">
-                      <strong>Gaming Industry</strong>
-                      <span>Game developers and gaming businesses</span>
-                    </div>
-                  </a>
-                  <a href="/football-soccer-seo-services/" class="service-link">
-                    <i class="fas fa-futbol"></i>
-                    <div class="service-info">
-                      <strong>Football (Soccer)</strong>
-                      <span>Clubs, academies, and soccer businesses</span>
-                    </div>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </li>
-
-      <li class="nav-item-professional">
-        <a href="/case-studies/" class="nav-link-professional">
-          <span>Case Studies</span>
-        </a>
-      </li>
-      
-      <li class="nav-item-professional">
-        <a href="/blog/" class="nav-link-professional">
-          <span>Blog</span>
-        </a>
-      </li>
-
-      <li class="nav-item-professional has-dropdown">
-        <a href="/about-us/" class="nav-link-professional">
-          <span>Company</span>
-          <i class="fas fa-chevron-down nav-arrow"></i>
-        </a>
-        <div class="dropdown-professional">
-          <div class="dropdown-content">
-            <a href="/about-us/" class="dropdown-link">
-              <i class="fas fa-users"></i>
-              <div>
-                <strong>About Us</strong>
-                <span>Learn about our team and mission</span>
-              </div>
-            </a>
-            <a href="/contact/" class="dropdown-link">
-              <i class="fas fa-envelope"></i>
-              <div>
-                <strong>Contact</strong>
-                <span>Get in touch with our team</span>
-              </div>
-            </a>
-          </div>
-        </div>
-      </li>
-    </ul>
-
-    <a href="/contact/" class="cta-button-professional">
-      <span>Request an SEO Review</span>
+<nav class="navbar-professional bf-summit" aria-label="Main" data-spelling={spelling}>
+  <div class="sm-bar">
+    <a href="/" class="sm-logo">
+      <img src={currentLogo} data-seasonal-logo data-regular-logo={regularLogo} data-halloween-logo={halloweenLogo}
+        data-season-start={halloweenStarts} data-season-end={halloweenEnds}
+        alt="Bright Forge SEO" width="261" height="54" loading="eager" fetchpriority="high" decoding="async" />
     </a>
-
-    <button type="button" class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Toggle mobile menu">
-      <span class="hamburger-line"></span>
-      <span class="hamburger-line"></span>
-      <span class="hamburger-line"></span>
+    <button type="button" class="sm-toggle" id="mobile-menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-menu">
+      <svg class="sm-icon" aria-hidden="true"><use href={sprite+'menu'} /></svg>
+      <svg class="sm-icon" aria-hidden="true"><use href={sprite+'x'} /></svg>
     </button>
-  </div>
-
-  <!-- Mobile Menu -->
-  <div class="mobile-menu" id="mobile-menu">
-    <div class="mobile-menu-content">
-      <a href="/" class="mobile-nav-link"><span>Home</span></a>
-      
-      <div class="mobile-dropdown" data-dropdown="services">
-        <button class="mobile-dropdown-btn" type="button">
-          <span>SEO Services</span>
-          <i class="fas fa-chevron-down dropdown-icon"></i>
-        </button>
-        <div class="mobile-dropdown-content">
-          <a href="/seo-services-philippines/" class="mobile-nav-link"><span>All SEO Services</span></a>
-          <a href="/international-seo-services/" class="mobile-nav-link"><span><svg class="menu-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a18 18 0 0 1 0 18 18 18 0 0 1 0-18Z"/></svg> International SEO</span></a>
-          <a href="/b2b-seo-services/" class="mobile-nav-link"><span><svg class="menu-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V3h8v4M3 12a24 24 0 0 0 18 0M12 11v4"/></svg> B2B SEO</span></a>
-          <a href="/technical-seo-services-philippines/" class="mobile-nav-link"><span><i class="fas fa-cog"></i> Technical SEO</span></a>
-          <a href="/on-page-seo-services-philippines/" class="mobile-nav-link"><span><i class="fas fa-file-alt"></i> On-Page SEO</span></a>
-          <a href="/content-seo-services-philippines/" class="mobile-nav-link"><span><i class="fas fa-pen"></i> Content SEO</span></a>
-          <a href="/local-seo-for-google-maps-and-gbp/" class="mobile-nav-link"><span><i class="fas fa-map-marker-alt"></i> Local SEO</span></a>
-          <a href="/seo-audit-services/" class="mobile-nav-link"><span><i class="fas fa-search"></i> SEO Audits &amp; Consultancy</span></a>
-          <a href="/keyword-research-services/" class="mobile-nav-link"><span><i class="fas fa-key"></i> Keyword Research</span></a>
-          <a href="/backlink-seo-services-philippines/" class="mobile-nav-link"><span><i class="fas fa-link"></i> Link Building</span></a>
-          <a href="/ai-search-optimization-services-philippines/" class="mobile-nav-link"><span><i class="fas fa-brain"></i> AI Search Agency</span></a>
-          <a href="/website-migration-services/" class="mobile-nav-link"><span><i class="fas fa-rocket"></i> Website Migration</span></a>
-          <a href="/white-label-seo-services-philippines/" class="mobile-nav-link"><span><i class="fas fa-handshake"></i> White Label SEO</span></a>
-          <a href="/seo-command-centre/" class="mobile-nav-link"><span><i class="fas fa-network-wired"></i> SEO Command Centre</span></a>
-        </div>
-      </div>
-      
-      <div class="mobile-dropdown" data-dropdown="development">
-        <button class="mobile-dropdown-btn" type="button">
-          <span>Development</span>
-          <i class="fas fa-chevron-down dropdown-icon"></i>
-        </button>
-        <div class="mobile-dropdown-content">
-          <div class="mobile-industry-group">
-            <span class="mobile-industry-label">Modern Frameworks</span>
-            <a href="/development/astro/" class="mobile-nav-link"><span><i class="fas fa-rocket"></i> Astro Development</span></a>
-            <a href="/development/nextjs/" class="mobile-nav-link"><span><i class="fas fa-bolt"></i> Next.js Development</span></a>
-            <a href="/development/sveltekit/" class="mobile-nav-link"><span><i class="fas fa-fire"></i> SvelteKit Development</span></a>
+    <div class="sm-list" id="mobile-menu">
+      {items.map(item => 'href' in item ? (
+        <a class="sm-primary" href={item.href}>{item.label}</a>
+      ) : (
+        <details class="sm-group" name="summit-menu">
+          <summary class="sm-primary" aria-controls={'summit-'+item.id}>
+            {item.label}
+            <svg class="sm-icon" aria-hidden="true"><use href={sprite+'chevron-down'} /></svg>
+          </summary>
+          <div class="sm-panel" id={'summit-'+item.id}>
+            <div class="sm-top">
+              <button type="button" class="sm-back"><svg class="sm-icon" aria-hidden="true"><use href={sprite+'chevron-left'} /></svg>Menu</button>
+              <strong>{item.label}</strong>
+            </div>
+            <div class="sm-grid">
+              <div class="sm-directory">
+                <div class="sm-columns">
+                  {item.groups.map(group=>(
+                    <div class="sm-column">
+                      <div class="sm-label">{group.title}</div>
+                      {group.links.map(link=>(
+                        <a class="sm-row" href={link.href} data-intro={t(link.intro)}>
+                          <svg class="sm-icon" aria-hidden="true"><use href={sprite+link.icon} /></svg>
+                          <span>{link.name}</span>
+                        </a>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+                <div class="sm-foot">
+                  {item.extras.map(link=>(
+                    <a href={link.href}>
+                      <svg class="sm-icon" aria-hidden="true"><use href={sprite+link.icon} /></svg>
+                      {link.name}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
-          <div class="mobile-industry-group">
-            <span class="mobile-industry-label">Core Technologies</span>
-            <a href="/development/react/" class="mobile-nav-link"><span><i class="fab fa-react"></i> React Development</span></a>
-            <a href="/development/wordpress/" class="mobile-nav-link"><span><i class="fab fa-wordpress"></i> WordPress Development</span></a>
-            <a href="/development/" class="mobile-nav-link"><span><i class="fas fa-laptop-code"></i> All Development Services</span></a>
-          </div>
-        </div>
-      </div>
-
-      <div class="mobile-dropdown" data-dropdown="industries">
-        <button class="mobile-dropdown-btn" type="button">
-          <span>Industries</span>
-          <i class="fas fa-chevron-down dropdown-icon"></i>
-        </button>
-        <div class="mobile-dropdown-content">
-          <div class="mobile-industry-group">
-            <span class="mobile-industry-label">Business & Commerce</span>
-            <a href="/finance-crypto-seo-services/" class="mobile-nav-link"><span><i class="fas fa-coins"></i> Finance & Crypto</span></a>
-            <a href="/real-estate-seo-services/" class="mobile-nav-link"><span><i class="fas fa-home"></i> Real Estate</span></a>
-            <a href="/saas-seo-services/" class="mobile-nav-link"><span><i class="fas fa-rocket"></i> SaaS</span></a>
-            <a href="/ecommerce-seo-services/" class="mobile-nav-link"><span><i class="fas fa-shopping-cart"></i> Ecommerce</span></a>
-          </div>
-          <div class="mobile-industry-group">
-            <span class="mobile-industry-label">Trades & Professional</span>
-            <a href="/home-services-seo/" class="mobile-nav-link"><span><i class="fas fa-tools"></i> Home Services</span></a>
-            <a href="/construction-seo-services/" class="mobile-nav-link"><span><i class="fas fa-layer-group"></i> Construction</span></a>
-            <a href="/legal-seo-services/" class="mobile-nav-link"><span><i class="fas fa-balance-scale"></i> Legal</span></a>
-            <a href="/pet-seo-services/" class="mobile-nav-link"><span><i class="fas fa-paw"></i> Pet Services</span></a>
-          </div>
-          <div class="mobile-industry-group">
-            <span class="mobile-industry-label">Entertainment & Sports</span>
-            <a href="/gaming-seo-services/" class="mobile-nav-link"><span><i class="fas fa-gamepad"></i> Gaming</span></a>
-            <a href="/football-soccer-seo-services/" class="mobile-nav-link"><span><i class="fas fa-futbol"></i> Football (Soccer)</span></a>
-          </div>
-        </div>
-      </div>
-      
-      <a href="/case-studies/" class="mobile-nav-link"><span>Case Studies</span></a>
-      <a href="/blog/" class="mobile-nav-link"><span>Blog</span></a>
-      
-      <div class="mobile-dropdown" data-dropdown="company">
-        <button class="mobile-dropdown-btn" type="button">
-          <span>Company</span>
-          <i class="fas fa-chevron-down dropdown-icon"></i>
-        </button>
-        <div class="mobile-dropdown-content">
-          <a href="/about-us/" class="mobile-nav-link"><span><i class="fas fa-users"></i> About Us</span></a>
-          <a href="/contact/" class="mobile-nav-link"><span><i class="fas fa-envelope"></i> Contact</span></a>
-        </div>
-      </div>
-      
-      <a href="/contact/" class="mobile-cta"><span>Request an SEO Review</span></a>
+        </details>
+      ))}
+      <a href="/contact/" class="sm-review">Request an SEO Review</a>
     </div>
   </div>
+  <div class="sm-veil" aria-hidden="true"></div>
+  <!-- One reusable preview. Pages without a homepage hero also get the birds and flag. -->
+  <template data-summit-preview>
+    <div class="sm-feature" role="group">
+      <div class="vista">
+        <div class="sm-mount">
+          <div class="mc-sun"></div>
+          <svg class="mc-flock" aria-hidden="true" viewBox="0 0 220 135">
+            <defs>
+              <symbol id="sm-bird" viewBox="0 0 38 17"><path fill="currentColor" d="M.3 2.5C9.8 1.6 14 5.2 18.5 10.4 24.4 4.1 29.8.4 37.7.3 30.9 2.9 25.6 8.5 21 13l-1.2 2.6-2.4-1.4C12.8 9.2 9 5.3.3 2.5Z"/></symbol>
+            </defs>
+            <use href="#sm-bird" x="0" y="78" width="25" height="13" transform="rotate(14 10 85)" />
+            <use href="#sm-bird" x="47" y="32" width="35" height="18" transform="rotate(-14 52 43)" />
+            <use href="#sm-bird" x="104" y="71" width="19" height="9" transform="rotate(10 120 79)" />
+            <use href="#sm-bird" x="157" y="9" width="23" height="12" transform="rotate(-18 165 12)" />
+            <use href="#sm-bird" x="69" y="113" width="15" height="8" transform="rotate(-25 79 111)" />
+          </svg>
+          <svg class="mc-route" aria-hidden="true" viewBox="0 0 1536 1024">
+            <path stroke="white" stroke-width="14" />
+            <path stroke="#ff501c" stroke-width="8" />
+          </svg>
+        </div>
+        <div class="mc-pins" role="group" aria-label="Climb stops">
+          {[0,1,2,3].map(i=>(
+            <button type="button" class:list={['mc-pin',{'mc-flag':i===3}]} aria-pressed="false">
+              {i===3 ? <svg viewBox="0 0 60 78" aria-hidden="true"><path class="sm-cloth" d="M5 3Q17 -1 31 4T58 5L57 34Q44 39 31 34T5 33Z"/><path stroke="currentColor" stroke-width="3.4" d="M5 2v74" stroke-linecap="round"/></svg> : <span class="mc-dot"></span>}
+              <span class="sm-pin-name"></span>
+            </button>
+          ))}
+        </div>
+      </div>
+      <div class="mc-intro">
+        <strong class="mc-name"></strong>
+        <p class="mc-desc"></p>
+        <div class="mc-controls">
+          <button type="button" class="mc-begin"><span><svg viewBox="0 0 12 14" width="11" height="12" aria-hidden="true"><path fill="currentColor" d="M1 1 11 7 1 13Z"/></svg></span>Explore my climb</button>
+          <a class="mc-go">View page</a>
+        </div>
+      </div>
+      <div class="mc-tour" hidden>
+        <div class="mc-text" aria-live="polite" aria-atomic="true">
+          <div class="mc-eyebrow"><span class="mc-heading"></span><span class="mc-number"></span></div>
+          <strong class="mc-title"></strong>
+          <p class="mc-copy"></p>
+        </div>
+        <div class="mc-controls">
+          <button type="button" class="mc-next">Next step</button>
+          <a class="mc-final" hidden>View page</a>
+          <button type="button" class="mc-end">End tour</button>
+        </div>
+      </div>
+    </div>
+  </template>
 </nav>
 
 <script>
-class MobileMenu {
-  constructor() {
-    this.menuBtn = document.getElementById('mobile-menu-toggle');
-    this.menu = document.getElementById('mobile-menu');
-    this.dropdownBtns = document.querySelectorAll('.mobile-dropdown-btn');
-    this.isOpen = false;
-    
-    this.init();
-  }
-  
-  init() {
-    // Menu toggle handler
-    if (this.menuBtn) {
-      this.menuBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        this.toggleMenu();
-      });
-    }
-    
-    // Dropdown handlers
-    this.dropdownBtns.forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        e.preventDefault();
-        this.toggleDropdown(btn);
-      });
-    });
-    
-    // Close menu on outside click
-    document.addEventListener('click', (e) => {
-      if (this.isOpen && !this.menu.contains(e.target) && !this.menuBtn.contains(e.target)) {
-        this.closeMenu();
-      }
-    });
-    
-    // Close menu on window resize
-    window.addEventListener('resize', () => {
-      if (window.innerWidth > 768 && this.isOpen) {
-        this.closeMenu();
-      }
-    });
-    
-    // Prevent menu links from closing menu accidentally
-    this.menu.addEventListener('click', (e) => {
-      e.stopPropagation();
-    });
-  }
-  
-  toggleMenu() {
-    if (this.isOpen) {
-      this.closeMenu();
-    } else {
-      this.openMenu();
-    }
-  }
-  
-  openMenu() {
-    this.isOpen = true;
-    this.menu.classList.add('active');
-    this.menuBtn.classList.add('active');
-    document.body.style.overflow = 'hidden';
-    document.body.style.position = 'fixed';
-    document.body.style.width = '100%';
-  }
-  
-  closeMenu() {
-    this.isOpen = false;
-    this.menu.classList.remove('active');
-    this.menuBtn.classList.remove('active');
-    document.body.style.overflow = '';
-    document.body.style.position = '';
-    document.body.style.width = '';
-    
-    // Close all dropdowns when menu closes
-    this.closeAllDropdowns();
-  }
-  
-  toggleDropdown(btn) {
-    const dropdown = btn.closest('.mobile-dropdown');
-    const content = dropdown.querySelector('.mobile-dropdown-content');
-    const icon = btn.querySelector('.dropdown-icon');
-    const isActive = dropdown.classList.contains('active');
-    
-    // Close other dropdowns
-    this.closeAllDropdowns();
-    
-    if (!isActive) {
-      dropdown.classList.add('active');
-      content.style.maxHeight = content.scrollHeight + 'px';
-      icon.style.transform = 'rotate(180deg)';
-    }
-  }
-  
-  closeAllDropdowns() {
-    const activeDropdowns = document.querySelectorAll('.mobile-dropdown.active');
-    activeDropdowns.forEach(dropdown => {
-      const content = dropdown.querySelector('.mobile-dropdown-content');
-      const icon = dropdown.querySelector('.dropdown-icon');
-      
-      dropdown.classList.remove('active');
-      content.style.maxHeight = '0';
-      icon.style.transform = 'rotate(0deg)';
-    });
-  }
-}
-
-// Preserve link navigation while supporting keyboard entry and dismissal.
-function initialiseDesktopMenus() {
-  document.querySelectorAll('.nav-menu-professional > .has-dropdown').forEach((item, index) => {
-    const trigger = item.querySelector(':scope > a');
-    const panel = item.querySelector(':scope > .mega-menu-professional, :scope > .dropdown-professional');
-    if (!(trigger instanceof HTMLElement) || !(panel instanceof HTMLElement)) return;
-    panel.id = `desktop-navigation-panel-${index}`;
-    trigger.setAttribute('aria-haspopup', 'true');
-    trigger.setAttribute('aria-controls', panel.id);
-    trigger.setAttribute('aria-expanded', 'false');
-    const open = () => {
-      item.classList.remove('is-dismissed');
-      trigger.setAttribute('aria-expanded', 'true');
-    };
-    item.addEventListener('mouseenter', open);
-    item.addEventListener('focusin', open);
-    item.addEventListener('mouseleave', () => {
-      if (!item.contains(document.activeElement)) trigger.setAttribute('aria-expanded', 'false');
-    });
-    item.addEventListener('focusout', (event) => {
-      if (!(event.relatedTarget instanceof Node) || !item.contains(event.relatedTarget)) {
-        trigger.setAttribute('aria-expanded', 'false');
-      }
-    });
-    item.addEventListener('keydown', (event) => {
-      if (!(event instanceof KeyboardEvent)) return;
-      if (event.key === 'ArrowDown' && event.target === trigger) {
-        event.preventDefault();
-        open();
-        panel.querySelector('a')?.focus();
-      }
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        event.stopPropagation();
-        trigger.focus();
-        item.classList.add('is-dismissed');
-        trigger.setAttribute('aria-expanded', 'false');
-      }
-    });
-  });
-}
-
-// Initialize when DOM is loaded.
-document.addEventListener('DOMContentLoaded', () => {
-  const mobileMenu = new MobileMenu();
-  initialiseDesktopMenus();
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') {
-      if (mobileMenu.isOpen) {
-        mobileMenu.closeMenu();
-        mobileMenu.menuBtn?.focus();
-      }
-      document.querySelectorAll('.nav-menu-professional > .has-dropdown').forEach((item) => {
-        item.classList.add('is-dismissed');
-        item.querySelector(':scope > a')?.setAttribute('aria-expanded', 'false');
-      });
-    }
-  });
-});
+  import './bf/navigation/summit';
 </script>
-
-<style>
-  .menu-icon { color: #b83e12; width: 20px; height: 20px; flex: 0 0 20px; vertical-align: middle; }
-  .mobile-nav-link .menu-icon { margin-right: 6px; }
-/* MOBILE MENU OVERRIDES - HIGHEST SPECIFICITY */
-@media screen and (max-width: 1200px), screen and (hover: none) and (pointer: coarse) {
-  /* Hide desktop navigation */
-  .nav-menu-professional,
-  .cta-button-professional {
-    display: none !important;
-  }
-
-  /* Mobile menu button */
-  .mobile-menu-btn {
-    display: flex !important;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    width: 44px;
-    height: 44px;
-    background: none;
-    border: none;
-    cursor: pointer;
-    padding: 8px;
-    position: relative;
-    z-index: 1001;
-    transition: all 0.3s ease;
-  }
-
-  .hamburger-line {
-    width: 25px;
-    height: 3px;
-    background-color: #f7f8fa;
-    margin: 2px 0;
-    transition: all 0.3s ease;
-    transform-origin: center;
-  }
-
-  /* Active hamburger animation */
-  .mobile-menu-btn.active {
-    position: fixed !important;
-    top: 25px !important;
-    right: 25px !important;
-    z-index: 10002 !important;
-    background: rgba(255, 255, 255, 0.09) !important;
-    border-radius: 50% !important;
-    backdrop-filter: blur(10px) !important;
-  }
-
-  .mobile-menu-btn.active .hamburger-line {
-    background-color: #f7f8fa;
-  }
-
-  .mobile-menu-btn.active .hamburger-line:nth-child(1) {
-    transform: rotate(45deg) translate(5px, 5px);
-  }
-
-  .mobile-menu-btn.active .hamburger-line:nth-child(2) {
-    opacity: 0;
-    transform: scale(0);
-  }
-
-  .mobile-menu-btn.active .hamburger-line:nth-child(3) {
-    transform: rotate(-45deg) translate(7px, -6px);
-  }
-
-  /* Mobile menu overlay */
-  .mobile-menu {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    width: 100vw;
-    max-width: 100vw;
-    background: linear-gradient(135deg,
-      rgba(25, 33, 46, 0.09) 0%,
-      rgba(25, 33, 46, 0.09) 50%,
-      rgba(25, 33, 46, 0.09) 100%);
-    z-index: 10000;
-    opacity: 0;
-    visibility: hidden;
-    transform: none !important;
-    transition: opacity 0.3s ease, visibility 0.3s ease;
-    overflow-x: hidden;
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
-    pointer-events: none;
-  }
-
-  .mobile-menu.active {
-    opacity: 1;
-    visibility: visible;
-    transform: none !important;
-    pointer-events: auto;
-  }
-
-  .mobile-menu-content {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    padding: 120px 20px 60px;
-    max-width: 420px;
-    width: min(100%, 420px);
-    margin: 0 auto;
-    position: relative;
-  }
-
-  /* Mobile navigation links */
-  .mobile-nav-link {
-    display: block;
-    width: 100%;
-    padding: 20px 40px;
-    color: #19212e;
-    font-size: 20px;
-    font-weight: 600;
-    text-decoration: none;
-    text-align: center;
-    border: 1px solid rgba(25, 33, 46, 0.09);
-    border-radius: 16px;
-    margin: 8px 0;
-    transition: background 0.2s ease, border-color 0.2s ease;
-    background: rgba(255, 255, 255, 0.05);
-    letter-spacing: 0.5px;
-  }
-
-  .mobile-nav-link:hover,
-  .mobile-nav-link:active {
-    color: #19212e;
-    background: rgba(255, 107, 53, 0.2);
-    border-color: rgba(255, 68, 56, 0.4);
-  }
-
-  /* Mobile dropdown */
-  .mobile-dropdown {
-    width: 100%;
-    position: relative;
-    margin: 8px 0;
-  }
-
-  .mobile-dropdown-btn {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px 40px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(25, 33, 46, 0.09);
-    border-radius: 16px;
-    color: #19212e;
-    font-size: 20px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.2s ease, border-color 0.2s ease;
-    position: relative;
-    letter-spacing: 0.5px;
-  }
-
-  .mobile-dropdown-btn:hover,
-  .mobile-dropdown-btn:active {
-    color: #19212e;
-    background: rgba(255, 107, 53, 0.2);
-    border-color: rgba(255, 68, 56, 0.4);
-  }
-
-  .dropdown-icon {
-    position: absolute;
-    right: 40px;
-    font-size: 16px;
-    color: #b83e12;
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    z-index: 1;
-  }
-
-  .mobile-dropdown.active .dropdown-icon {
-    transform: rotate(180deg);
-    color: #19212e;
-  }
-
-  /* Dropdown content */
-  .mobile-dropdown-content {
-    max-height: 0;
-    overflow: hidden;
-    background: rgba(255, 255, 255, 0.03);
-    border-radius: 12px;
-    margin-top: 8px;
-    transition: max-height 0.3s ease;
-    border: 1px solid rgba(25, 33, 46, 0.05);
-  }
-
-  .mobile-dropdown.active .mobile-dropdown-content {
-    max-height: 1000px;
-    box-shadow: 0 15px 40px rgba(25, 33, 46, 0.09);
-  }
-
-  .mobile-dropdown-content .mobile-nav-link {
-    padding: 16px 50px;
-    font-size: 16px;
-    font-weight: 500;
-    background: transparent;
-    border: none;
-    border-bottom: 1px solid rgba(25, 33, 46, 0.05);
-    border-radius: 0;
-    margin: 0;
-    letter-spacing: 0.3px;
-  }
-
-  .mobile-dropdown-content .mobile-nav-link:last-child {
-    border-bottom: none;
-    border-radius: 0 0 12px 12px;
-  }
-
-  .mobile-dropdown-content .mobile-nav-link:first-child {
-    border-radius: 12px 12px 0 0;
-  }
-
-  .mobile-dropdown-content .mobile-nav-link:hover {
-    background: linear-gradient(135deg, 
-      rgba(255, 68, 56, 0.15) 0%, 
-      rgba(255, 107, 53, 0.1) 100%);
-    transform: translateX(15px) scale(1.01);
-    border-color: rgba(255, 68, 56, 0.2);
-  }
-
-  /* CTA Button */
-  .mobile-cta {
-    display: block;
-    width: calc(100% - 40px);
-    margin: 40px auto 30px;
-    padding: 22px 50px;
-    background: #f0622a;
-    color: #19212e;
-    text-align: center;
-    text-decoration: none;
-    border-radius: 25px;
-    font-weight: 700;
-    font-size: 20px;
-    transition: background 0.2s ease;
-    box-shadow: 0 8px 20px rgba(255, 68, 56, 0.3);
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    border: 2px solid rgba(25, 33, 46, 0.09);
-  }
-
-  .mobile-cta:hover,
-  .mobile-cta:active {
-    background: #ea580c;
-  }
-
-}
-
-/* Desktop - Hide mobile menu completely */
-@media screen and (min-width: 1201px) and (hover: hover) {
-  .mobile-menu-btn {
-    display: none !important;
-    visibility: hidden !important;
-    opacity: 0 !important;
-    pointer-events: none !important;
-  }
-
-  .mobile-menu {
-    display: none !important;
-    visibility: hidden !important;
-    opacity: 0 !important;
-    pointer-events: none !important;
-  }
-}
-</style>
