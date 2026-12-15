@@ -1,13 +1,18 @@
 ---
-// The old hero proof cards (ForgeProofCards), restyled as the bundle's short trust line under the hero buttons.
-// Same data and links: src/lib/heroProof.ts.
 import { heroCards } from '../../lib/heroProof';
 interface Props { context?: string }
 const { context = '' } = Astro.props;
 const cards = heroCards(Astro.url.pathname, context);
 ---
-<ul class="m-0 flex list-none flex-wrap gap-x-5 gap-y-1.5 p-0 text-sm text-ink-soft" aria-label="Relevant work and next steps">
+<ul class="bf-references" aria-label="Relevant work and next steps">
   {cards.map((c) => (
-    <li><a href={c.href} data-proof-source={c.source} class="text-ink-soft no-underline hover:text-ember"><span>{c.label}:</span> <strong class="text-ink">{c.value}</strong> <span>{c.detail}</span></a></li>
+    <li>
+      <a href={c.href} data-proof-source={c.source}>
+        <span class="br-name">{c.label}</span>
+        <strong>{c.value === '15+' ? '15+ years in SEO' : c.value}</strong>
+        <span class="br-detail">{c.value === '15+' ? c.detail.replace(/^Years in SEO · /, '') : c.detail}</span>
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg>
+      </a>
+    </li>
   ))}
 </ul>

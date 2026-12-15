@@ -3,8 +3,7 @@
 // Slots: "title" (h1 content), "actions" (buttons), default (right column when the page
 // has no published figures), "above" (breadcrumbs), "body" (rich intro in place of `sub`)
 // and "note" (small lines under the stat strip).
-// `proof`: the page's published before/after figures for the switcher and wide chart
-// (stylised curve; only the start and end figures are real).
+// Published comparisons use the same periods and labels as the source page.
 import HomeHero from './ClimbHero.astro';
 import type { ProofItem } from './scripts/proof';
 interface Props {
@@ -17,16 +16,6 @@ interface Props {
 }
 const { eyebrow, sub, proof = [], titleId, stats = true } = Astro.props;
 
-// Facts already published on this site (see HeroProofStrip.astro for the source of each).
-const trust = stats
-  ? [
-      '<a href="/case-studies/"><strong>25</strong> case studies with Search Console data</a>',
-      '<strong>15+ years</strong> in SEO',
-      '<strong>5.0</strong> on Google',
-      'Clutch Top SEO Company, Philippines and Manila <strong>2025</strong>',
-    ]
-  : [];
-
 // The homepage sets its last line in outline type. Do the same when a title ends with a short
 // plain phrase after its highlight, e.g. "... <span>Indexation</span> and Growth". Text is unchanged.
 let title = Astro.slots.has('title') ? await Astro.slots.render('title') : '';
@@ -36,7 +25,7 @@ if (m) {
   if (words.length >= 2 && words.length <= 5) title = `${m[1]}${m[2]}<span class="bf-hollow">${m[3]}</span>${m[4]}`;
 }
 ---
-<HomeHero eyebrow={eyebrow} sub={sub} items={proof} trust={trust} titleId={titleId} caseLink>
+<HomeHero eyebrow={eyebrow} sub={sub} items={proof} showCredentials={stats} titleId={titleId}>
   {Astro.slots.has('above') && <slot name="above" slot="above" />}
   <Fragment slot="headline" set:html={title} />
   {Astro.slots.has('body') && <slot name="body" slot="body" />}
