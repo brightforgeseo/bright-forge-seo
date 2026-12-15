@@ -1,4 +1,5 @@
 ---
+import '../components/bf/editorial/reading.css';
 import BlogSummary from '../components/bf/BlogSummary.astro';
 import MainLayout from '../layouts/MainLayout.astro';
 import LegacyHeader from '../components/LegacyHeader.astro';
@@ -73,7 +74,8 @@ const cardTopic = (post) => {
   return named ? topicLabel(named) : 'SEO';
 };
 const featured = blogPosts[0];
-const archive = blogPosts.slice(1);
+// The featured article stays in the searchable archive as well as in the hero.
+const archive = blogPosts;
 
 // Archive bands: groups of nine (the last takes the remainder), alternating white and tint around the
 // interstitial bands, as on the homepage.
@@ -143,9 +145,15 @@ const recentPosts = [...blogPosts]
        data-unfiltered and step aside while a topic is selected; groups with no matching card hide too. -->
   <bf-topic-filter class="block [&_[hidden]]:!hidden">
     <Section tone="dark" id="blog-posts" pad="py-16">
-      <div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
-        <SectionHeading dark title="All Articles" text="The full archive, including the featured article above. Topic lists group articles by their existing tags; they may not include every related article." />
-        <p class="m-0 text-sm font-semibold text-mist"><span data-count aria-live="polite">Showing {archive.length} of {archive.length}</span> articles</p>
+      <div class="ed-archive-head">
+        <SectionHeading dark title="All <span>Articles</span>" text="The full archive, including the featured article above. Topic lists group articles by their existing tags; they may not include every related article." />
+        <div class="ed-search-panel">
+          <label class="ed-article-search" hidden>
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+            <input type="search" placeholder="Search the archive" aria-label="Search the archive" autocomplete="off"/>
+          </label>
+          <p class="m-0 text-sm font-semibold text-mist"><span data-count aria-live="polite">Showing {archive.length} of {archive.length}</span> articles</p>
+        </div>
       </div>
       <div class="flex flex-col gap-3">
         <p class="sr-only">Filter by topic</p>
@@ -160,9 +168,9 @@ const recentPosts = [...blogPosts]
       {picks.length > 0 && (
         <div data-unfiltered class="flex flex-col gap-4 border-t border-white/15 pt-8">
           <p class:list={['m-0', eyebrowDark]}>Editor's picks: choosing and budgeting SEO</p>
-          <div class="grid gap-4" style={autoGrid(320)}>
+          <div class="ed-posts ed-picks">
             {picks.map((post) => (
-              <BlogPostCard tone="dark" filterable={false} title={post.title} href={`/blog/${post.slug}/`} date={post.date} topic={cardTopic(post)} image={post.image} excerpt={post.excerpt} />
+              <BlogPostCard tone="dark" filterable={false} title={post.title} href={`/blog/${post.slug}/`} date={post.date} readTime={post.readTime} topic={cardTopic(post)} image={post.image} excerpt={post.excerpt} />
             ))}
           </div>
         </div>
@@ -172,14 +180,15 @@ const recentPosts = [...blogPosts]
     {groups.map((group, g) => (
       <>
         <Section tone={group.tone} data-group pad="py-14">
-          <div class="grid gap-4" style={autoGrid(320)}>
+          <div class="ed-posts ed-list">
             {group.posts.map((post) => (
               <BlogPostCard
                 title={post.title}
                 href={`/blog/${post.slug}/`}
                 date={post.date}
+                readTime={post.readTime}
                 topic={cardTopic(post)}
-                topics={post.topicSlugs.join(' ')}
+                topics={(post.topicSlugs ?? []).join(' ')}
                 image={post.image}
                 excerpt={post.excerpt}
               />
@@ -264,7 +273,8 @@ const recentPosts = [...blogPosts]
       </>
     ))}
     <Section pad="py-6" data-empty hidden>
-      <p class="m-0 text-base text-ink-soft">No articles carry this topic yet. Choose All Articles to see the full archive.</p>
+      <p class="text-base text-ink-soft" data-no-search hidden>No articles match this search. Try another term or clear your search.</p>
+      <p data-no-topic class="m-0 text-base text-ink-soft">No articles carry this topic yet. Choose All Articles to see the full archive.</p>
     </Section>
   </bf-topic-filter>
 
@@ -274,4 +284,42 @@ const recentPosts = [...blogPosts]
 
 <script>
   import '../components/bf/scripts/blogFilter';
+
+  // Combine search with the existing topic buttons, including their reset behavior.
+  const archive = document.querySelector('bf-topic-filter');
+  const query = archive?.querySelector<HTMLInputElement>('.ed-article-search input');
+  if (archive && query) {
+    const normalize = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    const items = [...archive.querySelectorAll<HTMLElement>('[data-item]')].map(el => ({
+      el, tags: (el.dataset.topics || '').split(' '),
+      text: normalize([el.querySelector('h3')?.textContent, el.querySelector('p')?.textContent, el.dataset.topics].join(' ')),
+    }));
+    const count = archive.querySelector<HTMLElement>('[data-count]')!;
+    const empty = archive.querySelector<HTMLElement>('[data-empty]')!;
+    const filter = () => {
+      const words = normalize(query.value).split(' ').filter(Boolean);
+      const topic = archive.querySelector<HTMLButtonElement>('[data-filter][aria-pressed=true]')?.dataset.value || 'all';
+      let total = 0;
+      for (const { el, tags, text } of items) {
+        el.hidden = !(topic === 'all' || tags.includes(topic)) || !words.every(word => text.includes(word));
+        if (!el.hidden) total++;
+      }
+      archive.querySelectorAll<HTMLElement>('[data-group]').forEach(g => {
+        g.hidden = !g.querySelector('[data-item]:not([hidden])');
+      });
+      archive.querySelectorAll<HTMLElement>('[data-unfiltered]').forEach(el => {
+        el.hidden = topic !== 'all' || words.length > 0;
+      });
+      count.textContent = `Showing ${total} of ${items.length}`;
+      empty.hidden = total > 0;
+      empty.querySelector<HTMLElement>('[data-no-topic]')!.hidden = words.length > 0;
+      empty.querySelector<HTMLElement>('[data-no-search]')!.hidden = !words.length;
+    };
+    archive.addEventListener('click', (event) => {
+      if ((event.target as Element).closest('[data-filter]') && query.value) filter();
+    });
+    query.addEventListener('input', filter);
+    query.parentElement!.hidden = false;
+    filter();
+  }
 </script>

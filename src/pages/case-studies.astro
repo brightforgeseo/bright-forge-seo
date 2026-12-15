@@ -14,7 +14,7 @@ import Tile from '../components/bf/Tile.astro';
 import CasesFilterChips from '../components/bf/CasesFilterChips.astro';
 import AnswerFirst from '../components/bf/AnswerFirst.astro';
 import Faq from '../components/bf/Faq.astro';
-import { autoGrid, container, h2, label as labelCls } from '../components/bf/classes';
+import { autoGrid } from '../components/bf/classes';
 import type { ProofItem } from '../components/bf/scripts/proof';
 
 // Hero proof: figures copied from src/lib/proofBand.ts and the case studies they link to.
@@ -112,115 +112,135 @@ const proofPoints = [
 
   <Section id="cases-by-service" pad="py-16">
     <SectionHeading eyebrow="Find a relevant case" title="One published case <span>for each type of work</span>" text="Figures are copied from the case study each row links to." />
-    <div class="pf-table-wrap overflow-x-auto"><table class="w-full border-collapse text-left text-[15px]">
-      <thead><tr class="border-b border-line"><th scope="col" class="py-3 pr-4">Type of work</th><th scope="col" class="py-3 pr-4">Published case</th><th scope="col" class="py-3">What the data shows</th></tr></thead>
+    <table class="case-route-table">
+      <thead><tr><th scope="col">Type of work</th><th scope="col">Published case</th><th scope="col">What the data shows</th></tr></thead>
       <tbody>
-        {byService.map(([type, name, figure, href, service]) => (
-          <tr class="border-b border-line align-top"><th scope="row" class="py-3 pr-4 font-semibold"><a href={service} class="text-ink underline underline-offset-4 hover:text-ember">{type}</a></th><td class="py-3 pr-4"><a href={href} class="font-semibold text-ink underline underline-offset-4 hover:text-ember">{name}</a></td><td class="py-3 text-ink-soft">{figure}</td></tr>
+        {byService.map(([type, name, figure, href, service],i) => (
+          <tr>
+            <th scope="row"><span aria-hidden="true">{String(i+1).padStart(2,'0')}</span><a href={service}>{type}</a></th>
+            <td><a href={href}>{name}<svg aria-hidden="true" width="19" height="19" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.6" fill="none"><path d="M4 16 16 4M4 4h12v12"/></svg></a></td>
+            <td>{figure}</td>
+          </tr>
         ))}
       </tbody>
-    </table></div>
+    </table>
   </Section>
 
   <!-- One filter across the bands: the chips (dark band) filter every card below; empty groups hide. -->
-  <bf-filter class="block">
+  <bf-filter class="block case-directory">
   <Section tone="dark" pad="py-16" class="case-studies-section">
     <SectionHeading dark title="Explore Our SEO <span>Case Studies</span>" text="Filter by type or industry, then check each card's source, comparison window and metric. Search clicks, AI referrals and confirmed customer outcomes answer different questions, so every card names the measure behind its figures. Each AI review page states the referral sessions its report recorded." />
-    <div id="case-studies-grid" class="flex scroll-mt-28 flex-col gap-5">
+    <div id="case-studies-grid">
       <CasesFilterChips dark group="type" label="Type" allLabel="All types" options={typeOptions} ariaLabel="Filter case studies by type" />
       <CasesFilterChips dark group="category" label="Industry" allLabel="All Industries" options={industryOptions} ariaLabel="Filter case studies by industry" />
     </div>
-    <p class="m-0 font-display text-xl font-bold text-white"><span data-count aria-live="polite">Showing {caseCount} of {caseCount}</span> case studies</p>
+    <div class="case-controls">
+      <p><span data-count aria-live="polite">Showing {caseCount} of {caseCount}</span> case studies</p>
+      <div class="case-mode" role="group" aria-label="Report display" hidden>
+        <button type="button" data-view="detailed" aria-pressed="true">
+          <svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M2 3h6v5H2zM2 12h6v5H2zM11 4h7m-7 3h5m-5 6h7m-7 3h5"/></svg>
+          Detailed
+        </button>
+        <button type="button" data-view="compact" aria-pressed="false">
+          <svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M2 4h16M2 10h16M2 16h16"/></svg>
+          Compact
+        </button>
+      </div>
+      <button type="button" data-reset-cases hidden>Clear filters</button>
+      <button type="button" data-show-cases hidden>View matches
+        <svg width="17" height="17" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M10 2v15M3 10l7 7 7-7"/></svg>
+      </button>
+    </div>
       <p data-empty role="status" hidden class="m-0 text-base text-mist">No case studies match both filters. Choose All types or All Industries to see more.</p>
   </Section>
 
   <section data-case-group class="bg-tint text-ink" aria-labelledby="case-group-named">
-    <div class:list={[container, 'flex flex-col gap-6 py-[72px]']}>
-      <div class="flex flex-wrap items-baseline justify-between gap-3">
-        <h2 id="case-group-named" class:list={[h2, 'text-ink']}>Named clients</h2>
-        <p class:list={['m-0', labelCls]}><span data-group-count>9</span> of 9 shown</p>
+    <div class="directory-panel">
+      <div class="case-group-title">
+        <h2 id="case-group-named" tabindex="-1">Named <span>clients</span></h2>
+        <p><span data-group-count>9</span> of 9 shown</p>
       </div>
-      <div class="grid gap-4" style={autoGrid(320)}>
-        <article class="modern-case-card bridal flex min-w-0 flex-col gap-2 rounded-[14px] border border-line bg-white p-[22px] text-ink transition duration-200 hover:-translate-y-[3px] hover:border-forge hover:shadow-[0_14px_34px_rgba(26,31,43,0.10)]" data-item data-type="named" data-category="bridal">
-          <div class="flex flex-wrap justify-between gap-x-2 gap-y-1 text-[11px] font-semibold uppercase tracking-[0.12em]"><span class="text-ember">Bridal Fashion</span><span class="text-ink-mute">Named client</span></div>
+      <div class="report-index">
+        <article class="modern-case-card bridal" data-item data-type="named" data-category="bridal">
+          <div class="case-label"><span class="text-ember">Bridal Fashion</span><span class="text-ink-mute">Named client</span></div>
           <h3 class="card-title">Emily Bridalwear</h3>
-          <div class="font-display text-[40px] my-0.5 font-extrabold leading-none tracking-[-0.03em] text-forge-deep">+137.5%</div>
-          <p class="m-0 text-[13px] leading-[1.5] text-ink-soft [&_a]:font-semibold [&_a]:text-ember [&_a]:underline">A Sheffield bridal shop. Over three months against the same period a year earlier, Search Console shows more clicks and more impressions for Emily Bridalwear (<a href="https://www.emilybridalwear.co.uk/" rel="noopener">emilybridalwear.co.uk</a>).</p>
-          <dl class="m-0 grid grid-cols-3 gap-2 text-ink-mute"><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">Organic Clicks</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">+137.5%</dd></div><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">Impressions</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">+118.1%</dd></div><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">Year on year</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">3 mo.</dd></div></dl>
-          <a href="/case-studies/bridal-dress-designer-seo/" tabindex="-1" aria-hidden="true" class="mt-1 block overflow-hidden rounded-[10px] border border-line bg-tint"><img src="/images/case-studies/bridal-dress-seo.webp" alt="Bridal Dress Designer SEO Case Study" loading="lazy" decoding="async" class="block aspect-[16/4] w-full object-cover object-left-top" /></a>
-          <a href="/case-studies/bridal-dress-designer-seo/" class="mt-auto inline-flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-ink underline hover:text-ember">Read Case Study<span aria-hidden="true">↗</span></a>
+          <div class="case-number">+137.5%</div>
+          <p class="case-description">A Sheffield bridal shop. Over three months against the same period a year earlier, Search Console shows more clicks and more impressions for Emily Bridalwear (<a href="https://www.emilybridalwear.co.uk/" rel="noopener">emilybridalwear.co.uk</a>).</p>
+          <dl><div><dt class="metric-label">Organic Clicks</dt><dd class="metric-value">+137.5%</dd></div><div><dt class="metric-label">Impressions</dt><dd class="metric-value">+118.1%</dd></div><div><dt class="metric-label">Year on year</dt><dd class="metric-value">3 mo.</dd></div></dl>
+          <a href="/case-studies/bridal-dress-designer-seo/" tabindex="-1" aria-hidden="true" class="case-preview"><img src="/images/case-studies/bridal-dress-seo.webp" alt="Bridal Dress Designer SEO Case Study" loading="lazy" decoding="async" /></a>
+          <a href="/case-studies/bridal-dress-designer-seo/" class="open-case">Read Case Study<span aria-hidden="true">↗</span></a>
         </article>
-        <article class="modern-case-card ecommerce flex min-w-0 flex-col gap-2 rounded-[14px] border border-line bg-white p-[22px] text-ink transition duration-200 hover:-translate-y-[3px] hover:border-forge hover:shadow-[0_14px_34px_rgba(26,31,43,0.10)]" data-item data-type="named" data-category="ecommerce">
-          <div class="flex flex-wrap justify-between gap-x-2 gap-y-1 text-[11px] font-semibold uppercase tracking-[0.12em]"><span class="text-ember">E-commerce</span><span class="text-ink-mute">Named client</span></div>
+        <article class="modern-case-card ecommerce" data-item data-type="named" data-category="ecommerce">
+          <div class="case-label"><span class="text-ember">E-commerce</span><span class="text-ink-mute">Named client</span></div>
           <h3 class="card-title">Lost Dutchman Leather</h3>
-          <div class="font-display text-[40px] my-0.5 font-extrabold leading-none tracking-[-0.03em] text-forge-deep">+49.3%</div>
-          <p class="m-0 text-[13px] leading-[1.5] text-ink-soft [&_a]:font-semibold [&_a]:text-ember [&_a]:underline">Handmade wallets from Arizona. Lost Dutchman Leather (<a href="https://www.lostdutchmanleather.com/" rel="noopener">lostdutchmanleather.com</a>) earned more clicks and a better CTR than in the same three months a year earlier. What drove the CTR gain, the totals do not say.</p>
-          <dl class="m-0 grid grid-cols-3 gap-2 text-ink-mute"><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">Organic Clicks</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">+49.3%</dd></div><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">CTR</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">+45.2%</dd></div><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">Year on year</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">3 mo.</dd></div></dl>
-          <a href="/case-studies/leather-wallet-ecommerce-seo/" tabindex="-1" aria-hidden="true" class="mt-1 block overflow-hidden rounded-[10px] border border-line bg-tint"><img src="/images/case-studies/leather-wallet-ecommerce-seo.webp" alt="Leather Wallet E-Commerce SEO Case Study" loading="lazy" decoding="async" class="block aspect-[16/4] w-full object-cover object-left-top" /></a>
-          <a href="/case-studies/leather-wallet-ecommerce-seo/" class="mt-auto inline-flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-ink underline hover:text-ember">Read Case Study<span aria-hidden="true">↗</span></a>
+          <div class="case-number">+49.3%</div>
+          <p class="case-description">Handmade wallets from Arizona. Lost Dutchman Leather (<a href="https://www.lostdutchmanleather.com/" rel="noopener">lostdutchmanleather.com</a>) earned more clicks and a better CTR than in the same three months a year earlier. What drove the CTR gain, the totals do not say.</p>
+          <dl><div><dt class="metric-label">Organic Clicks</dt><dd class="metric-value">+49.3%</dd></div><div><dt class="metric-label">CTR</dt><dd class="metric-value">+45.2%</dd></div><div><dt class="metric-label">Year on year</dt><dd class="metric-value">3 mo.</dd></div></dl>
+          <a href="/case-studies/leather-wallet-ecommerce-seo/" tabindex="-1" aria-hidden="true" class="case-preview"><img src="/images/case-studies/leather-wallet-ecommerce-seo.webp" alt="Leather Wallet E-Commerce SEO Case Study" loading="lazy" decoding="async" /></a>
+          <a href="/case-studies/leather-wallet-ecommerce-seo/" class="open-case">Read Case Study<span aria-hidden="true">↗</span></a>
         </article>
-        <article class="modern-case-card sports flex min-w-0 flex-col gap-2 rounded-[14px] border border-line bg-white p-[22px] text-ink transition duration-200 hover:-translate-y-[3px] hover:border-forge hover:shadow-[0_14px_34px_rgba(26,31,43,0.10)]" data-item data-type="named" data-category="sports">
-          <div class="flex flex-wrap justify-between gap-x-2 gap-y-1 text-[11px] font-semibold uppercase tracking-[0.12em]"><span class="text-ember">Sports &amp; Entertainment</span><span class="text-ink-mute">Named client</span></div>
+        <article class="modern-case-card sports" data-item data-type="named" data-category="sports">
+          <div class="case-label"><span class="text-ember">Sports &amp; Entertainment</span><span class="text-ink-mute">Named client</span></div>
           <h3 class="card-title">TeamStats</h3>
-          <div class="font-display text-[40px] my-0.5 font-extrabold leading-none tracking-[-0.03em] text-forge-deep">+34%</div>
-          <p class="m-0 text-[13px] leading-[1.5] text-ink-soft [&_a]:font-semibold [&_a]:text-ember [&_a]:underline">Grassroots football software. TeamStats (<a href="https://www.teamstats.net/" rel="noopener">teamstats.net</a>), a UK football team management app, went from 200K to 268K clicks over three months, year on year. Those are search clicks. Manager sign-ups are a separate number.</p>
-          <dl class="m-0 grid grid-cols-3 gap-2 text-ink-mute"><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">Organic Clicks</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">+34%</dd></div><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">Impressions</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">+29.3%</dd></div><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">Year on year</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">3 mo.</dd></div></dl>
-          <a href="/case-studies/football-app-seo/" tabindex="-1" aria-hidden="true" class="mt-1 block overflow-hidden rounded-[10px] border border-line bg-tint"><img src="/images/case-studies/football-app-seo-case-study.webp" alt="Football App SEO Case Study" loading="lazy" decoding="async" class="block aspect-[16/4] w-full object-cover object-left-top" /></a>
-          <a href="/case-studies/football-app-seo/" class="mt-auto inline-flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-ink underline hover:text-ember">Read Case Study<span aria-hidden="true">↗</span></a>
+          <div class="case-number">+34%</div>
+          <p class="case-description">Grassroots football software. TeamStats (<a href="https://www.teamstats.net/" rel="noopener">teamstats.net</a>), a UK football team management app, went from 200K to 268K clicks over three months, year on year. Those are search clicks. Manager sign-ups are a separate number.</p>
+          <dl><div><dt class="metric-label">Organic Clicks</dt><dd class="metric-value">+34%</dd></div><div><dt class="metric-label">Impressions</dt><dd class="metric-value">+29.3%</dd></div><div><dt class="metric-label">Year on year</dt><dd class="metric-value">3 mo.</dd></div></dl>
+          <a href="/case-studies/football-app-seo/" tabindex="-1" aria-hidden="true" class="case-preview"><img src="/images/case-studies/football-app-seo-case-study.webp" alt="Football App SEO Case Study" loading="lazy" decoding="async" /></a>
+          <a href="/case-studies/football-app-seo/" class="open-case">Read Case Study<span aria-hidden="true">↗</span></a>
         </article>
-        <article class="modern-case-card local flex min-w-0 flex-col gap-2 rounded-[14px] border border-line bg-white p-[22px] text-ink transition duration-200 hover:-translate-y-[3px] hover:border-forge hover:shadow-[0_14px_34px_rgba(26,31,43,0.10)]" data-item data-type="named" data-category="local">
-          <div class="flex flex-wrap justify-between gap-x-2 gap-y-1 text-[11px] font-semibold uppercase tracking-[0.12em]"><span class="text-ember">Local Services</span><span class="text-ink-mute">Named client</span></div>
+        <article class="modern-case-card local" data-item data-type="named" data-category="local">
+          <div class="case-label"><span class="text-ember">Local Services</span><span class="text-ink-mute">Named client</span></div>
           <h3 class="card-title">ThermoPest</h3>
-          <div class="font-display text-[40px] my-0.5 font-extrabold leading-none tracking-[-0.03em] text-forge-deep">+128%</div>
-          <p class="m-0 text-[13px] leading-[1.5] text-ink-soft [&_a]:font-semibold [&_a]:text-ember [&_a]:underline">Bed bug heat treatment in the UK. ThermoPest (<a href="https://pest.co.uk/" rel="noopener">pest.co.uk</a>) gained clicks and impressions over six months against the six before. The data does not point to a core update, or to anything else, as the cause.</p>
-          <dl class="m-0 grid grid-cols-3 gap-2 text-ink-mute"><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">Clicks</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">+128%</dd></div><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">Impressions</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">+147.6%</dd></div><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">vs previous 6 mo.</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">6 mo.</dd></div></dl>
-          <a href="/case-studies/pest-control-core-update-seo/" tabindex="-1" aria-hidden="true" class="mt-1 block overflow-hidden rounded-[10px] border border-line bg-tint"><img src="/images/case-studies/SEO Case Study- Recovering and Growing Organic Traffic for a Pest Control Firm After Core Update .webp" alt="Pest Control SEO Case Study" loading="lazy" decoding="async" class="block aspect-[16/4] w-full object-cover object-left-top" /></a>
-          <a href="/case-studies/pest-control-core-update-seo/" class="mt-auto inline-flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-ink underline hover:text-ember">Read Case Study<span aria-hidden="true">↗</span></a>
+          <div class="case-number">+128%</div>
+          <p class="case-description">Bed bug heat treatment in the UK. ThermoPest (<a href="https://pest.co.uk/" rel="noopener">pest.co.uk</a>) gained clicks and impressions over six months against the six before. The data does not point to a core update, or to anything else, as the cause.</p>
+          <dl><div><dt class="metric-label">Clicks</dt><dd class="metric-value">+128%</dd></div><div><dt class="metric-label">Impressions</dt><dd class="metric-value">+147.6%</dd></div><div><dt class="metric-label">vs previous 6 mo.</dt><dd class="metric-value">6 mo.</dd></div></dl>
+          <a href="/case-studies/pest-control-core-update-seo/" tabindex="-1" aria-hidden="true" class="case-preview"><img src="/images/case-studies/SEO Case Study- Recovering and Growing Organic Traffic for a Pest Control Firm After Core Update .webp" alt="Pest Control SEO Case Study" loading="lazy" decoding="async" /></a>
+          <a href="/case-studies/pest-control-core-update-seo/" class="open-case">Read Case Study<span aria-hidden="true">↗</span></a>
         </article>
-        <article class="modern-case-card beauty flex min-w-0 flex-col gap-2 rounded-[14px] border border-line bg-white p-[22px] text-ink transition duration-200 hover:-translate-y-[3px] hover:border-forge hover:shadow-[0_14px_34px_rgba(26,31,43,0.10)]" data-item data-type="named" data-category="beauty">
-          <div class="flex flex-wrap justify-between gap-x-2 gap-y-1 text-[11px] font-semibold uppercase tracking-[0.12em]"><span class="text-ember">Beauty &amp; Wellness</span><span class="text-ink-mute">Named client</span></div>
+        <article class="modern-case-card beauty" data-item data-type="named" data-category="beauty">
+          <div class="case-label"><span class="text-ember">Beauty &amp; Wellness</span><span class="text-ink-mute">Named client</span></div>
           <h3 class="card-title">Phoenix Brighton Spa</h3>
-          <div class="font-display text-[40px] my-0.5 font-extrabold leading-none tracking-[-0.03em] text-forge-deep">+70%</div>
-          <p class="m-0 text-[13px] leading-[1.5] text-ink-soft [&_a]:font-semibold [&_a]:text-ember [&_a]:underline">A spa in Brighton and Hove. Over six months, Phoenix Brighton Spa (<a href="https://www.phoenixbrighton.co.uk/" rel="noopener">phoenixbrighton.co.uk</a>) gained clicks and impressions while CTR and average position got worse. Footfall is not in the data.</p>
-          <dl class="m-0 grid grid-cols-3 gap-2 text-ink-mute"><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">Organic Clicks</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">+70%</dd></div><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">Impressions</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">+188%</dd></div><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">vs previous 6 mo.</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">6 mo.</dd></div></dl>
-          <a href="/case-studies/phoenix-spa-beauty-seo/" tabindex="-1" aria-hidden="true" class="mt-1 block overflow-hidden rounded-[10px] border border-line bg-tint"><img src="/images/case-studies/SEO Case Study- Growing Organic Traffic for Phoenix Spa and Beauty – Beauty Salon and Spa .webp" alt="Phoenix Spa and Beauty SEO Case Study" loading="lazy" decoding="async" class="block aspect-[16/4] w-full object-cover object-left-top" /></a>
-          <a href="/case-studies/phoenix-spa-beauty-seo/" class="mt-auto inline-flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-ink underline hover:text-ember">Read Case Study<span aria-hidden="true">↗</span></a>
+          <div class="case-number">+70%</div>
+          <p class="case-description">A spa in Brighton and Hove. Over six months, Phoenix Brighton Spa (<a href="https://www.phoenixbrighton.co.uk/" rel="noopener">phoenixbrighton.co.uk</a>) gained clicks and impressions while CTR and average position got worse. Footfall is not in the data.</p>
+          <dl><div><dt class="metric-label">Organic Clicks</dt><dd class="metric-value">+70%</dd></div><div><dt class="metric-label">Impressions</dt><dd class="metric-value">+188%</dd></div><div><dt class="metric-label">vs previous 6 mo.</dt><dd class="metric-value">6 mo.</dd></div></dl>
+          <a href="/case-studies/phoenix-spa-beauty-seo/" tabindex="-1" aria-hidden="true" class="case-preview"><img src="/images/case-studies/SEO Case Study- Growing Organic Traffic for Phoenix Spa and Beauty – Beauty Salon and Spa .webp" alt="Phoenix Spa and Beauty SEO Case Study" loading="lazy" decoding="async" /></a>
+          <a href="/case-studies/phoenix-spa-beauty-seo/" class="open-case">Read Case Study<span aria-hidden="true">↗</span></a>
         </article>
-        <article class="modern-case-card consulting flex min-w-0 flex-col gap-2 rounded-[14px] border border-line bg-white p-[22px] text-ink transition duration-200 hover:-translate-y-[3px] hover:border-forge hover:shadow-[0_14px_34px_rgba(26,31,43,0.10)]" data-item data-type="named" data-category="consulting">
-          <div class="flex flex-wrap justify-between gap-x-2 gap-y-1 text-[11px] font-semibold uppercase tracking-[0.12em]"><span class="text-ember">Business Consulting</span><span class="text-ink-mute">Named client</span></div>
+        <article class="modern-case-card consulting" data-item data-type="named" data-category="consulting">
+          <div class="case-label"><span class="text-ember">Business Consulting</span><span class="text-ink-mute">Named client</span></div>
           <h3 class="card-title">Conscient</h3>
-          <div class="font-display text-[40px] my-0.5 font-extrabold leading-none tracking-[-0.03em] text-forge-deep">+19%</div>
-          <p class="m-0 text-[13px] leading-[1.5] text-ink-soft [&_a]:font-semibold [&_a]:text-ember [&_a]:underline">A UK B2B agency. Conscient (<a href="https://www.conscient.co.uk/" rel="noopener">conscient.co.uk</a>) went from 13.2K to 15.7K clicks against the previous six months. Impressions grew faster, so CTR fell by 1.2 percentage points.</p>
-          <dl class="m-0 grid grid-cols-3 gap-2 text-ink-mute"><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">Organic Clicks</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">+19%</dd></div><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">Impressions</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">+86%</dd></div><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">vs previous 6 mo.</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">6 mo.</dd></div></dl>
-          <a href="/case-studies/consulting-firm-seo/" tabindex="-1" aria-hidden="true" class="mt-1 block overflow-hidden rounded-[10px] border border-line bg-tint"><img src="/images/case-studies/SEO Case Study- Increasing Organic Traffic for a Consulting Firm .webp" alt="Consulting Firm SEO Case Study" loading="lazy" decoding="async" class="block aspect-[16/4] w-full object-cover object-left-top" /></a>
-          <a href="/case-studies/consulting-firm-seo/" class="mt-auto inline-flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-ink underline hover:text-ember">Read Case Study<span aria-hidden="true">↗</span></a>
+          <div class="case-number">+19%</div>
+          <p class="case-description">A UK B2B agency. Conscient (<a href="https://www.conscient.co.uk/" rel="noopener">conscient.co.uk</a>) went from 13.2K to 15.7K clicks against the previous six months. Impressions grew faster, so CTR fell by 1.2 percentage points.</p>
+          <dl><div><dt class="metric-label">Organic Clicks</dt><dd class="metric-value">+19%</dd></div><div><dt class="metric-label">Impressions</dt><dd class="metric-value">+86%</dd></div><div><dt class="metric-label">vs previous 6 mo.</dt><dd class="metric-value">6 mo.</dd></div></dl>
+          <a href="/case-studies/consulting-firm-seo/" tabindex="-1" aria-hidden="true" class="case-preview"><img src="/images/case-studies/SEO Case Study- Increasing Organic Traffic for a Consulting Firm .webp" alt="Consulting Firm SEO Case Study" loading="lazy" decoding="async" /></a>
+          <a href="/case-studies/consulting-firm-seo/" class="open-case">Read Case Study<span aria-hidden="true">↗</span></a>
         </article>
-        <article class="modern-case-card fitness flex min-w-0 flex-col gap-2 rounded-[14px] border border-line bg-white p-[22px] text-ink transition duration-200 hover:-translate-y-[3px] hover:border-forge hover:shadow-[0_14px_34px_rgba(26,31,43,0.10)]" data-item data-type="named" data-category="fitness">
-          <div class="flex flex-wrap justify-between gap-x-2 gap-y-1 text-[11px] font-semibold uppercase tracking-[0.12em]"><span class="text-ember">Fitness</span><span class="text-ink-mute">Named client</span></div>
+        <article class="modern-case-card fitness" data-item data-type="named" data-category="fitness">
+          <div class="case-label"><span class="text-ember">Fitness</span><span class="text-ink-mute">Named client</span></div>
           <h3 class="card-title">Speediance AU</h3>
-          <div class="font-display text-[40px] my-0.5 font-extrabold leading-none tracking-[-0.03em] text-forge-deep">+66%</div>
-          <p class="m-0 text-[13px] leading-[1.5] text-ink-soft [&_a]:font-semibold [&_a]:text-ember [&_a]:underline">Home gyms in Australia. Over six months, Speediance AU (<a href="https://speediance.com.au/" rel="noopener">speediance.com.au</a>) gained clicks, impressions and CTR, while average position got worse. Orders are not measured here.</p>
-          <dl class="m-0 grid grid-cols-3 gap-2 text-ink-mute"><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">Total Clicks</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">+66%</dd></div><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">Impressions</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">+22%</dd></div><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">vs previous 6 mo.</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">6 mo.</dd></div></dl>
-          <a href="/case-studies/speediance-au-fitness-seo/" tabindex="-1" aria-hidden="true" class="mt-1 block overflow-hidden rounded-[10px] border border-line bg-tint"><img src="/images/case-studies/SEO Case Study- Increasing Organic Traffic for Speediance AU – Fitness Equipment Supplier .webp" alt="Speediance AU Fitness SEO Case Study" loading="lazy" decoding="async" class="block aspect-[16/4] w-full object-cover object-left-top" /></a>
-          <a href="/case-studies/speediance-au-fitness-seo/" class="mt-auto inline-flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-ink underline hover:text-ember">Read Case Study<span aria-hidden="true">↗</span></a>
+          <div class="case-number">+66%</div>
+          <p class="case-description">Home gyms in Australia. Over six months, Speediance AU (<a href="https://speediance.com.au/" rel="noopener">speediance.com.au</a>) gained clicks, impressions and CTR, while average position got worse. Orders are not measured here.</p>
+          <dl><div><dt class="metric-label">Total Clicks</dt><dd class="metric-value">+66%</dd></div><div><dt class="metric-label">Impressions</dt><dd class="metric-value">+22%</dd></div><div><dt class="metric-label">vs previous 6 mo.</dt><dd class="metric-value">6 mo.</dd></div></dl>
+          <a href="/case-studies/speediance-au-fitness-seo/" tabindex="-1" aria-hidden="true" class="case-preview"><img src="/images/case-studies/SEO Case Study- Increasing Organic Traffic for Speediance AU – Fitness Equipment Supplier .webp" alt="Speediance AU Fitness SEO Case Study" loading="lazy" decoding="async" /></a>
+          <a href="/case-studies/speediance-au-fitness-seo/" class="open-case">Read Case Study<span aria-hidden="true">↗</span></a>
         </article>
-        <article class="modern-case-card fitness flex min-w-0 flex-col gap-2 rounded-[14px] border border-line bg-white p-[22px] text-ink transition duration-200 hover:-translate-y-[3px] hover:border-forge hover:shadow-[0_14px_34px_rgba(26,31,43,0.10)]" data-item data-type="named" data-category="fitness">
-          <div class="flex flex-wrap justify-between gap-x-2 gap-y-1 text-[11px] font-semibold uppercase tracking-[0.12em]"><span class="text-ember">Fitness</span><span class="text-ink-mute">Named client</span></div>
+        <article class="modern-case-card fitness" data-item data-type="named" data-category="fitness">
+          <div class="case-label"><span class="text-ember">Fitness</span><span class="text-ink-mute">Named client</span></div>
           <h3 class="card-title">Speediance NZ</h3>
-          <div class="font-display text-[40px] my-0.5 font-extrabold leading-none tracking-[-0.03em] text-forge-deep">+177%</div>
-          <p class="m-0 text-[13px] leading-[1.5] text-ink-soft [&_a]:font-semibold [&_a]:text-ember [&_a]:underline">A smaller market. Over six months, Speediance NZ (<a href="https://speediance.nz/" rel="noopener">speediance.nz</a>) gained clicks and impressions and improved its average position. Site-wide search figures, not confirmed orders.</p>
-          <dl class="m-0 grid grid-cols-3 gap-2 text-ink-mute"><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">Total Clicks</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">+177%</dd></div><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">Impressions</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">+84%</dd></div><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">vs previous 6 mo.</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">6 mo.</dd></div></dl>
-          <a href="/case-studies/speediance-nz-fitness-seo/" tabindex="-1" aria-hidden="true" class="mt-1 block overflow-hidden rounded-[10px] border border-line bg-tint"><img src="/images/case-studies/SEO Case Study- Boosting Organic Traffic for Speediance NZ – Gym Equipment Supplier .webp" alt="Speediance NZ Fitness SEO Case Study" loading="lazy" decoding="async" class="block aspect-[16/4] w-full object-cover object-left-top" /></a>
-          <a href="/case-studies/speediance-nz-fitness-seo/" class="mt-auto inline-flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-ink underline hover:text-ember">Read Case Study<span aria-hidden="true">↗</span></a>
+          <div class="case-number">+177%</div>
+          <p class="case-description">A smaller market. Over six months, Speediance NZ (<a href="https://speediance.nz/" rel="noopener">speediance.nz</a>) gained clicks and impressions and improved its average position. Site-wide search figures, not confirmed orders.</p>
+          <dl><div><dt class="metric-label">Total Clicks</dt><dd class="metric-value">+177%</dd></div><div><dt class="metric-label">Impressions</dt><dd class="metric-value">+84%</dd></div><div><dt class="metric-label">vs previous 6 mo.</dt><dd class="metric-value">6 mo.</dd></div></dl>
+          <a href="/case-studies/speediance-nz-fitness-seo/" tabindex="-1" aria-hidden="true" class="case-preview"><img src="/images/case-studies/SEO Case Study- Boosting Organic Traffic for Speediance NZ – Gym Equipment Supplier .webp" alt="Speediance NZ Fitness SEO Case Study" loading="lazy" decoding="async" /></a>
+          <a href="/case-studies/speediance-nz-fitness-seo/" class="open-case">Read Case Study<span aria-hidden="true">↗</span></a>
         </article>
-        <article class="modern-case-card fitness flex min-w-0 flex-col gap-2 rounded-[14px] border border-line bg-white p-[22px] text-ink transition duration-200 hover:-translate-y-[3px] hover:border-forge hover:shadow-[0_14px_34px_rgba(26,31,43,0.10)]" data-item data-type="named" data-category="fitness">
-          <div class="flex flex-wrap justify-between gap-x-2 gap-y-1 text-[11px] font-semibold uppercase tracking-[0.12em]"><span class="text-ember">Fitness</span><span class="text-ink-mute">Named client</span></div>
+        <article class="modern-case-card fitness" data-item data-type="named" data-category="fitness">
+          <div class="case-label"><span class="text-ember">Fitness</span><span class="text-ink-mute">Named client</span></div>
           <h3 class="card-title">Speediance UK</h3>
-          <div class="font-display text-[40px] my-0.5 font-extrabold leading-none tracking-[-0.03em] text-forge-deep">UK campaign</div>
-          <p class="m-0 text-[13px] leading-[1.5] text-ink-soft [&_a]:font-semibold [&_a]:text-ember [&_a]:underline">No traffic figures on this one. Our UK campaign for Speediance UK (<a href="https://speediance.co.uk/" rel="noopener">speediance.co.uk</a>) covered technical review, product search intent, product content, link opportunities and navigation.</p>
-          <dl class="m-0 grid grid-cols-3 gap-2 text-ink-mute"><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">Storefront</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">UK</dd></div><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">Ecommerce</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">Fitness</dd></div><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">Campaign work</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">SEO</dd></div></dl>
-          <a href="/case-studies/speediance-uk-fitness-seo/" tabindex="-1" aria-hidden="true" class="mt-1 block overflow-hidden rounded-[10px] border border-line bg-tint"><img src="/images/case-studies/speediance-uk-storefront-20261013.webp" alt="Speediance UK public storefront, not a results chart" width="970" height="525" loading="lazy" decoding="async" class="block aspect-[16/4] w-full object-cover object-left-top" /></a>
-          <a href="/case-studies/speediance-uk-fitness-seo/" class="mt-auto inline-flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-ink underline hover:text-ember">Read Case Study<span aria-hidden="true">↗</span></a>
+          <div class="case-number">UK campaign</div>
+          <p class="case-description">No traffic figures on this one. Our UK campaign for Speediance UK (<a href="https://speediance.co.uk/" rel="noopener">speediance.co.uk</a>) covered technical review, product search intent, product content, link opportunities and navigation.</p>
+          <dl><div><dt class="metric-label">Storefront</dt><dd class="metric-value">UK</dd></div><div><dt class="metric-label">Ecommerce</dt><dd class="metric-value">Fitness</dd></div><div><dt class="metric-label">Campaign work</dt><dd class="metric-value">SEO</dd></div></dl>
+          <a href="/case-studies/speediance-uk-fitness-seo/" tabindex="-1" aria-hidden="true" class="case-preview"><img src="/images/case-studies/speediance-uk-storefront-20261013.webp" alt="Speediance UK public storefront, not a results chart" width="970" height="525" loading="lazy" decoding="async" /></a>
+          <a href="/case-studies/speediance-uk-fitness-seo/" class="open-case">Read Case Study<span aria-hidden="true">↗</span></a>
         </article>
       </div>
     </div>
@@ -236,166 +256,166 @@ const proofPoints = [
   </Section>
 
   <section data-case-group class="bg-white text-ink" aria-labelledby="case-group-anonymised">
-    <div class:list={[container, 'flex flex-col gap-6 py-[72px]']}>
-      <div class="flex flex-wrap items-baseline justify-between gap-3">
-        <h2 id="case-group-anonymised" class:list={[h2, 'text-ink']}>Anonymized comparisons</h2>
-        <p class:list={['m-0', labelCls]}><span data-group-count>11</span> of 11 shown</p>
+    <div class="directory-panel">
+      <div class="case-group-title">
+        <h2 id="case-group-anonymised" tabindex="-1">Anonymized <span>comparisons</span></h2>
+        <p><span data-group-count>11</span> of 11 shown</p>
       </div>
-      <div class="grid gap-4" style={autoGrid(320)}>
-        <article class="modern-case-card industrial flex min-w-0 flex-col gap-2 rounded-[14px] border border-line bg-white p-[22px] text-ink transition duration-200 hover:-translate-y-[3px] hover:border-forge hover:shadow-[0_14px_34px_rgba(26,31,43,0.10)]" data-item data-type="anonymised" data-category="industrial">
-          <div class="flex flex-wrap justify-between gap-x-2 gap-y-1 text-[11px] font-semibold uppercase tracking-[0.12em]"><span class="text-ember">Industrial</span><span class="text-ink-mute">Anonymized comparison</span></div>
+      <div class="report-index">
+        <article class="modern-case-card industrial" data-item data-type="anonymised" data-category="industrial">
+          <div class="case-label"><span class="text-ember">Industrial</span><span class="text-ink-mute">Anonymized comparison</span></div>
           <h3 class="card-title">Building-Products Supplier</h3>
-          <div class="font-display text-[40px] my-0.5 font-extrabold leading-none tracking-[-0.03em] text-forge-deep">+671%</div>
-          <p class="m-0 text-[13px] leading-[1.5] text-ink-soft [&_a]:font-semibold [&_a]:text-ember [&_a]:underline">Moved from 170 to 1,311 organic clicks as impressions and average position both improved from a small base.</p>
-          <dl class="m-0 grid grid-cols-3 gap-2 text-ink-mute"><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">Clicks</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">1,311</dd></div><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">Avg. position</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">11.2</dd></div><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">vs prior 90 days</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">90 days</dd></div></dl>
-          <a href="/case-studies/pvc-building-products-search-growth/" tabindex="-1" aria-hidden="true" class="mt-1 block overflow-hidden rounded-[10px] border border-line bg-tint"><img src="/images/case-studies/pvc-building-products-search-growth-gsc-evidence.png" alt="Redacted Search Console totals for a building-products supplier" loading="lazy" decoding="async" class="block aspect-[16/4] w-full object-cover object-left-top" /></a>
-          <a href="/case-studies/pvc-building-products-search-growth/" class="mt-auto inline-flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-ink underline hover:text-ember">Read Case Study<span aria-hidden="true">↗</span></a>
+          <div class="case-number">+671%</div>
+          <p class="case-description">Moved from 170 to 1,311 organic clicks as impressions and average position both improved from a small base.</p>
+          <dl><div><dt class="metric-label">Clicks</dt><dd class="metric-value">1,311</dd></div><div><dt class="metric-label">Avg. position</dt><dd class="metric-value">11.2</dd></div><div><dt class="metric-label">vs prior 90 days</dt><dd class="metric-value">90 days</dd></div></dl>
+          <a href="/case-studies/pvc-building-products-search-growth/" tabindex="-1" aria-hidden="true" class="case-preview"><img src="/images/case-studies/pvc-building-products-search-growth-gsc-evidence.png" alt="Redacted Search Console totals for a building-products supplier" loading="lazy" decoding="async" /></a>
+          <a href="/case-studies/pvc-building-products-search-growth/" class="open-case">Read Case Study<span aria-hidden="true">↗</span></a>
         </article>
-        <article class="modern-case-card legal flex min-w-0 flex-col gap-2 rounded-[14px] border border-line bg-white p-[22px] text-ink transition duration-200 hover:-translate-y-[3px] hover:border-forge hover:shadow-[0_14px_34px_rgba(26,31,43,0.10)]" data-item data-type="anonymised" data-category="legal">
-          <div class="flex flex-wrap justify-between gap-x-2 gap-y-1 text-[11px] font-semibold uppercase tracking-[0.12em]"><span class="text-ember">Legal</span><span class="text-ink-mute">Anonymized comparison</span></div>
+        <article class="modern-case-card legal" data-item data-type="anonymised" data-category="legal">
+          <div class="case-label"><span class="text-ember">Legal</span><span class="text-ink-mute">Anonymized comparison</span></div>
           <h3 class="card-title">Personal-Injury Law Firm</h3>
-          <div class="font-display text-[40px] my-0.5 font-extrabold leading-none tracking-[-0.03em] text-forge-deep">+106.5%</div>
-          <p class="m-0 text-[13px] leading-[1.5] text-ink-soft [&_a]:font-semibold [&_a]:text-ember [&_a]:underline">Doubled organic clicks from a modest rise in exposure, with stronger average position and click-through rate.</p>
-          <dl class="m-0 grid grid-cols-3 gap-2 text-ink-mute"><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">Clicks</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">2,065</dd></div><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">CTR</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">0.60%</dd></div><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">vs prior 90 days</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">90 days</dd></div></dl>
-          <a href="/case-studies/injury-law-organic-growth/" tabindex="-1" aria-hidden="true" class="mt-1 block overflow-hidden rounded-[10px] border border-line bg-tint"><img src="/images/case-studies/injury-law-organic-growth-gsc-evidence.png" alt="Redacted Google Search Console evidence for personal injury law organic growth" loading="lazy" decoding="async" class="block aspect-[16/4] w-full object-cover object-left-top" /></a>
-          <a href="/case-studies/injury-law-organic-growth/" class="mt-auto inline-flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-ink underline hover:text-ember">Read Case Study<span aria-hidden="true">↗</span></a>
+          <div class="case-number">+106.5%</div>
+          <p class="case-description">Doubled organic clicks from a modest rise in exposure, with stronger average position and click-through rate.</p>
+          <dl><div><dt class="metric-label">Clicks</dt><dd class="metric-value">2,065</dd></div><div><dt class="metric-label">CTR</dt><dd class="metric-value">0.60%</dd></div><div><dt class="metric-label">vs prior 90 days</dt><dd class="metric-value">90 days</dd></div></dl>
+          <a href="/case-studies/injury-law-organic-growth/" tabindex="-1" aria-hidden="true" class="case-preview"><img src="/images/case-studies/injury-law-organic-growth-gsc-evidence.png" alt="Redacted Google Search Console evidence for personal injury law organic growth" loading="lazy" decoding="async" /></a>
+          <a href="/case-studies/injury-law-organic-growth/" class="open-case">Read Case Study<span aria-hidden="true">↗</span></a>
         </article>
-        <article class="modern-case-card industrial flex min-w-0 flex-col gap-2 rounded-[14px] border border-line bg-white p-[22px] text-ink transition duration-200 hover:-translate-y-[3px] hover:border-forge hover:shadow-[0_14px_34px_rgba(26,31,43,0.10)]" data-item data-type="anonymised" data-category="industrial">
-          <div class="flex flex-wrap justify-between gap-x-2 gap-y-1 text-[11px] font-semibold uppercase tracking-[0.12em]"><span class="text-ember">Industrial</span><span class="text-ink-mute">Anonymized comparison</span></div>
+        <article class="modern-case-card industrial" data-item data-type="anonymised" data-category="industrial">
+          <div class="case-label"><span class="text-ember">Industrial</span><span class="text-ink-mute">Anonymized comparison</span></div>
           <h3 class="card-title">Pool-Control Systems</h3>
-          <div class="font-display text-[40px] my-0.5 font-extrabold leading-none tracking-[-0.03em] text-forge-deep">+79.8%</div>
-          <p class="m-0 text-[13px] leading-[1.5] text-ink-soft [&_a]:font-semibold [&_a]:text-ember [&_a]:underline">Clicks rose 80% as impressions more than doubled. Average position worsened and CTR fell; these are search totals, not quote or installation counts.</p>
-          <dl class="m-0 grid grid-cols-3 gap-2 text-ink-mute"><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">Clicks</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">302</dd></div><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">Impressions</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">+152%</dd></div><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">vs prior 90 days</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">90 days</dd></div></dl>
-          <a href="/case-studies/pool-control-systems-search-growth/" tabindex="-1" aria-hidden="true" class="mt-1 block overflow-hidden rounded-[10px] border border-line bg-tint"><img src="/images/case-studies/pool-control-systems-search-growth-gsc-evidence.png" alt="Redacted Search Console totals for a pool-control systems company" loading="lazy" decoding="async" class="block aspect-[16/4] w-full object-cover object-left-top" /></a>
-          <a href="/case-studies/pool-control-systems-search-growth/" class="mt-auto inline-flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-ink underline hover:text-ember">Read Case Study<span aria-hidden="true">↗</span></a>
+          <div class="case-number">+79.8%</div>
+          <p class="case-description">Clicks rose 80% as impressions more than doubled. Average position worsened and CTR fell; these are search totals, not quote or installation counts.</p>
+          <dl><div><dt class="metric-label">Clicks</dt><dd class="metric-value">302</dd></div><div><dt class="metric-label">Impressions</dt><dd class="metric-value">+152%</dd></div><div><dt class="metric-label">vs prior 90 days</dt><dd class="metric-value">90 days</dd></div></dl>
+          <a href="/case-studies/pool-control-systems-search-growth/" tabindex="-1" aria-hidden="true" class="case-preview"><img src="/images/case-studies/pool-control-systems-search-growth-gsc-evidence.png" alt="Redacted Search Console totals for a pool-control systems company" loading="lazy" decoding="async" /></a>
+          <a href="/case-studies/pool-control-systems-search-growth/" class="open-case">Read Case Study<span aria-hidden="true">↗</span></a>
         </article>
-        <article class="modern-case-card industrial flex min-w-0 flex-col gap-2 rounded-[14px] border border-line bg-white p-[22px] text-ink transition duration-200 hover:-translate-y-[3px] hover:border-forge hover:shadow-[0_14px_34px_rgba(26,31,43,0.10)]" data-item data-type="anonymised" data-category="industrial">
-          <div class="flex flex-wrap justify-between gap-x-2 gap-y-1 text-[11px] font-semibold uppercase tracking-[0.12em]"><span class="text-ember">Industrial</span><span class="text-ink-mute">Anonymized comparison</span></div>
+        <article class="modern-case-card industrial" data-item data-type="anonymised" data-category="industrial">
+          <div class="case-label"><span class="text-ember">Industrial</span><span class="text-ink-mute">Anonymized comparison</span></div>
           <h3 class="card-title">Industrial Equipment Manufacturer</h3>
-          <div class="font-display text-[40px] my-0.5 font-extrabold leading-none tracking-[-0.03em] text-forge-deep">+49.7%</div>
-          <p class="m-0 text-[13px] leading-[1.5] text-ink-soft [&_a]:font-semibold [&_a]:text-ember [&_a]:underline">Organic clicks grew from 704 to 1,054 alongside more impressions. Average position worsened and CTR fell; the totals do not show which of the new searches were relevant.</p>
-          <dl class="m-0 grid grid-cols-3 gap-2 text-ink-mute"><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">Clicks</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">1,054</dd></div><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">Impressions</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">+68.9%</dd></div><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">vs prior 90 days</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">90 days</dd></div></dl>
-          <a href="/case-studies/industrial-parts-washing-search-growth/" tabindex="-1" aria-hidden="true" class="mt-1 block overflow-hidden rounded-[10px] border border-line bg-tint"><img src="/images/case-studies/industrial-parts-washing-search-growth-gsc-evidence.png" alt="Redacted Google Search Console evidence for industrial equipment search growth" loading="lazy" decoding="async" class="block aspect-[16/4] w-full object-cover object-left-top" /></a>
-          <a href="/case-studies/industrial-parts-washing-search-growth/" class="mt-auto inline-flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-ink underline hover:text-ember">Read Case Study<span aria-hidden="true">↗</span></a>
+          <div class="case-number">+49.7%</div>
+          <p class="case-description">Organic clicks grew from 704 to 1,054 alongside more impressions. Average position worsened and CTR fell; the totals do not show which of the new searches were relevant.</p>
+          <dl><div><dt class="metric-label">Clicks</dt><dd class="metric-value">1,054</dd></div><div><dt class="metric-label">Impressions</dt><dd class="metric-value">+68.9%</dd></div><div><dt class="metric-label">vs prior 90 days</dt><dd class="metric-value">90 days</dd></div></dl>
+          <a href="/case-studies/industrial-parts-washing-search-growth/" tabindex="-1" aria-hidden="true" class="case-preview"><img src="/images/case-studies/industrial-parts-washing-search-growth-gsc-evidence.png" alt="Redacted Google Search Console evidence for industrial equipment search growth" loading="lazy" decoding="async" /></a>
+          <a href="/case-studies/industrial-parts-washing-search-growth/" class="open-case">Read Case Study<span aria-hidden="true">↗</span></a>
         </article>
-        <article class="modern-case-card industrial flex min-w-0 flex-col gap-2 rounded-[14px] border border-line bg-white p-[22px] text-ink transition duration-200 hover:-translate-y-[3px] hover:border-forge hover:shadow-[0_14px_34px_rgba(26,31,43,0.10)]" data-item data-type="anonymised" data-category="industrial">
-          <div class="flex flex-wrap justify-between gap-x-2 gap-y-1 text-[11px] font-semibold uppercase tracking-[0.12em]"><span class="text-ember">Industrial</span><span class="text-ink-mute">Anonymized comparison</span></div>
+        <article class="modern-case-card industrial" data-item data-type="anonymised" data-category="industrial">
+          <div class="case-label"><span class="text-ember">Industrial</span><span class="text-ink-mute">Anonymized comparison</span></div>
           <h3 class="card-title">Garden Products Supplier</h3>
-          <div class="font-display text-[40px] my-0.5 font-extrabold leading-none tracking-[-0.03em] text-forge-deep">+48.9%</div>
-          <p class="m-0 text-[13px] leading-[1.5] text-ink-soft [&_a]:font-semibold [&_a]:text-ember [&_a]:underline">Added 921 clicks with little change in total impressions and a higher CTR. The totals do not establish whether the query or demand mix changed.</p>
-          <dl class="m-0 grid grid-cols-3 gap-2 text-ink-mute"><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">Clicks</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">2,804</dd></div><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">CTR</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">4.83%</dd></div><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">vs prior 90 days</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">90 days</dd></div></dl>
-          <a href="/case-studies/garden-products-search-growth/" tabindex="-1" aria-hidden="true" class="mt-1 block overflow-hidden rounded-[10px] border border-line bg-tint"><img src="/images/case-studies/garden-products-search-growth-gsc-evidence.png" alt="Redacted Search Console totals for a garden-products supplier" loading="lazy" decoding="async" class="block aspect-[16/4] w-full object-cover object-left-top" /></a>
-          <a href="/case-studies/garden-products-search-growth/" class="mt-auto inline-flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-ink underline hover:text-ember">Read Case Study<span aria-hidden="true">↗</span></a>
+          <div class="case-number">+48.9%</div>
+          <p class="case-description">Added 921 clicks with little change in total impressions and a higher CTR. The totals do not establish whether the query or demand mix changed.</p>
+          <dl><div><dt class="metric-label">Clicks</dt><dd class="metric-value">2,804</dd></div><div><dt class="metric-label">CTR</dt><dd class="metric-value">4.83%</dd></div><div><dt class="metric-label">vs prior 90 days</dt><dd class="metric-value">90 days</dd></div></dl>
+          <a href="/case-studies/garden-products-search-growth/" tabindex="-1" aria-hidden="true" class="case-preview"><img src="/images/case-studies/garden-products-search-growth-gsc-evidence.png" alt="Redacted Search Console totals for a garden-products supplier" loading="lazy" decoding="async" /></a>
+          <a href="/case-studies/garden-products-search-growth/" class="open-case">Read Case Study<span aria-hidden="true">↗</span></a>
         </article>
-        <article class="modern-case-card construction flex min-w-0 flex-col gap-2 rounded-[14px] border border-line bg-white p-[22px] text-ink transition duration-200 hover:-translate-y-[3px] hover:border-forge hover:shadow-[0_14px_34px_rgba(26,31,43,0.10)]" data-item data-type="anonymised" data-category="construction">
-          <div class="flex flex-wrap justify-between gap-x-2 gap-y-1 text-[11px] font-semibold uppercase tracking-[0.12em]"><span class="text-ember">Construction</span><span class="text-ink-mute">Anonymized comparison</span></div>
+        <article class="modern-case-card construction" data-item data-type="anonymised" data-category="construction">
+          <div class="case-label"><span class="text-ember">Construction</span><span class="text-ink-mute">Anonymized comparison</span></div>
           <h3 class="card-title">Custom Home Builder</h3>
-          <div class="font-display text-[40px] my-0.5 font-extrabold leading-none tracking-[-0.03em] text-forge-deep">+33.8%</div>
-          <p class="m-0 text-[13px] leading-[1.5] text-ink-soft [&_a]:font-semibold [&_a]:text-ember [&_a]:underline">Added 2,433 organic clicks. Impressions and CTR increased while blended average position worsened; the totals do not establish why.</p>
-          <dl class="m-0 grid grid-cols-3 gap-2 text-ink-mute"><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">Clicks</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">9,634</dd></div><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">Extra clicks</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">+2,433</dd></div><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">vs prior 90 days</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">90 days</dd></div></dl>
-          <a href="/case-studies/custom-home-builder-search-growth/" tabindex="-1" aria-hidden="true" class="mt-1 block overflow-hidden rounded-[10px] border border-line bg-tint"><img src="/images/case-studies/custom-home-builder-search-growth-gsc-evidence.png" alt="Redacted Search Console totals for a custom home builder" loading="lazy" decoding="async" class="block aspect-[16/4] w-full object-cover object-left-top" /></a>
-          <a href="/case-studies/custom-home-builder-search-growth/" class="mt-auto inline-flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-ink underline hover:text-ember">Read Case Study<span aria-hidden="true">↗</span></a>
+          <div class="case-number">+33.8%</div>
+          <p class="case-description">Added 2,433 organic clicks. Impressions and CTR increased while blended average position worsened; the totals do not establish why.</p>
+          <dl><div><dt class="metric-label">Clicks</dt><dd class="metric-value">9,634</dd></div><div><dt class="metric-label">Extra clicks</dt><dd class="metric-value">+2,433</dd></div><div><dt class="metric-label">vs prior 90 days</dt><dd class="metric-value">90 days</dd></div></dl>
+          <a href="/case-studies/custom-home-builder-search-growth/" tabindex="-1" aria-hidden="true" class="case-preview"><img src="/images/case-studies/custom-home-builder-search-growth-gsc-evidence.png" alt="Redacted Search Console totals for a custom home builder" loading="lazy" decoding="async" /></a>
+          <a href="/case-studies/custom-home-builder-search-growth/" class="open-case">Read Case Study<span aria-hidden="true">↗</span></a>
         </article>
-        <article class="modern-case-card automotive flex min-w-0 flex-col gap-2 rounded-[14px] border border-line bg-white p-[22px] text-ink transition duration-200 hover:-translate-y-[3px] hover:border-forge hover:shadow-[0_14px_34px_rgba(26,31,43,0.10)]" data-item data-type="anonymised" data-category="automotive">
-          <div class="flex flex-wrap justify-between gap-x-2 gap-y-1 text-[11px] font-semibold uppercase tracking-[0.12em]"><span class="text-ember">Automotive</span><span class="text-ink-mute">Anonymized comparison</span></div>
+        <article class="modern-case-card automotive" data-item data-type="anonymised" data-category="automotive">
+          <div class="case-label"><span class="text-ember">Automotive</span><span class="text-ink-mute">Anonymized comparison</span></div>
           <h3 class="card-title">Car Recycling Business</h3>
-          <div class="font-display text-[40px] my-0.5 font-extrabold leading-none tracking-[-0.03em] text-forge-deep">+29%</div>
-          <p class="m-0 text-[13px] leading-[1.5] text-ink-soft [&_a]:font-semibold [&_a]:text-ember [&_a]:underline">The car-recycling comparison shows more organic clicks and impressions, while CTR fell from 4.1% to 3.0%. Search Console does not establish qualified leads.</p>
-          <dl class="m-0 grid grid-cols-3 gap-2 text-ink-mute"><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">Organic Clicks</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">+29%</dd></div><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">Impressions</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">+78%</dd></div><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">vs previous 3 mo.</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">3 mo.</dd></div></dl>
-          <a href="/case-studies/car-recycling-seo/" tabindex="-1" aria-hidden="true" class="mt-1 block overflow-hidden rounded-[10px] border border-line bg-tint"><img src="/images/case-studies/SEO Case Study- Boosting Organic Traffic for a Car Recycling Client.webp" alt="Car Recycling SEO Case Study" loading="lazy" decoding="async" class="block aspect-[16/4] w-full object-cover object-left-top" /></a>
-          <a href="/case-studies/car-recycling-seo/" class="mt-auto inline-flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-ink underline hover:text-ember">Read Case Study<span aria-hidden="true">↗</span></a>
+          <div class="case-number">+29%</div>
+          <p class="case-description">The car-recycling comparison shows more organic clicks and impressions, while CTR fell from 4.1% to 3.0%. Search Console does not establish qualified leads.</p>
+          <dl><div><dt class="metric-label">Organic Clicks</dt><dd class="metric-value">+29%</dd></div><div><dt class="metric-label">Impressions</dt><dd class="metric-value">+78%</dd></div><div><dt class="metric-label">vs previous 3 mo.</dt><dd class="metric-value">3 mo.</dd></div></dl>
+          <a href="/case-studies/car-recycling-seo/" tabindex="-1" aria-hidden="true" class="case-preview"><img src="/images/case-studies/SEO Case Study- Boosting Organic Traffic for a Car Recycling Client.webp" alt="Car Recycling SEO Case Study" loading="lazy" decoding="async" /></a>
+          <a href="/case-studies/car-recycling-seo/" class="open-case">Read Case Study<span aria-hidden="true">↗</span></a>
         </article>
-        <article class="modern-case-card industrial flex min-w-0 flex-col gap-2 rounded-[14px] border border-line bg-white p-[22px] text-ink transition duration-200 hover:-translate-y-[3px] hover:border-forge hover:shadow-[0_14px_34px_rgba(26,31,43,0.10)]" data-item data-type="anonymised" data-category="industrial">
-          <div class="flex flex-wrap justify-between gap-x-2 gap-y-1 text-[11px] font-semibold uppercase tracking-[0.12em]"><span class="text-ember">Industrial</span><span class="text-ink-mute">Anonymized comparison</span></div>
+        <article class="modern-case-card industrial" data-item data-type="anonymised" data-category="industrial">
+          <div class="case-label"><span class="text-ember">Industrial</span><span class="text-ink-mute">Anonymized comparison</span></div>
           <h3 class="card-title">Metal Recycling Business</h3>
-          <div class="font-display text-[40px] my-0.5 font-extrabold leading-none tracking-[-0.03em] text-forge-deep">+25.3%</div>
-          <p class="m-0 text-[13px] leading-[1.5] text-ink-soft [&_a]:font-semibold [&_a]:text-ember [&_a]:underline">Added 4,621 organic clicks alongside more impressions, with the worse blended average position kept visible.</p>
-          <dl class="m-0 grid grid-cols-3 gap-2 text-ink-mute"><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">Clicks</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">22,873</dd></div><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">Impressions</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">+519k</dd></div><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">vs prior 90 days</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">90 days</dd></div></dl>
-          <a href="/case-studies/metal-recycling-search-growth/" tabindex="-1" aria-hidden="true" class="mt-1 block overflow-hidden rounded-[10px] border border-line bg-tint"><img src="/images/case-studies/metal-recycling-search-growth-gsc-evidence.png" alt="Redacted Google Search Console evidence for metal recycling search growth" loading="lazy" decoding="async" class="block aspect-[16/4] w-full object-cover object-left-top" /></a>
-          <a href="/case-studies/metal-recycling-search-growth/" class="mt-auto inline-flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-ink underline hover:text-ember">Read Case Study<span aria-hidden="true">↗</span></a>
+          <div class="case-number">+25.3%</div>
+          <p class="case-description">Added 4,621 organic clicks alongside more impressions, with the worse blended average position kept visible.</p>
+          <dl><div><dt class="metric-label">Clicks</dt><dd class="metric-value">22,873</dd></div><div><dt class="metric-label">Impressions</dt><dd class="metric-value">+519k</dd></div><div><dt class="metric-label">vs prior 90 days</dt><dd class="metric-value">90 days</dd></div></dl>
+          <a href="/case-studies/metal-recycling-search-growth/" tabindex="-1" aria-hidden="true" class="case-preview"><img src="/images/case-studies/metal-recycling-search-growth-gsc-evidence.png" alt="Redacted Google Search Console evidence for metal recycling search growth" loading="lazy" decoding="async" /></a>
+          <a href="/case-studies/metal-recycling-search-growth/" class="open-case">Read Case Study<span aria-hidden="true">↗</span></a>
         </article>
-        <article class="modern-case-card construction flex min-w-0 flex-col gap-2 rounded-[14px] border border-line bg-white p-[22px] text-ink transition duration-200 hover:-translate-y-[3px] hover:border-forge hover:shadow-[0_14px_34px_rgba(26,31,43,0.10)]" data-item data-type="anonymised" data-category="construction">
-          <div class="flex flex-wrap justify-between gap-x-2 gap-y-1 text-[11px] font-semibold uppercase tracking-[0.12em]"><span class="text-ember">Construction</span><span class="text-ink-mute">Anonymized comparison</span></div>
+        <article class="modern-case-card construction" data-item data-type="anonymised" data-category="construction">
+          <div class="case-label"><span class="text-ember">Construction</span><span class="text-ink-mute">Anonymized comparison</span></div>
           <h3 class="card-title">Regional Scaffolding Contractor</h3>
-          <div class="font-display text-[40px] my-0.5 font-extrabold leading-none tracking-[-0.03em] text-forge-deep">+19.7%</div>
-          <p class="m-0 text-[13px] leading-[1.5] text-ink-soft [&_a]:font-semibold [&_a]:text-ember [&_a]:underline">More organic clicks despite fewer impressions, with stronger average position and click-through rate.</p>
-          <dl class="m-0 grid grid-cols-3 gap-2 text-ink-mute"><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">Clicks</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">1,216</dd></div><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">Avg. position</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">14.7</dd></div><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">vs prior 90 days</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">90 days</dd></div></dl>
-          <a href="/case-studies/regional-scaffolding-growth/" tabindex="-1" aria-hidden="true" class="mt-1 block overflow-hidden rounded-[10px] border border-line bg-tint"><img src="/images/case-studies/regional-scaffolding-growth-gsc-evidence.png" alt="Redacted Google Search Console evidence for regional scaffolding growth" loading="lazy" decoding="async" class="block aspect-[16/4] w-full object-cover object-left-top" /></a>
-          <a href="/case-studies/regional-scaffolding-growth/" class="mt-auto inline-flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-ink underline hover:text-ember">Read Case Study<span aria-hidden="true">↗</span></a>
+          <div class="case-number">+19.7%</div>
+          <p class="case-description">More organic clicks despite fewer impressions, with stronger average position and click-through rate.</p>
+          <dl><div><dt class="metric-label">Clicks</dt><dd class="metric-value">1,216</dd></div><div><dt class="metric-label">Avg. position</dt><dd class="metric-value">14.7</dd></div><div><dt class="metric-label">vs prior 90 days</dt><dd class="metric-value">90 days</dd></div></dl>
+          <a href="/case-studies/regional-scaffolding-growth/" tabindex="-1" aria-hidden="true" class="case-preview"><img src="/images/case-studies/regional-scaffolding-growth-gsc-evidence.png" alt="Redacted Google Search Console evidence for regional scaffolding growth" loading="lazy" decoding="async" /></a>
+          <a href="/case-studies/regional-scaffolding-growth/" class="open-case">Read Case Study<span aria-hidden="true">↗</span></a>
         </article>
-        <article class="modern-case-card ecommerce flex min-w-0 flex-col gap-2 rounded-[14px] border border-line bg-white p-[22px] text-ink transition duration-200 hover:-translate-y-[3px] hover:border-forge hover:shadow-[0_14px_34px_rgba(26,31,43,0.10)]" data-item data-type="anonymised" data-category="ecommerce">
-          <div class="flex flex-wrap justify-between gap-x-2 gap-y-1 text-[11px] font-semibold uppercase tracking-[0.12em]"><span class="text-ember">E-commerce</span><span class="text-ink-mute">Anonymized comparison</span></div>
+        <article class="modern-case-card ecommerce" data-item data-type="anonymised" data-category="ecommerce">
+          <div class="case-label"><span class="text-ember">E-commerce</span><span class="text-ink-mute">Anonymized comparison</span></div>
           <h3 class="card-title">Boiler &amp; Heating Spares</h3>
-          <div class="font-display text-[40px] my-0.5 font-extrabold leading-none tracking-[-0.03em] text-forge-deep">+18%</div>
-          <p class="m-0 text-[13px] leading-[1.5] text-ink-soft [&_a]:font-semibold [&_a]:text-ember [&_a]:underline">The heating-parts comparison shows higher organic clicks and impressions over six months versus the previous six months. The chart does not show which catalog pages drove the gain.</p>
-          <dl class="m-0 grid grid-cols-3 gap-2 text-ink-mute"><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">Clicks</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">+18%</dd></div><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">Impressions</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">+10%</dd></div><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">vs previous 6 mo.</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">6 mo.</dd></div></dl>
-          <a href="/case-studies/boiler-heating-spares-seo/" tabindex="-1" aria-hidden="true" class="mt-1 block overflow-hidden rounded-[10px] border border-line bg-tint"><img src="/images/case-studies/SEO Case Study- Driving Sustained Growth for a Boiler & Heating Spares Supplier .webp" alt="Boiler & Heating Spares SEO Case Study" loading="lazy" decoding="async" class="block aspect-[16/4] w-full object-cover object-left-top" /></a>
-          <a href="/case-studies/boiler-heating-spares-seo/" class="mt-auto inline-flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-ink underline hover:text-ember">Read Case Study<span aria-hidden="true">↗</span></a>
+          <div class="case-number">+18%</div>
+          <p class="case-description">The heating-parts comparison shows higher organic clicks and impressions over six months versus the previous six months. The chart does not show which catalog pages drove the gain.</p>
+          <dl><div><dt class="metric-label">Clicks</dt><dd class="metric-value">+18%</dd></div><div><dt class="metric-label">Impressions</dt><dd class="metric-value">+10%</dd></div><div><dt class="metric-label">vs previous 6 mo.</dt><dd class="metric-value">6 mo.</dd></div></dl>
+          <a href="/case-studies/boiler-heating-spares-seo/" tabindex="-1" aria-hidden="true" class="case-preview"><img src="/images/case-studies/SEO Case Study- Driving Sustained Growth for a Boiler & Heating Spares Supplier .webp" alt="Boiler & Heating Spares SEO Case Study" loading="lazy" decoding="async" /></a>
+          <a href="/case-studies/boiler-heating-spares-seo/" class="open-case">Read Case Study<span aria-hidden="true">↗</span></a>
         </article>
-        <article class="modern-case-card automotive flex min-w-0 flex-col gap-2 rounded-[14px] border border-line bg-white p-[22px] text-ink transition duration-200 hover:-translate-y-[3px] hover:border-forge hover:shadow-[0_14px_34px_rgba(26,31,43,0.10)]" data-item data-type="anonymised" data-category="automotive">
-          <div class="flex flex-wrap justify-between gap-x-2 gap-y-1 text-[11px] font-semibold uppercase tracking-[0.12em]"><span class="text-ember">Automotive</span><span class="text-ink-mute">Anonymized comparison</span></div>
+        <article class="modern-case-card automotive" data-item data-type="anonymised" data-category="automotive">
+          <div class="case-label"><span class="text-ember">Automotive</span><span class="text-ink-mute">Anonymized comparison</span></div>
           <h3 class="card-title">Car Auction Platform</h3>
-          <div class="font-display text-[40px] my-0.5 font-extrabold leading-none tracking-[-0.03em] text-forge-deep">+5%</div>
-          <p class="m-0 text-[13px] leading-[1.5] text-ink-soft [&_a]:font-semibold [&_a]:text-ember [&_a]:underline">The car-auction comparison shows more impressions and clicks, but average position worsened from 31.7 to 39.7 and CTR fell.</p>
-          <dl class="m-0 grid grid-cols-3 gap-2 text-ink-mute"><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">Clicks</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">+5%</dd></div><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">Impressions</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">+32%</dd></div><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">vs previous 6 mo.</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">6 mo.</dd></div></dl>
-          <a href="/case-studies/car-auction-seo/" tabindex="-1" aria-hidden="true" class="mt-1 block overflow-hidden rounded-[10px] border border-line bg-tint"><img src="/images/case-studies/SEO Case Study- Expanding Organic Reach for a Car Auction Platform .webp" alt="Car Auction Platform SEO Case Study" loading="lazy" decoding="async" class="block aspect-[16/4] w-full object-cover object-left-top" /></a>
-          <a href="/case-studies/car-auction-seo/" class="mt-auto inline-flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-ink underline hover:text-ember">Read Case Study<span aria-hidden="true">↗</span></a>
+          <div class="case-number">+5%</div>
+          <p class="case-description">The car-auction comparison shows more impressions and clicks, but average position worsened from 31.7 to 39.7 and CTR fell.</p>
+          <dl><div><dt class="metric-label">Clicks</dt><dd class="metric-value">+5%</dd></div><div><dt class="metric-label">Impressions</dt><dd class="metric-value">+32%</dd></div><div><dt class="metric-label">vs previous 6 mo.</dt><dd class="metric-value">6 mo.</dd></div></dl>
+          <a href="/case-studies/car-auction-seo/" tabindex="-1" aria-hidden="true" class="case-preview"><img src="/images/case-studies/SEO Case Study- Expanding Organic Reach for a Car Auction Platform .webp" alt="Car Auction Platform SEO Case Study" loading="lazy" decoding="async" /></a>
+          <a href="/case-studies/car-auction-seo/" class="open-case">Read Case Study<span aria-hidden="true">↗</span></a>
         </article>
       </div>
     </div>
   </section>
 
   <section data-case-group class="bg-tint text-ink" aria-labelledby="case-group-ai">
-    <div class:list={[container, 'flex flex-col gap-6 py-[72px]']}>
-      <div class="flex flex-wrap items-baseline justify-between gap-3">
-        <h2 id="case-group-ai" class:list={[h2, 'text-ink']}>AI referral reviews</h2>
-        <p class:list={['m-0', labelCls]}><span data-group-count>5</span> of 5 shown</p>
+    <div class="directory-panel">
+      <div class="case-group-title">
+        <h2 id="case-group-ai" tabindex="-1">AI referral <span>reviews</span></h2>
+        <p><span data-group-count>5</span> of 5 shown</p>
       </div>
-      <div class="grid gap-4" style={autoGrid(320)}>
-        <article class="modern-case-card ai-search flex min-w-0 flex-col gap-2 rounded-[14px] border border-line bg-white p-[22px] text-ink transition duration-200 hover:-translate-y-[3px] hover:border-forge hover:shadow-[0_14px_34px_rgba(26,31,43,0.10)]" data-item data-type="ai-review" data-category="ai-search">
-          <div class="flex flex-wrap justify-between gap-x-2 gap-y-1 text-[11px] font-semibold uppercase tracking-[0.12em]"><span class="text-ember">AI Search</span><span class="text-ink-mute">AI referral review</span></div>
+      <div class="report-index">
+        <article class="modern-case-card ai-search" data-item data-type="ai-review" data-category="ai-search">
+          <div class="case-label"><span class="text-ember">AI Search</span><span class="text-ink-mute">AI referral review</span></div>
           <h3 class="card-title">TeamStats: AI referral review</h3>
-          <div class="font-display text-[40px] my-0.5 font-extrabold leading-none tracking-[-0.03em] text-forge-deep">Report review</div>
-          <p class="m-0 text-[13px] leading-[1.5] text-ink-soft [&_a]:font-semibold [&_a]:text-ember [&_a]:underline">Two records that people love to merge, kept apart: AI-answer samples and referral visits. We look at the team-management page next to the football resources. <a href="https://www.teamstats.net/" rel="noopener">teamstats.net</a></p>
-          <dl class="m-0 grid grid-cols-3 gap-2 text-ink-mute"><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">Referral data</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">Visits</dd></div><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">Aug 2025 to Jan 2026</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">6 mo.</dd></div><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">Separate sample</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">Answers</dd></div></dl>
-          <a href="/case-studies/ai-sports-saas-geo/" tabindex="-1" aria-hidden="true" class="mt-1 block overflow-hidden rounded-[10px] border border-line bg-tint"><div class="flex aspect-[16/4] w-full items-center justify-center gap-3 bg-ink text-white"><span class="rounded-md bg-forge px-2 py-1 font-display text-sm font-bold text-ink">AI</span><strong class="font-display text-3xl font-extrabold tracking-[-0.02em]">SaaS</strong><small class="text-sm text-mist">report review</small></div></a>
-          <a href="/case-studies/ai-sports-saas-geo/" class="mt-auto inline-flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-ink underline hover:text-ember">Read Report Review<span aria-hidden="true">↗</span></a>
+          <div class="case-number">Report review</div>
+          <p class="case-description">Two records that people love to merge, kept apart: AI-answer samples and referral visits. We look at the team-management page next to the football resources. <a href="https://www.teamstats.net/" rel="noopener">teamstats.net</a></p>
+          <dl><div><dt class="metric-label">Referral data</dt><dd class="metric-value">Visits</dd></div><div><dt class="metric-label">Aug 2025 to Jan 2026</dt><dd class="metric-value">6 mo.</dd></div><div><dt class="metric-label">Separate sample</dt><dd class="metric-value">Answers</dd></div></dl>
+          <a href="/case-studies/ai-sports-saas-geo/" tabindex="-1" aria-hidden="true" class="case-preview"><div class="report-cover"><span>AI</span><strong>SaaS</strong><small>report review</small></div></a>
+          <a href="/case-studies/ai-sports-saas-geo/" class="open-case">Read Report Review<span aria-hidden="true">↗</span></a>
         </article>
-        <article class="modern-case-card ai-search flex min-w-0 flex-col gap-2 rounded-[14px] border border-line bg-white p-[22px] text-ink transition duration-200 hover:-translate-y-[3px] hover:border-forge hover:shadow-[0_14px_34px_rgba(26,31,43,0.10)]" data-item data-type="ai-review" data-category="ai-search">
-          <div class="flex flex-wrap justify-between gap-x-2 gap-y-1 text-[11px] font-semibold uppercase tracking-[0.12em]"><span class="text-ember">AI Search</span><span class="text-ink-mute">AI referral review</span></div>
+        <article class="modern-case-card ai-search" data-item data-type="ai-review" data-category="ai-search">
+          <div class="case-label"><span class="text-ember">AI Search</span><span class="text-ink-mute">AI referral review</span></div>
           <h3 class="card-title">FinTech SaaS: AI referral review</h3>
-          <div class="font-display text-[40px] my-0.5 font-extrabold leading-none tracking-[-0.03em] text-forge-deep">Report review</div>
-          <p class="m-0 text-[13px] leading-[1.5] text-ink-soft [&_a]:font-semibold [&_a]:text-ember [&_a]:underline">Most of the AI traffic here was people researching or getting support. We sort it into research, existing users and buyers before giving it any commercial value.</p>
-          <dl class="m-0 grid grid-cols-3 gap-2 text-ink-mute"><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">Research pages</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">Learn</dd></div><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">Aug 2025 to Jan 2026</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">6 mo.</dd></div><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">Inquiry path</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">Demo</dd></div></dl>
-          <a href="/case-studies/ai-fintech-saas-geo/" tabindex="-1" aria-hidden="true" class="mt-1 block overflow-hidden rounded-[10px] border border-line bg-tint"><div class="flex aspect-[16/4] w-full items-center justify-center gap-3 bg-ink text-white"><span class="rounded-md bg-forge px-2 py-1 font-display text-sm font-bold text-ink">AI</span><strong class="font-display text-3xl font-extrabold tracking-[-0.02em]">B2B</strong><small class="text-sm text-mist">report review</small></div></a>
-          <a href="/case-studies/ai-fintech-saas-geo/" class="mt-auto inline-flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-ink underline hover:text-ember">Read Report Review<span aria-hidden="true">↗</span></a>
+          <div class="case-number">Report review</div>
+          <p class="case-description">Most of the AI traffic here was people researching or getting support. We sort it into research, existing users and buyers before giving it any commercial value.</p>
+          <dl><div><dt class="metric-label">Research pages</dt><dd class="metric-value">Learn</dd></div><div><dt class="metric-label">Aug 2025 to Jan 2026</dt><dd class="metric-value">6 mo.</dd></div><div><dt class="metric-label">Inquiry path</dt><dd class="metric-value">Demo</dd></div></dl>
+          <a href="/case-studies/ai-fintech-saas-geo/" tabindex="-1" aria-hidden="true" class="case-preview"><div class="report-cover"><span>AI</span><strong>B2B</strong><small>report review</small></div></a>
+          <a href="/case-studies/ai-fintech-saas-geo/" class="open-case">Read Report Review<span aria-hidden="true">↗</span></a>
         </article>
-        <article class="modern-case-card ai-search flex min-w-0 flex-col gap-2 rounded-[14px] border border-line bg-white p-[22px] text-ink transition duration-200 hover:-translate-y-[3px] hover:border-forge hover:shadow-[0_14px_34px_rgba(26,31,43,0.10)]" data-item data-type="ai-review" data-category="ai-search">
-          <div class="flex flex-wrap justify-between gap-x-2 gap-y-1 text-[11px] font-semibold uppercase tracking-[0.12em]"><span class="text-ember">AI Search</span><span class="text-ink-mute">AI referral review</span></div>
+        <article class="modern-case-card ai-search" data-item data-type="ai-review" data-category="ai-search">
+          <div class="case-label"><span class="text-ember">AI Search</span><span class="text-ink-mute">AI referral review</span></div>
           <h3 class="card-title">Lost Dutchman Leather: AI referral review</h3>
-          <div class="font-display text-[40px] my-0.5 font-extrabold leading-none tracking-[-0.03em] text-forge-deep">Report review</div>
-          <p class="m-0 text-[13px] leading-[1.5] text-ink-soft [&_a]:font-semibold [&_a]:text-ember [&_a]:underline">Shoppers landed on single wallets and on the collection. We compare the two, then check the specs and purchase terms a buyer needs. <a href="https://www.lostdutchmanleather.com/" rel="noopener">lostdutchmanleather.com</a></p>
-          <dl class="m-0 grid grid-cols-3 gap-2 text-ink-mute"><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">Collections</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">Choice</dd></div><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">Aug 2025 to Jan 2026</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">6 mo.</dd></div><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">Event checks</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">Orders</dd></div></dl>
-          <a href="/case-studies/ai-leather-goods-ecommerce-geo/" tabindex="-1" aria-hidden="true" class="mt-1 block overflow-hidden rounded-[10px] border border-line bg-tint"><div class="flex aspect-[16/4] w-full items-center justify-center gap-3 bg-ink text-white"><span class="rounded-md bg-forge px-2 py-1 font-display text-sm font-bold text-ink">AI</span><strong class="font-display text-3xl font-extrabold tracking-[-0.02em]">Shop</strong><small class="text-sm text-mist">report review</small></div></a>
-          <a href="/case-studies/ai-leather-goods-ecommerce-geo/" class="mt-auto inline-flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-ink underline hover:text-ember">Read Report Review<span aria-hidden="true">↗</span></a>
+          <div class="case-number">Report review</div>
+          <p class="case-description">Shoppers landed on single wallets and on the collection. We compare the two, then check the specs and purchase terms a buyer needs. <a href="https://www.lostdutchmanleather.com/" rel="noopener">lostdutchmanleather.com</a></p>
+          <dl><div><dt class="metric-label">Collections</dt><dd class="metric-value">Choice</dd></div><div><dt class="metric-label">Aug 2025 to Jan 2026</dt><dd class="metric-value">6 mo.</dd></div><div><dt class="metric-label">Event checks</dt><dd class="metric-value">Orders</dd></div></dl>
+          <a href="/case-studies/ai-leather-goods-ecommerce-geo/" tabindex="-1" aria-hidden="true" class="case-preview"><div class="report-cover"><span>AI</span><strong>Shop</strong><small>report review</small></div></a>
+          <a href="/case-studies/ai-leather-goods-ecommerce-geo/" class="open-case">Read Report Review<span aria-hidden="true">↗</span></a>
         </article>
-        <article class="modern-case-card ai-search flex min-w-0 flex-col gap-2 rounded-[14px] border border-line bg-white p-[22px] text-ink transition duration-200 hover:-translate-y-[3px] hover:border-forge hover:shadow-[0_14px_34px_rgba(26,31,43,0.10)]" data-item data-type="ai-review" data-category="ai-search">
-          <div class="flex flex-wrap justify-between gap-x-2 gap-y-1 text-[11px] font-semibold uppercase tracking-[0.12em]"><span class="text-ember">AI Search</span><span class="text-ink-mute">AI referral review</span></div>
+        <article class="modern-case-card ai-search" data-item data-type="ai-review" data-category="ai-search">
+          <div class="case-label"><span class="text-ember">AI Search</span><span class="text-ink-mute">AI referral review</span></div>
           <h3 class="card-title">Emily Bridalwear: AI referral review</h3>
-          <div class="font-display text-[40px] my-0.5 font-extrabold leading-none tracking-[-0.03em] text-forge-deep">Report review</div>
-          <p class="m-0 text-[13px] leading-[1.5] text-ink-soft [&_a]:font-semibold [&_a]:text-ember [&_a]:underline">Ball gowns, designers, lace. We use the pages in the report to decide which shopping and appointment information to fix first. <a href="https://www.emilybridalwear.co.uk/" rel="noopener">emilybridalwear.co.uk</a></p>
-          <dl class="m-0 grid grid-cols-3 gap-2 text-ink-mute"><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">Categories</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">Style</dd></div><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">Aug 2025 to Jan 2026</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">6 mo.</dd></div><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">Appointments</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">Visit</dd></div></dl>
-          <a href="/case-studies/ai-bridal-ecommerce-geo/" tabindex="-1" aria-hidden="true" class="mt-1 block overflow-hidden rounded-[10px] border border-line bg-tint"><div class="flex aspect-[16/4] w-full items-center justify-center gap-3 bg-ink text-white"><span class="rounded-md bg-forge px-2 py-1 font-display text-sm font-bold text-ink">AI</span><strong class="font-display text-3xl font-extrabold tracking-[-0.02em]">Bridal</strong><small class="text-sm text-mist">report review</small></div></a>
-          <a href="/case-studies/ai-bridal-ecommerce-geo/" class="mt-auto inline-flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-ink underline hover:text-ember">Read Report Review<span aria-hidden="true">↗</span></a>
+          <div class="case-number">Report review</div>
+          <p class="case-description">Ball gowns, designers, lace. We use the pages in the report to decide which shopping and appointment information to fix first. <a href="https://www.emilybridalwear.co.uk/" rel="noopener">emilybridalwear.co.uk</a></p>
+          <dl><div><dt class="metric-label">Categories</dt><dd class="metric-value">Style</dd></div><div><dt class="metric-label">Aug 2025 to Jan 2026</dt><dd class="metric-value">6 mo.</dd></div><div><dt class="metric-label">Appointments</dt><dd class="metric-value">Visit</dd></div></dl>
+          <a href="/case-studies/ai-bridal-ecommerce-geo/" tabindex="-1" aria-hidden="true" class="case-preview"><div class="report-cover"><span>AI</span><strong>Bridal</strong><small>report review</small></div></a>
+          <a href="/case-studies/ai-bridal-ecommerce-geo/" class="open-case">Read Report Review<span aria-hidden="true">↗</span></a>
         </article>
-        <article class="modern-case-card ai-search flex min-w-0 flex-col gap-2 rounded-[14px] border border-line bg-white p-[22px] text-ink transition duration-200 hover:-translate-y-[3px] hover:border-forge hover:shadow-[0_14px_34px_rgba(26,31,43,0.10)]" data-item data-type="ai-review" data-category="ai-search">
-          <div class="flex flex-wrap justify-between gap-x-2 gap-y-1 text-[11px] font-semibold uppercase tracking-[0.12em]"><span class="text-ember">AI Search</span><span class="text-ink-mute">AI referral review</span></div>
+        <article class="modern-case-card ai-search" data-item data-type="ai-review" data-category="ai-search">
+          <div class="case-label"><span class="text-ember">AI Search</span><span class="text-ink-mute">AI referral review</span></div>
           <h3 class="card-title">Newbury Self Store: AI referral review</h3>
-          <div class="font-display text-[40px] my-0.5 font-extrabold leading-none tracking-[-0.03em] text-forge-deep">Report review</div>
-          <p class="m-0 text-[13px] leading-[1.5] text-ink-soft [&_a]:font-semibold [&_a]:text-ember [&_a]:underline">A small sample from a local storage business. We link the advice pages to accurate facility details and a quote form that asks the right questions. <a href="https://newburyselfstore.co.uk/" rel="noopener">newburyselfstore.co.uk</a></p>
-          <dl class="m-0 grid grid-cols-3 gap-2 text-ink-mute"><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">Advice pages</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">Guides</dd></div><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">Aug 2025 to Jan 2026</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">6 mo.</dd></div><div class="flex min-w-0 flex-col gap-0.5"><dt class="metric-label text-[11px] leading-snug text-ink-mute">Inquiry path</dt><dd class="metric-value m-0 text-[13px] font-semibold leading-tight text-ink">Quote</dd></div></dl>
-          <a href="/case-studies/ai-self-storage-geo/" tabindex="-1" aria-hidden="true" class="mt-1 block overflow-hidden rounded-[10px] border border-line bg-tint"><div class="flex aspect-[16/4] w-full items-center justify-center gap-3 bg-ink text-white"><span class="rounded-md bg-forge px-2 py-1 font-display text-sm font-bold text-ink">AI</span><strong class="font-display text-3xl font-extrabold tracking-[-0.02em]">Local</strong><small class="text-sm text-mist">report review</small></div></a>
-          <a href="/case-studies/ai-self-storage-geo/" class="mt-auto inline-flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-ink underline hover:text-ember">Read Report Review<span aria-hidden="true">↗</span></a>
+          <div class="case-number">Report review</div>
+          <p class="case-description">A small sample from a local storage business. We link the advice pages to accurate facility details and a quote form that asks the right questions. <a href="https://newburyselfstore.co.uk/" rel="noopener">newburyselfstore.co.uk</a></p>
+          <dl><div><dt class="metric-label">Advice pages</dt><dd class="metric-value">Guides</dd></div><div><dt class="metric-label">Aug 2025 to Jan 2026</dt><dd class="metric-value">6 mo.</dd></div><div><dt class="metric-label">Inquiry path</dt><dd class="metric-value">Quote</dd></div></dl>
+          <a href="/case-studies/ai-self-storage-geo/" tabindex="-1" aria-hidden="true" class="case-preview"><div class="report-cover"><span>AI</span><strong>Local</strong><small>report review</small></div></a>
+          <a href="/case-studies/ai-self-storage-geo/" class="open-case">Read Report Review<span aria-hidden="true">↗</span></a>
         </article>
       </div>
     </div>
@@ -415,18 +435,150 @@ const proofPoints = [
 
 <script>
   import '../components/bf/scripts/interactions';
-  // Hide a group band when the filters leave it empty, and keep its count in step.
-  const syncGroups = () => document.querySelectorAll<HTMLElement>('[data-case-group]').forEach((g) => {
-    const shown = g.querySelectorAll('[data-item]:not([hidden])').length;
-    g.hidden = shown === 0;
-    const c = g.querySelector('[data-group-count]');
-    if (c) c.textContent = String(shown);
-  });
-  document.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('[data-filter]')) requestAnimationFrame(syncGroups); });
-  syncGroups();
+
+  const directory = document.querySelector<HTMLElement>('.case-directory');
+  if (directory) {
+    const show = directory.querySelector<HTMLButtonElement>('[data-show-cases]')!;
+    const reset = directory.querySelector<HTMLButtonElement>('[data-reset-cases]')!;
+    const modes = directory.querySelector<HTMLElement>('.case-mode')!;
+    const groups = Array.from(directory.querySelectorAll<HTMLElement>('[data-case-group]'));
+    const syncGroups = () => {
+      groups.forEach(group => {
+        const visible = group.querySelectorAll('[data-item]:not([hidden])').length;
+        group.hidden = visible === 0;
+        group.querySelector('[data-group-count]')!.textContent = String(visible);
+      });
+      reset.hidden = !directory.querySelector('[data-filter]:not([data-value="all"])[aria-pressed=true]');
+      show.hidden = !groups.some(group => !group.hidden);
+    };
+
+    // The existing bf-filter handles individual matches and updates the total.
+    directory.addEventListener('click', e => {
+      if ((e.target as Element).closest('[data-filter]')) syncGroups();
+    });
+    reset.addEventListener('click', () => {
+      const all = directory.querySelectorAll<HTMLButtonElement>('[data-filter][data-value="all"]');
+      all.forEach(button => button.click());
+      all[0].focus({ preventScroll: true });
+    });
+    show.addEventListener('click', () => {
+      const target = groups.find(group => !group.hidden)?.querySelector('h2');
+      target?.focus({ preventScroll: true });
+      target?.scrollIntoView({ block: 'start' });
+    });
+    const buttons = modes.querySelectorAll<HTMLButtonElement>('[data-view]');
+    buttons.forEach(button => button.addEventListener('click', () => {
+      directory.dataset.view = button.dataset.view;
+      buttons.forEach(b => b.setAttribute('aria-pressed',String(button === b)));
+    }));
+    modes.hidden = false;
+    syncGroups();
+  }
 </script>
 
 <style>
-  /* Card titles keep their original class name (content tests pin it). */
-  .modern-case-card .card-title { margin: 0; font-family: 'Outfit', ui-sans-serif, system-ui, sans-serif; font-size: 20px; font-weight: 700; line-height: 1.2; color: #1a1f2b; }
+  /* Service references remain a semantic comparison table. */
+  .case-route-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 1rem; line-height: 1.5; }
+  .case-route-table thead th, .case-group-title p, .case-label { text-transform: uppercase; font: 560 .8rem/1.5 var(--ed-mono); letter-spacing: .065em; color: var(--ed-soft); }
+  .case-route-table th, .case-route-table td { padding: 1.32rem 2rem 1.32rem 0; border-bottom: 1px solid var(--ed-line); text-align: left; vertical-align: middle; }
+  .case-route-table thead th { padding-block: 0 .85rem; border-bottom: 2px solid var(--ed-ink); }
+  .case-route-table th:first-child { width: 28%; }
+  .case-route-table th:nth-child(2) { width: 34%; }
+  .case-route-table tr > :last-child { padding-right: 0; }
+  .case-route-table td { color: var(--ed-soft); }
+  .case-route-table tbody th { position: relative; padding-left: 2.65rem; }
+  .case-route-table tbody th span { position: absolute; left: 0; top: 50%; transform: translateY(-50%); color: var(--ed-rust); font: 500 .84rem/1.4 var(--ed-mono); }
+  .case-route-table a, .case-directory .open-case { font-weight: 610; text-decoration: underline; text-decoration-color: #9a9b96; text-underline-offset: .24em; color: var(--ed-ink); }
+  .case-route-table td a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .case-route-table tr:hover,.case-route-table tr:focus-within { background-color: var(--ed-paper); }
+  .case-route-table svg { flex-shrink: 0; color: var(--ed-rust); }
+  .case-route-table a:hover,.case-directory .open-case:hover { color: var(--ed-rust); text-decoration-color: currentColor; }
+  #case-studies-grid { scroll-margin-top: 6rem; }
+  .case-directory [data-case-group] :is(a,h2):focus-visible { outline: 2px solid var(--ed-rust); outline-offset: 3px; }
+  .case-directory [hidden] { display: none !important; }
+  .case-controls, .case-mode, .case-controls button { display: flex; align-items: center; }
+  .case-controls { gap: .85rem 1.4rem; flex-wrap: wrap; padding-top: 1.4rem; margin-top: -1.4rem; border-top: 1px solid var(--ed-line); color: white; }
+  .case-controls p { margin: 0 auto 0 0; letter-spacing: -.035em; font-size: clamp(1.12rem,1.54vw,1.48rem); font-weight: 610; }
+  .case-mode { padding: .25rem; border-radius: .67rem; background-color: #33342f; }
+  .case-controls button { gap: .6rem; min-height: 44px; justify-content: center; padding: .65rem .85rem; border: 0; border-radius: .5rem; background: transparent; font: inherit; font-size: .93rem; font-weight: 570; color: white; cursor: pointer; }
+  .case-controls button:hover { color: #ffab8c; }
+  .case-mode button[aria-pressed=true], .case-controls [data-show-cases] { background: #fafaf6; color: #191a17; }
+  .case-controls [data-show-cases]:hover { background: var(--ed-orange); }
+  .case-controls [data-reset-cases] { text-decoration: underline; text-underline-offset: .25em; }
+  .case-directory [data-case-group] { background: #fff; content-visibility: visible; }
+  .case-directory [data-case-group][aria-labelledby="case-group-anonymised"] { background: var(--ed-paper); }
+  .directory-panel { width: min(88%,1376px); padding-block: clamp(3.25rem,5vw,5.5rem); margin-inline: auto; font: 400 1rem/1.55 'Inter Variable',Inter,sans-serif; letter-spacing: -.016em; color: var(--ed-ink); }
+  .case-group-title { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 1rem; margin-bottom: 2rem; }
+  .case-group-title h2 { scroll-margin-top: 7rem; color: var(--ed-ink); font: 715 clamp(2rem,3.3vw,3.45rem)/1.07 'Inter Variable',Inter,sans-serif; margin: 0; letter-spacing: -.055em; }
+  .case-group-title h2 span { color: #d94310; }
+  .case-group-title p { margin: 0; }
+  .case-group-title p span { color: var(--ed-rust); }
+  .report-index { border-top: 2px solid var(--ed-ink); }
+  .case-directory .modern-case-card {
+    display: grid; grid-template-columns: minmax(0,.68fr) minmax(0,1.65fr) minmax(0,1.32fr);
+    grid-template-areas: "preview label number" "preview title number" "preview description metrics" "preview link metrics";
+    gap: .4rem 4%; align-items: start; padding-block: clamp(1.6rem,2.5vw,2.6rem); border-bottom: 1px solid var(--ed-line);
+  }
+  .case-preview { grid-area: preview; display: block; align-self: center; background: white; border: 1px solid var(--ed-line); border-radius: .75rem; overflow: hidden; }
+  .case-preview img { display: block; width: 100%; height: auto; aspect-ratio: 1.45; object-fit: contain; }
+  .report-cover { container-type: inline-size; display: flex; flex-direction: column; align-items: start; justify-content: space-between; gap: .35rem; min-height: 6rem; aspect-ratio: 1.45; padding: 9%; background: #191a17; color: #fff; }
+  .report-cover span { color: #191a17; background: var(--ed-orange); border-radius: .2rem; padding: .12rem .45rem; font: 620 clamp(.65rem,8cqi,.88rem)/1.4 var(--ed-mono); }
+  .report-cover strong { font-size: clamp(1.12rem,17cqi,2rem); letter-spacing: -.04em; line-height: 1.1; }
+  .report-cover small { font: 480 clamp(.605rem,7.5cqi,.84rem)/1.4 var(--ed-mono); color: #dbded6; }
+  .case-label { grid-area: label; display: flex; align-items: center; flex-wrap: wrap; gap: .3rem .75rem; font-size: .742rem; }
+  .case-label span:first-child { color: var(--ed-rust); }
+  .case-label span + span { color: var(--ed-soft); }
+  .modern-case-card .card-title { grid-area: title; margin: 0; font: 665 clamp(1.4rem,1.97vw,2rem)/1.16 'Inter Variable',Inter,sans-serif; color: var(--ed-ink); letter-spacing: -.041em; }
+  .case-directory .case-description { grid-area: description; font-size: .985rem; margin: .35rem 0 0; line-height: 1.58; color: var(--ed-soft); overflow-wrap: anywhere; }
+  .case-description a { text-decoration: underline; text-underline-offset: .19em; color: var(--ed-ink); }
+  .open-case { grid-area: link; display: inline-flex; min-height: 44px; align-items: center; justify-self: start; gap: .62rem; font-size: .95rem; }
+  .open-case span { color: var(--ed-rust); font-size: 1.22rem; }
+  .case-directory .case-number { overflow-wrap: anywhere; grid-area: number; align-self: center; font-size: clamp(2rem,3vw,3.1rem); letter-spacing: -.062em; color: var(--ed-rust); font-weight: 695; line-height: 1.1; }
+  .case-directory .modern-case-card dl { grid-area: metrics; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .8rem; border-top: 1px solid var(--ed-line); margin: .6rem 0 0; padding-top: 1rem; }
+  .modern-case-card .metric-label { margin: 0; color: var(--ed-soft); font-size: .81rem; line-height: 1.45; }
+  .modern-case-card .metric-value { margin: .25rem 0 0; font-size: clamp(.98rem,1.24vw,1.26rem); line-height: 1.25; font-weight: 610; color: var(--ed-ink); letter-spacing: -.025em; overflow-wrap: anywhere; }
+  .case-directory[data-view="compact"] .modern-case-card {
+    grid-template-areas: "title number link"; grid-template-columns: 1.75fr 1fr auto; align-items: center; padding-block: .85rem;
+  }
+  .case-directory[data-view="compact"] :is(.case-label,.case-description,.case-preview,dl) { display: none; }
+  .case-directory[data-view="compact"] .card-title { font-size: 1.17rem; letter-spacing: -.026em; }
+  .case-directory[data-view="compact"] .case-number { font-size: 1.4rem; letter-spacing: -.035em; }
+  @media(max-width: 1030px) {
+    .case-directory .modern-case-card { grid-template-columns: minmax(0,1fr) minmax(0,.85fr); grid-template-areas: "label preview" "title preview" "description preview" "link preview" "number metrics"; gap: .42rem 5%; }
+    .case-directory .modern-case-card dl { border: 0; margin: 0; padding: .6rem 0; }
+    .case-directory .case-number { font-size: 2rem; }
+    .case-controls p { flex-basis: 100%; }
+    .case-route-table th,.case-route-table td { padding-right: 1.3rem; }
+  }
+  @media(max-width: 740px) {
+    .case-route-table,.case-route-table tbody,.case-route-table tr,.case-route-table th,.case-route-table td { display: block; width: 100%; }
+    .case-route-table thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; white-space: nowrap; overflow: hidden; }
+    .case-route-table tbody { border-top: 2px solid var(--ed-ink); }
+    .case-route-table tbody tr { padding: 1.12rem 0; border-bottom: 1px solid var(--ed-line); }
+    .case-route-table tbody th:first-child,.case-route-table td { border: 0; width: 100%; padding: .32rem 0; }
+    .case-route-table tbody th:first-child { padding-left: 2rem; }
+    .case-route-table th a { color: var(--ed-rust); font-size: .92rem; }
+    .case-route-table td a { font-size: 1.12rem; letter-spacing: -.03em; line-height: 1.35; }
+    .directory-panel { width: 89.6%; padding-block: 3rem; }
+    .case-group-title { margin-bottom: 1.35rem; }
+    .case-controls { gap: .87rem; }
+    .case-directory .modern-case-card {
+      grid-template-columns: minmax(0,1.35fr) minmax(0,.75fr); align-items: center;
+      grid-template-areas: "label label" "title preview" "number preview" "metrics metrics" "description description" "link link";
+      gap: .7rem 4%;
+    }
+    .case-directory .case-number { font-size: 1.85rem; }
+    .case-directory .case-label { font-size: .7rem; }
+    .case-directory .modern-case-card dl { padding-block: .8rem; border-block: 1px solid var(--ed-line); }
+    .case-directory .case-description { margin: 0; }
+    .modern-case-card .metric-label { font-size: .785rem; overflow-wrap: anywhere; }
+    .case-directory[data-view="compact"] .modern-case-card { grid-template-areas: "title title" "number link"; grid-template-columns: minmax(0,1fr) auto; gap: .25rem .75rem; padding: 1.25rem 0 .85rem; }
+    .case-directory[data-view="compact"] .modern-case-card dl { display: none; }
+  }
+  @media(max-width: 520px) {
+    .case-mode { width: 100%; }
+    .case-mode button { flex: 1; padding-inline: .42rem; }
+    .case-controls { gap: .63rem; }
+    .case-controls [data-show-cases],.case-controls [data-reset-cases] { padding-inline: .65rem; }
+  }
 </style>

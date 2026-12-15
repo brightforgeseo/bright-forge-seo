@@ -5,7 +5,6 @@
 import Section from './Section.astro';
 import SectionHeading from './SectionHeading.astro';
 import Button from './Button.astro';
-import { autoGrid } from './classes';
 interface Tier { name: string; bestFor: string; includes: string[]; drivers: string; timeline?: string; /** Price line; defaults to a written quote */ price?: string }
 interface Props {
   id?: string;
@@ -23,28 +22,102 @@ const { id = 'pricing', eyebrow = 'Pricing', title, intro, tiers, notes = [], ct
   <SectionHeading eyebrow={eyebrow} title={title} wide>
     <p set:html={intro} />
   </SectionHeading>
-  <div class="grid gap-4" style={autoGrid(280)}>
-    {tiers.map((t) => (
-      <article class="flex flex-col gap-4 rounded-[14px] border border-line bg-white p-[22px]">
-        <h3 class="m-0 font-display text-xl font-bold leading-tight text-ink">{t.name}</h3>
-        <p class="m-0 text-[15px] leading-[1.55] text-ink-soft [&_a]:font-semibold [&_a]:text-ink [&_a]:underline"><strong class="text-ink">Best for:</strong> <Fragment set:html={t.bestFor} /></p>
-        <ul class="m-0 flex list-none flex-col gap-2 p-0">
-          {t.includes.map((i) => (
-            <li class="flex items-start gap-2.5 text-[15px] leading-[1.5] text-ink-soft"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#B8430F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 flex-none"><path d="M4 10.5l4 4 8-9" /></svg><span>{i}</span></li>
-          ))}
-        </ul>
-        <p class="m-0 text-[15px] leading-[1.55] text-ink-soft"><strong class="text-ink">What moves the price:</strong> {t.drivers}</p>
-        {t.timeline && <p class="m-0 text-[15px] leading-[1.55] text-ink-soft"><strong class="text-ink">Timeline:</strong> {t.timeline}</p>}
-        <div class="mt-auto flex flex-col gap-3 border-t border-line pt-4">
-          <p class="m-0 font-display text-lg font-bold text-ink">{t.price ?? 'Price: quoted in writing once we have seen the site'}</p>
-          <div><Button href={ctaHref}>Request a quote</Button></div>
-        </div>
-      </article>
-    ))}
+  <div class="ed-options" data-ed-options style={`--count:${tiers.length}`}>
+    <div data-ed-picker role="group" aria-label="Choose a scope or compare all options" hidden>
+      {tiers.map((t, i) => (
+        <button type="button" data-ed-select>
+          <span class="ordinal">{String(i + 1).padStart(2, '0')}</span>{t.name}
+        </button>
+      ))}
+      <button type="button" data-ed-all>
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.65" fill="none"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="M10 3v14M2 8h16"/></svg>
+        Compare all
+      </button>
+    </div>
+    <div class="sheets" aria-live="polite">
+      {tiers.map(t => (
+        <article data-ed-sheet>
+          <div>
+            <h3>{t.name}</h3>
+            <p><strong>Best for:</strong> <Fragment set:html={t.bestFor} /></p>
+          </div>
+          <ul>
+            {t.includes.map(i => (
+              <li>
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9" /></svg>
+                <span>{i}</span>
+              </li>
+            ))}
+          </ul>
+          <div class="terms">
+            <p><strong>What moves the price:</strong> {t.drivers}</p>
+            {t.timeline && <p><strong>Timeline:</strong> {t.timeline}</p>}
+          </div>
+          <div class="quote">
+            <p>{t.price ?? 'Price: quoted in writing once we have seen the site'}</p>
+            <Button href={ctaHref}>Request a quote</Button>
+          </div>
+        </article>
+      ))}
+    </div>
   </div>
   {notes.length > 0 && (
-    <ul class="m-0 flex list-none flex-col gap-2 p-0 text-[15px] leading-[1.55] text-ink-soft [&_a]:font-semibold [&_a]:text-ink [&_a]:underline">
-      {notes.map((n) => <li set:html={n} />)}
+    <ul class="price-notes">
+      {notes.map(n => <li set:html={n} />)}
     </ul>
   )}
 </Section>
+<script>
+  import './editorial/workflow';
+</script>
+<style>
+  .ed-options [hidden] { display:none; }
+  .ed-options [data-ed-picker]:not([hidden]) { display:grid; grid-template-columns:repeat(var(--count),minmax(0,1fr)) auto; gap:.4rem; margin-bottom:.55rem; }
+  .ed-options button { display:flex; gap:.75rem; align-items:center; padding:1rem; border:1px solid var(--ed-line); border-radius:.65rem; background:#fff; color:#191a17; text-align:left; font-size:clamp(.94rem,1.1vw,1.065rem); line-height:1.28; letter-spacing:-.022em; font-weight:600; cursor:pointer; }
+  .ed-options button[aria-pressed=true] { color:white; border-color:#191a17; background:#191a17; }
+  .ed-options button:hover { border-color:var(--ed-orange); }
+  .ed-options button[data-ed-all] { justify-content:center; }
+  .ed-options .ordinal { font:500 .82rem var(--ed-mono); color:var(--ed-rust); }
+  .ed-options button[aria-pressed=true] :is(.ordinal,svg) { color:#ff8654; }
+  .ed-options .sheets { display:grid; gap:.75rem; }
+  .ed-options article { color:#191a17; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:5%; row-gap:1.7rem; padding:clamp(1.25rem,3vw,3.35rem); background:#fff; border:1px solid var(--ed-line); border-radius:1rem; border-top:3px solid var(--ed-orange); font-size:clamp(.98rem,1.16vw,1.12rem); }
+  .ed-options article h3 { font-size:clamp(1.5rem,2.35vw,2.4rem); line-height:1.1; font-weight:670; letter-spacing:-.045em; margin:0; text-wrap:balance; }
+  .ed-options :is(p,ul),.price-notes { color:#51534d; margin:0; line-height:1.55; }
+  .ed-options :is(p + p,h3 + p) { margin-top:.9rem; }
+  .ed-options strong { color:#191a17; font-weight:640; }
+  .ed-options p :global(a),.price-notes :global(a) { color:var(--ed-ink); font-weight:600; text-decoration:underline; text-underline-offset:.2em; }
+  .ed-options ul,.price-notes { display:flex; flex-direction:column; gap:.65rem; padding:0; list-style:none; }
+  .ed-options li,.price-notes li { display:flex; gap:.65rem; }
+  .ed-options li svg { color:var(--ed-rust); flex:none; margin-top:.24em; }
+  .ed-options .terms,.ed-options .quote { padding-top:1.5rem; border-top:1px solid var(--ed-line); }
+  .ed-options .quote { display:flex; flex-direction:column; align-items:flex-start; gap:1.1rem; justify-content:space-between; }
+  .ed-options .quote p { font-size:1.15em; font-weight:640; letter-spacing:-.03em; line-height:1.38; color:#191a17; }
+  .price-notes { font-size:.95rem; max-width:100ch; }
+  .price-notes li { display:block; padding-left:1em; border-left:2px solid var(--ed-orange); }
+  @media (min-width:1100px) {
+    .ed-options[data-show-all] .sheets { grid-template-columns:repeat(var(--count),minmax(0,1fr)); grid-template-rows:repeat(4,auto); row-gap:1.3rem; }
+    .ed-options[data-show-all] article { grid-row:span 4; grid-template-columns:1fr; padding:clamp(1rem,1.6vw,1.8rem); font-size:1rem; grid-template-rows:subgrid; }
+    .ed-options[data-show-all] h3 { font-size:clamp(1.35rem,1.7vw,1.65rem); }
+  }
+  @media(max-width:1000px) {
+    .ed-options [data-ed-picker]:not([hidden]) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .ed-options [data-ed-all]:nth-child(odd) { grid-column:1/-1; }
+  }
+  @media(max-width:680px) {
+    .ed-options article { grid-template-columns:1fr; row-gap:1.15rem; }
+    .ed-options button { font-size:.92rem; min-height:3rem; padding:.77rem; overflow-wrap:anywhere; gap:.45rem; }
+    .ed-options .ordinal { display:none; }
+    .ed-options [data-ed-all] svg { flex:none; }
+    .ed-options .terms,.ed-options .quote { padding-top:1.15rem; }
+  }
+  @media(max-width:400px) {
+    .ed-options [data-ed-picker]:not([hidden]) { grid-template-columns:1fr; }
+    .ed-options .ordinal { display:block; }
+  }
+  @media print {
+    .ed-options[data-show-all] .sheets { display:block; }
+    .ed-options [data-ed-picker]:not([hidden]) { display:none; }
+    .ed-options [data-ed-sheet][hidden] { display:grid; }
+    .ed-options [data-ed-sheet] { break-inside:avoid; }
+  }
+</style>

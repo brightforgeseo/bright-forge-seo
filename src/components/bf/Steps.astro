@@ -1,17 +1,83 @@
 ---
-import { autoGrid } from './classes';
 interface Props {
   steps: { title: string; text?: string; label?: string }[];
 }
 const { steps } = Astro.props;
+const number = (i: number) => String(i + 1).padStart(2, '0');
+const interactive = steps.length > 1 && steps.every(step => step.text);
 ---
-<ol class="m-0 grid list-none gap-6 p-0" style={autoGrid(220)}>
-  {steps.map((s, i) => (
-    <li class="relative flex flex-col gap-2 border-t-2 border-[#F3C9B0] pt-[22px]">
-      <span aria-hidden="true" class="absolute -top-[7px] left-0 size-3 rounded-full bg-forge"></span>
-      <span class="font-display text-sm font-bold text-ember">{String(i + 1).padStart(2, '0')}{s.label && <span class="ml-2 font-sans text-xs font-semibold uppercase tracking-[0.14em] text-ink-mute">{s.label}</span>}</span>
-      <h3 class="m-0 font-display text-xl font-bold leading-tight text-ink">{s.title}</h3>
-      {s.text && <p class="m-0 text-[15px] leading-[1.55] text-ink-soft">{s.text}</p>}
-    </li>
-  ))}
-</ol>
+<div class="ed-process" data-ed-options={interactive || undefined}>
+  {interactive && (
+    <div data-ed-picker hidden role="group" aria-label="Choose a step" style={`--count:${steps.length}`}>
+      {steps.map((step, i) => (
+        <button type="button" data-ed-select aria-label={`Step ${i + 1}. ${step.title}`}>
+          <span>{number(i)}</span><b>{step.label || step.title}</b>
+        </button>
+      ))}
+    </div>
+  )}
+  <ol role="list" aria-live="polite">
+    {steps.map((s, i) => (
+      <li data-ed-sheet value={i + 1}>
+        <div class="folio" aria-hidden="true">{number(i)}</div>
+        <div>
+          {s.label && <p class="step-label">{s.label}</p>}
+          <h3>{s.title}</h3>
+          {s.text && <p class="step-copy">{s.text}</p>}
+        </div>
+        {interactive && <svg class="step-drawing" aria-hidden="true" viewBox="0 0 176 106" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M14 88h48m5 0h4m14 0h77"/>
+          <rect x="31" y="14" width="108" height="74" rx="7" fill="white"/>
+          <path d="M31 29h108M40 22h1m5 0h1m5 0h1M44 42h52M44 51h65M44 60h44M44 69h51"/>
+          {i === 0 ? <>
+            <circle cx="119" cy="55" r="24" fill="var(--ed-orange)"/><circle cx="119" cy="55" r="15" fill="white"/><path d="M134 74l18 20 8-7-20-19z" fill="currentColor"/><path d="M111 54q1-6 7-7"/>
+          </> : i === steps.length - 1 ? <>
+            <circle cx="126" cy="64" r="29" fill="var(--ed-orange)"/><path d="M112 64l10 10 19-21" stroke-width="5"/>
+          </> : <>
+            <path d="M85 78l8-20 44-44q3-3 7 1l9 9q3 3 0 6l-46 44z" fill="var(--ed-orange)"/>
+            <path d="M93 58l14 16-22 4z" fill="white"/><path d="M89 70l4 6m33-51 15 16m-40 21 31-31"/>
+          </>}
+        </svg>}
+      </li>
+    ))}
+  </ol>
+</div>
+<script>
+  import './editorial/workflow';
+</script>
+<style>
+  .ed-process [hidden] { display:none; }
+  .ed-process [data-ed-picker]:not([hidden]) { display:grid; grid-template-columns:repeat(var(--count), minmax(0,1fr)); }
+  .ed-process button { background:none; padding:0; border:none; color:var(--ed-soft); position:relative; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:1rem; }
+  .ed-process button::before { content:''; height:1px; background:var(--ed-line); position:absolute; top:1.46rem; left:0; right:0; }
+  .ed-process button:first-child::before { left:50%; }
+  .ed-process button:last-child::before { right:50%; }
+  .ed-process button span { position:relative; display:grid; place-items:center; width:2.94rem; aspect-ratio:1; font:600 .875rem var(--ed-mono); border-radius:50%; background:white; color:#191a17; border:1px solid var(--ed-line); }
+  .ed-process button[aria-pressed=true] span { background:var(--ed-orange); border-color:var(--ed-orange); }
+  .ed-process button:hover span { border-color:#191a17; }
+  .ed-process button b { display:block; max-width:24ch; font-size:clamp(.9rem,1.08vw,1.06rem); font-weight:540; letter-spacing:-.025em; line-height:1.4; padding:0 .7rem; text-wrap:balance; }
+  .ed-process button[aria-pressed=true] b { font-weight:690; color:var(--ed-ink); }
+  .ed-process ol { padding:0; list-style:none; margin:0; }
+  .ed-process[data-enhanced] ol { margin-top:2rem; }
+  .ed-process li { display:flex; align-items:center; gap:clamp(1rem,3vw,3rem); border-top:1px solid var(--ed-line); padding:1.2rem 0; }
+  .ed-process[data-enhanced] li { padding:2.2rem 0 .5rem; }
+  .ed-process .step-drawing { margin-left:auto; flex:none; width:19%; max-width:13.5rem; color:#191a17; }
+  .ed-process .folio { color:var(--ed-rust); font:530 1rem var(--ed-mono); }
+  .ed-process[data-enhanced] .folio { font:670 clamp(4rem,8vw,7rem)/1 'Inter Variable',Inter,sans-serif; color:var(--ed-line); letter-spacing:-.075em; }
+  .ed-process h3 { margin:0; font-weight:650; font-size:clamp(1.18rem,1.7vw,1.58rem); letter-spacing:-.038em; line-height:1.25; }
+  .ed-process .step-copy { margin:.56rem 0 0; font-size:clamp(1rem,1.23vw,1.125rem); color:var(--ed-soft); line-height:1.56; max-width:70ch; }
+  .ed-process .step-label { color:var(--ed-rust); font:600 .8rem var(--ed-mono); margin:0 0 .56rem; letter-spacing:.06em; text-transform:uppercase; }
+  @media(max-width:760px) {
+    .ed-process button b,.ed-process[data-enhanced] .folio { display:none; }
+    .ed-process[data-enhanced] li { padding:1rem 0 0; align-items:flex-start; flex-direction:column; }
+    .ed-process[data-enhanced] ol { margin-top:1rem; }
+    .ed-process .step-drawing { width:9rem; margin:0 auto; }
+    .ed-process button span { width:2.8rem; }
+    .ed-process button::before { top:1.4rem; }
+  }
+  @media print {
+    .ed-process [data-ed-picker]:not([hidden]) { display:none; }
+    .ed-process [data-ed-sheet][hidden] { display:flex; }
+    .ed-process [data-ed-sheet] { break-inside:avoid; }
+  }
+</style>

@@ -13,11 +13,11 @@ interface Props {
 const { eyebrow, title, text, dark = false, id, wide = false } = Astro.props;
 const hasBody = Astro.slots.has('default');
 ---
-<div class:list={['flex flex-col gap-3', wide ? 'max-w-[920px]' : 'max-w-[780px]']}>
-  {eyebrow && <p class:list={['m-0', dark ? eyebrowDark : eb]}>{eyebrow}</p>}
+<div class:list={['ed-heading flex flex-col gap-3', wide ? 'max-w-[920px]' : 'max-w-[780px]']}>
+  {eyebrow && <p class:list={['ed-kicker m-0', dark ? eyebrowDark : eb]}>{eyebrow}</p>}
   <h2 id={id} class:list={[h2, dark ? 'text-white [&_span]:text-glow' : 'text-ink [&_span]:text-forge-deep']} set:html={title} />
-  {text && <p class:list={[lead, dark ? 'text-mist' : 'text-ink-soft']}>{text}</p>}
+  {text && <p class:list={['ed-intro', lead, dark ? 'text-mist' : 'text-ink-soft']}>{text}</p>}
   {hasBody && (
-    <div class:list={['flex flex-col gap-3 text-[17px] leading-[1.6] [&_p]:m-0 [&_a]:font-semibold [&_a]:underline [&_a]:underline-offset-2', dark ? 'text-mist [&_a]:text-white' : 'text-ink-soft [&_a]:text-ember']}><slot /></div>
+    <div class:list={['ed-intro flex flex-col gap-3 text-[17px] leading-[1.6] [&_p]:m-0 [&_a]:font-semibold [&_a]:underline [&_a]:underline-offset-2', dark ? 'text-mist [&_a]:text-white' : 'text-ink-soft [&_a]:text-ember']}><slot /></div>
   )}
 </div>

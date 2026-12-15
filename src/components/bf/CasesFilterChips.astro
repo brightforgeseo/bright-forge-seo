@@ -1,26 +1,38 @@
 ---
-// Filter chips with separate values and labels (variant of FilterChips). Use inside
-// <bf-filter>; `group` must match the data-<group> attribute on the cards.
-import { chip, label as labelCls } from './classes';
 interface Props {
   group: string;
   options: { value: string; label: string }[];
   allLabel: string;
   label?: string;
   ariaLabel: string;
-  /** Chips on a dark band */
   dark?: boolean;
 }
 const { group, options, allLabel, label, ariaLabel, dark = false } = Astro.props;
-const chipCls = dark ? 'min-h-11 cursor-pointer rounded-full border border-white/25 bg-white/5 px-4 text-sm font-semibold text-white transition hover:border-forge aria-pressed:border-forge aria-pressed:bg-forge aria-pressed:text-ink' : chip;
-const labelClass = dark ? 'text-xs font-semibold uppercase tracking-[0.14em] text-mist' : labelCls;
 ---
-<div class="flex flex-col gap-3">
-  {label && <p class:list={['m-0', labelClass]}>{label}</p>}
-  <div class="flex flex-wrap gap-2" role="group" aria-label={ariaLabel}>
-    <button type="button" data-filter={group} data-value="all" aria-pressed="true" class={chipCls}>{allLabel}</button>
-    {options.map((o) => (
-      <button type="button" data-filter={group} data-value={o.value} aria-pressed="false" class={chipCls}>{o.label}</button>
+<div class:list={['case-choices',{ dark }]}>
+  {label && <p>{label}</p>}
+  <div role="group" aria-label={ariaLabel}>
+    {[{value:'all',label:allLabel}, ...options].map((o) => (
+      <button type="button" data-filter={group} data-value={o.value} aria-pressed={o.value==='all'}>
+        {o.label}
+        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.8" fill="none"><path d="m3 9 4 4 8-8" /></svg>
+      </button>
     ))}
   </div>
 </div>
+<style>
+  .case-choices { display:grid; grid-template-columns: minmax(7.5rem,13%) 1fr; align-items: start; gap: .6rem; padding-block: 1.3rem; border-top:1px solid var(--ed-line); }
+  .case-choices p { margin: .82rem 0 0; color: var(--ed-soft); letter-spacing: .08em; text-transform: uppercase; font: 550 .84rem/1.4 var(--ed-mono); }
+  .case-choices > div { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .case-choices button { display: inline-flex; align-items:center; justify-content: center; gap: .52rem; cursor: pointer; padding: .6rem 1rem; border-radius: .65rem; min-height: 44px; color: var(--ed-ink); font: 540 .96rem/1.35 'Inter Variable',Inter,sans-serif; letter-spacing: -.017em; background: transparent; border: 1px solid var(--ed-line); }
+  .case-choices.dark button { border-color: #676963; color: #fafaf6; }
+  .case-choices button:hover { border-color: var(--ed-orange); }
+  .case-choices button[aria-pressed=true] { border-color: var(--ed-orange); background: var(--ed-orange); color: #191a17; }
+  button[aria-pressed=false] svg { display:none; }
+  .case-choices button:focus-visible { outline: 2px solid var(--ed-ink); outline-offset: 3px; }
+  @media(max-width: 810px) {
+    .case-choices { grid-template-columns: minmax(0,1fr); gap: .85rem; }
+    .case-choices p { margin-top: 0; }
+    .case-choices button { padding: .56rem .76rem; font-size: .91rem; }
+  }
+</style>

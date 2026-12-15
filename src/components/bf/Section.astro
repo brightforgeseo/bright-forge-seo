@@ -1,5 +1,7 @@
 ---
 import { container } from './classes';
+import './editorial/base.css';
+import './editorial/services.css';
 interface Props {
   tone?: 'white' | 'tint' | 'dark';
   id?: string;
@@ -10,10 +12,16 @@ interface Props {
   [key: `data-${string}`]: string | boolean | undefined;
 }
 const { tone = 'white', id, pad = 'py-[72px]', class: extra = '', ...rest } = Astro.props;
+// Only the inner body of service routes opts into the service reader.
+const slug = Astro.url.pathname.split('/')[1];
+const isService = slug === 'development' || slug.includes('seo') || slug === 'website-migration-services';
 const tones = { white: 'bg-white text-ink', tint: 'bg-tint text-ink', dark: 'bg-ink text-white' };
 ---
-<section id={id} class={tones[tone]} {...rest}>
-  <div class:list={[container, pad, 'flex flex-col gap-9', extra]}>
+<section id={id} class:list={['ed-section', tones[tone]]} data-ed-service={isService ? slug : undefined} {...rest}>
+  <div class:list={["ed-wrap", container, pad, 'flex flex-col gap-9', extra]}>
     <slot />
   </div>
 </section>
+<script>
+  import './editorial/reader';
+</script>
