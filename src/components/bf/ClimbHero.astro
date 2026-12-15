@@ -1,6 +1,7 @@
 ---
 import { getClimb, type Stop } from './climb/route';
-import ProofStage from './ProofStage.astro';
+import HeroCredentials from './HeroCredentials.astro';
+import ResultComparison from './ResultComparison.astro';
 import type { ProofItem } from './scripts/proof';
 import './climb/climb.css';
 
@@ -10,21 +11,17 @@ interface Props {
   items?: ProofItem[];
   primary?: { label: string; href: string };
   secondary?: { label: string; href: string };
-  trust?: string[];
-  pickerLabel?: string;
+  showCredentials?: boolean;
   titleId?: string;
-  caseLink?: boolean;
   chapters?: Array<{ id: string; title: string; level: number }>;
 }
 const {
-  eyebrow, sub, items = [], primary, secondary, trust = [], pickerLabel,
-  titleId = 'bf-climb-title', caseLink = false, chapters
+  eyebrow, sub, items = [], primary, secondary, showCredentials = false,
+  titleId = 'bf-climb-title', chapters
 } = Astro.props;
 const { scene, steps, isHome, kind } = getClimb(Astro.url.pathname, chapters);
-const first = items[0];
-const pick = pickerLabel ?? (items.length > 1 ? 'Pick a client, see the data' : 'Published result');
 const hasBody = Astro.slots.has('body');
-const showMore = Astro.slots.has('aside') || Astro.slots.has('note') || !!first || !!trust.length || Astro.slots.has('default');
+const showMore = Astro.slots.has('aside') || Astro.slots.has('note') || items.length > 0 || showCredentials || Astro.slots.has('default');
 const review = primary?.href || '/contact/';
 const tourLabel = kind === 'article' ? 'Explore this article' : kind === 'case' ? 'Explore this climb' : 'Explore my climb';
 ---
@@ -129,32 +126,15 @@ const tourLabel = kind === 'article' ? 'Explore this article' : kind === 'case' 
     </div>
   </section>
   {showMore && (
-    <div class="cl-proof mx-auto flex flex-col gap-5 pb-9 pt-7">
-      {trust.length > 0 && (
-        <ul class="m-0 flex list-none flex-wrap gap-x-6 gap-y-2 p-0 text-sm text-ink-soft [&_a]:text-ink-soft [&_a]:no-underline hover:[&_a]:text-ember [&_strong]:text-ink">
-          {trust.map(t => <li set:html={t} />)}
-        </ul>
-      )}
-      {(Astro.slots.has('note') || Astro.slots.has('aside')) && (
-        <div class="flex flex-wrap items-start gap-x-10 gap-y-5">
-          {Astro.slots.has('note') && <div class="min-w-0 flex-[1_1_480px] text-sm leading-normal text-ink-mute"><slot name="note" /></div>}
-          {Astro.slots.has('aside') && <div class="min-w-0 flex-[1_1_360px]"><slot name="aside" /></div>}
-        </div>
-      )}
+    <div id="bf-highlights" class="cl-proof mx-auto flex flex-col">
+      {showCredentials && <HeroCredentials />}
+      {items.length > 0 && <ResultComparison items={items} />}
       <slot />
-      {first && (
-        <bf-proof class="block pt-2" data-variant="wide" data-items={JSON.stringify(items)}>
-          <div class="mb-5 flex flex-wrap items-center gap-3">
-            <p class="m-0 mr-2 text-sm font-semibold text-ink">{pick}</p>
-            {items.map((item, i) => (
-              <button type="button" data-tab aria-pressed={i===0 ? 'true' : 'false'} class="flex min-h-11 items-center justify-between gap-3 rounded-xl border border-line bg-white px-4 py-2 text-left text-sm font-semibold text-ink transition hover:border-forge aria-pressed:border-forge aria-pressed:bg-tint">
-                <span>{item.name}</span><span class="font-bold text-ember">{item.chip}</span>
-              </button>
-            ))}
-          </div>
-          <ProofStage item={first} />
-          {caseLink && <a data-link href={first.href ?? '/case-studies/'} class="mt-2 inline-block font-semibold text-ink underline underline-offset-4 hover:text-ember">Read the <span data-name>{first.name}</span> case study</a>}
-        </bf-proof>
+      {(Astro.slots.has('note') || Astro.slots.has('aside')) && (
+        <div class="rs-notes">
+          {Astro.slots.has('note') && <div class="rs-note min-w-0 text-sm leading-normal text-ink-mute"><slot name="note" /></div>}
+          {Astro.slots.has('aside') && <div class="rs-aside min-w-0"><slot name="aside" /></div>}
+        </div>
       )}
     </div>
   )}
@@ -166,7 +146,6 @@ const tourLabel = kind === 'article' ? 'Explore this article' : kind === 'case' 
   )}
 </bf-climb>
 <script>
-  import './scripts/proof';
   import './scripts/interactions';
   import './climb/climb.js';
 </script>
