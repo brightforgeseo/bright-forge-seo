@@ -1,0 +1,33 @@
+---
+// Choose a symbol from the published label. No icon configuration required in page copy.
+interface Props { label: string }
+const { label } = Astro.props;
+const symbols: [RegExp, string][] = [
+  [/where we are|office/i, 'M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Zm-5 0a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z'],
+  [/email/i, 'M3 5h18v14H3zM3 6l9 7 9-7'],
+  [/phone/i, 'M4 3h4l2 5-3 2a15 15 0 0 0 7 7l2-3 5 2v4q0 2-3 1A20 20 0 0 1 3 6q0-3 1-3Z'],
+  [/director|owner|who does|who edits|who replies|who reads|who sets/i, 'M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21a8 7 0 0 1 16 0'],
+  [/link policy/i, 'M10 7 13 4a5 5 0 0 1 7 7l-3 3m-3 3-3 3a5 5 0 0 1-7-7l3-3m1 6 8-8'],
+  [/safety|SEO risk|before|access|SEO built in|SEO checks/i, 'M12 2 4 5v6c0 5 4 9 8 11 4-2 8-6 8-11V5zM8 12l3 3 5-6'],
+  [/who|client|hired|team|fit|suited|partner|right for|sense for|worth doing|when to buy/i, 'M13 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM2 20a7 6 0 0 1 14 0m1-16a4 4 0 0 1 0 8m1 3q4 1 4 5'],
+  [/pric|cost|quot|fee/i, 'M3 4v7l10 10 8-8L11 3H4Zm6 4a1 1 0 1 1-2 0 1 1 0 1 1 2 0Z'],
+  [/month|days/i, 'M3 5h18v16H3zM3 10h18M8 3v4m8-4v4M7 14h2m3 0h2m-7 4h2'],
+  [/long|when|time|timing|pace|turnaround|hours/i, 'M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 0 1 19 0ZM12 6.5V12l4 2.5'],
+  [/start|first|step|order|sequence|stage|process|onboard|how|method|routine/i, 'M7 5a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm0 0h10.5a3.5 3.5 0 1 1 0 7h-11a3.5 3.5 0 1 0 0 7H21m-3-3 3 3-3 3'],
+  [/proof|check us|evidence|recognition|standard/i, 'M19 9A7 7 0 1 1 5 9a7 7 0 1 1 14 0ZM9 9l2 2 4-4m-7 8-1 7 5-3 5 3-1-7'],
+  [/data source/i, 'M20 6c0 4-16 4-16 0s16-4 16 0ZM4 6v12c0 4 16 4 16 0V6M4 12c0 4 16 4 16 0'],
+  [/review|already launched/i, 'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6'],
+  [/not |never/i, 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM8 12h8'],
+  [/handover|deliver|receive|you get/i, 'M5 3h14v18H5zM8 8h8M8 12h8M8 16h4'],
+  [/maintenance|upkeep/i, 'M20 6v6h-6m-10 6v-6h6M4 8a9 9 0 0 1 16 3M20 16a9 9 0 0 1-16-3'],
+  [/data|measur|result|comparisons/i, 'M3 3v18h18M7 17v-5m5 5V8m5 9V4'],
+  [/platform|website|sites/i, 'M3 4h18v16H3zM3 9h18M6 6.5h.1M9 6.5h.1'],
+  [/draft/i, 'M10 4q0 8 8 8-8 0-8 8 0-8-8-8 8 0 8-8Zm8-2v6m-3-3h6'],
+  [/edit|corrections/i, 'm3 21 5-1L21 7l-4-4L4 16zM14 6l4 4'],
+];
+const path = symbols.find(([test]) => test.test(label))?.[1]
+  ?? 'M3 7 12 2l9 5-9 5zM3 12l9 5 9-5M3 17l9 5 9-5';
+---
+<span class="brief-icon" aria-hidden="true">
+  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d={path} /></svg>
+</span>
