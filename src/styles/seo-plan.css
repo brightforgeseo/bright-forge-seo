@@ -1,0 +1,196 @@
+/* Shared enquiry dialog. All other pages keep their normal scrolling and colours. */
+html:has(dialog.seo-plan[open]) { overflow: hidden; }
+dialog.seo-plan {
+  --plan-orange: #fa531d;
+  --plan-ink: #191d21;
+  --plan-muted: #535b62;
+  --plan-gutter: clamp(30px, 4vw, 56px);
+  margin: auto;
+  padding: 0;
+  width: min(958px, 94vw);
+  max-width: none;
+  max-height: none;
+  background: white;
+  color: var(--plan-ink);
+  border: 0;
+  border-radius: 26px;
+  overflow: hidden;
+  box-shadow: 0 28px 85px -20px #10121b5c;
+  font: 400 1rem/1.5 Inter, system-ui, sans-serif;
+  letter-spacing: -.018em;
+}
+.seo-plan::backdrop { background: rgb(18 24 31 / 48%); backdrop-filter: blur(7px); }
+.seo-plan[open] { animation: plan-in .24s ease-out; }
+@keyframes plan-in { from { opacity: 0; transform: translateY(10px); } }
+.seo-plan :is(p,h2,ol,form) { margin: 0; }
+.seo-plan [hidden] { display: none !important; }
+.seo-plan :is(a,button,label,select) { cursor: pointer; }
+.seo-plan button { font: inherit; color: inherit; background: none; border: 0; padding: 0; }
+.seo-plan :is(button,a):focus-visible, .plan-services label:has(:focus-visible) { outline: 3px solid #ab390c; outline-offset: 3px; }
+.seo-plan :is(button,.plan-services,.plan-input,.plan-marker) svg {
+  fill: none; stroke: currentColor; stroke-linejoin: round; stroke-linecap: round; stroke-width: 1.8;
+  width: 20px; height: 20px; flex: none;
+}
+.plan-shell { display: grid; grid-template-columns: 39% minmax(0,1fr); height: min(630px, 92vh); height: min(630px, 92dvh); }
+.seo-plan #popup-close {
+  position: absolute; top: 16px; right: 16px; width: 44px; height: 44px; z-index: 4;
+  border-radius: 50%; display: grid; place-items: center; background: #f4f5f4; color: #303437;
+}
+.seo-plan #popup-close:hover { background: #e8ebeb; }
+.seo-plan #popup-close svg { width: 23px; height: 23px; }
+.plan-ascent { position: relative; isolation: isolate; background: #f7f7f3; overflow: hidden; padding: 44px 0 0 42px; }
+.plan-logo { width: 160px; height: auto; display: block; }
+.plan-ascent:after, .plan-sun:after {
+  background: url('/images/climb/grain.svg'); opacity: .1; mix-blend-mode: multiply;
+  pointer-events: none; position: absolute; content: ""; inset: 0; z-index: 1;
+}
+.seo-plan .plan-stops { padding: 0; list-style: none; margin-top: 45px; position: relative; z-index: 2; }
+.plan-stops li { position: relative; display: flex; gap: 13px; align-items: center; font-weight: 550; color: #62675f; }
+.plan-stops li+li { margin-top: 19px; }
+.plan-stops li+li:before { position: absolute; top: -19px; height: 19px; width: 1px; background: #c8cbc4; left: 16px; content: ""; }
+.plan-stops li[aria-current], .plan-stops .is-complete { color: var(--plan-ink); font-weight: 700; }
+.plan-stops li:is([aria-current],.is-complete):before { background: var(--plan-orange); }
+.plan-marker { border-radius: 100%; width: 33px; height: 33px; border: 1px solid #b9beb6; display: grid; place-items: center; font: 600 .86rem/1 Inter,sans-serif; }
+.plan-marker svg, .is-complete .plan-marker b { display: none; }
+.is-complete .plan-marker svg { display: block; stroke-width: 2.4; }
+.plan-stops [aria-current] .plan-marker { color: #fff; border-color: #cf420f; background: #d3400e; box-shadow: 0 0 0 4px #ff501c19; }
+.plan-stops .is-complete .plan-marker { color:white; background: var(--plan-ink); border-color: transparent; }
+
+/* Use the hero's native coordinates for the line and all three waypoints. */
+.plan-landscape { position: absolute; inset: auto -12% -1px auto; width: min(136%, 77dvh); aspect-ratio: 1.5; pointer-events: none; }
+.plan-landscape > :is(img,.plan-route) { position: absolute; inset: 0; width: 100%; height: 100%; }
+.plan-sun { position: absolute; top: -5%; left: 46%; width: 40%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: #ff501b; transition: transform .7s ease; }
+.plan-sun:after { opacity: .27; }
+[data-stage="2"] .plan-sun { transform: translateY(-6%); }
+[data-stage="3"] .plan-sun { transform: translateY(-11%); }
+.plan-birds { position: absolute; width: 17%; top: 12%; left: 27%; transition: transform 1s ease; }
+[data-stage="2"] .plan-birds { transform: translate(5%,-14%); }
+[data-stage="3"] .plan-birds { transform: translate(12%,-28%); }
+.plan-route { overflow: visible; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.plan-trail { stroke-dasharray: 100; stroke-dashoffset: 63; transition: stroke-dashoffset .65s ease; }
+[data-stage="2"] .plan-trail { stroke-dashoffset: 19; }
+[data-stage="3"] .plan-trail { stroke-dashoffset: 0; }
+.plan-dot { fill: #636966; }
+.plan-halo { opacity: 0; }
+.plan-flag { transform: scale(0); transition: transform .35s cubic-bezier(.2,.95,.25,1.3) .42s; }
+[data-stage="3"] .plan-flag { transform: scale(1); }
+.plan-dot:first-of-type, [data-stage="2"] .plan-dot:nth-of-type(2), [data-stage="3"] .plan-dot { fill: var(--plan-orange); }
+[data-stage="1"] .plan-dot:first-of-type .plan-halo,
+[data-stage="2"] .plan-dot:nth-of-type(2) .plan-halo,
+[data-stage="3"] .plan-dot:nth-of-type(3) .plan-halo { opacity: .35; }
+
+/* Only the fields scroll on short screens. The controls stay in reach. */
+.seo-plan form { display: flex; min-width: 0; min-height: 0; flex-direction: column; justify-content: center; }
+.plan-fields { padding: 26px var(--plan-gutter) 12px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.seo-plan .plan-eyebrow {
+  display: flex; align-items: center; gap: 11px; margin: 0 34px 15px 0; color: #454c4f;
+  font: 600 .765rem/1.35 ui-monospace,monospace; letter-spacing: .105em; text-transform: uppercase;
+}
+.plan-eyebrow:before { content: ""; width: 31px; height: 2px; background: var(--plan-orange); }
+.seo-plan h2 {
+  color: var(--plan-ink); font: 720 clamp(1.9rem,3vw,2.4rem)/1.08 Inter,system-ui,sans-serif;
+  letter-spacing: -.055em; outline: 0; text-wrap: balance;
+}
+.seo-plan h2 span { color: #d94512; }
+.seo-plan .plan-description { font-size: .975rem; color: var(--plan-muted); margin: 13px 0 25px; text-wrap: pretty; }
+.seo-plan label { display: block; font-size: .9rem; font-weight: 650; margin: 16px 0 7px; }
+.seo-plan label span { font-weight: 450; color: var(--plan-muted); }
+.plan-input { position: relative; }
+.seo-plan :is(input:not([type=checkbox],[type=hidden]),select,textarea) {
+  display: block; width: 100%; border: 1px solid #bfc5c7; border-radius: 11px; height: 50px;
+  color: #161d24; background: white; padding: 0 14px; font: inherit; letter-spacing: -.02em;
+}
+.seo-plan :is(input,textarea,select):focus { border-color: #c84008; outline: 3px solid #f55a1a25; }
+.seo-plan .plan-input :is(input:not([type=checkbox],[type=hidden]),select) { padding-left: 46px; }
+.seo-plan .plan-input select { padding-right: 36px; appearance: none; }
+.seo-plan .plan-input select:invalid, .seo-plan :is(input,textarea)::placeholder { color: #656d75 !important; }
+.seo-plan option { color:var(--plan-ink); }
+.plan-input svg { pointer-events:none; position:absolute; left:16px; top:calc(50% - 10px); color:#656e76; }
+.plan-input .plan-chevron { left:auto; right:13px; }
+.seo-plan #plan-url-hint, .seo-plan .plan-policy { font-size:.81rem; line-height:1.45; margin:7px 0 0; color:#5b626a; }
+.plan-policy a { text-decoration: underline; text-underline-offset: 3px; color: inherit; }
+.plan-pair { display: grid; gap: 12px; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.plan-pair label { margin-top: 0; }
+.seo-plan textarea { height: 75px; padding: 11px 14px; resize: vertical; min-height: 70px; }
+.seo-plan [data-submit-error] { color: #a42e00; font-size: .9rem; margin-top: 10px; }
+.plan-services { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+.seo-plan .plan-services label {
+  position: relative; margin: 0; display: flex; align-items:center; justify-content:space-between;
+  gap:6px; border:1px solid #c7cbcd; min-height:44px; border-radius:10px; padding:7px 12px; transition:background-color .16s;
+}
+.seo-plan .plan-services label span { font-weight: 550; color: inherit; line-height: 1.22; font-size: .87rem; }
+.seo-plan .plan-services input { position: absolute; inset: 0; height: 100%; width: 100%; opacity: 0; cursor:pointer; margin:0; }
+.seo-plan .plan-services svg { width: 16px; height:16px; color: #626b70; pointer-events:none; }
+.plan-services label:hover { border-color:#f05d20; }
+.plan-services label:has(:checked) { color:#983004; background:#fff0e7; border-color:#eb5a1c; }
+.plan-services label:has(:checked) svg { color:#c23f04; stroke-width:2.6; }
+.plan-services label:last-child { grid-column: 1 / -1; }
+.plan-services input:not(:checked) ~ svg path:last-child, .plan-services input:checked ~ svg path:first-child { display:none; }
+.plan-controls { padding: 15px var(--plan-gutter) 28px; flex:none; }
+.plan-buttons { display:flex; align-items:center; gap:21px; }
+.plan-buttons button { display:inline-flex; justify-content:center; align-items:center; gap:10px; min-height:50px; font-weight:650; letter-spacing:-.02em; }
+.seo-plan .plan-primary { flex:1; border-radius: 100px; background:#fa672b; color:#161a1d; transition:background-color .2s; }
+.seo-plan .plan-primary:hover { background:#ff804d; }
+.seo-plan [data-plan-back] { color:#444a50; gap:6px; font-size:.93rem; }
+.seo-plan .plan-diy { display:block; margin:16px auto 0; font-size:.85rem; color:#555e63; text-decoration:underline; text-underline-offset:4px; }
+.plan-shell:not([data-stage="1"]) .plan-diy { display:none; }
+.seo-plan :is([data-plan-back],.plan-diy):hover { color:#ab380b; }
+.seo-plan [aria-busy] .plan-buttons { opacity:.65; pointer-events:none; }
+@media (min-width:761px) and (max-height:665px) {
+  .plan-ascent { padding-top:24px; }
+  .plan-ascent .plan-stops { margin-top:25px; }
+  .plan-landscape { max-width:72vh; }
+  .plan-controls { padding-block:10px 18px; }
+}
+@media (max-width: 760px) {
+  dialog.seo-plan { --plan-gutter:clamp(18px,5.6vw,36px); width:100%; height:100%; height:100dvh; border-radius:0; }
+  .plan-shell { height:100%; grid-template-columns:100%; grid-template-rows:clamp(145px,24dvh,213px) minmax(0,1fr); }
+  .plan-ascent { padding:20px var(--plan-gutter); }
+  .plan-logo { width:127px; }
+  .seo-plan .plan-stops { margin-top:13px; }
+  .plan-stops li { font-size:.8125rem; gap:8px; }
+  .plan-marker { width:24px; height:24px; font-size:.74rem; }
+  .plan-stops .is-complete .plan-marker svg { width:16px; height:16px; }
+  .plan-stops li+li { margin-top:7px; }
+  .plan-stops li+li:before { height:7px; top:-7px; left:11px; }
+  .plan-landscape { width:min(77%, 30dvh, 268px); right:-3%; }
+  .plan-landscape > img { mask-image:linear-gradient(90deg,transparent,#000 28%); }
+  .plan-sun { top:1%; }
+  .plan-birds { top:16%; }
+  .seo-plan #popup-close { top:10px; right:10px; background:#ffffffea; }
+  .plan-fields { padding-top:26px; flex:1; }
+  .seo-plan .plan-eyebrow { display:none; }
+  .seo-plan h2 { font-size:clamp(1.72rem,7.5vw,2.1rem); }
+  .seo-plan .plan-description { margin:10px 0 18px; font-size:.93rem; }
+  .plan-shell[data-stage="1"] form { justify-content:flex-start; }
+  .plan-shell[data-stage="1"] .plan-fields { flex:0 1 auto; }
+  .plan-shell[data-stage="1"] .plan-controls { border-top:0; }
+  .plan-controls { padding-block:12px max(16px,env(safe-area-inset-bottom)); border-top:1px solid #edeef0; }
+  .seo-plan .plan-diy { margin-top:5px; min-height:36px; }
+  .plan-buttons { gap:16px; }
+  .plan-buttons button { font-size:.94rem; gap:6px; }
+  .seo-plan .plan-services label { padding:7px 9px; }
+  .seo-plan .plan-services label span { font-size:.8rem; }
+  .plan-services { gap:7px; }
+  .plan-pair { display:block; }
+  .plan-pair>div+div { margin-top:14px; }
+}
+@media (max-width:760px) and (max-height:730px) {
+  .plan-ascent { padding-top:13px; }
+  .seo-plan .plan-stops { margin-top:9px; }
+  .plan-logo { width:115px; }
+}
+@media (max-height:540px) {
+  dialog.seo-plan { width:100%; height:100dvh; border-radius:0; --plan-gutter:22px; }
+  .plan-shell { height:100%; grid-template-columns:100%; grid-template-rows:60px minmax(0,1fr); }
+  .plan-ascent { padding:0 var(--plan-gutter); display:flex; align-items:center; }
+  .plan-ascent :is(.plan-logo,.plan-landscape), .plan-stops li:not([aria-current]),.plan-stops li:before { display:none; }
+  .seo-plan .plan-stops { margin:0; }
+  .seo-plan #popup-close { top:8px; right:10px; }
+  .plan-fields { padding-top:18px; flex:1; }
+  .plan-controls { padding-block:8px; }
+  .seo-plan .plan-diy { margin-top:3px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog.seo-plan[open], .seo-plan * { animation:none; transition:none; }
+}

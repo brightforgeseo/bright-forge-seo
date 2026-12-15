@@ -6,10 +6,11 @@ interface Props {
 }
 
 const { href, text, icon = "fas fa-arrow-right" } = Astro.props;
+const plan = /^\/contact\/?(?:[?#]|$)/.test(href);
 ---
 
-<a href={href} class="btn-primary-modern">
-  <span>{text}</span>
+<a href={href} data-seo-plan={plan || undefined} class="btn-primary-modern">
+  <span>{plan && /^request an seo review$/i.test(text) ? 'Get My SEO Plan' : text}</span>
   <i class={icon}></i>
 </a>
 

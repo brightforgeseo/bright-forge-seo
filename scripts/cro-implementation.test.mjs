@@ -60,29 +60,33 @@ test('CRO preliminary review offer is consistent without a new free full audit p
   assert.doesNotMatch(s, /[Ff]ree SEO (?:[Gg]rowth )?[Aa]udit|[Ff]ree <span>SEO growth audit|[Ff]ree.*[Cc]onsultation/);
   assert.match(s, /preliminary SEO review/);
  }
- assert.match(source('pages/index'), /href="\/contact\/#contactForm" class="btn-view-all">Request an SEO Review/);
 });
 
-test('CRO popup retains real delay and close while supplying labelled keyboard modal', () => {
- const s = source('components/ContactPopup');
- const dom = new JSDOM(`<button id="return">Before modal</button>${s.replace(/^---[\s\S]*?---/,'')}`, {url:'https://brightforge.com.ph/',runScripts:'outside-only'});
- const w=dom.window, d=w.document;
- let open; w.setTimeout=(fn,delay)=>{assert.equal(delay,45000);open=fn;};
- d.getElementById('return').focus();
- w.eval(s.match(/<script[^>]*>([\s\S]*?)<\/script>/)[1]);
- d.dispatchEvent(new w.Event('DOMContentLoaded'));
- open();
- const dialog=d.querySelector('[role="dialog"]');
- assert.equal(dialog.getAttribute('aria-modal'),'true');
- assert.ok(d.getElementById(dialog.getAttribute('aria-labelledby')));
- for(const input of dialog.querySelectorAll('input:not([type=hidden]):not([name=bot-field]),textarea')) assert.ok([...d.querySelectorAll('label')].some(l=>l.htmlFor===input.id));
- assert.ok(dialog.contains(d.activeElement));
- const last=dialog.querySelector('.popup-privacy a') || dialog.querySelector('button[type=submit]'); last.focus();
- last.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Tab',bubbles:true,cancelable:true}));
- assert.equal(d.activeElement.id,'popup-close');
- d.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
- assert.equal(d.getElementById('contact-popup-overlay').getAttribute('aria-hidden'),'true');
- assert.equal(d.activeElement.id,'return');
+test('CRO popup is a labelled, initially closed native dialog with contact fallbacks', () => {
+ const dom = new JSDOM(fs.readFileSync('dist/index.html', 'utf8'), {url:'https://brightforge.com.ph/'});
+ const d = dom.window.document;
+ const dialog = d.querySelector('dialog#contact-popup-overlay');
+ assert.ok(dialog && !dialog.open);
+ assert.ok(dialog.getAttribute('aria-label') || d.getElementById(dialog.getAttribute('aria-labelledby')));
+ assert.ok(dialog.querySelector('button#popup-close'));
+ for (const selector of ['.sm-review', '.cl-primary']) {
+  const trigger = d.querySelector(`a${selector}[data-seo-plan]`);
+  assert.ok(trigger, selector);
+  assert.equal(new URL(trigger.href).pathname, '/contact/');
+  assert.match(trigger.textContent, /Get my SEO plan/i);
+ }
+ const form = dialog.querySelector('form[name="popup-contact"][data-lead-form="popup-contact"]');
+ assert.ok(form);
+ assert.equal(form.method, 'post');
+ assert.equal(form.getAttribute('action'), '/thanks/');
+ assert.equal(form.elements.namedItem('form-name').value, 'popup-contact');
+ for (const input of form.querySelectorAll('input:not([type=hidden]):not([name=bot-field]),textarea,select')) {
+  assert.ok(input.labels.length, input.name);
+ }
+ assert.ok(form.querySelector('input[type="checkbox"][name="service"]'));
+ assert.ok(dialog.querySelector('[data-plan-next]'));
+ assert.ok(dialog.querySelector('[data-plan-back]'));
+ assert.ok(dialog.querySelector('a[href="/privacy-policy/"]'));
  dom.window.close();
 });
 

@@ -78,7 +78,7 @@ for forbidden in [
 
 for required in [
     "British-led SEO, based in the Philippines",
-    "Request an SEO Review",
+    "Get My SEO Plan",
     "SEO Diagnostic & 90-Day Roadmap",
     "Migration & Ranking Recovery Support",
     "AI Search Visibility Assessment",
@@ -100,8 +100,15 @@ expect(all((a.get("href") or "") != "#" for a in review_links), "No testimonial 
 clutch_links = [a for a in home.select(".award-card") if "clutch.co/" in (a.get("href") or "")]
 expect(len(clutch_links) == 3, "All three Clutch cards link to evidence")
 
-request_ctas = [a for a in home.find_all("a") if "Request an SEO Review" in a.get_text(" ", strip=True)]
-expect(any((a.get("href") or "").rstrip("/") == "/contact" for a in request_ctas), "SEO review CTA routes to the Contact page")
+request_ctas = [a for a in home.select("a[data-seo-plan]") if "Get My SEO Plan" in a.get_text(" ", strip=True)]
+expect(any((a.get("href") or "").rstrip("/") == "/contact" for a in request_ctas), "SEO plan CTA retains the direct Contact fallback")
+for selector in [".sm-review", ".cl-primary", ".pf-actionbar-review"]:
+    expect(home.select_one(f"a{selector}[data-seo-plan]") in request_ctas, f"{selector} opens the SEO plan")
+popup = home.select_one("dialog#contact-popup-overlay:not([open]) form[name=popup-contact]")
+expect(popup is not None and len(popup.select("[data-plan-panel]")) == 3, "Three-step SEO enquiry starts closed")
+for name in ["website", "market", "service", "name", "email", "phone", "message"]:
+    expect(bool(popup and popup.select_one(f"[name={name}]")), f"SEO plan collects {name}")
+expect(not contact.select_one("#contact-popup-overlay") and not thanks.select_one("#contact-popup-overlay"), "No popup on direct contact or confirmation pages")
 
 for forbidden in ["Metro London University", "process transformation company", "Search Generative Experience (SGE)", "Founder & CEO", "Co-Founder"]:
     expect(forbidden not in about_text, f"About page excludes stale credibility copy: {forbidden}")

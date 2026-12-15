@@ -7,7 +7,7 @@ const cards = heroCards(Astro.url.pathname, context);
 <ul class="bf-references" aria-label="Relevant work and next steps">
   {cards.map((c) => (
     <li>
-      <a href={c.href} data-proof-source={c.source}>
+      <a href={c.href} data-seo-plan={c.href === '/contact/' || undefined} data-proof-source={c.source}>
         <span class="br-name">{c.label}</span>
         <strong>{c.value === '15+' ? '15+ years in SEO' : c.value}</strong>
         <span class="br-detail">{c.value === '15+' ? c.detail.replace(/^Years in SEO · /, '') : c.detail}</span>

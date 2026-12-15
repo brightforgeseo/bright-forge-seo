@@ -1,364 +1,144 @@
 ---
-// ContactPopup.astro  - Timed popup form for SEO lead capture
-import { spell, spellingFor, type Spelling } from '../lib/marketSpelling';
-const { spelling = spellingFor(Astro.url.pathname) } = Astro.props as { spelling?: Spelling };
+import { markets, serviceOptions } from '../lib/leadOptions';
+import { getClimb } from './bf/climb/route';
+import { regularLogo } from '../utils/seasonalLogo';
+import '../styles/seo-plan.css';
+
+const home = Astro.url.pathname === '/';
+const { scene } = getClimb('/');
+const steps = ['Base camp', 'Your climb', 'The summit'];
+const attribution = [
+  'landing_page', 'page_path', 'referrer', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content',
+  'first_touch_landing_page', 'first_touch_referrer', 'first_touch_utm_source', 'first_touch_utm_medium', 'first_touch_utm_campaign'
+];
+const extraMarkets = [['AU','Australia'],['UK','United Kingdom'],['US','United States']];
+const choices = [markets[0], ...extraMarkets, ...markets.slice(1)];
+const labels: Record<string,string> = {
+  'website-migration': 'Website migration', 'cro': 'Conversion rate', 'seo-services': 'Monthly SEO'
+};
 ---
 
-<div id="contact-popup-overlay" class="popup-overlay" aria-hidden="true">
-  <div class="popup-card" role="dialog" aria-modal="true" aria-labelledby="popup-title" aria-describedby="popup-description" tabindex="-1">
-    <button type="button" class="popup-close" id="popup-close" aria-label="Close popup">
-      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-        <path d="M15 5L5 15M5 5l10 10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-      </svg>
+<dialog id="contact-popup-overlay" class="seo-plan" data-bf aria-labelledby="plan-title">
+  <div class="plan-shell" data-stage="1">
+    <button type="button" id="popup-close" aria-label="Close SEO plan">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
     </button>
-
-    <div class="popup-header">
-      <div class="popup-badge">
-        <span class="badge-dot"></span>
-        <span>Preliminary SEO Review</span>
+    <aside class="plan-ascent">
+      <img class="plan-logo" src={regularLogo} width="261" height="54" alt="Bright Forge" loading="lazy" />
+      <ol class="plan-stops" aria-label="SEO plan progress">
+        {steps.map((step,i) => (
+          <li aria-current={i===0?'step':undefined}>
+            <span class="plan-marker" aria-hidden="true">
+              <b>{i+1}</b><svg viewBox="0 0 24 24"><path d="m5 12 5 5 10-11"/></svg>
+            </span>
+            <span>{step}</span>
+          </li>
+        ))}
+      </ol>
+      <div class="plan-landscape" aria-hidden="true">
+        <div class="plan-sun"></div>
+        <svg viewBox="0 0 220 135" class="plan-birds">
+          <use href="#climb-bird" x="0" y="78" width="25" height="13" transform="rotate(14 10 85)"/>
+          <use href="#climb-bird" x="47" y="32" width="35" height="18" transform="rotate(-14 52 43)"/>
+          <use href="#climb-bird" x="104" y="71" width="19" height="9" transform="rotate(10 120 79)"/>
+          <use href="#climb-bird" x="157" y="9" width="23" height="12" transform="rotate(-18 165 12)"/>
+          <use href="#climb-bird" x="69" y="113" width="15" height="8" transform="rotate(-25 79 111)"/>
+        </svg>
+        <img src={scene.src} width="1536" height="1024" loading="lazy" alt="" />
+        <svg class="plan-route" viewBox="0 0 1536 1024">
+          <path d={scene.path} stroke="white" stroke-width="18" />
+          <path d={scene.path} stroke="#656863" stroke-dasharray="9 20" stroke-width="7"/>
+          <path d={scene.path} class="plan-trail" pathLength="100" stroke="#fa501b" stroke-width="11"/>
+          {[0,2,3].map((idx,i)=>(
+            <g class="plan-dot" transform={'translate('+scene.points[idx].join(' ')+')'}>
+              <circle class="plan-halo" r="47" />
+              <circle r="27" stroke="white" stroke-width="8" />
+              <circle r="8" fill="white" />
+              {i===2 && <g class="plan-flag">
+                <path d="M0 -15V-144" stroke="currentColor" stroke-width="7"/>
+                <path d="M0 -144C32 -155 57 -130 97 -141V-81C58 -67 32 -94 0 -81Z" fill="currentColor"/>
+              </g>}
+            </g>
+          ))}
+        </svg>
       </div>
-      <h2 id="popup-title">Request an <span>SEO Review</span></h2>
-      <p id="popup-description">Tell us about your website and priorities. We start with a preliminary SEO review of the search and conversion signals that stand out before recommending work.</p>
-    </div>
+    </aside>
 
     <form name="popup-contact" method="POST" data-netlify="true" data-lead-form="popup-contact" netlify-honeypot="bot-field" action="/thanks/">
       <input type="hidden" name="form-name" value="popup-contact" />
-      <input type="hidden" name="landing_page" value="" />
-      <input type="hidden" name="page_path" value="" />
-      <input type="hidden" name="referrer" value="" />
-      <input type="hidden" name="utm_source" value="" />
-      <input type="hidden" name="utm_medium" value="" />
-      <input type="hidden" name="utm_campaign" value="" />
-      <input type="hidden" name="utm_term" value="" />
-      <input type="hidden" name="utm_content" value="" />
-      <input type="hidden" name="first_touch_landing_page" value="" />
-      <input type="hidden" name="first_touch_referrer" value="" />
-      <input type="hidden" name="first_touch_utm_source" value="" />
-      <input type="hidden" name="first_touch_utm_medium" value="" />
-      <input type="hidden" name="first_touch_utm_campaign" value="" />
-      <p class="hidden-field"><label>Don't fill this out: <input name="bot-field" /></label></p>
+      {attribution.map(name => <input type="hidden" name={name} value="" />)}
+      <input type="hidden" name="services" value="" />
+      <p hidden><label>Leave blank<input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
 
-      <div class="form-row">
-        <div class="form-group">
-          <label for="popup-name">Your name *</label>
-          <input id="popup-name" type="text" name="name" placeholder="Your Name" required autocomplete="name" />
+      <div class="plan-fields">
+        <p class="plan-eyebrow" id="plan-title">Your SEO plan</p>
+        <div data-plan-panel>
+          <h2 tabindex="-1">Tell us about your <span>site.</span></h2>
+          <p class="plan-description">We’ll start with a preliminary SEO review focused on the customers you want to reach.</p>
+          <label for="popup-website">Website URL</label>
+          <div class="plan-input">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 0 0 18 15 15 0 0 0 0-18Z"/></svg>
+            <input id="popup-website" name="website" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="yourwebsite.com" aria-describedby="plan-url-hint" />
+          </div>
+          <p id="plan-url-hint">Planning a new site? You can leave this blank.</p>
+          <label for="popup-market">Target market <span>(required)</span></label>
+          <div class="plan-input">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>
+            <select id="popup-market" name="market" required>
+              <option value="" disabled selected>Where are your customers?</option>
+              {choices.map(([value,text])=><option value={value}>{text}</option>)}
+            </select>
+            <svg viewBox="0 0 24 24" class="plan-chevron" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </div>
         </div>
-        <div class="form-group">
-          <label for="popup-email">Email address *</label>
-          <input id="popup-email" type="email" name="email" placeholder="Email Address" required autocomplete="email" />
+
+        <div data-plan-panel hidden>
+          <h2 tabindex="-1" id="plan-services">What can we <span>help with?</span></h2>
+          <p class="plan-description">Choose all that apply. We can help you decide where to start.</p>
+          <div class="plan-services" role="group" aria-labelledby="plan-services">
+            {serviceOptions.map(([value,text])=>(
+              <label>
+                <input type="checkbox" name="service" value={value} data-label={text} />
+                <span>{labels[value] || text}</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/><path d="m5 12 5 5 10-11"/></svg>
+              </label>
+            ))}
+          </div>
         </div>
+
+        <div data-plan-panel hidden>
+          <h2 tabindex="-1">Where should we <span>reply?</span></h2>
+          <p class="plan-description">Our team will review your details and email you the next steps, usually within one business day.</p>
+          <div class="plan-pair">
+            <div><label for="popup-name">Full name</label><input id="popup-name" type="text" name="name" autocomplete="name" placeholder="Your name" required pattern={'.*\\S.*'} /></div>
+            <div><label for="popup-email">Email address</label><input id="popup-email" type="email" name="email" autocomplete="email" placeholder="you@company.com" required /></div>
+          </div>
+          <label for="popup-phone">Phone number <span>(optional)</span></label>
+          <input id="popup-phone" type="tel" name="phone" autocomplete="tel" placeholder="Your phone number" />
+          <label for="popup-message">Anything else? <span>(optional)</span></label>
+          <textarea id="popup-message" name="message" rows="2" placeholder="Tell us what you’d like to improve."></textarea>
+          <p class="plan-policy">See how we handle your details in our <a href="/privacy-policy/" target="_blank" rel="noopener">privacy policy</a>.</p>
+        </div>
+        <p role="alert" tabindex="-1" data-submit-error hidden></p>
       </div>
 
-      <div class="form-group">
-        <label for="popup-phone">Phone number (optional)</label>
-        <input id="popup-phone" type="tel" name="phone" placeholder="Phone Number (optional)" autocomplete="tel" />
+      <div class="plan-controls">
+        <div class="plan-buttons">
+          <button type="button" data-plan-back hidden>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7 7-7-7 7-7"/></svg> Back
+          </button>
+          <button type="button" data-plan-next class="plan-primary">
+            Continue <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+          </button>
+          <button type="submit" class="plan-primary" hidden>
+            <span>Get My SEO Plan</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg>
+          </button>
+        </div>
+        {home && <button type="button" class="plan-diy" data-plan>Build an instant plan without email</button>}
       </div>
-
-      <div class="form-group">
-        <label for="popup-message">Tell us about your project</label>
-        <textarea id="popup-message" name="message" rows="3" placeholder="Tell us about your project..."></textarea>
-      </div>
-
-      <button type="submit" class="popup-submit">
-        <span>Request an SEO Review</span>
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-          <path d="M3.33 8h9.34M8.67 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </button>
-      <p class="popup-privacy">Read our <a href="/privacy-policy/">privacy policy</a> before sending your {spell('inquiry', spelling)}.</p>
     </form>
   </div>
-</div>
-
-<script is:inline>
-(function() {
-  const POPUP_DELAY = 45000;
-  const STORAGE_KEY = 'popupShown';
-  const overlay = document.getElementById('contact-popup-overlay');
-  const dialog = overlay?.querySelector('[role="dialog"]');
-  if (!overlay || !dialog) return;
-  let previousFocus;
-  let previousOverflow = '';
-  const inerted = [];
-  const focusable = () => [...dialog.querySelectorAll('a[href],button:not([disabled]),input:not([type="hidden"]),textarea,select')]
-    .filter(el => !el.closest('.hidden-field') && !el.disabled);
-
-  function shouldShow() {
-    if (window.location.pathname.startsWith('/contact')) return false;
-    if (window.location.hash === '#contact') return false;
-    try { return !sessionStorage.getItem(STORAGE_KEY); } catch { return true; }
-  }
-  function markSuppressed() {
-    try { sessionStorage.setItem(STORAGE_KEY, '1'); } catch { /* Optional storage. */ }
-  }
-  function showPopup() {
-    // A contact CTA can suppress an already-scheduled popup.
-    if (!shouldShow()) return;
-    previousFocus = document.activeElement;
-    previousOverflow = document.body.style.overflow;
-    let branch = overlay;
-    while (branch.parentElement && branch.parentElement !== document.documentElement) {
-      [...branch.parentElement.children].forEach(el => {
-        if (el !== branch && !['SCRIPT', 'STYLE', 'LINK'].includes(el.tagName)) {
-          inerted.push([el, el.inert]); el.inert = true;
-        }
-      });
-      branch = branch.parentElement;
-    }
-    overlay.classList.add('active');
-    overlay.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-    document.getElementById('popup-close').focus({ preventScroll: true });
-    // Inert/visibility updates need a rendered frame before Chromium can focus.
-    window.requestAnimationFrame?.(() => {
-      if (overlay.classList.contains('active')) document.getElementById('popup-close').focus({ preventScroll: true });
-    });
-    markSuppressed();
-  }
-  function closePopup() {
-    if (!overlay.classList.contains('active')) return;
-    overlay.classList.remove('active');
-    overlay.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = previousOverflow;
-    inerted.splice(0).forEach(([el, value]) => { el.inert = value; });
-    const restoreTarget = previousFocus?.isConnected ? previousFocus : document.body;
-    const needsTabindex = restoreTarget === document.body && !restoreTarget.hasAttribute('tabindex');
-    if (needsTabindex) restoreTarget.setAttribute('tabindex', '-1');
-    restoreTarget.focus({ preventScroll: true });
-    if (needsTabindex) restoreTarget.removeAttribute('tabindex');
-  }
-  if (shouldShow()) setTimeout(showPopup, POPUP_DELAY);
-
-  function initialise() {
-    document.getElementById('popup-close').addEventListener('click', closePopup);
-    overlay.addEventListener('click', e => { if (e.target === overlay) closePopup(); });
-    document.querySelectorAll('a[href^="/contact"], a[href="#contact"]').forEach(link => link.addEventListener('click', markSuppressed));
-    document.addEventListener('keydown', e => {
-      if (!overlay.classList.contains('active')) return;
-      if (e.key === 'Escape') { e.preventDefault(); closePopup(); }
-      if (e.key === 'Tab') {
-        const items = focusable(), first = items[0], last = items[items.length - 1];
-        if (e.shiftKey && (document.activeElement === first || !dialog.contains(document.activeElement))) {
-          e.preventDefault(); last.focus();
-        } else if (!e.shiftKey && (document.activeElement === last || !dialog.contains(document.activeElement))) {
-          e.preventDefault(); first.focus();
-        }
-      }
-    });
-    document.addEventListener('focusin', e => {
-      if (overlay.classList.contains('active') && !dialog.contains(e.target)) focusable()[0].focus();
-    });
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initialise, { once: true });
-  else initialise();
-})();
+</dialog>
+<script>
+  import './bf/scripts/seoPlan';
 </script>
-
-<style>
-  .popup-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 99999;
-    background: rgba(25, 33, 46, 0.09);
-    backdrop-filter: blur(4px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.3s ease;
-  }
-
-  .popup-overlay.active {
-    opacity: 1;
-    visibility: visible;
-  }
-
-  .popup-card {
-    background: #f7f8fa;
-    max-height: calc(100dvh - 40px);
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    border: 1px solid rgba(25, 33, 46, 0.07);
-    border-radius: 20px;
-    padding: 40px;
-    max-width: 520px;
-    width: 100%;
-    position: relative;
-    box-shadow: 0 30px 80px rgba(25, 33, 46, 0.09);
-    transform: translateY(20px);
-    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .popup-overlay.active .popup-card {
-    transform: translateY(0);
-  }
-
-  .popup-close {
-    position: absolute;
-    top: 16px;
-    right: 16px;
-    width: 36px;
-    height: 36px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(25, 33, 46, 0.09);
-    border-radius: 10px;
-    color: #465365;
-    cursor: pointer;
-    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-  }
-
-  .popup-close:hover {
-    background: rgba(255, 255, 255, 0.09);
-    color: #19212e;
-  }
-
-  .popup-header {
-    margin-bottom: 28px;
-    text-align: center;
-  }
-
-  .popup-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 14px;
-    background: rgba(240, 98, 42, 0.12);
-    border: 1px solid rgba(240, 98, 42, 0.25);
-    border-radius: 100px;
-    font-size: 12px;
-    font-weight: 600;
-    color: #19212e;
-    margin-bottom: 16px;
-  }
-
-  .badge-dot {
-    width: 6px;
-    height: 6px;
-    background: #4ade80;
-    border-radius: 50%;
-    animation: pulse 2s ease-in-out infinite;
-  }
-
-  @keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.5; }
-  }
-
-  .popup-header h2 {
-    font-family: 'Outfit', sans-serif;
-    font-size: 1.625rem;
-    font-weight: 800;
-    color: #19212e;
-    margin-bottom: 8px;
-    letter-spacing: -0.02em;
-    line-height: 1.2;
-  }
-
-  .popup-header p {
-    font-size: 0.9375rem;
-    color: #465365;
-    line-height: 1.5;
-  }
-
-  .hidden-field {
-    display: none;
-  }
-
-  .form-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-  }
-
-  .form-group {
-    margin-bottom: 12px;
-  }
-
-  .form-group label { display: block; font-weight: 600; font-size: .875rem; color: #19212e; margin-bottom: 6px; }
-  .popup-privacy { font-size: .8rem; line-height: 1.5; margin-top: 12px; color: #465365; }
-  .popup-privacy a { color: #b83e12; text-decoration: underline; }
-
-  .form-group input,
-  .form-group textarea {
-    width: 100%;
-    padding: 12px 16px;
-    background: #ffffff;
-    border: 1px solid rgba(25, 33, 46, 0.09);
-    border-radius: 12px;
-    color: #19212e;
-    font-family: 'Inter', sans-serif;
-    font-size: 0.9375rem;
-    transition: all 0.2s ease;
-    outline: none;
-    box-sizing: border-box;
-  }
-
-  .form-group input::placeholder,
-  .form-group textarea::placeholder {
-    color: #465365;
-  }
-
-  .form-group input:focus,
-  .form-group textarea:focus {
-    border-color: #f0622a;
-    box-shadow: 0 0 0 3px rgba(240, 98, 42, 0.15);
-    background: #f7f8fa;
-  }
-
-  .form-group textarea {
-    resize: vertical;
-    min-height: 80px;
-  }
-
-  .popup-submit {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    padding: 14px 28px;
-    background: linear-gradient(135deg, rgba(240, 98, 42, 0.1), rgba(240, 98, 42, 0.05));
-    border: 1px solid rgba(240, 98, 42, 0.15);
-    color: #b83e12;
-    border-radius: 100px;
-    font-family: 'Inter', sans-serif;
-    font-weight: 700;
-    font-size: 15px;
-    cursor: pointer;
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    margin-top: 4px;
-  }
-
-  .popup-submit:hover {
-    transform: translateY(-2px);
-    border-color: rgba(240, 98, 42, 0.4);
-    background: linear-gradient(135deg, rgba(240, 98, 42, 0.15), rgba(240, 98, 42, 0.08));
-  }
-
-  .popup-submit svg {
-    transition: transform 0.3s ease;
-  }
-
-  .popup-submit:hover svg {
-    transform: translateX(4px);
-  }
-
-  @media (max-width: 560px) {
-    .popup-card {
-      padding: 28px 20px;
-    }
-
-    .form-row {
-      grid-template-columns: 1fr;
-    }
-
-    .popup-header h2 {
-      font-size: 1.375rem;
-    }
-  }
-</style>

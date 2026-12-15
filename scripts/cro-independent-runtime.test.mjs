@@ -19,13 +19,24 @@ for(const store of ['sessionStorage','localStorage']) test(`CRO blocked ${store}
  assert.equal(events.filter(e=>e[1]==='generate_lead').length,0);
  assert.match(w.document.querySelector('[role=alert]').textContent,/try again/);w.close();
 });
-test('CRO automatic popup restores body focus when reader had no focused control',()=>{
- const s=source('ContactPopup');const d=new JSDOM(s.replace(/^---[\s\S]*?---/,''),{url:'https://brightforge.com.ph/',runScripts:'outside-only'});const w=d.window;
- let open;w.setTimeout=fn=>{open=fn;};
- assert.equal(w.document.activeElement,w.document.body);
- w.eval(script(s));w.document.dispatchEvent(new w.Event('DOMContentLoaded'));open();
- assert.equal(w.document.activeElement.id,'popup-close');
- w.document.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
- assert.equal(w.document.activeElement,w.document.body);
- assert.equal(w.document.body.hasAttribute('tabindex'),false);w.close();
+test('CRO a closed planner tracks no lead until the visitor interacts with a form field', () => {
+ const dom = new JSDOM(fs.readFileSync('dist/index.html', 'utf8'), {
+  url:'https://brightforge.com.ph/', runScripts:'outside-only', pretendToBeVisual:true
+ });
+ const w = dom.window, d = w.document;
+ const dialog = d.querySelector('dialog#contact-popup-overlay');
+ assert.ok(dialog && !dialog.open);
+ const events = [];
+ w.gtag = (kind,name,data) => { if (kind === 'event') events.push([name,data.form_name]); };
+ w.BFAttributionPrivacy = {safeUrl:()=>w.location.href, safePath:()=> '/', safeUtm:()=>''};
+ w.eval(script(source('LeadTracking')));
+ assert.equal(d.activeElement, d.body);
+ assert.deepEqual(events, []);
+ assert.equal(dialog.querySelector('[name=page_path]').value, '/');
+ // Native modal behaviour and the old timer threshold are exercised in cro-edge-browser.py.
+ dialog.open = true;
+ dialog.querySelector('#popup-website').focus();
+ dialog.querySelector('#popup-market').focus();
+ assert.deepEqual(events, [['lead_form_start','popup-contact']]);
+ dom.window.close();
 });
