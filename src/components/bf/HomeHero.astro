@@ -1,12 +1,11 @@
 ---
 // The site hero (homepage and, through PageHero, every inner page): headline, CTAs,
-// a client switcher and the wide proof chart, over a grid that lights up under the cursor.
+// a client switcher and the wide proof chart.
 // The curves are stylised: only the start and end figures are published data.
 // Slots: "headline" (h1 content), "above" (breadcrumbs), "body" (rich intro in place of `sub`),
 // "actions" (buttons in place of primary/secondary), "note" (small lines under the trust strip),
 // default (extra content in the text column) and "aside" (right column when a page has no published figures).
 import Button from './Button.astro';
-import GridSpotlight from './GridSpotlight.astro';
 import ProofStage from './ProofStage.astro';
 import { container, eyebrow as eb, label } from './classes';
 import type { ProofItem } from './scripts/proof';
@@ -29,8 +28,7 @@ const first = items[0];
 const pick = pickerLabel ?? (items.length > 1 ? 'Pick a client, see the data' : 'Published result');
 const hasAside = Astro.slots.has('aside');
 ---
-<bf-spotlight class="relative block overflow-hidden bg-white text-ink">
-  <GridSpotlight />
+<div class="relative block overflow-hidden bg-white text-ink">
   <bf-proof data-variant="wide" data-items={JSON.stringify(items)} class:list={[container, 'relative flex flex-col gap-4 pt-9', items.length ? 'pb-7' : 'pb-16']}>
     <div class="flex flex-wrap items-start gap-x-10 gap-y-8">
       <div class="flex min-w-0 flex-[1_1_640px] flex-col gap-[18px]">
@@ -77,9 +75,8 @@ const hasAside = Astro.slots.has('aside');
     </div>
     {first && <ProofStage item={first} />}
   </bf-proof>
-</bf-spotlight>
+</div>
 
 <script>
   import './scripts/proof';
-  import './scripts/interactions';
 </script>
