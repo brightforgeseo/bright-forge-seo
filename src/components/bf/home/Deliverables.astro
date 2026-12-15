@@ -1,0 +1,156 @@
+---
+interface Props { services: Array<{ title: string; text: string; href: string; link: string }> }
+const { services } = Astro.props;
+const files = [
+  ['Audit report', 'Evidence', 'Priority', 'Implementation'],
+  ['Keyword map', 'Search group', 'Target URL', 'Priority'],
+  ['Page edits', 'Title', 'Headings', 'Internal links'],
+  ['Developer brief', 'Affected URLs', 'Fix', 'Test'],
+  ['Outreach record', 'Publication', 'Approval', 'Placement'],
+  ['Content brief', 'Offer', 'Buyer questions', 'Next step'],
+];
+---
+<section class="fh fh-ink" id="bf-deliverables" aria-labelledby="bf-output-title">
+  <div class="fh-wrap">
+    <div class="bf-output-head">
+      <div>
+        <p class="fh-tag">What we deliver</p>
+        <h2 id="bf-output-title" class="fh-title">What Each Service <span>Puts in Your Hands</span></h2>
+      </div>
+        <p class="fh-copy">Any agency can list audits, keywords, content and links. The better question is what you actually get at the end of each one. Our SEO consulting starts with the commercial problem rather than a checklist. We take what the market, your competitors and your own site tell us and turn it into an SEO strategy and commercial roadmap your team can carry out. So below, each service is described by what lands on your desk and who acts on it.</p>
+    </div>
+
+    <div class="bf-desk">
+      {services.map((service,i) =>
+        <>
+          <div class="bf-file-tab" style={`--row:${i + 1}`} hidden>
+            <button type="button" aria-controls={`bf-file-${i}`} aria-expanded={i === 0}>
+              <span>0{i+1}</span> {service.title}
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7" /></svg>
+            </button>
+          </div>
+          <article id={`bf-file-${i}`} class="bf-file" aria-label={service.title}>
+            <div class="bf-file-heading">
+              <svg aria-hidden="true" viewBox="0 0 30 32" width="27" height="29" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+                <path d="M4 2h14l8 8v20H4zM18 2v8h8M9 15h12M9 20h12M9 25h6" />
+              </svg>
+              <strong>{files[i][0]}</strong>
+              <span aria-hidden="true">0{i+1} / 06</span>
+            </div>
+            <div class="bf-file-items">
+              {files[i].slice(1).map(field => <span>
+                <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l4 4 10-10"/></svg>
+                {field}
+              </span>)}
+            </div>
+            <h3>{service.title}</h3>
+            <p>{service.text}</p>
+            <a href={service.href}>{service.link}
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M6 4h6v6" /></svg>
+            </a>
+          </article>
+        </>
+      )}
+    </div>
+
+    <div class="bf-output-foot">
+      <div>
+        <h3>Six services, one accountable plan</h3>
+        <p class="fh-copy">We plan the six together. The audit decides which keywords get a page. The keyword map decides what gets written. Technical work clears the way for the rest. The scope of each, the monthly routine and how proposals are built are set out on our services page.</p>
+        <a class="fh-btn" href="/seo-services-philippines/">SEO services and packages
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M6 4h6v6" /></svg>
+        </a>
+      </div>
+      <ul>
+        <li>Every recommendation carries its evidence, its priority and the check that shows whether the change worked.</li>
+        <li>Every action is logged in a shared SEO Management Sheet with the person accountable for it.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+  const desk = document.querySelector<HTMLElement>('#bf-deliverables .bf-desk');
+  if (desk) {
+    const selectors = desk.querySelectorAll<HTMLElement>('.bf-file-tab');
+    const sheets = desk.querySelectorAll<HTMLElement>('.bf-file');
+    const isPhone = matchMedia('(max-width: 850px)');
+    let selected = 0;
+    function display(current: number) {
+      selected = current;
+      selectors.forEach((heading,i) => {
+        heading.hidden = false;
+        const button = heading.querySelector('button')!;
+        button.setAttribute('aria-expanded', String(i === current));
+        button.setAttribute('aria-disabled', String(i === current && !isPhone.matches));
+        sheets[i].hidden = i !== current;
+      });
+    }
+    selectors.forEach((heading,i) => {
+      const button = heading.querySelector('button')!;
+      button.addEventListener('click', () => {
+        if (i === selected && !isPhone.matches) return;
+        display(i === selected ? -1 : i);
+        if (isPhone.matches && i === selected) {
+          const box = button.getBoundingClientRect();
+          if (box.top < 90 || box.bottom > window.innerHeight * .5) button.scrollIntoView({ block: 'start', behavior: 'instant' });
+        }
+      });
+    });
+    isPhone.addEventListener('change', () => {
+      display(selected < 0 ? 0 : selected);
+    });
+    desk.setAttribute('data-active','');
+    display(0);
+  }
+</script>
+
+<style>
+  .bf-output-head,.bf-output-foot { display: grid; grid-template-columns: 1fr 1.2fr; gap: 6%; align-items: center; }
+  .bf-output-head .fh-title { max-width: 13ch; }
+  .bf-desk { margin-block: clamp(2rem,4vw,3.75rem); display: grid; gap: 1.2rem; }
+  .bf-desk[data-active] { grid-template-columns: .87fr 1.5fr; grid-template-rows: repeat(6,minmax(4.3rem,1fr)); gap: 0 6%; }
+  .bf-file-tab { grid-column: 1; grid-row: var(--row); margin: 0; border-top: 1px solid var(--fh-line); }
+  .bf-file-tab:last-of-type { border-bottom: 1px solid var(--fh-line); }
+  .bf-file-tab button { display: grid; width: 100%; height: 100%; grid-template-columns: auto 1fr auto; gap: 1rem; align-items: center; color: var(--fh-soft); background: none; border: none; padding: 1rem 0; font-family: inherit; font-size: clamp(1.03rem,1.38vw,1.4rem); line-height: 1.27; font-weight: 620; letter-spacing: -.027em; text-align: left; scroll-margin-top: 98px; }
+  .bf-file-tab button[aria-disabled=true] { cursor: default; }
+  .bf-file-tab button span { font: 500 .85rem var(--fh-mono); }
+  .bf-file-tab button svg { width: 1.4rem; transition: transform .2s; }
+  .bf-file-tab button:is(:hover,[aria-expanded=true]) { color: #fff; }
+  .bf-file-tab button:is(:hover,[aria-expanded=true]) :is(span,svg) { color: #ff8551; }
+  .bf-file-tab button[aria-expanded=true] svg { transform: translateX(.32rem); }
+  .bf-file:not([hidden]) { position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: clamp(1.25rem,3.2vw,3.5rem); color: #1b1c19; background: #faf9f4; border-radius: .3rem .95rem .95rem .95rem; box-shadow: 0 -.38rem 0 -.1rem #d6d6cc,0 -.78rem 0 -.2rem var(--fh-accent); }
+  .bf-desk[data-active] .bf-file { grid-column: 2; grid-row: 1 / -1; }
+  .bf-file-heading,.bf-file-items { display: flex; flex-wrap: wrap; gap: .65rem; width: 100%; align-items: center; }
+  .bf-file-heading { color: #ab340a; font: 600 .8rem var(--fh-mono); text-transform: uppercase; letter-spacing: .05em; padding-bottom: 1rem; border-bottom: 1px solid #d5d4cc; }
+  .bf-file-heading span { margin-left: auto; color: #61625b; }
+  .bf-file-items { padding-block: 1rem 1.7rem; column-gap: 1.25rem; }
+  .bf-file-items span { display: inline-flex; align-items: center; gap: .3rem; font-size: .875rem; line-height: 1.2; font-weight: 580; }
+  .bf-file-items svg { color: #af3b10; }
+  .bf-file h3,.bf-output-foot h3 { font-size: clamp(1.45rem,2vw,2.1rem); line-height: 1.1; letter-spacing: -.04em; margin: 0 0 .8rem; }
+  #bf-deliverables .bf-file h3 { color: #181a16; }
+  #bf-deliverables .bf-file p { color: #474943; margin: 0; font-size: clamp(1rem,1.22vw,1.12rem); line-height: 1.58; }
+  #bf-deliverables .bf-file a { display: inline-flex; align-items: center; gap: .6rem; color: #aa3109; margin-top: 1rem; min-height: 2.75rem; font-weight: 660; text-decoration: underline; text-underline-offset: .22rem; }
+  .bf-output-foot { border-top: 1px solid var(--fh-line); padding-top: clamp(2rem,3.3vw,3rem); grid-template-columns: 1.2fr 1fr; }
+  .bf-output-foot .fh-btn { margin-top: 1.4rem; }
+  .bf-output-foot ul { list-style: none; display: grid; gap: 1.4rem; padding: 0; margin: 0; }
+  .bf-output-foot li { display: flex; gap: .85rem; line-height: 1.55; }
+  .bf-output-foot li::before { content: ''; border: solid var(--fh-accent); border-width: 0 0 2px 2px; transform: rotate(-45deg); margin-top: .4rem; width: 1rem; height: .55rem; flex: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .bf-desk[data-active] .bf-file:not([hidden]) { animation: slidein .25s ease-out; }
+    @keyframes slidein { from { transform: translateY(5px); opacity: .82; } }
+  }
+  @media (max-width: 850px) {
+    .bf-output-head,.bf-output-foot,.bf-desk[data-active] { grid-template-columns: 1fr; grid-template-rows: auto; gap: 1.3rem; }
+    .bf-output-head .fh-title { max-width: 21ch; }
+    .bf-desk[data-active] { gap: 0; }
+    .bf-desk[data-active] :is(.bf-file-tab,.bf-file) { grid-column: 1; grid-row: auto; }
+    .bf-file-tab button { min-height: 3.8rem; }
+    .bf-file-tab button svg { transform: rotate(90deg); }
+    .bf-file-tab button[aria-expanded=true] svg { transform: rotate(-90deg); }
+    .bf-file:not([hidden]) { margin: .7rem 0 1.25rem; }
+    .bf-file-heading { font-size: .72rem; }
+    .bf-file-items { padding-block: .9rem 1.35rem; }
+    .bf-output-foot ul { gap: .8rem; }
+  }
+</style>

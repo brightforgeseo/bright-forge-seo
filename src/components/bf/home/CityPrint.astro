@@ -1,0 +1,87 @@
+---
+/* An illustrated Quezon City skyline. All the marks share a small set of printing patterns. */
+const blocks = [
+  [-10, 183, 48], [27, 209, 39], [58, 160, 43], [115, 224, 48], [139, 181, 39],
+  [181, 204, 44], [213, 151, 40], [250, 181, 39], [284, 202, 55], [348, 218, 50],
+  [492, 176, 39], [529, 149, 56], [589, 194, 52], [649, 177, 46],
+];
+const towers = [
+  [6, 213, 51, 0], [76, 194, 43, 1], [121, 155, 57, 0], [195, 230, 47, 0],
+  [224, 213, 39, 1], [247, 176, 54, 0], [299, 230, 32, 0], [509, 201, 43, 0],
+  [551, 129, 44, 1], [604, 103, 58, 0], [649, 174, 39, 0],
+];
+---
+<svg class="city-print" viewBox="0 0 680 336" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <pattern id="qc-dots" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path d="M0 1h1M2 3h1" stroke="#191a17" stroke-width="1.2" />
+    </pattern>
+    <pattern id="qc-slat" width="4" height="6" patternUnits="userSpaceOnUse">
+      <path d="M0 1H4" stroke="#191a17" stroke-width="2" />
+    </pattern>
+    <pattern id="qc-glass" width="7" height="7" patternUnits="userSpaceOnUse">
+      <rect x="1" width="5" height="4" fill="#191a17"/>
+    </pattern>
+    <pattern id="qc-columns" width="6" height="5" patternUnits="userSpaceOnUse">
+      <path d="M1 0V5" stroke="#191a17" stroke-width="3"/>
+    </pattern>
+    <g id="qc-acacia">
+      <path d="M-70 0C-72-8-59-11-55-11C-51-18-40-21-32-19C-26-24-15-24-11-22C0-32 14-23 22-22C28-25 45-23 46-16C54-16 67-13 65-5C85 0 60 9 34 6L10 9L-13 8C-35 5-66 11-70 0Z"/>
+      <path d="M-61 0Q-11-2 4 23Q26-1 53-1L51 3Q7 13 9 34L13 70H-6L0 34Q2 14-61 3Z"/>
+    </g>
+    <g id="qc-angel">
+      <path d="M-10 0L-15-29Q-7-25-4-20L-2-22L-3-26L0-28L3-26L2-22L4-20Q8-27 15-29L10 0Z" fill="#191a17"/>
+      <path d="M-9-2L-12-23L-6-16L-5-2M9-2L12-23L6-16L5-2M-1-2L0-18L1-2" fill="#f6eeda"/>
+    </g>
+  </defs>
+  <path fill="#f5f0de" d="M0 0H680V336H0z"/>
+  <circle fill="#ff5119" cx="427" cy="169" r="140"/>
+  <circle fill="url(#qc-dots)" opacity=".24" cx="427" cy="169" r="140"/>
+  <path d="M0 135H103L152 136H256M185 132H305L410 131M530 90H662M560 92H615M510 93H631M0 152H45M461 176H680" fill="none" stroke="#fffdf0" stroke-width="2"/>
+  <path d="M232 81l15 4 9-9-7 12Zm44-25 9 3 7-6-6 9Zm-7 45 11 3 8-6-7 9Z" fill="#191a17"/>
+  {blocks.map(([x,y,w]) => (
+    <g transform={`translate(${x} ${y})`}>
+      <path d={`M0 128V0H7V-9H${w-11}V0H${w}V128Z`} fill="#e4ddc8"/>
+      <rect width={w} height="135" fill="url(#qc-dots)" opacity=".65"/>
+    </g>
+  ))}
+  {towers.map(([x,y,w,s]) => (
+    <g transform={`translate(${x} ${y})`}>
+      <path d={`M0 135V0H6V-6H${w-7}V0H${w}V135Z`} fill="#191a17"/>
+      <rect x="2" width={w-15} height="134" fill="#f6eeda"/>
+      <rect x="4" y="4" width={w-20} height="130" fill={s?'url(#qc-glass)':'url(#qc-slat)'}/>
+      <path d={`M${w-9} 2v125m4-125v111`} stroke="#fff" stroke-width="1.2" opacity=".45"/>
+    </g>
+  ))}
+  <g fill="none" stroke="#191a17">
+    <path d="M151 147V95M147 148V119M574 126V101M630 98V67M635 98V81M647 100V88M43 208V164M270 172V150"/>
+    <path d="M173 275L198 108L221 275M194 146H202M182 211L208 180L187 167L204 153L194 143M183 206L214 236L180 251M198 108V77M183 147H212M182 138H213" stroke-width="2.5"/>
+  </g>
+  <g transform="translate(423 0)" fill="#f6eeda" stroke="#191a17" stroke-width="2">
+    <path d="M-48 260L-30 113H30L48 260Z" fill="#191a17"/>
+    {[-1,1].map(s => (
+      <g transform={`scale(${s} 1)`}>
+        <path d="M18 258L24 105H40L63 258Z"/>
+        <path d="M18 258L23 105H29L32 258Z" fill="#191a17"/>
+        <path d="M33 112L43 250M36 112L49 250" stroke-width="1"/>
+      </g>
+    ))}
+    <path d="M-20 251L-10 78H10L20 251Z"/>
+    <path d="M0 78H10L20 251H0Z" fill="url(#qc-columns)"/>
+    <path d="M-9 81H9M-9 85H9M-43 111H-23M43 111H23M-44 115H-23M44 115H23M-6 90L-13 249" stroke-width="1.3"/>
+    <path d="M-73 286V258L-49 250H49L73 258V286Z"/>
+    <path d="M-74 260H74V286H-74Z" fill="url(#qc-columns)"/>
+    <path d="M-83 282H83V292H-83Z"/>
+    <path d="M-102 300L-84 290H84L102 300Z" fill="#191a17"/>
+  </g>
+  <use href="#qc-angel" x="423" y="78"/>
+  <use href="#qc-angel" x="392" y="106"/>
+  <use href="#qc-angel" x="454" y="106"/>
+  <g fill="#191a17">
+    <path d="M0 253Q56 231 110 258Q140 233 194 255Q240 249 320 283L370 309H492L523 285Q564 245 680 257V336H0Z"/>
+    {[[-2,222,1.3],[80,269,.65],[135,245,.5],[183,273,.72],[258,247,1.1],[319,265,.62],[526,263,.75],[603,235,1.12],[675,253,1.46]].map(([x,y,k]) =>
+      <use href="#qc-acacia" transform={`translate(${x} ${y}) scale(${k})`} />
+    )}
+  </g>
+  <path d="M252 301H579M320 306H517M295 314H585M365 319H482" stroke="#f6eeda" stroke-width="2" fill="none"/>
+</svg>

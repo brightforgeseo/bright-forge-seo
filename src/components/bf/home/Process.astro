@@ -1,0 +1,131 @@
+---
+const {
+  badge = "HOW AN ENGAGEMENT RUNS",
+  title = "From First Review to Monthly Work:",
+  titleHighlight = "Our Step-by-Step Process"
+} = Astro.props;
+const steps = [
+  { title: "Review, Then an In-Depth Website Audit", text: "You send the site and the problem, and we carry out a preliminary review. If there is a fit, the audit follows: we crawl the site and compare priority pages with Search Console data, checking indexation, competing URLs, missing buying information and whether mobile visitors can contact you." },
+  { title: "A Roadmap With Owners", text: "Together we agree the pages to work on first, the changes required and who approves and implements each one. The 90-day roadmap separates urgent technical fixes from content and outreach work, so your developer and your writers know what is theirs." },
+  { title: "Release, Check, Record", text: "We release the agreed fixes and page edits, check the published result and record the changed URLs in the SEO Management Sheet. Content and outreach follow the brief you approved and the evidence behind it." },
+  { title: "Monthly Review of What Moved", text: "Each month we compare dated query and page results, check that inquiry tracking still works and look hard at what has not improved. Those findings set the next month's work. The diagnostic is a project in its own right, so you can also stop after the roadmap and implement it with your own team." }
+];
+const labels = ['Audit', 'Roadmap', 'Release', 'Review'];
+---
+<section id="bf-process" class="fh fh-paper" aria-labelledby="bf-process-title">
+  <div class="fh-wrap">
+    <p class="fh-tag">{badge}</p>
+    <h2 id="bf-process-title" class="fh-title">{title} <span>{titleHighlight}</span></h2>
+    <div class="bf-rail" role="tablist" aria-label="Engagement steps" hidden>
+      {labels.map((label,i) =>
+        <button type="button" role="tab" id={`bf-step-${i}`} aria-controls={`bf-phase-${i}`} aria-selected={i === 0} tabindex={i === 0 ? 0 : -1}>
+          <span aria-hidden="true">0{i+1}</span>{label}
+        </button>
+      )}
+    </div>
+    {steps.map((step,i) =>
+      <div class="bf-phase" id={`bf-phase-${i}`}>
+        <div>
+          <h3>{step.title}</h3>
+          <p class="fh-lead">{step.text}</p>
+        </div>
+        <svg class="bf-work" aria-hidden="true" viewBox="0 0 420 220" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" stroke-width="2">
+          <text x="3" y="185" font-size="210" font-weight="750" letter-spacing="-22" stroke="none" fill="currentColor" opacity=".065">0{i+1}</text>
+          <g transform="rotate(-8 245 110)">
+            <rect x="153" y="32" width="176" height="154" rx="9" fill="currentColor" />
+            <rect x="149" y="26" width="176" height="154" rx="9" fill="white" />
+            <path d="M149 54H325M165 40h.5m9 0h.5m9 0h.5" />
+            {i === 0 && [0,1,2].map(n =>
+              <g transform={`translate(166 ${72+n*32})`}>
+                <rect width="16" height="16" rx="3" fill="var(--fh-paper)" />
+                {n < 2 && <path d="M3 8l4 4 10-12" stroke="var(--fh-accent)" stroke-width="3" />}
+                <path d="M28 4h96M28 12h56" />
+              </g>
+            )}
+            {i === 1 && <>
+              <path d="M165 80h143m-143 25h143m-143 25h143m-143 25h143" opacity=".25" />
+              <path d="M165 74h40v12h-40zM199 99h68v12h-68zM248 124h52v12h-52zM278 149h30v12h-30z" fill="var(--fh-accent)" />
+              <path d="M232 65v101" stroke-dasharray="4 4" />
+            </>}
+            {i === 2 && <>
+              <path d="M206 83l-31 30 31 30m55 0 31-30-31-30" stroke-width="5" />
+              <path d="M245 78l-22 70" stroke="var(--fh-accent)" stroke-width="6" />
+            </>}
+            {i === 3 && <>
+              <path d="M165 75h76M165 85h48M165 155h143" />
+              <path d="M165 143l32-24 20 8 31-28 18 7 36-30" stroke="var(--fh-accent)" stroke-width="4" />
+              <circle cx="248" cy="99" r="6" fill="white" />
+            </>}
+          </g>
+          <g class="bf-stamp" transform="translate(318 129)">
+            <circle r="44" cx="3" cy="4" fill="currentColor" />
+            <circle r="44" fill="var(--fh-accent)" />
+            <g stroke-width="4">
+              {i === 0 && <><circle cx="-4" cy="-5" r="20" fill="white"/><path d="M10 10l13 13" stroke-width="7" /><path d="M-14 -5q0-9 10-10" stroke-width="2.5" /></>}
+              {i === 1 && <><circle r="25" fill="white" /><path d="M0-16V0l12 5" /></>}
+              {i === 2 && <path d="M-20 0l14 14L22-14" stroke-width="6" />}
+              {i === 3 && <path d="M-21-3A22 22 0 0 1 20-8M21 3A22 22 0 0 1-20 8M21-21v14H7M-21 21V7h14" />}
+            </g>
+          </g>
+        </svg>
+      </div>
+    )}
+  </div>
+</section>
+
+<script>
+  const processSection = document.querySelector('#bf-process');
+  if (processSection) {
+    const rail = processSection.querySelector<HTMLElement>('.bf-rail')!;
+    const tabs = [...rail.querySelectorAll('button')];
+    const panels = processSection.querySelectorAll<HTMLElement>('.bf-phase');
+    function select(current: number) {
+      rail.style.setProperty('--progress', (current / (tabs.length - 1)) * 75 + '%');
+      tabs.forEach((tab, i) => {
+        tab.classList.toggle('complete', i < current);
+        tab.tabIndex = i === current ? 0 : -1;
+        tab.setAttribute('aria-selected', String(i === current));
+        panels[i].hidden = i !== current;
+      });
+    }
+    tabs.forEach((tab, i) => {
+      panels[i].setAttribute('role', 'tabpanel');
+      panels[i].setAttribute('aria-labelledby', tab.id);
+      panels[i].tabIndex = 0;
+      tab.addEventListener('click', () => select(i));
+      tab.addEventListener('keydown', event => {
+        const next = { ArrowRight: (i+1)%tabs.length, ArrowLeft: (i+tabs.length-1)%tabs.length, Home: 0, End: tabs.length-1 }[event.key];
+        if (next === undefined) return;
+        event.preventDefault();
+        select(next);
+        tabs[next].focus();
+      });
+    });
+    select(0);
+    rail.hidden = false;
+  }
+</script>
+
+<style>
+  #bf-process .fh-title { max-width: 22em; text-wrap: balance; }
+  .bf-rail:not([hidden]) { position: relative; display: flex; isolation: isolate; margin: clamp(1.7rem,3.3vw,3.3rem) 0 .6rem; }
+  .bf-rail::before, .bf-rail::after { content: ''; position: absolute; top: 1.42rem; left: 12.5%; width: 75%; height: 2px; background: #d6d6cd; z-index: -1; }
+  .bf-rail::after { width: var(--progress); background: var(--fh-accent); transition: width .35s ease; }
+  .bf-rail button { display: grid; justify-items: center; gap: .6rem; width: 25%; padding: 0; border: 0; background: none; color: var(--fh-soft); font-size: clamp(.75rem,2.9vw,1.05rem); font-weight: 650; letter-spacing: -.025em; }
+  .bf-rail button span { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: var(--fh-paper); color: var(--fh-ink); border: 1.5px solid #b8b8b0; font: 600 .95rem var(--fh-mono); transition: background .2s ease; }
+  .bf-rail :is(button:hover,button[aria-selected=true]) { color: var(--fh-ink); }
+  .bf-rail :is(button.complete,button:hover) span { border-color: var(--fh-accent); }
+  .bf-rail button[aria-selected=true] span { background: var(--fh-accent); border-color: var(--fh-accent); }
+  .bf-phase:not([hidden]) { display: grid; grid-template-columns: 1.6fr 1fr; align-items: center; gap: 4%; padding: 1.7rem 4% 0; margin-top: 1.7rem; border-top: 1px solid var(--fh-line); min-height: 17rem; }
+  .bf-phase h3 { margin: 0 0 .75rem; font-size: clamp(1.4rem,2.2vw,2.25rem); letter-spacing: -.04em; line-height: 1.15; color: var(--fh-ink); }
+  .bf-work { width: 100%; max-width: 480px; color: var(--fh-ink); }
+  @media (prefers-reduced-motion: no-preference) {
+    .bf-stamp { animation: stamp .36s ease-out; transform-origin: center; transform-box: fill-box; }
+    @keyframes stamp { from { scale: 1.2; opacity: .2; } }
+  }
+  @media (prefers-reduced-motion: reduce) { .bf-rail::after, .bf-rail button span { transition: none; } }
+  @media (max-width: 820px) {
+    .bf-phase:not([hidden]) { grid-template-columns: 1fr; padding: 1.35rem 0 0; margin-top: 1.25rem; min-height: 0; gap: 1.4rem; }
+    .bf-work { justify-self: center; width: min(80%, 290px); }
+  }
+</style>
