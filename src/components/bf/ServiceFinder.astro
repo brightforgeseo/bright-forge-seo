@@ -1,0 +1,61 @@
+---
+import { getClimb } from './climb/route';
+import './finder/finder.css';
+
+interface Props {
+  items: { anchor: string; href: string; text: string }[];
+}
+const { items } = Astro.props;
+// The short descriptions and named links below remain the authoritative directory.
+// Match additional guidance to the URL, independent of the order of the directory.
+const choices = [
+  { href: '/technical-seo-services-philippines/', short: 'Technical SEO', best: 'You know which pages are slow, missing from Google or sending people to the wrong URL.', deliver: 'Testable fixes for your developer' },
+  { href: '/seo-audit-services/', short: 'SEO audit', best: 'Traffic has dropped and you need to know why, or you need a plan before committing to monthly work.', deliver: 'Prioritized findings and a 90-day plan' },
+  { href: '/backlink-seo-services-philippines/', short: 'Link building', best: 'The right pages already exist and you want relevant publications to link to them.', deliver: 'A record of approved placements' },
+  { href: '/local-seo-for-google-maps-and-gbp/', short: 'Local SEO', best: 'You rely on nearby customers finding a branch or service area in Google Maps.', deliver: 'Profile updates and location pages' },
+  { href: '/content-seo-services-philippines/', short: 'Content SEO', best: 'Customers ask questions that your website does not answer yet.', deliver: 'Content briefs and approved drafts' },
+  { href: '/on-page-seo-services-philippines/', short: 'On-page SEO', best: 'You have an existing service page, but its title, copy or links need work.', deliver: 'A before-and-after page review' },
+  { href: '/keyword-research-services/', short: 'Keyword research', best: 'You need to decide which searches matter and which page should target each one.', deliver: 'A keyword map for each page' },
+  { href: '/website-migration-services/', short: 'Site migration', best: 'You are changing domains, platforms or URLs and need to protect existing traffic.', deliver: 'A redirect map and launch checks' },
+  { href: '/white-label-seo-services-philippines/', short: 'White label SEO', best: 'You run an agency and want another team to deliver work under your name.', deliver: 'Client work under your own brand' },
+  { href: '/ai-search-optimization-services-philippines/', short: 'AI search', best: 'You want to check how AI tools describe or recommend your business.', deliver: 'AI answer checks and source fixes' },
+  { href: '/ecommerce-seo-services/', short: 'Ecommerce SEO', best: 'Customers struggle to find your products or categories through search.', deliver: 'Category and product page improvements' },
+  { href: '/seo-services-philippines/', short: 'SEO packages', best: 'You want someone to plan, deliver and report on SEO work every month.', deliver: 'Campaign scope and a written proposal' },
+];
+const services = choices.map(choice => {
+  const { scene, steps } = getClimb(choice.href);
+  if (!items.some(item => item.href === choice.href)) throw new Error('Missing service link ' + choice.href);
+  return { ...choice, scene, stops: steps };
+});
+---
+<section id="find-a-service" data-bf aria-labelledby="finder-title">
+  <bf-service-finder class="block mx-auto">
+    <div class="finder-lead">
+      <p class="finder-kicker">Find the right service</p>
+      <h2 id="finder-title">Looking for a <span>specific kind of SEO agency?</span></h2>
+      <div class="finder-tabs" role="group" aria-label="Ways to find a service" hidden>
+        <button type="button" data-screen="explore"><i data-icon="mountain"></i>Service explorer</button>
+        <button type="button" data-screen="match"><i data-icon="compass"></i>Find my match</button>
+        <button type="button" data-screen="compare"><i data-icon="split"></i><span>Compare<span class="long"> services</span></span></button>
+      </div>
+      <p class="finder-intro" hidden></p>
+    </div>
+    <div class="finder-content" hidden></div>
+    <details class="directory" open>
+      <summary>All {items.length} SEO services</summary>
+      <p class="directory-intro">This page is about the agency. If you already know the job, go to its own page. Each one covers scope, deliverables and pricing, and answers the questions buyers put to us before they start.</p>
+      <ul class="m-0 grid list-none gap-5 p-0 md:grid-cols-2 lg:grid-cols-3">
+        {items.map(s => (
+          <li class="flex flex-col gap-2 border-t border-line pt-4">
+            <a href={s.href} class="font-bold text-ink underline underline-offset-4 hover:text-ember">{s.anchor}</a>
+            <p class="m-0 text-base leading-relaxed text-ink-soft">{s.text}</p>
+          </li>
+        ))}
+      </ul>
+    </details>
+    <script type="application/json" is:inline set:html={JSON.stringify(services).replace(/</g, '\\u003c')} />
+  </bf-service-finder>
+</section>
+<script>
+  import './finder/finder.js';
+</script>

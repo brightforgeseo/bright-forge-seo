@@ -18,6 +18,7 @@ import Section from '../components/bf/Section.astro';
 import SectionHeading from '../components/bf/SectionHeading.astro';
 import Button from '../components/bf/Button.astro';
 import Faq from '../components/bf/Faq.astro';
+import ServiceFinder from '../components/bf/ServiceFinder.astro';
 import AnswerFirst from '../components/bf/AnswerFirst.astro';
 import { autoGrid, eyebrow, eyebrowDark, h2, label } from '../components/bf/classes';
 import { homeProof } from '../lib/bfProof';
@@ -240,19 +241,7 @@ const terms = [
   </Section>
 
   <!-- Service finder: exact-match routes to each service page -->
-  <Section id="find-a-service" pad="py-[72px]">
-    <SectionHeading eyebrow="Find the right service" title="Looking for a <span>specific kind of SEO agency?</span>" wide>
-      <p>This page is about the agency. If you already know the job, go to its own page. Each one covers scope, deliverables and pricing, and answers the questions buyers put to us before they start.</p>
-    </SectionHeading>
-    <ul class="m-0 grid list-none gap-4 p-0" style={autoGrid(280)}>
-      {serviceFinder.map((s) => (
-        <li class="flex flex-col gap-2 rounded-[14px] border border-line bg-white p-[22px]">
-          <a href={s.href} class="font-display text-lg font-bold text-ink underline underline-offset-4 hover:text-ember">{s.anchor}</a>
-          <p class="m-0 text-[15px] leading-[1.55] text-ink-soft">{s.text}</p>
-        </li>
-      ))}
-    </ul>
-  </Section>
+  <ServiceFinder items={serviceFinder} />
 
   <HomepageSearchLab />
 
