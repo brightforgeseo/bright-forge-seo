@@ -1,0 +1,617 @@
+/* Scoped to the service finder. The directory is rendered before JS. */
+bf-service-finder {
+  --ink: #1b1c19;
+  --soft: #50534e;
+  --warm: #f7f7f2;
+  --rule: #dedfd9;
+  --accent: #ff5119;
+  --rust: #d94610;
+  --brown: #ad330a;
+  --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --gutter: clamp(2rem,4vw,4.5rem);
+  color: var(--ink);
+  background: white;
+  font: 400 1rem/1.5 "Inter Variable",Inter,sans-serif;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -.016em;
+}
+bf-service-finder * { box-sizing: border-box; }
+bf-service-finder p, bf-service-finder #finder-title, bf-service-finder .scene-copy h3, bf-service-finder h3 { margin: 0; }
+bf-service-finder #finder-title, bf-service-finder .scene-copy h3, bf-service-finder h3 { text-wrap: balance; }
+bf-service-finder .scene-copy h3 { font-size: clamp(1.72rem,2.3vw,2.6rem); letter-spacing: -.053em; font-weight: 715; line-height: 1.05; }
+bf-service-finder :is(.step-title,.quiz-side) h3 { font-weight: 660; line-height: 1.24; letter-spacing: -.035em; }
+bf-service-finder a, bf-service-finder button, bf-service-finder select {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+bf-service-finder button, bf-service-finder select { border: 0; padding: 0; background: none; }
+bf-service-finder a { text-decoration: none; }
+bf-service-finder button:focus-visible, bf-service-finder a:focus-visible, bf-service-finder select:focus-visible, bf-service-finder summary:focus-visible { outline: 3px solid #dc4610; outline-offset: 4px; }
+bf-service-finder h3:focus { outline: 0; }
+bf-service-finder svg, bf-service-finder img { display: block; }
+bf-service-finder .ico { width: 1.35rem; height: 1.35rem; flex: none; }
+bf-service-finder #finder-title span { font-style: normal; color: var(--rust); }
+bf-service-finder .finder-tabs, bf-service-finder .finder-tabs button, bf-service-finder .finder-kicker, bf-service-finder .assist, bf-service-finder .option, bf-service-finder .picker, bf-service-finder .action-row, bf-service-finder .quiz-nav, bf-service-finder .finder-primary, bf-service-finder .finder-secondary, bf-service-finder .text-action, bf-service-finder .step-title, bf-service-finder .finder-controls, bf-service-finder .segments, bf-service-finder .quiz-meter { display: flex; align-items: center; }
+bf-service-finder .finder-tabs { gap: clamp(1.8rem,3.25vw,4rem); align-self: stretch; }
+bf-service-finder .finder-tabs button {
+  font-size: clamp(.935rem,1.07vw,1.1rem);
+  font-weight: 570;
+  letter-spacing: -.025em;
+  gap: .6rem;
+  position: relative;
+  color: #555750;
+}
+bf-service-finder .finder-tabs .ico { width: 1.2rem; height: 1.2rem; }
+bf-service-finder .finder-tabs button[aria-pressed=true], bf-service-finder .finder-tabs button:hover { color: #141513; }
+bf-service-finder .finder-tabs button[aria-pressed=true] .ico, bf-service-finder .finder-tabs button:hover .ico { color: var(--rust); }
+bf-service-finder .finder-tabs button[aria-pressed=true]:after { content: ""; position: absolute; bottom: -1px; left: 0; right: 0; height: 3px; background: var(--accent); }
+bf-service-finder .mono, bf-service-finder .finder-kicker { font: 400 .875rem/1.4 var(--mono); letter-spacing: .055em; text-transform: uppercase; }
+bf-service-finder .finder-kicker { gap: .9rem; color: var(--brown); font-size: .85rem; letter-spacing: .095em; }
+bf-service-finder .finder-kicker:before { content: ""; width: 2.1rem; height: 2px; background: var(--accent); }
+bf-service-finder #finder-title {
+  font-size: clamp(2.4rem,3.55vw,3.55rem);
+  line-height: 1.08;
+  letter-spacing: -.057em;
+  font-weight: 735;
+  margin: 1rem 0 .85rem;
+}
+bf-service-finder .finder-intro { color: var(--soft); font-size: clamp(1rem,1.29vw,1.24rem); line-height: 1.54; }
+bf-service-finder .finder-content { margin-top: clamp(2rem,2.9vw,3.3rem); scroll-margin-top: 1rem; }
+bf-service-finder .explorer {
+  display: grid;
+  grid-template-columns: minmax(0,40fr) minmax(0,58fr);
+  gap: var(--gutter);
+  align-items: stretch;
+}
+bf-service-finder .choices { display: flex; flex-direction: column; min-width: 0; }
+bf-service-finder .service-grid {
+  display: grid;
+  gap: clamp(.45rem,.8vw,.86rem);
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: minmax(3.82rem,1fr);
+  flex: 1;
+}
+bf-service-finder .service, bf-service-finder .option {
+  position: relative;
+  border: 1px solid var(--rule);
+  border-radius: .83rem;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: clamp(.56rem,.96vw,1rem);
+  padding: .7em clamp(.8rem,1.3vw,1.4rem);
+  font-size: clamp(.94rem,1.15vw,1.19rem);
+  font-weight: 590;
+  line-height: 1.26;
+  letter-spacing: -.029em;
+}
+bf-service-finder .service .ico, bf-service-finder .option .ico { color: #565951; width: clamp(1.25rem,1.65vw,1.7rem); height: auto; }
+bf-service-finder .service[aria-pressed=true] { border-color: var(--ink); background: var(--ink); color: white; }
+bf-service-finder .service[aria-pressed=true] .ico { color: #ff6a35; }
+bf-service-finder .mobile-picker { display: none; }
+bf-service-finder .assist {
+  margin-top: clamp(1rem,1.75vw,2rem);
+  padding: .5rem 0 .3rem;
+  flex-wrap: wrap;
+  gap: .55rem;
+  font-size: clamp(.93rem,1.08vw,1.075rem);
+  color: #565951;
+}
+bf-service-finder .assist .ico { color: var(--rust); }
+bf-service-finder .assist button, bf-service-finder .plain-link {
+  color: var(--ink);
+  font-weight: 630;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: .27em;
+  text-decoration-color: var(--accent);
+}
+bf-service-finder .feature, bf-service-finder .matcher, bf-service-finder .comparison { border-radius: 1.3rem; overflow: hidden; isolation: isolate; }
+bf-service-finder .feature { display: flex; flex-direction: column; background: var(--warm); box-shadow: 0 0 0 1px #2122140c; }
+bf-service-finder .scene, bf-service-finder .mount-banner, bf-service-finder .mini-range { position: relative; isolation: isolate; overflow: hidden; background-color: var(--warm); }
+bf-service-finder .scene { width: 100%; aspect-ratio: 1.84; min-height: 21rem; flex: 1 0 auto; }
+bf-service-finder .scene:before, bf-service-finder .mount-banner:before, bf-service-finder .quiz-text:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: url('/images/climb/grain.svg');
+  opacity: .058;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+bf-service-finder .scene-copy {
+  padding: clamp(1.5rem,2.3vw,2.35rem) 0 2rem clamp(1.4rem,2.3vw,2.35rem);
+  width: 45%;
+  position: relative;
+  z-index: 4;
+  pointer-events: none;
+}
+bf-service-finder .scene-copy p {
+  margin: 1rem 0 1.1rem;
+  color: #40413c;
+  font-size: clamp(1rem,1.13vw,1.14rem);
+  line-height: 1.55;
+  letter-spacing: -.018em;
+  text-wrap: pretty;
+}
+bf-service-finder .plain-link { pointer-events: auto; font-size: 1rem; display: inline-block; padding: .3rem 0; }
+bf-service-finder .scene:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(95deg,#f7f7f2 3%,#f7f7f2fa 26%,#f7f7f2ce 37%,transparent 54%);
+  pointer-events: none;
+}
+bf-service-finder .mount-range { position: absolute; isolation: isolate; aspect-ratio: 1.5; width: 84%; right: -10%; bottom: 0; }
+bf-service-finder .mount-range img, bf-service-finder .track { width: 100%; height: 100%; position: absolute; inset: 0; pointer-events: none; }
+bf-service-finder .sun { position: absolute; top: 3%; border-radius: 50%; aspect-ratio: 1; background: var(--accent); }
+bf-service-finder .finder-pin {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  width: 2.75rem;
+  height: 2.75rem;
+  transform: translate(-50%,-50%);
+  border-radius: 50%;
+  z-index: 3;
+}
+bf-service-finder .finder-pin span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 1.87rem;
+  height: 1.87rem;
+  font-size: .925rem;
+  font-weight: 680;
+  color: #151613;
+  background: #fff;
+  box-shadow: 0 1px 9px #181a1550;
+  border: 2px solid #fff;
+}
+bf-service-finder .finder-pin .ico { width: 1.04rem; height: 1.04rem; stroke-width: 2.2; }
+bf-service-finder .finder-pin[aria-pressed=true] span, bf-service-finder .past span { color: #fff; background: var(--accent); }
+bf-service-finder .finder-pin[aria-pressed=true] span { box-shadow: 0 0 0 6px #ff5d225e,0 2px 8px #0c0a0955; transform: scale(1.16); }
+bf-service-finder .finder-pin:focus-visible { outline: 3px solid #191a17; box-shadow: 0 0 0 4px white; }
+bf-service-finder .finder-caption {
+  background: var(--ink);
+  color: white;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(1.34rem,1.88vw,2rem) clamp(1.4rem,2.3vw,2.35rem) 1.02rem;
+  min-height: 12.3rem;
+}
+bf-service-finder .finder-caption:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("/images/climb/contours.svg") right -5rem center/auto 159% no-repeat;
+  opacity: .095;
+  pointer-events: none;
+}
+bf-service-finder .step-title { gap: 1rem; }
+bf-service-finder .step-title h3 { font-size: clamp(1.22rem,1.54vw,1.58rem); letter-spacing: -.033em; }
+bf-service-finder .step-title .mono {
+  color: #ff8254;
+  white-space: nowrap;
+  font-size: .84rem;
+  border-right: 1px solid #595956;
+  padding-right: 1rem;
+  line-height: 1.15;
+}
+bf-service-finder .stop p {
+  line-height: 1.55;
+  font-size: clamp(1rem,1.1vw,1.1rem);
+  color: #dedfda;
+  margin: .8rem 0 0;
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+bf-service-finder .finder-controls { justify-content: space-between; gap: 1.1rem; margin-top: .8rem; }
+bf-service-finder .segments { gap: 5px; }
+bf-service-finder .segments button { width: clamp(2rem,2.9vw,3rem); height: 44px; display: grid; align-items: center; }
+bf-service-finder .segments button:before { content: ""; width: 100%; height: 3px; border-radius: 2px; background: #55564f; }
+bf-service-finder .segments .complete:before { background: #ff6730; }
+bf-service-finder .step-next {
+  color: #fff;
+  font-size: .94rem;
+  font-weight: 580;
+  border-radius: .6rem;
+  line-height: 1.2;
+  padding: .7rem 1.15rem;
+  border: 1px solid #696965;
+}
+bf-service-finder .picker {
+  position: relative;
+  min-height: 3.6rem;
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: .76rem;
+  overflow: visible;
+}
+bf-service-finder .picker .ico { position: absolute; pointer-events: none; }
+bf-service-finder .picker .ico:first-child { left: 1rem; color: var(--rust); }
+bf-service-finder .picker .ico:last-child { right: 1rem; width: 1.15rem; }
+bf-service-finder .picker select {
+  height: 100%;
+  min-height: inherit;
+  appearance: none;
+  -webkit-appearance: none;
+  border-radius: inherit;
+  font-weight: 635;
+  padding: .7rem 2.45rem .7rem 3rem;
+  width: 100%;
+  font-size: 1.06rem;
+  min-width: 0;
+}
+bf-service-finder .matcher {
+  display: grid;
+  grid-template-columns: .94fr 1.06fr;
+  min-height: 31.7rem;
+  background: var(--warm);
+  border: 1px solid #e6e6e0;
+}
+bf-service-finder .quiz-text, bf-service-finder .quiz-side { padding: clamp(2rem,3vw,3.4rem); display: flex; flex-direction: column; }
+bf-service-finder .quiz-text { position: relative; overflow: hidden; isolation: isolate; }
+bf-service-finder .quiz-meter { gap: .5rem; color: var(--brown); margin-bottom: 1rem; }
+bf-service-finder .quiz-text h3 { font-size: clamp(2rem,2.8vw,3rem); max-width: 21ch; }
+bf-service-finder .mini-range {
+  width: calc(100% + clamp(2rem,3vw,3.4rem)*2);
+  margin: auto 0 calc(-1 * clamp(2rem,3vw,3.4rem)) calc(-1 * clamp(2rem,3vw,3.4rem));
+  aspect-ratio: 1.78;
+}
+bf-service-finder .mini-range .mount-range { width: 100%; right: 0; top: 8%; bottom: auto; }
+bf-service-finder .quiz-side { background: #fff; justify-content: center; }
+bf-service-finder .options { display: grid; gap: .85rem; }
+bf-service-finder .option { width: 100%; min-height: 4.45rem; padding: 1.17rem 1.4rem; }
+bf-service-finder .option .ico { color: var(--rust); }
+bf-service-finder .option i {
+  flex: none;
+  margin-left: auto;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 1.5px solid #c7c9c0;
+  border-radius: 50%;
+}
+bf-service-finder .quiz-nav { justify-content: space-between; gap: 1rem; margin-top: 1.4rem; }
+bf-service-finder .text-action, bf-service-finder .quiz-nav button {
+  gap: .4rem;
+  min-height: 44px;
+  font-weight: 550;
+  font-size: .975rem;
+  color: #52544f;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+bf-service-finder .text-action .ico { width: 1.1rem; }
+bf-service-finder .quiz-side h3 { font-size: clamp(1.56rem,2.14vw,2.3rem); margin: 1.1rem 0; }
+bf-service-finder .quiz-side p:not(.finder-kicker), bf-service-finder .rationale { font-size: clamp(1rem,1.21vw,1.25rem); line-height: 1.6; color: var(--soft); text-wrap: pretty; }
+bf-service-finder .rationale { margin-top: 1rem; margin-bottom: .65rem; }
+bf-service-finder .action-row { gap: .82rem; flex-wrap: wrap; margin-top: 1.7rem; }
+bf-service-finder .finder-primary, bf-service-finder .finder-secondary {
+  justify-content: center;
+  border-radius: .68rem;
+  padding: .9em 1.5em;
+  min-height: 48px;
+  line-height: 1.24;
+  letter-spacing: -.022em;
+  font-weight: 620;
+  background: var(--ink);
+  color: white;
+  text-align: center;
+}
+bf-service-finder .finder-secondary { border: 1px solid var(--rule); background: white; color: var(--ink); }
+bf-service-finder .comparison { border: 1px solid var(--rule); padding-bottom: 1.9rem; }
+bf-service-finder .comp-top, bf-service-finder .compare-actions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+bf-service-finder .compare-head {
+  position: relative;
+  background: var(--warm);
+  min-height: 9rem;
+  display: flex;
+  align-items: center;
+  isolation: isolate;
+}
+bf-service-finder .compare-head+.compare-head { border-left: 1px solid #d5d6cf; }
+bf-service-finder .mount-banner { position: absolute; inset: 0; z-index: -1; }
+bf-service-finder .mount-banner .mount-range { width: 56%; right: -4%; bottom: auto; top: 10%; }
+bf-service-finder .mount-banner:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,var(--warm) 5%,#f7f7f2ee 40%,transparent 70%);
+}
+bf-service-finder .compare-head .picker { width: min(57%,19rem); margin: 1.5rem 0 1.5rem 2rem; box-shadow: 0 3px 10px #22222206; }
+bf-service-finder .compare-row {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  border-top: 1px solid var(--rule);
+  padding-block: 1.4rem;
+  row-gap: .6rem;
+}
+bf-service-finder .compare-row h3 { grid-column: 1/-1; color: var(--brown); padding-inline: 2rem; font-size: .84rem; }
+bf-service-finder .compare-row p {
+  padding-inline: 2rem;
+  font-size: clamp(1rem,1.17vw,1.15rem);
+  color: #383a35;
+  line-height: 1.55;
+  max-width: 65ch;
+}
+bf-service-finder .compare-row:nth-child(3) p, bf-service-finder .compare-row strong { font-weight: 650; color: var(--ink); }
+bf-service-finder .compare-row strong { display: block; margin-bottom: .35rem; }
+bf-service-finder .compare-row p+p { border-left: 1px solid var(--rule); }
+bf-service-finder .comparison details { border-top: 1px solid var(--rule); }
+bf-service-finder .comparison summary {
+  margin: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.3rem 0;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 630;
+}
+bf-service-finder summary::-webkit-details-marker { display: none; }
+bf-service-finder summary .ico { width: 1.1rem; }
+bf-service-finder details[open] summary .ico { transform: rotate(180deg); }
+bf-service-finder .compare-actions { border-top: 1px solid var(--rule); padding-top: 1.8rem; }
+bf-service-finder .compare-actions a { margin: 0 2rem; justify-self: start; }
+@media (hover:hover) {
+  bf-service-finder .service:hover:not([aria-pressed=true]), bf-service-finder .option:hover, bf-service-finder .finder-secondary:hover, bf-service-finder .picker:hover { border-color: #ed662f; background: #fff8f2; }
+  bf-service-finder .service:hover .ico, bf-service-finder .text-action:hover, bf-service-finder summary:hover, bf-service-finder .assist button:hover, bf-service-finder .plain-link:hover { color: var(--rust); }
+  bf-service-finder .finder-pin:hover span { transform: scale(1.16); box-shadow: 0 0 0 5px #ff632d73; }
+  bf-service-finder .segments button:hover::before { background: white; }
+  bf-service-finder .step-next:hover { background: #fff; color: #191a17; border-color: #fff; }
+  bf-service-finder .option:hover i { background: var(--accent); border-color: var(--accent); box-shadow: inset 0 0 0 4px white; }
+  bf-service-finder .finder-primary:hover { background: #b1350a; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  bf-service-finder a, bf-service-finder button, bf-service-finder .finder-pin span, bf-service-finder .option i, bf-service-finder .ico, bf-service-finder .segments button:before { transition: color .18s,border-color .18s,background-color .18s,box-shadow .2s,transform .2s; }
+  bf-service-finder .mount-range img { animation: bf-finder-mount .42s both cubic-bezier(.2,.7,.3,1); }
+  bf-service-finder .sun { animation: bf-finder-rise .5s both cubic-bezier(.2,.75,.3,1); }
+  bf-service-finder .path-progress { transition: stroke-dashoffset .48s ease; }
+  bf-service-finder .step-title, bf-service-finder .stop p, bf-service-finder .scene-copy, bf-service-finder .quiz-side, bf-service-finder .quiz-text h3, bf-service-finder .compare-row p { animation: bf-finder-fade .3s ease-out both; }
+  @keyframes bf-finder-mount {
+    from { opacity: .45; transform: translateY(8px); }
+  }
+  @keyframes bf-finder-rise {
+    from { opacity: .6; transform: translateY(12px) scale(.96); }
+  }
+  @keyframes bf-finder-fade {
+    from { opacity: .2; transform: translateY(3px); }
+  }
+}
+@media (min-width:1550px) {
+  bf-service-finder .finder-caption { min-height: 13.2rem; }
+  bf-service-finder .service-grid { grid-auto-rows: minmax(4.6rem,1fr); }
+}
+@media (max-width:1190px) {
+  bf-service-finder .explorer { gap: 1.8rem; grid-template-columns: 39fr 58fr; }
+  bf-service-finder .service { padding: .85rem .8rem; }
+  bf-service-finder .service-grid { gap: .6rem; }
+  bf-service-finder .scene-copy { width: 47%; }
+  bf-service-finder .scene { min-height: 20.5rem; }
+  bf-service-finder .scene .mount-range { width: 88%; right: -12%; }
+  bf-service-finder .assist { font-size: .91rem; gap: .4rem; }
+  bf-service-finder .finder-caption { min-height: 13rem; }
+  bf-service-finder .compare-head .picker { width: 62%; }
+}
+@media (max-width:1030px) {
+  bf-service-finder .explorer { display: flex; flex-direction: column; gap: 1.15rem; }
+  bf-service-finder .service-grid { grid-template-columns: repeat(4,minmax(0,1fr)); grid-auto-rows: 1fr; gap: .5rem; }
+  bf-service-finder .service { font-size: .935rem; padding: .75rem; min-height: 3.45rem; }
+  bf-service-finder .assist { display: none; }
+  bf-service-finder .scene { min-height: 0; aspect-ratio: 2.45; }
+  bf-service-finder .scene .mount-range { width: 63%; right: -1%; }
+  bf-service-finder .scene-copy { padding: 2rem; width: 46%; }
+  bf-service-finder .scene:after { background: linear-gradient(92deg,var(--warm) 10%,#f7f7f2fe 28%,transparent 59%); }
+  bf-service-finder .finder-caption { min-height: 11.5rem; padding-inline: 2rem; }
+  bf-service-finder .stop p { max-width: unset; }
+  bf-service-finder .matcher { grid-template-columns: .9fr 1.1fr; min-height: 28rem; }
+  bf-service-finder .quiz-text, bf-service-finder .quiz-side { padding: 1.6rem; }
+  bf-service-finder .mini-range { width: calc(100% + 3.2rem); margin: auto 0 -1.6rem -1.6rem; }
+  bf-service-finder .compare-head .picker { margin-left: 1.2rem; width: 68%; }
+  bf-service-finder .compare-row p, bf-service-finder .compare-row h3 { padding-inline: 1.2rem; }
+}
+@media (max-width:800px) {
+  bf-service-finder .finder-tabs { justify-content: space-between; gap: 1rem; min-height: 3.4rem; }
+  bf-service-finder .finder-tabs button { font-size: .92rem; }
+  bf-service-finder #finder-title { font-size: clamp(2rem,6vw,2.7rem); }
+  bf-service-finder .service-grid { display: none; }
+  bf-service-finder .mobile-picker { display: block; }
+  bf-service-finder .picker select { font-size: 1rem; }
+  bf-service-finder .scene { min-height: 19rem; aspect-ratio: auto; }
+  bf-service-finder .scene-copy { padding: 1.8rem 0 1.8rem 1.5rem; width: 44%; }
+  bf-service-finder .scene .mount-range { width: 75%; right: -9%; }
+  bf-service-finder .matcher { grid-template-columns: 1fr; }
+  bf-service-finder .quiz-text { min-height: 12.5rem; }
+  bf-service-finder .mini-range { position: absolute; right: 0; bottom: 0; width: 45%; margin: 0; z-index: -1; aspect-ratio: 1.5; }
+  bf-service-finder .mini-range .mount-range { top: 10%; }
+  bf-service-finder .quiz-text h3 { max-width: 64%; }
+  bf-service-finder .rationale { max-width: 60%; }
+  bf-service-finder .option { min-height: 3.75rem; padding: 1rem; }
+  bf-service-finder .compare-head { align-items: flex-end; min-height: 12rem; }
+  bf-service-finder .compare-head .picker { width: calc(100% - 2rem); margin: 0 1rem 1rem; }
+  bf-service-finder .mount-banner .mount-range { width: 75%; right: 10%; top: 8%; }
+  bf-service-finder .mount-banner:after { background: linear-gradient(0deg,#f7f7f2f8 0%,transparent 55%); }
+  bf-service-finder .compare-actions a { margin: 0 1.1rem; }
+  bf-service-finder .comparison summary { margin: 0 1rem; }
+}
+@media (max-width:610px) {
+  bf-service-finder .finder-tabs { gap: .5rem; min-height: 3.2rem; }
+  bf-service-finder .finder-tabs button { font-size: clamp(.79rem,3.45vw,.93rem); gap: .28rem; text-align: center; }
+  bf-service-finder .finder-tabs .ico, bf-service-finder .long { display: none; }
+  bf-service-finder #finder-title { margin: .75rem 0; }
+  bf-service-finder #finder-title { font-size: clamp(1.88rem,7.6vw,2.25rem); line-height: 1.08; text-wrap: pretty; }
+  bf-service-finder .finder-kicker { font-size: .76rem; gap: .7rem; }
+  bf-service-finder .finder-kicker:before { width: 1.8rem; }
+  bf-service-finder .finder-intro { line-height: 1.48; }
+  bf-service-finder .finder-content { margin-top: 1.3rem; }
+  bf-service-finder .explorer { gap: .85rem; }
+  bf-service-finder .picker { min-height: 3.2rem; }
+  bf-service-finder .feature, bf-service-finder .matcher, bf-service-finder .comparison { border-radius: 1rem; }
+  bf-service-finder .scene { display: flex; flex-direction: column; min-height: 0; }
+  bf-service-finder .scene-copy { padding: 1.35rem 1.35rem .45rem; width: 100%; order: 0; }
+  bf-service-finder .scene-copy h3 { font-size: 1.55rem; text-wrap: pretty; }
+  bf-service-finder .scene-copy p { font-size: 1rem; margin: .65rem 0 .35rem; }
+  bf-service-finder .scene:after { display: none; }
+  bf-service-finder .scene .mount-range {
+    position: relative;
+    width: 100%;
+    right: auto;
+    bottom: auto;
+    align-self: flex-end;
+    flex: none;
+    order: 1;
+    margin: 0 0 -1.1rem;
+  }
+  bf-service-finder .finder-pin span { width: 1.65rem; height: 1.65rem; font-size: .85rem; }
+  bf-service-finder .finder-caption { padding: 1.3rem 1.35rem .9rem; min-height: 0; }
+  bf-service-finder .stop .mono { font-size: .8rem; border: none; padding: 0; }
+  bf-service-finder .step-title { flex-direction: column; align-items: start; gap: .42rem; }
+  bf-service-finder .step-title h3 { font-size: 1.25rem; }
+  bf-service-finder .stop p { margin-top: .62rem; font-size: 1rem; }
+  bf-service-finder .segments { gap: .25rem; }
+  bf-service-finder .segments button { width: clamp(1.25rem,6vw,2rem); }
+  bf-service-finder .step-next { font-size: .9rem; padding: .78rem .94rem; }
+  bf-service-finder .quiz-side, bf-service-finder .quiz-text { padding: 1.25rem; }
+  bf-service-finder .quiz-text h3 { font-size: 1.55rem; max-width: 90%; }
+  bf-service-finder .quiz-text { min-height: 12.75rem; }
+  bf-service-finder .mini-range { width: 60%; max-height: 8rem; bottom: 0; right: -8%; }
+  bf-service-finder .quiz-meter { font-size: .79rem; margin-bottom: .62rem; }
+  bf-service-finder .quiz-side .options { gap: .6rem; }
+  bf-service-finder .option { padding: .8rem; min-height: 3.8rem; font-size: 1rem; gap: .75rem; line-height: 1.35; }
+  bf-service-finder .matched .quiz-text { padding-bottom: 6rem; }
+  bf-service-finder .rationale { max-width: 100%; }
+  bf-service-finder .action-row>* { flex: 1; white-space: nowrap; padding: .95rem .8rem; font-size: .95rem; }
+  bf-service-finder .matched .mini-range { max-height: 6.35rem; }
+  bf-service-finder .compare-head { min-height: 0; padding: 30% 0 .5rem; }
+  bf-service-finder .compare-head .picker { margin: 0 .38rem; width: calc(100% - .76rem); min-height: 2.75rem; background: #fff; }
+  bf-service-finder .compare-head .picker .ico:first-child { display: none; }
+  bf-service-finder .compare-head .picker .ico:last-child { right: .32rem; width: .9rem; }
+  bf-service-finder .compare-head .picker select { font-size: clamp(.85rem,3.4vw,.98rem); padding: .52rem 1.28rem .52rem .5rem; }
+  bf-service-finder .mount-banner .mount-range { width: 100%; right: 0; }
+  bf-service-finder .compare-row h3, bf-service-finder .compare-row p { padding-inline: .8rem; }
+  bf-service-finder .compare-row p { font-size: 1rem; line-height: 1.46; overflow-wrap: anywhere; }
+  bf-service-finder .compare-row { padding-block: 1rem; row-gap: .45rem; }
+  bf-service-finder .compare-row h3 { font-size: .77rem; }
+  bf-service-finder .compare-actions { padding: 1rem .5rem 0; gap: .45rem; }
+  bf-service-finder .compare-actions a { font-size: .9rem; justify-self: stretch; margin: 0; padding: .6rem; }
+  bf-service-finder .comparison { padding-bottom: 1rem; }
+  bf-service-finder .comparison summary { font-size: .96rem; }
+}
+@media (max-width:365px) {
+  bf-service-finder .scene-copy, bf-service-finder .finder-caption { padding-inline: 1rem; }
+  bf-service-finder .mini-range { width: 54%; right: -3%; }
+  bf-service-finder .quiz-text h3 { max-width: 100%; }
+  bf-service-finder .matcher .quiz-text { min-height: 13.5rem; }
+  bf-service-finder .action-row .finder-primary, bf-service-finder .action-row .finder-secondary { flex-basis: 100%; }
+  bf-service-finder .compare-row p, bf-service-finder .compare-row h3 { padding-inline: .6rem; }
+  bf-service-finder .compare-head .picker select { font-size: .78rem; }
+}
+bf-service-finder .finder-tabs button { align-self: stretch; }
+bf-service-finder .scene .mount-range img { mask-image: linear-gradient(to right,transparent,#000 23%); }
+@media (min-width:611px) {
+  bf-service-finder .scene .sun { top: 6%; }
+  bf-service-finder .scene .mount-range { bottom: -1px; }
+}
+@media (max-width:610px) {
+  bf-service-finder .scene .mount-range img { mask-image: none; }
+  bf-service-finder .compare-head .picker select { opacity: 0; position: absolute; inset: 0; width: 100%; }
+  bf-service-finder .compare-head .picker:focus-within { outline: 2px solid var(--rust); outline-offset: 2px; }
+  bf-service-finder .compare-head .choice-text {
+    display: block;
+    font-size: .91rem;
+    letter-spacing: -.025em;
+    font-weight: 630;
+    line-height: 1.2;
+    padding: .6rem 1.3rem .6rem .55rem;
+    pointer-events: none;
+  }
+}
+bf-service-finder .choice-text { display: none; }
+
+#find-a-service {
+  padding:clamp(3.5rem,5vw,5.5rem) 0;
+  background:#fff;
+  scroll-margin-top:84px;
+}
+bf-service-finder {width:min(88%,1376px)}
+bf-service-finder [hidden] {display:none!important}
+bf-service-finder :is(h2,h3) {font-family:inherit;color:inherit}
+bf-service-finder .finder-lead {
+  display:grid;
+  grid-template-columns:1fr auto;
+  align-items:center;
+  grid-template-areas:"kicker tabs" "title title" "intro intro";
+}
+bf-service-finder .finder-kicker {grid-area:kicker}
+bf-service-finder #finder-title {grid-area:title;margin:1.3rem 0 .85rem;color:var(--ink);text-transform:none;font-family:inherit}
+bf-service-finder .finder-tabs {
+  grid-area:tabs;align-self:center;min-height:2.8rem;
+  scroll-margin-top:100px;gap:clamp(1.4rem,2.5vw,3rem);
+}
+bf-service-finder .finder-tabs button {min-height:44px;justify-content:center;line-height:1.25}
+bf-service-finder .finder-intro {grid-area:intro}
+bf-service-finder .finder-content {scroll-margin-top:100px}
+bf-service-finder .finder-caption {scroll-margin-bottom:92px}
+bf-service-finder .quiz-text h3 {font-weight:715;line-height:1.08;letter-spacing:-.048em}
+bf-service-finder .directory {margin-top:1.65rem;border-top:1px solid var(--rule)}
+bf-service-finder .directory summary {
+  display:flex;justify-content:space-between;align-items:center;list-style:none;
+  font-weight:620;text-align:left;cursor:pointer;color:var(--ink);font-size:1.02rem;padding:1.1rem 0;
+}
+bf-service-finder .directory summary::after {content:"+";font-size:1.5rem;font-weight:450;color:var(--rust)}
+bf-service-finder .directory[open] summary::after {content:"−"}
+bf-service-finder .directory-intro {max-width:82ch;color:var(--soft);margin:0 0 1.6rem;line-height:1.6}
+bf-service-finder .directory ul a {text-decoration:underline;text-underline-offset:.23em;font-weight:650}
+bf-service-finder .directory ul a:hover {color:var(--brown)}
+bf-service-finder .directory li p {color:var(--soft)}
+bf-service-finder:not([data-ready]) .directory summary {display:none}
+bf-service-finder:not([data-ready]) .directory {margin-top:1rem;border:0}
+bf-service-finder .scene {border-radius:1.3rem 1.3rem 0 0}
+bf-service-finder .scene-copy p {max-width:32ch}
+bf-service-finder .compare-head select {text-transform:none}
+bf-service-finder .finder-primary, bf-service-finder .finder-secondary {font-size:1rem}
+@media(max-width:1190px) {bf-service-finder{width:91%}}
+@media(max-width:960px) {
+  bf-service-finder {width:89.6%}
+  bf-service-finder .finder-lead {grid-template-columns:minmax(0,1fr);grid-template-areas:"kicker" "title" "intro" "tabs"}
+  bf-service-finder .finder-tabs {justify-content:space-between;gap:.5rem;margin-top:1rem;border-bottom:1px solid var(--rule)}
+  bf-service-finder .finder-content {margin-top:1.4rem}
+}
+@media(max-width:610px) {
+  bf-service-finder .finder-primary, bf-service-finder .finder-secondary {font-size:.94rem}
+  bf-service-finder #finder-title {margin:.85rem 0}
+  bf-service-finder .scene-copy p {max-width:none}
+  bf-service-finder .finder-tabs button {min-height:3rem;gap:.25rem}
+  bf-service-finder .finder-caption {min-height:13rem}
+}
+
+/* Leave room for the sticky header and contact bar at the section anchor. */
+bf-service-finder :is(button, select, a, summary) {scroll-margin-block:100px 92px}
+@media (min-width:1031px) {
+  #find-a-service {padding-block:clamp(2rem,3vw,3.5rem);scroll-margin-top:76px}
+  bf-service-finder #finder-title {margin:.9rem 0 .62rem}
+  bf-service-finder .finder-content {margin-top:clamp(1.5rem,2vw,2.35rem)}
+  bf-service-finder .finder-caption {min-height:11.25rem;padding-block:1.28rem .98rem}
+}
+@media (min-width:1031px) and (max-height:840px) {
+  #find-a-service {padding-block:1.7rem}
+  bf-service-finder #finder-title {font-size:clamp(2rem,3.05vw,3rem);margin:.55rem 0}
+  bf-service-finder .finder-content {margin-top:1.2rem}
+  bf-service-finder .scene {min-height:18rem;aspect-ratio:2.1}
+  bf-service-finder .scene .mount-range {width:74%;right:-6%}
+  bf-service-finder .scene-copy {padding-block:1.4rem}
+  bf-service-finder .finder-caption {min-height:0}
+  bf-service-finder .finder-controls {margin-top:.5rem}
+  bf-service-finder .service-grid {grid-auto-rows:minmax(3.2rem,1fr);gap:.55rem}
+}
