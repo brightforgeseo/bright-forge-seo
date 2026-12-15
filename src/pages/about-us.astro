@@ -4,7 +4,7 @@ import LegacyHeader from '../components/LegacyHeader.astro';
 import Footer from '../components/Footer.astro';
 import ContactBand from '../components/bf/ContactBand.astro';
 import HeroTrust from '../components/bf/HeroTrust.astro';
-import Tile from '../components/bf/Tile.astro';
+import '../components/bf/editorial/company.css';
 import PageHero from '../components/bf/PageHero.astro';
 import Breadcrumbs from '../components/bf/Breadcrumbs.astro';
 import Button from '../components/bf/Button.astro';
@@ -12,7 +12,6 @@ import Section from '../components/bf/Section.astro';
 import SectionHeading from '../components/bf/SectionHeading.astro';
 import Faq from '../components/bf/Faq.astro';
 import AnswerFirst from '../components/bf/AnswerFirst.astro';
-import { autoGrid, container, eyebrow, h2 } from '../components/bf/classes';
 
 const features = [
   ['fas fa-trophy', 'Published case studies'],
@@ -130,77 +129,106 @@ const serviceLinks = [
     reviewer="sassin-lowe"
   />
 
-  <!-- Our story: no slot in the example, so it sits as a tint band in the same design -->
-  <Section id="our-story" tone="tint" pad="py-16">
-    <div class="flex flex-wrap items-start gap-x-14 gap-y-9">
-      <div class="min-w-0 flex-[1.5_1_460px]">
+  <Section id="our-story">
+    <div class="ed-company-story">
+      <div>
         <SectionHeading eyebrow="Our story" title="About <span>Bright Forge SEO Agency</span>">
           <p>Sassin Lowe is our owner and founder, and Ben Lowe is our SEO Director. The people who plan your campaign also do the work, across technical SEO, content, local search, ecommerce and service businesses. We would rather fix what is really holding a site back than send a long report about everything.</p>
           <p>Based in Quezon City, Metro Manila, we work with Philippine and international businesses. The services we offer are listed further down this page.</p>
         </SectionHeading>
       </div>
-      <ul class="m-0 grid min-w-0 flex-[1_1_320px] list-none gap-2.5 p-0">
-        {features.map(([icon, text]) => (
-          <li class="flex min-h-[52px] items-center gap-3.5 rounded-xl border border-tint-line bg-white px-4 py-2.5 text-[15px] font-semibold text-ink">
-            <i class:list={[icon, 'w-5 flex-none text-center text-ember']} aria-hidden="true"></i>
-            <span>{text}</span>
+      <ul role="list">
+        {features.map(([, text]) => (
+          <li>
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7">
+              <circle cx="12" cy="12" r="10"/><path d="m7.5 12 3.2 3.3L17 9"/>
+            </svg>
+            {text}
           </li>
         ))}
       </ul>
     </div>
   </Section>
 
-  <Section pad="py-16">
+  <Section tone="tint" id="team-approach">
     <SectionHeading eyebrow="Our approach" title="Why Choose <span>Us?</span>" text="Senior people decide what to do, the same team does it, and the report tells you what it was for." />
-    <div class="grid gap-4" style={autoGrid(300)}>
-      {why.map(([, title, text], i) => <Tile tone="tint" kicker={String(i + 1).padStart(2, '0')} title={title} text={text} />)}
+    <div class="ed-principles">
+      {why.map(([, title, text], i) => (
+        <div>
+          <span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </div>
+      ))}
     </div>
   </Section>
 
-  <Section tone="tint">
+  <Section id="agency-team">
     <SectionHeading eyebrow="Our team" title="Our <span>Team</span>" text="The people who plan, check and deliver the work." />
-    <ul class="m-0 grid list-none gap-6 p-0" style={autoGrid(230)}>
-      {team.map((m) => (
-        <li class="flex flex-col gap-3">
-          <img src={m.img} alt={m.name} width={m.w} height={m.h} loading="lazy" decoding="async" class="aspect-square w-full rounded-[14px] bg-tint-line object-cover object-top" />
-          <div class="flex flex-col gap-0.5">
-            <h3 class="m-0 font-display text-xl font-bold text-ink"><a href={m.href} class="text-ink no-underline hover:text-ember hover:underline">{m.name}</a></h3>
-            <p class="m-0 text-[15px] text-ink-soft">{m.role}</p>
+    <ul class="ed-portraits" role="list">
+      {team.map(m => (
+        <li>
+          <div>
+            <img src={m.img} alt={m.name} width={m.w} height={m.h} loading="lazy" decoding="async" />
+            <svg width="42" height="42" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7">
+              <path d="M5 19 19 5M5 5h14v14"/>
+            </svg>
           </div>
+          <h3><a href={m.href}>{m.name}</a></h3>
+          <p>{m.role}</p>
         </li>
       ))}
     </ul>
-    <p class="m-0 [max-width:760px] text-base leading-[1.6] text-ink-soft">Our <a href="/editorial-standards/" class="font-semibold text-ember underline underline-offset-2">editorial standards</a> explain how we check work, what we will not claim and how written permission governs the client examples we name.</p>
+    <p class="ed-standards">Our <a href="/editorial-standards/">editorial standards</a> explain how we check work, what we will not claim and how written permission governs the client examples we name.</p>
   </Section>
 
-  <!-- Meet Ben: the example's photo and bio row, with the FAQ about Ben beside it -->
-  <section class="bg-white text-ink">
-    <div class:list={[container, 'flex flex-col gap-12 py-[72px]']}>
-      <div class="flex flex-wrap items-center gap-x-16 gap-y-10">
-        <img src="/images/About us/ben-lowe-owner.webp" alt="Ben Lowe - SEO Director" width="200" height="200" loading="lazy" decoding="async" class="aspect-square w-full max-w-[280px] flex-none rounded-[18px] bg-tint-line object-cover" />
-        <div class="flex min-w-0 flex-[1_1_440px] flex-col gap-4">
-          <h2 class:list={['m-0', eyebrow]}>Meet Ben</h2>
-          <h3 class:list={[h2, 'text-ink']}>Ben Lowe, SEO Director</h3>
-          <p class="m-0 [max-width:680px] text-[17px] leading-[1.55] text-ink-soft">Ben is our SEO Director, with more than fifteen years working across technical SEO, content, local search and international campaigns. He holds a marketing degree from London Metropolitan University and leads the strategy, commercial judgment and quality standards behind client work.</p>
-          <a href="/authors/ben-lowe/" class="inline-flex min-h-11 items-center self-start text-[15px] font-semibold text-ink underline hover:text-ember">View full profile</a>
+  <Section id="meet-ben" tone="tint">
+    <div class="ed-director">
+      <div>
+        <h2 class="company-tag">Meet <span>Ben</span></h2>
+        <div class="ed-director-name">
+          <img src="/images/About us/ben-lowe-owner.webp" alt="Ben Lowe - SEO Director" width="200" height="200" loading="lazy" decoding="async"/>
+          <h3>Ben Lowe, <span>SEO Director</span></h3>
+        </div>
+        <p>Ben is our SEO Director, with more than fifteen years working across technical SEO, content, local search and international campaigns. He holds a marketing degree from London Metropolitan University and leads the strategy, commercial judgment and quality standards behind client work.</p>
+        <a href="/authors/ben-lowe/">View full profile
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg>
+        </a>
+      </div>
+      <div>
+        <h3>Frequently Asked Questions About Ben</h3>
+        <Faq items={benFaqs} />
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="dark" id="team-services">
+    <div class="ed-agency-work">
+      <div>
+        <SectionHeading dark eyebrow="What the team works on" title="Our <span>Services</span>" />
+        <div class="ed-service-directory">
+          <strong>Service pages:</strong>
+          {serviceLinks.map(([t, h], i) => <Fragment><a href={h}>{t}</a>{i < serviceLinks.length - 1 ? ' · ' : ''}</Fragment>)}
         </div>
       </div>
-      <div class="flex flex-wrap items-start gap-x-16 gap-y-6 border-t border-line pt-10">
-        <h3 class="m-0 min-w-0 flex-[0_1_340px] font-display text-2xl font-bold text-ink">Frequently Asked Questions About Ben</h3>
-        <div class="min-w-0 flex-[1_1_480px]"><Faq items={benFaqs} /></div>
+      <div>
+        {services.map(([, title, text], i) => (
+          <details name="agency-work" open={i === 0}>
+            <summary>
+              <h3>{title}
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M2 10h16"/><path d="M10 2v16" class="upright"/>
+                </svg>
+              </h3>
+            </summary>
+            <p>{text}</p>
+          </details>
+        ))}
       </div>
     </div>
-  </section>
-
-  <Section tone="dark" pad="py-16">
-    <SectionHeading dark eyebrow="What the team works on" title="Our <span>Services</span>" />
-    <div class="grid gap-4" style={autoGrid(200)}>
-      {services.map(([, title, text]) => <Tile tone="dark" title={title} text={text} />)}
-    </div>
-    <p class="m-0 text-[15px] leading-[1.7] text-mist"><strong class="text-white">Service pages:</strong> {serviceLinks.map(([t, h], i) => <Fragment><a href={h} class="font-semibold text-white underline underline-offset-4 hover:text-glow">{t}</a>{i < serviceLinks.length - 1 ? ' · ' : ''}</Fragment>)}</p>
-    <div class="flex flex-wrap gap-x-12 gap-y-3 border-t border-white/15 pt-3 text-[15px] leading-[1.55] text-mist">
-      <p class="m-0 flex-[1_1_320px]"><strong class="text-white">Office.</strong> Kathleen Place 4, Block 16, Lot 37, Armani Street, 75 S Francisco, Novaliches, Quezon City, 1116 Metro Manila</p>
-      <p class="m-0 flex-[0_1_260px]"><strong class="text-white">Hours.</strong> Mon - Fri: 9AM - 6PM</p>
+    <div class="ed-address">
+      <p><strong>Office.</strong> Kathleen Place 4, Block 16, Lot 37, Armani Street, 75 S Francisco, Novaliches, Quezon City, 1116 Metro Manila</p>
+      <p><strong>Hours.</strong> Mon - Fri: 9AM - 6PM</p>
     </div>
   </Section>
 
@@ -209,7 +237,6 @@ const serviceLinks = [
     <Faq items={companyFaqs.map((f) => ({ q: f.question, a: `<p>${f.answer}</p>` }))} />
   </Section>
 
-  <div class="h-12 bg-white"></div>
   <ContactBand title="Want to talk to the team?" highlight="Send us your site." text="Tell us your website, your market and what a good inquiry looks like. We usually reply within one business day." />
   <Footer slot="footer" />
 </MainLayout>

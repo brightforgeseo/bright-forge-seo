@@ -7,6 +7,21 @@ import PageHero from '../components/bf/PageHero.astro';
 import Breadcrumbs from '../components/bf/Breadcrumbs.astro';
 import HeroTrust from '../components/bf/HeroTrust.astro';
 import '../styles/bf-legal.css';
+
+const chapters = [
+  ['scope-of-services', 'Scope of Services'],
+  ['acceptance-of-terms', 'Acceptance of Terms'],
+  ['user-responsibilities', 'User Responsibilities'],
+  ['payment-terms', 'Payment Terms'],
+  ['intellectual-property', 'Intellectual Property'],
+  ['confidentiality', 'Confidentiality'],
+  ['termination', 'Termination'],
+  ['limitation-of-liability', 'Limitation of Liability'],
+  ['indemnification', 'Indemnification'],
+  ['modifications-to-terms', 'Modifications to Terms'],
+  ['governing-law', 'Governing Law'],
+  ['contact-information', 'Contact Information'],
+];
 ---
 
 <MainLayout bf title="Terms of Service | Bright Forge SEO Agency" description="Terms of Service for Bright Forge SEO Agency. Understand our service terms, user responsibilities, and legal agreements for our SEO services." noindex={true}>
@@ -22,15 +37,28 @@ import '../styles/bf-legal.css';
   </PageHero>
 
   <!-- Terms Content -->
-  <section class="terms-content bg-white">
-    <div class="bf-legal mx-auto w-full max-w-[820px] px-6 pb-[72px] pt-4">
+  <section class="terms-content ed-document">
+    <nav class="ed-outline" aria-label="On this page" data-reading-index>
+      <details open>
+        <summary>
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 4h2m3 0h11M2 10h2m3 0h11M2 16h2m3 0h11"/></svg>
+          On this page
+        </summary>
+        <ol>
+          {chapters.map(([id, title], index) => (
+            <li><a href={`#${id}`}><span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>{title}</a></li>
+          ))}
+        </ol>
+      </details>
+    </nav>
+    <div class="bf-legal">
       <div class="intro-text">
         <p>Thank you for choosing Bright Forge SEO Agency ("we," "our," or "us"). By accessing or using our website, services, or products (collectively, "Services"), you agree to comply with and be bound by these Terms of Service ("Terms"). Please read these Terms carefully before using our Services. If you do not agree to these Terms, you must not use our Services.</p>
       </div>
 
       <!-- Section 1: Scope of Services -->
       <div class="terms-section">
-        <h2>1. <span>Scope of Services</span></h2>
+        <h2 id="scope-of-services" tabindex="-1">1. <span>Scope of Services</span></h2>
         <div class="section-card">
           <div class="section-icon">
             <i class="fas fa-search"></i>
@@ -43,7 +71,7 @@ import '../styles/bf-legal.css';
 
       <!-- Section 2: Acceptance of Terms -->
       <div class="terms-section">
-        <h2>2. <span>Acceptance of Terms</span></h2>
+        <h2 id="acceptance-of-terms" tabindex="-1">2. <span>Acceptance of Terms</span></h2>
         <p>By using our Services, you confirm that:</p>
         <div class="acceptance-grid">
           <div class="acceptance-item">
@@ -63,7 +91,7 @@ import '../styles/bf-legal.css';
 
       <!-- Section 3: User Responsibilities -->
       <div class="terms-section">
-        <h2>3. <span>User Responsibilities</span></h2>
+        <h2 id="user-responsibilities" tabindex="-1">3. <span>User Responsibilities</span></h2>
         <div class="responsibility-cards">
           <div class="responsibility-card">
             <div class="responsibility-icon">
@@ -94,7 +122,7 @@ import '../styles/bf-legal.css';
 
       <!-- Section 4: Payment Terms -->
       <div class="terms-section">
-        <h2>4. <span>Payment Terms</span></h2>
+        <h2 id="payment-terms" tabindex="-1">4. <span>Payment Terms</span></h2>
         <div class="payment-grid">
           <div class="payment-item">
             <i class="fas fa-file-invoice-dollar"></i>
@@ -113,7 +141,7 @@ import '../styles/bf-legal.css';
 
       <!-- Section 5: Intellectual Property -->
       <div class="terms-section">
-        <h2>5. <span>Intellectual Property</span></h2>
+        <h2 id="intellectual-property" tabindex="-1">5. <span>Intellectual Property</span></h2>
         <div class="ip-card">
           <div class="ip-icon">
             <i class="fas fa-lightbulb"></i>
@@ -126,7 +154,7 @@ import '../styles/bf-legal.css';
 
       <!-- Section 6: Confidentiality -->
       <div class="terms-section">
-        <h2>6. <span>Confidentiality</span></h2>
+        <h2 id="confidentiality" tabindex="-1">6. <span>Confidentiality</span></h2>
         <div class="confidentiality-card">
           <div class="confidentiality-icon">
             <i class="fas fa-lock"></i>
@@ -139,7 +167,7 @@ import '../styles/bf-legal.css';
 
       <!-- Section 7: Termination -->
       <div class="terms-section">
-        <h2>7. <span>Termination</span></h2>
+        <h2 id="termination" tabindex="-1">7. <span>Termination</span></h2>
         <div class="termination-sections">
           <div class="termination-section">
             <h3>We may terminate if:</h3>
@@ -158,7 +186,7 @@ import '../styles/bf-legal.css';
 
       <!-- Section 8: Limitation of Liability -->
       <div class="terms-section">
-        <h2>8. <span>Limitation of Liability</span></h2>
+        <h2 id="limitation-of-liability" tabindex="-1">8. <span>Limitation of Liability</span></h2>
         <div class="liability-card">
           <div class="liability-header">
             <h3>To the fullest extent permitted by law, Bright Forge SEO Agency shall not be liable for:</h3>
@@ -185,7 +213,7 @@ import '../styles/bf-legal.css';
 
       <!-- Section 9: Indemnification -->
       <div class="terms-section">
-        <h2>9. <span>Indemnification</span></h2>
+        <h2 id="indemnification" tabindex="-1">9. <span>Indemnification</span></h2>
         <div class="indemnification-card">
           <p><strong>You agree to indemnify and hold Bright Forge SEO Agency harmless from any claims, liabilities, damages, and expenses arising from:</strong></p>
           <div class="indemnification-grid">
@@ -207,7 +235,7 @@ import '../styles/bf-legal.css';
 
       <!-- Section 10: Modifications -->
       <div class="terms-section">
-        <h2>10. <span>Modifications to Terms</span></h2>
+        <h2 id="modifications-to-terms" tabindex="-1">10. <span>Modifications to Terms</span></h2>
         <div class="modifications-card">
           <div class="modifications-icon">
             <i class="fas fa-edit"></i>
@@ -220,7 +248,7 @@ import '../styles/bf-legal.css';
 
       <!-- Section 11: Governing Law -->
       <div class="terms-section">
-        <h2>11. <span>Governing Law</span></h2>
+        <h2 id="governing-law" tabindex="-1">11. <span>Governing Law</span></h2>
         <div class="law-card">
           <div class="law-icon">
             <i class="fas fa-flag"></i>
@@ -233,7 +261,7 @@ import '../styles/bf-legal.css';
 
       <!-- Section 12: Contact Information -->
       <div class="terms-section">
-        <h2>12. <span>Contact Information</span></h2>
+        <h2 id="contact-information" tabindex="-1">12. <span>Contact Information</span></h2>
         <div class="contact-card">
           <div class="contact-header">
             <h3>If you have any questions about these Terms, please contact us at:</h3>
@@ -265,4 +293,8 @@ import '../styles/bf-legal.css';
   <ContactBand />
   <Footer slot="footer" />
 </MainLayout>
+
+<script>
+  import '../components/bf/editorial/company';
+</script>
 

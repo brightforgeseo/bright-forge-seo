@@ -1,6 +1,5 @@
 ---
 import Button from './Button.astro';
-import { container } from './classes';
 // `title` may contain a <span> for the orange key phrase; `eyebrow` is optional.
 interface Props {
   eyebrow?: string;
@@ -16,20 +15,112 @@ const {
   primary = { label: 'Request an SEO Review', href: '/contact/' },
   secondary = { label: 'Call (+63) 969 620 6182', href: 'tel:+639696206182' },
 } = Astro.props;
+const dev = Astro.url.pathname.startsWith('/development/');
+const report = Astro.url.pathname.startsWith('/case-studies/');
 ---
-<div class="bg-white">
-  <div class:list={[container, 'pb-[72px] pt-6']}>
-    <div class="relative flex flex-wrap items-center justify-between gap-x-12 gap-y-7 overflow-hidden rounded-[20px] bg-ink p-8 sm:p-12">
-      <div aria-hidden="true" class="pointer-events-none absolute -right-20 -top-20 size-[360px] rounded-full bg-[radial-gradient(circle,rgba(242,101,34,0.45)_0%,rgba(242,101,34,0)_70%)]"></div>
-      <div class="relative flex min-w-0 flex-[1_1_420px] flex-col gap-3">
-        {eyebrow && <p class="m-0 text-xs font-semibold uppercase tracking-[0.14em] text-glow">{eyebrow}</p>}
-        <h2 class="m-0 font-display text-[clamp(28px,3vw,42px)] font-extrabold leading-[1.05] tracking-[-0.02em] text-white [&_span]:text-glow" set:html={title} />
-        <p class="m-0 text-[17px] leading-[1.55] text-mist">{text}</p>
-      </div>
-      <div class="relative flex flex-wrap gap-3">
+<div class="ed-prompt">
+  <div class="inner">
+    <div class="words">
+      {eyebrow && <p class="tag">{eyebrow}</p>}
+      <h2 set:html={title} />
+      <p class="body">{text}</p>
+      <div class="actions">
         <Button href={primary.href}>{primary.label}</Button>
-        {secondary && <Button href={secondary.href} variant="ghost-dark">{secondary.label}</Button>}
+        {secondary && <Button href={secondary.href} variant="ghost">{secondary.label}</Button>}
       </div>
     </div>
+    <svg class="audit-art" viewBox="0 0 414 282" fill="none" stroke="#191a17" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+      <circle cx="226" cy="141" r="128" fill="#ffe2d3" stroke="none"/>
+      <path d="M44 98H18m30 36H5m21 32h30M342 67h43m-37 30h59m-48 30h21" stroke-width="2"/>
+      <g transform="rotate(-7 173 143)">
+        <rect x="71" y="51" width="255" height="192" rx="11" fill="#191a17"/>
+        <rect x="61" y="42" width="255" height="192" rx="11" fill="#fff"/>
+        <path d="M61 77H316M76 60h1m11 0h1m11 0h1" stroke-width="3.8"/>
+        <path d="M208 60h89" stroke-width="7" stroke="#dedfd8"/>
+        {dev ? (
+          <g>
+            <path d="M103 106v98m20-98h72m-49 23h92m-92 24h48m-48 24h85m-108 24h52" stroke="#e1e1d7" stroke-width="8"/>
+            <path d="M85 106v98" stroke-width="8" stroke-dasharray="1 23"/>
+          </g>
+        ) : report ? (
+          <g>
+            <path d="M90 105h113" stroke-width="9"/>
+            <path d="M90 126h75m-75 14h113" stroke-width="5" stroke="#cecec2"/>
+            <path d="M92 210v-36h20v36zm37 0v-54h20v54zm37 0v-41h20v41z" fill="#ff5119"/>
+          </g>
+        ) : (
+          <g>
+            {[0,1,2].map(i => (
+              <g transform={'translate(85 ' + (98 + 42 * i) + ')'}>
+                <circle cx="11" cy="11" r="11" fill={i === 0 ? '#ff5119' : '#f7f7f2'} stroke-width="2"/>
+                <path d="M35 5h65" stroke-width="7"/>
+                <path d="M35 19h129" stroke="#cecec2" stroke-width="5"/>
+              </g>
+            ))}
+          </g>
+        )}
+      </g>
+      <g class="lens">
+        <path d="m313 181 70 54a12 12 0 0 1-15 20l-70-55Z" fill="#191a17"/>
+        <path d="m353 219-15 20m21-15-15 19" stroke="white" stroke-width="2"/>
+        <circle cx="266" cy="153" r="70" fill="#ff5119"/>
+        <circle cx="266" cy="153" r="53" fill="#fff"/>
+        <path d="M203 150a64 64 0 0 1 47-58" stroke="white"/>
+        {dev ? (
+          <path d="M244 140l-13 13 13 13m44-26 13 13-13 13m-14-39-16 52" stroke-width="6"/>
+        ) : report ? (
+          <g>
+            <path d="M232 177l19-25 17 6 29-29m-13 1 13-1-1 13" stroke-width="5"/>
+            <circle cx="250" cy="152" r="5" fill="#ff5119" />
+            <circle cx="268" cy="158" r="5" fill="#ff5119" />
+          </g>
+        ) : (
+          <path d="m238 154 19 19 37-41" stroke-width="9"/>
+        )}
+      </g>
+    </svg>
   </div>
 </div>
+<style>
+  .ed-prompt { background: #f7f7f2; color: #191a17; border-top: 1px solid #dedfd8; font-family: "Inter Variable", Inter, sans-serif; }
+  .inner {
+    width: min(88%, 1376px);
+    margin-inline: auto;
+    padding-block: clamp(3rem,5vw,5rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, .9fr);
+    align-items: center;
+    gap: clamp(2.5rem,7vw,7rem);
+  }
+  .tag {
+    display: flex; align-items: center; gap: .84rem; margin: 0 0 1rem; color: #b6380e;
+    text-transform: uppercase; letter-spacing: .08em;
+    font: 560 .84rem/1.45 var(--ed-mono, monospace);
+  }
+  .tag::before { content: ""; flex: none; width: 2rem; height: 2px; background: #ff5119; }
+  .ed-prompt h2 {
+    margin: 0; font: 710 clamp(2rem,3.15vw,3.2rem)/1.08 "Inter Variable", Inter, sans-serif;
+    color: #191a17; letter-spacing: -.055em; text-wrap: balance;
+  }
+  .ed-prompt h2 :global(span) { color: #d4410e; }
+  .body { margin: 1.1rem 0 0; font-size: clamp(1.02rem,1.28vw,1.2rem); letter-spacing: -.018em; line-height: 1.6; color: #51534d; text-wrap: pretty; }
+  .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+  .actions :global(a) { font-weight: 660; color: #191a17; letter-spacing: -.02em; line-height: 1.35; justify-content: center; text-align: center; padding: .85rem 1.35rem; }
+  .actions :global(svg) { flex: none; }
+  .actions :global(a:first-child) { color: #140f0b; background: #ff5119; }
+  .actions :global(a:first-child:hover) { background: #ff713c; box-shadow: none; }
+  .audit-art { width: min(100%, 420px); height: auto; justify-self: center; }
+  @media (prefers-reduced-motion: no-preference) {
+    .lens { transition: transform .45s cubic-bezier(.22,.68,.11,1); }
+    .inner:is(:hover,:focus-within) .lens { transform: translate(-18px,-18px); }
+  }
+  @media (max-width: 800px) {
+    .inner { width: 89.6%; grid-template-columns: 1fr; gap: 1rem; }
+    .audit-art { grid-row: 1; width: 9.5rem; justify-self: start; }
+    .ed-prompt h2 { font-size: clamp(1.85rem,7.65vw,2.4rem); }
+  }
+  @media (max-width: 525px) {
+    .actions { display: grid; }
+    .actions :global(a) { padding-inline: .9rem; }
+  }
+</style>

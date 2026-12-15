@@ -1,4 +1,5 @@
 ---
+import '../components/bf/editorial/company.css';
 import LegacyHeader from '../components/LegacyHeader.astro';
 import Footer from '../components/Footer.astro';
 import MainLayout from '../layouts/MainLayout.astro';
@@ -6,9 +7,7 @@ import PageHero from '../components/bf/PageHero.astro';
 import Breadcrumbs from '../components/bf/Breadcrumbs.astro';
 import Button from '../components/bf/Button.astro';
 import HeroTrust from '../components/bf/HeroTrust.astro';
-import Section from '../components/bf/Section.astro';
 import CtaBand from '../components/bf/CtaBand.astro';
-import { autoGrid, label } from '../components/bf/classes';
 
 const groups = [
   { title: 'Popular Services', links: [
@@ -58,20 +57,18 @@ const groups = [
     <div aria-hidden="true" class="flex items-center justify-center rounded-[18px] border border-tint-line bg-tint py-12 font-display text-[clamp(96px,14vw,180px)] font-extrabold leading-none tracking-[-0.04em] text-ink">4<span class="text-forge-deep">0</span>4</div>
   </PageHero>
 
-  <Section tone="tint">
-    <div class="grid gap-4" style={autoGrid(280)}>
-      {groups.map((g) => (
-        <div class="flex flex-col gap-3 rounded-[14px] border border-tint-line bg-white p-[22px]">
-          <h3 class:list={['m-0', label]}>{g.title}</h3>
-          <ul class="m-0 flex list-none flex-col gap-1 p-0">
-            {g.links.map(([href, text]) => (
-              <li><a href={href} class="flex min-h-11 items-center justify-between gap-3 border-b border-line py-2 text-[15px] font-semibold text-ink no-underline hover:text-ember">{text}<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M6 4h6v6" /></svg></a></li>
-            ))}
-          </ul>
-        </div>
-      ))}
-    </div>
-  </Section>
+  <nav class="ed-missing ed-company" aria-label="Popular pages">
+    {groups.map((group, i) => (
+      <div>
+        <h2><span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{group.title}</h2>
+        <ul>
+          {group.links.map(([href, text]) => (
+            <li><a href={href} class="company-route">{text}<svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M4 12L12 4M5 4h7v7" /></svg></a></li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </nav>
 
   <CtaBand title="Still Can't Find <span>What You're Looking For</span>?" text="Tell us what you were looking for and we will point you to the right page or person." primary={{ label: 'Contact Us', href: '/contact/' }} />
 

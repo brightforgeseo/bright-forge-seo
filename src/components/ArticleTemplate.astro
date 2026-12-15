@@ -4,6 +4,7 @@ import '../styles/global.css';
 import '../styles/light-theme.css';
 // This template renders its own document rather than MainLayout, so it loads the redesign stylesheets itself.
 import '../styles/bf-effects.css';
+import './bf/editorial/reading.css';
 import AnalyticsScope from './AnalyticsScope.astro';
 import HeroTrust from './bf/HeroTrust.astro';
 import HomeHero from './bf/ClimbHero.astro';
@@ -15,7 +16,7 @@ import BlogPostCard from './bf/BlogPostCard.astro';
 import BlogHeroNote from './bf/BlogHeroNote.astro';
 import Section from './bf/Section.astro';
 import SectionHeading from './bf/SectionHeading.astro';
-import { autoGrid, container, eyebrow as eyebrowCls, h1 as h1Cls, h2 as h2Cls } from './bf/classes';
+import { eyebrow as eyebrowCls } from './bf/classes';
 import ActionBar from './ActionBar.astro';
 import ContactPopup from './ContactPopup.astro';
 import LeadTracking from './LeadTracking.astro';
@@ -252,7 +253,7 @@ if (content && midCtaBeforeId) {
   <slot name="header" />
   
   <!-- data-bf: the old global heading, link and section overrides skip this page; the article body is styled below in the redesign's type -->
-  <main data-bf>
+  <main data-bf data-editorial>
 
   <article class="blog-article">
   <!-- Article header: the bundle's blog-post header with the article's real data -->
@@ -278,9 +279,9 @@ if (content && midCtaBeforeId) {
 
   <!-- Article Content: navigation beside the article on wide screens, above it on phones -->
   <section class="article-content" id="article-reading">
-    <div class:list={[container, 'flex flex-wrap items-start gap-x-16 gap-y-8 pb-16 pt-12']}>
+    <div class="ed-reading-grid">
       {tableOfContents && tableOfContents.length > 0 && (
-        <aside class="table-of-contents-bf w-full min-w-0 rounded-[14px] border border-line bg-white p-5 lg:w-auto lg:min-w-60 lg:flex-[0_1_300px] lg:border-0 lg:bg-transparent lg:p-0">
+        <aside class="table-of-contents-bf">
           <BlogToc headings={tableOfContents} />
         </aside>
       )}
@@ -307,7 +308,7 @@ if (content && midCtaBeforeId) {
         </div>
 
         <!-- Tags -->
-        <div class="mt-10 flex flex-wrap items-center gap-3 border-t border-line pt-6">
+        <div class="ed-tags mt-10 flex flex-wrap items-center gap-3 border-t border-line pt-6">
           <h3 class="m-0 text-xs font-semibold uppercase tracking-[0.14em] text-ink-mute">Tags:</h3>
           <div class="flex flex-wrap gap-2">
             {tags.map((tag) => (
@@ -373,6 +374,7 @@ if (content && midCtaBeforeId) {
               <span class="bf-inline-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M10.5 13.5a4 4 0 0 0 5.7 0l2.3-2.3a4 4 0 0 0-5.7-5.7l-1.3 1.3M13.5 10.5a4 4 0 0 0-5.7 0l-2.3 2.3a4 4 0 0 0 5.7 5.7l1.3-1.3"/></svg></span>
               Copy Link
             </button>
+            <span role="status" data-copy-result class="self-center text-sm"></span>
           </div>
         </div>
       </div>
@@ -393,7 +395,7 @@ if (content && midCtaBeforeId) {
   {relatedArticles && relatedArticles.length > 0 && (
     <Section tone="tint" pad="py-16" class="related-articles-bf">
         <SectionHeading eyebrow="Keep reading" title="Related <span>Articles</span>" />
-        <div class="grid gap-4" style={autoGrid(300)}>
+        <div class="ed-posts ed-picks">
           {relatedArticles.map((article) => (
             <BlogPostCard
               title={article.title}
@@ -413,7 +415,7 @@ if (content && midCtaBeforeId) {
   <Section tone="dark" pad="py-16">
     <div class="flex flex-wrap items-center justify-between gap-x-12 gap-y-6">
       <div class="flex min-w-0 flex-[1_1_480px] flex-col gap-3">
-        <h2 class="m-0 font-display text-[clamp(28px,2.8vw,38px)] font-bold leading-[1.1] tracking-[-0.02em] text-white">Keep Reading</h2>
+        <h2 class="m-0 font-display text-[clamp(28px,2.8vw,38px)] font-bold leading-[1.1] tracking-[-0.02em] text-white">Keep <span>Reading</span></h2>
         <p class="m-0 max-w-[620px] text-[17px] leading-[1.55] text-mist">No newsletter, no drip emails. New articles go into the blog archive, sorted by topic.</p>
       </div>
       <div class="flex flex-wrap gap-3">
@@ -1237,25 +1239,16 @@ if (content && midCtaBeforeId) {
 </style>
 
 <script>
-document.querySelector('.copy-link')?.addEventListener('click', copyToClipboard);
-function copyToClipboard() {
-  const url = window.location.href;
-  navigator.clipboard.writeText(url).then(() => {
-    const button = document.querySelector('.copy-link');
-    const originalText = button.innerHTML;
-    button.innerHTML = '✓ Copied!';
-    setTimeout(() => {
-      button.innerHTML = originalText;
-    }, 2000);
-  }).catch(() => {
-    alert('Failed to copy URL');
-    
-    const button = document.querySelector('.copy-link');
-    const originalText = button.innerHTML;
-    button.innerHTML = '✓ Copied!';
-    setTimeout(() => {
-      button.innerHTML = originalText;
-    }, 2000);
+const shareLink = document.querySelector<HTMLButtonElement>('#article-reading .copy-link');
+const copyResult = document.querySelector<HTMLElement>('#article-reading [data-copy-result]');
+if (shareLink && copyResult) {
+  shareLink.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      copyResult.textContent = 'Copied!';
+    } catch {
+      copyResult.textContent = 'Copy the link from your address bar.';
+    }
   });
 }
 // Re-execute inline scripts injected via set:html so widgets initialize properly
