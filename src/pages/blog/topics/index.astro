@@ -1,4 +1,5 @@
 ---
+import '../../../components/bf/editorial/reading.css';
 import BlogSummary from '../../../components/bf/BlogSummary.astro';
 import MainLayout from '../../../layouts/MainLayout.astro';
 import LegacyHeader from '../../../components/LegacyHeader.astro';
@@ -8,13 +9,12 @@ import Breadcrumbs from '../../../components/bf/Breadcrumbs.astro';
 import Button from '../../../components/bf/Button.astro';
 import HeroTrust from '../../../components/bf/HeroTrust.astro';
 import Section from '../../../components/bf/Section.astro';
-import { autoGrid, container, eyebrowDark, h2, label } from '../../../components/bf/classes';
+import { eyebrowDark } from '../../../components/bf/classes';
 import ContactBand from '../../../components/bf/ContactBand.astro';
 import { getAllBlogPosts } from '../../../lib/contentful.js';
 import { topicSections } from '../../../lib/blogDisplay.js';
 
 const topics = topicSections(await getAllBlogPosts(), 3);
-const tones: Record<string, string> = { white: 'bg-white text-ink', tint: 'bg-tint text-ink', dark: 'bg-ink text-white' };
 ---
 
 <MainLayout
@@ -39,7 +39,7 @@ const tones: Record<string, string> = { white: 'bg-white text-ink', tint: 'bg-ti
   </BlogSummary>
   <div class="topic-main">
     <Section tone="dark" pad="py-12">
-      <nav class="topic-jump flex flex-col gap-4" aria-label="Topics on this page">
+      <nav id="topic-directory" class="topic-jump flex flex-col gap-4" aria-label="Topics on this page">
         <p class:list={['m-0', eyebrowDark]}>Jump to a topic</p>
         <ul class="m-0 flex list-none flex-wrap gap-2 p-0">
           {topics.map((topic) => (
@@ -50,28 +50,29 @@ const tones: Record<string, string> = { white: 'bg-white text-ink', tint: 'bg-ti
         </ul>
       </nav>
     </Section>
-    {topics.map((topic, i) => {
-      const tone = ['tint', 'white', 'dark'][i % 3];
-      const dark = tone === 'dark';
-      return (
-        <section class:list={['topic-section scroll-mt-28', tones[tone]]} id={topic.slug}>
-          <div class:list={[container, 'flex flex-col gap-6 py-16']}>
-            <div class="flex flex-wrap items-baseline justify-between gap-3">
-              <h2 class:list={[h2, dark ? 'text-white' : 'text-ink']}>{topic.label}</h2>
-              <p class:list={['m-0', dark ? eyebrowDark : label]}>{topic.posts.length} articles</p>
-            </div>
-            <ul class="topic-articles m-0 grid list-none gap-3 p-0" style={autoGrid(300)}>
-              {topic.posts.map((post) => (
-                dark
-                  ? <li><a href={`/blog/${post.slug}/`} class="flex h-full min-h-11 items-center justify-between gap-3 rounded-[14px] border border-white/15 bg-white/5 p-[18px] text-[15px] font-semibold text-white no-underline transition duration-200 hover:-translate-y-[3px] hover:border-forge">{post.title}<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-glow"><path d="M4 12L12 4M6 4h6v6" /></svg></a></li>
-                  : <li><a href={`/blog/${post.slug}/`} class="flex h-full min-h-11 items-center justify-between gap-3 rounded-[14px] border border-line bg-white p-[18px] text-[15px] font-semibold text-ink no-underline transition duration-200 hover:-translate-y-[3px] hover:border-forge">{post.title}<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-ember"><path d="M4 12L12 4M6 4h6v6" /></svg></a></li>
-              ))}
-            </ul>
+    {topics.map((topic) => (
+      <section class="topic-section" id={topic.slug} aria-labelledby={`heading-${topic.slug}`}>
+        <div class="ed-topic-group">
+          <div class="ed-topic-heading">
+            <p>{topic.posts.length} articles</p>
+            <h2 id={`heading-${topic.slug}`}><span>{topic.label}</span></h2>
+            <a href="#topic-directory">Back to topics <span aria-hidden="true">↑</span></a>
           </div>
-        </section>
-      );
-    })}
-    <Section tone={['tint', 'white', 'dark'][(topics.length - 1) % 3] === 'white' ? 'tint' : 'white'} pad="py-12">
+          <ul class="topic-articles">
+            {topic.posts.map((post, j) => (
+              <li>
+                <a href={`/blog/${post.slug}/`}>
+                  <span class="ed-issue" aria-hidden="true">{String(j + 1).padStart(2, '0')}</span>
+                  {post.title}
+                  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M6 4h6v6" /></svg>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    ))}
+    <Section tone="white" pad="py-12">
       <nav class="topic-next" aria-label="More articles">
         <Button href="/blog/" variant="ghost">Browse all articles</Button>
       </nav>

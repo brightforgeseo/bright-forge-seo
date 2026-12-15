@@ -14,8 +14,8 @@ const tones = {
   dark: 'border-white/15 bg-white/5',
 };
 ---
-<div class:list={['flex flex-col gap-2.5 rounded-[14px] border p-[22px] transition duration-200', tones[tone]]}>
-  {kicker && <p class:list={['m-0 font-display text-sm font-bold', tone === 'dark' ? 'text-glow' : 'text-ember']}>{kicker}</p>}
+<div data-ed-tile class:list={['flex flex-col gap-2.5 rounded-[14px] border p-[22px] transition duration-200', tones[tone]]}>
+  {kicker && <p class:list={['ed-index m-0 font-display text-sm font-bold', tone === 'dark' ? 'text-glow' : 'text-ember']}>{kicker}</p>}
   <h3 class:list={['m-0 font-display text-xl font-bold leading-tight', tone === 'dark' ? 'text-white' : 'text-ink']}>{title}</h3>
   {text && <p class:list={['m-0 text-[15px] leading-[1.55] [&_a]:font-semibold [&_a]:underline', tone === 'dark' ? 'text-mist [&_a]:text-white' : 'text-ink-soft [&_a]:text-ember']} set:html={text} />}
 </div>

@@ -10,6 +10,15 @@ import HeroTrust from '../components/bf/HeroTrust.astro';
 import AnswerFirst from '../components/bf/AnswerFirst.astro';
 import '../styles/bf-legal.css';
 
+const chapters = [
+  ['who-writes-and-who-checks', 'Who writes and who checks'],
+  ['what-we-use-as-evidence', 'What we use as evidence'],
+  ['how-we-talk-about-results', 'How we talk about results'],
+  ['what-we-will-not-publish', 'What we will not publish'],
+  ['how-this-site-is-maintained', 'How this site is maintained'],
+  ['how-ai-is-used-in-our-writing', 'How AI is used in our writing'],
+];
+
 ---
 
 <MainLayout
@@ -54,18 +63,31 @@ import '../styles/bf-legal.css';
     relatedLabel="See the standard applied"
   />
 
-  <section class="editorial-body bg-tint">
-    <div class="bf-legal mx-auto grid w-full max-w-[1200px] gap-4 px-6 py-[72px]" style="grid-template-columns:repeat(auto-fit,minmax(min(460px,100%),1fr))">
-      <div class="block flex flex-col rounded-[14px] border border-tint-line bg-white p-7">
-        <p class="m-0 mb-2 font-display text-sm font-bold text-ember">01</p>
-        <h2>Who writes and who checks</h2>
+  <section class="editorial-body ed-document">
+    <nav class="ed-outline" aria-label="On this page" data-reading-index>
+      <details open>
+        <summary>
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 4h2m3 0h11M2 10h2m3 0h11M2 16h2m3 0h11"/></svg>
+          On this page
+        </summary>
+        <ol>
+          {chapters.map(([id, title], index) => (
+            <li><a href={`#${id}`}><span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>{title}</a></li>
+          ))}
+        </ol>
+      </details>
+    </nav>
+    <div class="bf-legal">
+      <div class="ed-standard">
+        <p class="ed-standard-number">01</p>
+        <h2 id="who-writes-and-who-checks" tabindex="-1">Who writes and <span>who checks</span></h2>
         <p>Public pages and client recommendations are written by the people named on our <a href="/about-us/">about page</a>. Strategy sits with Ben Lowe. Campaign delivery is run by the in-house team in Quezon City, including Jani A. Cañonero and Jewe O. Manalo. Senior review happens before a recommendation is treated as ready to implement.</p>
         <p>Blog posts carry a named author, not a generic agency byline, so a reader can see who is accountable for the advice.</p>
       </div>
 
-      <div class="block flex flex-col rounded-[14px] border border-tint-line bg-white p-7">
-        <p class="m-0 mb-2 font-display text-sm font-bold text-ember">02</p>
-        <h2>What we use as evidence</h2>
+      <div class="ed-standard">
+        <p class="ed-standard-number">02</p>
+        <h2 id="what-we-use-as-evidence" tabindex="-1">What we use <span>as evidence</span></h2>
         <ul>
           <li>Google Search Console for queries, pages, coverage and crawl issues.</li>
           <li>Ranking software for tracked terms, with the engine and location stated.</li>
@@ -75,16 +97,16 @@ import '../styles/bf-legal.css';
         <p>If a channel was not set up by us, we say so. A tracking gap is not treated as an SEO delivery failure, and it is not filled with made-up conversions.</p>
       </div>
 
-      <div class="block flex flex-col rounded-[14px] border border-tint-line bg-white p-7">
-        <p class="m-0 mb-2 font-display text-sm font-bold text-ember">03</p>
-        <h2>How we talk about results</h2>
+      <div class="ed-standard">
+        <p class="ed-standard-number">03</p>
+        <h2 id="how-we-talk-about-results" tabindex="-1">How we talk <span>about results</span></h2>
         <p>Our case studies include named businesses and anonymized examples. Read each case for the problem, work described, source and comparison limits. Search clicks, tracked events and confirmed inquiries are different measures; a published name or domain does not validate the numbers.</p>
         <p>We do not claim guaranteed rankings, guaranteed AI Overview inclusion, or guaranteed citations in ChatGPT, Gemini, Perplexity or Copilot. Those systems choose sources. We can improve eligibility. We cannot sell inclusion.</p>
       </div>
 
-      <div class="block flex flex-col rounded-[14px] border border-tint-line bg-white p-7">
-        <p class="m-0 mb-2 font-display text-sm font-bold text-ember">04</p>
-        <h2>What we will not publish</h2>
+      <div class="ed-standard">
+        <p class="ed-standard-number">04</p>
+        <h2 id="what-we-will-not-publish" tabindex="-1">What we will <span>not publish</span></h2>
         <ul>
           <li>Invented clients, quotes, rankings, traffic, leads or revenue.</li>
           <li>Public rate cards or package prices.</li>
@@ -94,16 +116,16 @@ import '../styles/bf-legal.css';
         </ul>
       </div>
 
-      <div class="block flex flex-col rounded-[14px] border border-tint-line bg-white p-7">
-        <p class="m-0 mb-2 font-display text-sm font-bold text-ember">05</p>
-        <h2>How this site is maintained</h2>
+      <div class="ed-standard">
+        <p class="ed-standard-number">05</p>
+        <h2 id="how-this-site-is-maintained" tabindex="-1">How this site <span>is maintained</span></h2>
         <p>Service pages, this standards page and named author profiles are part of the same record. Contact details, the Quezon City address and the company LinkedIn profile are kept consistent so a person or a search system can tell who runs the work.</p>
         <p>If you want the same standard applied to your own site, start with an <a href="/seo-audit-services/">SEO audit</a> or the <a href="/contact/">contact form</a>.</p>
       </div>
 
-      <div class="block flex flex-col rounded-[14px] border border-tint-line bg-white p-7">
-        <p class="m-0 mb-2 font-display text-sm font-bold text-ember">06</p>
-        <h2>How AI is used in our writing</h2>
+      <div class="ed-standard">
+        <p class="ed-standard-number">06</p>
+        <h2 id="how-ai-is-used-in-our-writing" tabindex="-1">How AI is used in <span>our writing</span></h2>
         <p>AI may assist with organizing research or drafting, but it is not evidence for a claim and it does not sign anything off. A person edits every draft. Unresolved product, technical or regulated claims on a client's pages go to that client's nominated subject specialist.</p>
         <p>The same rule applies to this site: blog posts carry a named author linked to a profile page, so a reader can see who is accountable for the advice.</p>
       </div>
@@ -113,4 +135,8 @@ import '../styles/bf-legal.css';
   <ContactBand />
   <Footer />
 </MainLayout>
+
+<script>
+  import '../components/bf/editorial/company';
+</script>
 

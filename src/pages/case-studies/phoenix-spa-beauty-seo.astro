@@ -70,7 +70,7 @@ const proofItems = caseProofItems(chartableResults(caseStudyData.results), `Sear
   <CaseAnswer label="In one paragraph" answer={"Phoenix (phoenixbrighton.co.uk) is a spa in Brighton and Hove offering massages, facials and vegan treatments. Across two six-month windows, clicks rose about 70%, from 5,570 to 9,480. Average position and CTR both weakened over the same period, which we show rather than hide. Search Console tracks searches. It does not see booked appointments."} />
 
   <!-- Key Metrics Section -->
-  <Section pad="pt-2 pb-14">
+  <Section data-case-part="facts" pad="pt-2 pb-14">
     <div class="flex flex-col gap-5">
       <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {caseStudyData.keyMetrics.map((metric) => (
@@ -85,7 +85,7 @@ const proofItems = caseProofItems(chartableResults(caseStudyData.results), `Sear
   </Section>
 
   <!-- Hero Image Section -->
-  <Section pad="pt-0 pb-14">
+  <Section data-case-part="report" pad="pt-0 pb-14">
     <div class="flex flex-col gap-5">
       <div class="flex flex-col gap-3 overflow-hidden rounded-[18px] border border-tint-line bg-white p-2.5 [&_img]:block [&_img]:h-auto [&_img]:w-full [&_img]:rounded-xl [&_p]:px-2 [&_p]:pb-1 [&_p]:text-sm [&_p]:text-ink-mute">
         <img src={caseStudyData.heroImage} alt={`${caseStudyData.client} Performance Dashboard`} />
@@ -94,7 +94,7 @@ const proofItems = caseProofItems(chartableResults(caseStudyData.results), `Sear
   </Section>
 
   <!-- Challenge Section -->
-  <Section>
+  <Section data-case-part="context">
     <div class="flex flex-col gap-5">
       <h2 class="section-title m-0 max-w-[780px] font-display text-[clamp(28px,2.8vw,38px)] font-bold leading-[1.1] tracking-[-0.02em] text-ink text-balance [&_span]:text-forge-deep">The <span>booking decision</span></h2>
       <p class="m-0 max-w-[780px] text-[17px] leading-[1.6] text-ink-soft">{caseStudyData.challenge}</p>
@@ -103,7 +103,7 @@ const proofItems = caseProofItems(chartableResults(caseStudyData.results), `Sear
   </Section>
 
   <!-- Solution Section -->
-  <Section tone="tint">
+  <Section data-case-part="context" tone="tint">
     <div class="flex flex-col gap-5">
       <h2 class="section-title m-0 max-w-[780px] font-display text-[clamp(28px,2.8vw,38px)] font-bold leading-[1.1] tracking-[-0.02em] text-ink text-balance [&_span]:text-forge-deep">Reading the <span>comparison</span></h2>
       <p class="m-0 max-w-[780px] text-[17px] leading-[1.6] text-ink-soft">{caseStudyData.solution}</p>
@@ -112,7 +112,7 @@ const proofItems = caseProofItems(chartableResults(caseStudyData.results), `Sear
   </Section>
 
   <!-- Strategy Section -->
-  <Section>
+  <Section data-case-part="plan">
     <div class="flex flex-col gap-5">
       <h2 class="section-title m-0 max-w-[780px] font-display text-[clamp(28px,2.8vw,38px)] font-bold leading-[1.1] tracking-[-0.02em] text-ink text-balance [&_span]:text-forge-deep">Recommended <span>booking-path checks</span></h2>
 
@@ -131,7 +131,7 @@ const proofItems = caseProofItems(chartableResults(caseStudyData.results), `Sear
   </Section>
 
   <!-- Results Section -->
-  <Section tone="tint" id="results">
+  <Section data-case-part="comparison" tone="tint" id="results">
     <div class="flex flex-col gap-5">
       <h2 class="section-title m-0 max-w-[780px] font-display text-[clamp(28px,2.8vw,38px)] font-bold leading-[1.1] tracking-[-0.02em] text-ink text-balance [&_span]:text-forge-deep"><span>Six months against six</span></h2>
       <p class="comparison-scope-note m-0 max-w-[780px] text-sm leading-[1.6] text-ink-mute">Source: the published Search Console comparison image. Its selectors show Last 6 months and Previous 6 months. Exact calendar dates and country/search filters are not visible, so these figures are not presented as a country-filtered series or a booking result.</p>
@@ -162,7 +162,7 @@ const proofItems = caseProofItems(chartableResults(caseStudyData.results), `Sear
   </Section>
 
   <!-- Key Takeaways Section -->
-  <Section tone="dark">
+  <Section data-case-part="conclusions" tone="dark">
     <div class="flex flex-col gap-5 [&_.section-title]:text-white [&_.section-title_span]:text-glow">
       <h2 class="section-title m-0 max-w-[780px] font-display text-[clamp(28px,2.8vw,38px)] font-bold leading-[1.1] tracking-[-0.02em] text-ink text-balance [&_span]:text-forge-deep"><span>What a spa owner should take from this</span></h2>
 

@@ -2,7 +2,6 @@
 // Tickable list of problems with a running count and a CTA. The ticked labels
 // are saved for the contact form to pre-fill (see ContactForm.astro).
 import Button from './Button.astro';
-import { autoGrid } from './classes';
 interface Props {
   items: string[];
   idleLabel?: string;
@@ -10,23 +9,62 @@ interface Props {
 }
 const { items, idleLabel = 'Tick the ones that sound familiar.', cta } = Astro.props;
 ---
-<bf-checklist class="flex flex-col gap-9">
-  <div class="grid gap-2.5" style={autoGrid(300)}>
-    {items.map((label) => (
-      <button type="button" data-check aria-pressed="false" class="group flex min-h-[58px] cursor-pointer items-center gap-3 rounded-xl border border-[#E9CFC0] bg-white px-4 py-2.5 text-left text-[15px] font-medium leading-snug text-ink transition aria-pressed:border-forge">
-        <span aria-hidden="true" class="flex size-[22px] flex-none items-center justify-center rounded-md border-2 border-[#8A7466] bg-white transition group-aria-pressed:border-forge group-aria-pressed:bg-forge">
-          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5l2.5 2.5L10 3.5" /></svg>
+<bf-checklist class="ed-issues">
+  <div class="issue-list">
+    {items.map(label => (
+      <button type="button" data-check aria-pressed="false">
+        <span aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5l2.5 2.5L10 3.5" /></svg>
         </span>
         <span>{label}</span>
       </button>
     ))}
   </div>
-  <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
-    <p data-count aria-live="polite" class="m-0 font-display text-xl font-bold text-ink">{idleLabel}</p>
+  <div class="issue-summary">
+    <div>
+      <p data-count aria-live="polite">{idleLabel}</p>
+      <div class="meter" aria-hidden="true"><span></span></div>
+    </div>
+    <button class="clear" type="button" disabled>Clear selection</button>
     <Button href={cta.href}>{cta.label}</Button>
   </div>
 </bf-checklist>
-
 <script>
   import './scripts/interactions';
+  document.querySelectorAll<HTMLElement>('bf-checklist.ed-issues').forEach(list => {
+    const clear = list.querySelector<HTMLButtonElement>('.clear')!;
+    const total = list.querySelectorAll('[data-check]').length;
+    const selected = () => list.querySelectorAll<HTMLButtonElement>('[data-check][aria-pressed="true"]');
+    list.addEventListener('click', () => {
+      const count = selected().length;
+      clear.disabled = count === 0;
+      list.style.setProperty('--progress', (100 * count / total) + '%');
+    });
+    clear.addEventListener('click', () => {
+      const picked = selected();
+      picked.forEach(button => button.click());
+      picked[0]?.focus();
+    });
+  });
 </script>
+<style>
+  .ed-issues { display:block; }
+  .issue-list { display:grid; grid-template-columns:1fr 1fr; column-gap:2.5rem; }
+  .ed-issues button { cursor:pointer; font-size:1rem; font-weight:520; letter-spacing:-.018em; background:none; }
+  .ed-issues [data-check] { display:flex; align-items:center; gap:.95rem; text-align:left; padding:1.05rem .7rem; line-height:1.45; border:0; border-top:1px solid var(--ed-line); color:var(--ed-ink); }
+  .ed-issues [data-check] span:first-child { border:1.5px solid #84867d; border-radius:6px; flex:none; width:1.5rem; height:1.5rem; display:grid; place-items:center; }
+  .ed-issues [data-check] svg { visibility:hidden; }
+  .ed-issues [data-check]:hover span:first-child { border-color:var(--ed-orange); }
+  .ed-issues [aria-pressed=true] { background:#ffefe7; }
+  .ed-issues [aria-pressed=true] span:first-child { background:var(--ed-orange); border-color:var(--ed-orange); }
+  .ed-issues [aria-pressed=true] svg { visibility:visible; }
+  .issue-summary { display:flex; gap:1.35rem; flex-wrap:wrap; align-items:center; background:#191a17; color:white; padding:clamp(1rem,2.2vw,2rem); border-radius:1rem; margin-top:1.5rem; }
+  .issue-summary>div { flex:1 1 20rem; }
+  .issue-summary p { margin:0; font-size:1.125rem; letter-spacing:-.026em; font-weight:600; }
+  .issue-summary .clear { padding:.75rem 0; text-decoration:underline; text-underline-offset:4px; font-size:.94rem; border:0; color:inherit; }
+  .issue-summary .clear:disabled { opacity:.55; cursor:default; }
+  .meter { height:4px; margin-top:.8rem; max-width:28rem; background:#494a44; }
+  .meter span { display:block; height:100%; background:var(--ed-orange); width:var(--progress,0); }
+  @media(prefers-reduced-motion:no-preference){.meter span{ transition:width .18s ease; }}
+  @media(max-width:740px){ .issue-list { grid-template-columns:1fr; } .issue-summary { gap:.8rem; } }
+</style>

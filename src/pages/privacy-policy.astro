@@ -7,6 +7,18 @@ import PageHero from '../components/bf/PageHero.astro';
 import Breadcrumbs from '../components/bf/Breadcrumbs.astro';
 import HeroTrust from '../components/bf/HeroTrust.astro';
 import '../styles/bf-legal.css';
+
+const chapters = [
+  ['information-we-collect', 'Information We Collect'],
+  ['how-we-use-your-information', 'How We Use Your Information'],
+  ['sharing-of-information', 'Sharing of Information'],
+  ['data-security', 'Data Security'],
+  ['cookies-and-tracking-technologies', 'Cookies and Tracking Technologies'],
+  ['third-party-links', 'Third-Party Links'],
+  ['your-rights', 'Your Rights'],
+  ['changes-to-this-policy', 'Changes to This Policy'],
+  ['contact-information', 'Contact Information'],
+];
 ---
 
 <MainLayout bf title="Privacy Policy | Bright Forge SEO" description="Learn how Bright Forge SEO Agency collects, uses, and protects your data. We safeguard your privacy when you visit our site or use our services.">
@@ -22,15 +34,28 @@ import '../styles/bf-legal.css';
   </PageHero>
 
   <!-- Privacy Policy Content -->
-  <section class="privacy-content bg-white">
-    <div class="bf-legal mx-auto w-full max-w-[820px] px-6 pb-[72px] pt-4">
+  <section class="privacy-content ed-document">
+    <nav class="ed-outline" aria-label="On this page" data-reading-index>
+      <details open>
+        <summary>
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 4h2m3 0h11M2 10h2m3 0h11M2 16h2m3 0h11"/></svg>
+          On this page
+        </summary>
+        <ol>
+          {chapters.map(([id, title], index) => (
+            <li><a href={`#${id}`}><span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>{title}</a></li>
+          ))}
+        </ol>
+      </details>
+    </nav>
+    <div class="bf-legal">
       <div class="intro-text">
         <p>At Bright Forge SEO Agency ("we," "our," or "us"), we value your privacy and are committed to protecting your personal information. This Privacy Policy outlines how we collect, use, disclose, and safeguard your information when you visit our website or use our services. By accessing our website or using our services, you agree to the terms outlined in this policy.</p>
       </div>
 
       <!-- Section 1: Information We Collect -->
       <div class="policy-section">
-        <h2>1. <span>Information We Collect</span></h2>
+        <h2 id="information-we-collect" tabindex="-1">1. <span>Information We Collect</span></h2>
         <p>We may collect the following types of information from you:</p>
         
         <div class="info-grid">
@@ -65,7 +90,7 @@ import '../styles/bf-legal.css';
 
       <!-- Section 2: How We Use Your Information -->
       <div class="policy-section">
-        <h2>2. <span>How We Use Your Information</span></h2>
+        <h2 id="how-we-use-your-information" tabindex="-1">2. <span>How We Use Your Information</span></h2>
         <p>We use your information for the following purposes:</p>
         
         <div class="usage-grid">
@@ -94,7 +119,7 @@ import '../styles/bf-legal.css';
 
       <!-- Section 3: Sharing of Information -->
       <div class="policy-section">
-        <h2>3. <span>Sharing of Information</span></h2>
+        <h2 id="sharing-of-information" tabindex="-1">3. <span>Sharing of Information</span></h2>
         <p>We do not sell, trade, or rent your personal information to third parties. However, we may share your information in the following situations:</p>
         
         <div class="sharing-cards">
@@ -118,7 +143,7 @@ import '../styles/bf-legal.css';
 
       <!-- Section 4: Data Security -->
       <div class="policy-section">
-        <h2>4. <span>Data Security</span></h2>
+        <h2 id="data-security" tabindex="-1">4. <span>Data Security</span></h2>
         <div class="security-card">
           <div class="security-icon">
             <i class="fas fa-shield-alt"></i>
@@ -131,7 +156,7 @@ import '../styles/bf-legal.css';
 
       <!-- Section 5: Cookies and Tracking Technologies -->
       <div class="policy-section">
-        <h2>5. <span>Cookies and Tracking Technologies</span></h2>
+        <h2 id="cookies-and-tracking-technologies" tabindex="-1">5. <span>Cookies and Tracking Technologies</span></h2>
         <div class="cookies-card">
           <div class="cookies-icon">
             <i class="fas fa-cookie-bite"></i>
@@ -144,7 +169,7 @@ import '../styles/bf-legal.css';
 
       <!-- Section 6: Third-Party Links -->
       <div class="policy-section">
-        <h2>6. <span>Third-Party Links</span></h2>
+        <h2 id="third-party-links" tabindex="-1">6. <span>Third-Party Links</span></h2>
         <div class="links-card">
           <div class="links-icon">
             <i class="fas fa-external-link-alt"></i>
@@ -157,7 +182,7 @@ import '../styles/bf-legal.css';
 
       <!-- Section 7: Your Rights -->
       <div class="policy-section">
-        <h2>7. <span>Your Rights</span></h2>
+        <h2 id="your-rights" tabindex="-1">7. <span>Your Rights</span></h2>
         <p>You have the following rights regarding your personal information:</p>
         
         <div class="rights-grid">
@@ -199,7 +224,7 @@ import '../styles/bf-legal.css';
 
       <!-- Section 8: Changes to This Policy -->
       <div class="policy-section">
-        <h2>8. <span>Changes to This Policy</span></h2>
+        <h2 id="changes-to-this-policy" tabindex="-1">8. <span>Changes to This Policy</span></h2>
         <div class="changes-card">
           <div class="changes-icon">
             <i class="fas fa-sync-alt"></i>
@@ -212,7 +237,7 @@ import '../styles/bf-legal.css';
 
       <!-- Section 9: Contact Information -->
       <div class="policy-section">
-        <h2>9. <span>Contact Information</span></h2>
+        <h2 id="contact-information" tabindex="-1">9. <span>Contact Information</span></h2>
         <div class="contact-card">
           <div class="contact-header">
             <h3>If you have any questions or concerns about this Privacy Policy, please contact us:</h3>
@@ -244,4 +269,8 @@ import '../styles/bf-legal.css';
   <ContactBand />
   <Footer slot="footer" />
 </MainLayout>
+
+<script>
+  import '../components/bf/editorial/company';
+</script>
 

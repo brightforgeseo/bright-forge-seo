@@ -1,7 +1,7 @@
 ---
 // Article "Quick Navigation": the bundle's Toc, keeping every heading the old list
 // linked to (H2, H3 and H4, with the same ids) and indenting the lower levels.
-import { label } from './classes';
+
 interface Props {
   title?: string;
   headings: { id: string; title: string; level: number }[];
@@ -9,14 +9,22 @@ interface Props {
 const { title = 'Quick Navigation', headings } = Astro.props;
 const top = Math.min(...headings.map((h) => h.level));
 ---
-<bf-toc class="flex flex-col gap-0.5 lg:sticky lg:top-24 lg:max-h-[calc(100vh-120px)] lg:overflow-y-auto lg:pr-2">
-  <p class:list={['m-0 pb-2', label]}>{title}</p>
-  <nav aria-label={title}>
-    <ul class="m-0 flex list-none flex-col gap-0.5 p-0">
+<bf-toc class="ed-contents">
+  <div class="ed-contents-top">
+    <p>{title}</p>
+    <span class="ed-position" hidden aria-hidden="true"></span>
+  </div>
+  <progress max="100" value="0" aria-label="Article reading progress" hidden></progress>
+  <button type="button" aria-expanded="true" aria-controls="article-chapters" hidden>
+    <span>{title}</span>
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg>
+  </button>
+  <nav id="article-chapters" aria-label={title}>
+    <ul>
       {headings.map((h, i) => (
-        <li style={h.level > top ? `padding-left:${(h.level - top) * 18}px` : undefined}>
-          <a href={`#${h.id}`} aria-current={i === 0 ? 'true' : 'false'} class:list={['group flex items-start gap-2.5 py-1.5 leading-snug text-ink-soft no-underline hover:text-ember aria-[current=true]:font-semibold aria-[current=true]:text-ink', h.level > top ? 'text-sm' : 'text-[15px]']}>
-            <span aria-hidden="true" class:list={['mt-[7px] flex-none rounded-full bg-line-strong group-aria-[current=true]:bg-forge', h.level > top ? 'size-1.5' : 'size-2']}></span>
+        <li style={h.level > top ? `padding-left:${(h.level - top) * 15}px` : undefined}>
+          <a href={`#${h.id}`} aria-current={i === 0 ? 'true' : 'false'} class:list={{ 'ed-subchapter': h.level > top }}>
+            <span aria-hidden="true"></span>
             <span>{h.title}</span>
           </a>
         </li>
@@ -24,7 +32,64 @@ const top = Math.min(...headings.map((h) => h.level));
     </ul>
   </nav>
 </bf-toc>
-
 <script>
   import './scripts/interactions';
+  const toc = document.querySelector<HTMLElement>('bf-toc.ed-contents');
+  const prose = document.querySelector<HTMLElement>('#article-reading .content-body');
+  if (toc && prose) {
+    const meter = toc.querySelector('progress')!;
+    const position = toc.querySelector<HTMLElement>('.ed-position')!;
+    const top = toc.querySelector<HTMLElement>('.ed-contents-top')!;
+    const button = toc.querySelector('button')!;
+    const chapters = toc.querySelector('nav')!;
+    const phone = matchMedia('(max-width: 980px)');
+    const show = (open: boolean) => {
+      chapters.hidden = !open;
+      button.setAttribute('aria-expanded', String(open));
+    };
+    function adapt() {
+      show(!phone.matches);
+      button.hidden = !phone.matches;
+      top.hidden = phone.matches;
+    }
+    button.addEventListener('click', () => show(chapters.hidden));
+    chapters.addEventListener('click', (event) => {
+      if (phone.matches && (event.target as Element).closest('a')) show(false);
+    });
+    phone.addEventListener('change', adapt);
+    adapt();
+
+    // Existing bf-toc tracks the current heading. Keep that link in view
+    // without moving the document or taking focus from a keyboard user.
+    new MutationObserver(() => {
+      if (phone.matches || chapters.matches(':hover, :focus-within')) return;
+      const link = chapters.querySelector('[aria-current="true"]');
+      if (!link) return;
+      const item = link.getBoundingClientRect();
+      const list = chapters.getBoundingClientRect();
+      if (item.top < list.top || item.bottom > list.bottom) {
+        chapters.scrollTop += item.top - list.top - list.height / 3;
+      }
+    }).observe(chapters, { attributes: true, attributeFilter: ['aria-current'], subtree: true });
+
+    let pending = false;
+    const update = () => {
+      if (pending) return;
+      pending = true;
+      requestAnimationFrame(() => {
+        pending = false;
+        const box = prose.getBoundingClientRect();
+        const range = Math.max(1, box.height - window.innerHeight + 220);
+        const percentage = Math.min(100, Math.max(0, Math.round((120 - box.top) / range * 100)));
+        if (meter.value !== percentage || !position.textContent) {
+          meter.value = percentage;
+          position.textContent = percentage + '%';
+        }
+      });
+    };
+    position.hidden = meter.hidden = false;
+    addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', update);
+    update();
+  }
 </script>

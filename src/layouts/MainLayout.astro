@@ -16,6 +16,7 @@ import '../styles/light-theme.css';
 import '../styles/force-black-breadcrumbs.css'; // Global CSS override for black breadcrumb text
 import '../styles/premium.css'; // Release 3 design layer: type scale, rhythm, depth, polish (loaded last)
 import '../styles/bf-effects.css';
+import '../components/bf/editorial/base.css';
 import ActionBar from '../components/ActionBar.astro'; // Shared call / review bar (also used by blog posts)
 // REMOVED critical.css and red-theme.css - they were overriding hero gradients
 
@@ -260,7 +261,7 @@ const isHome = Astro.url.pathname === '/';
   </head>
   <body class="text-brand-text bg-[#ffffff] min-h-screen flex flex-col">
     <slot name="header" />
-    <main class="flex-1" data-bf={bf ? '' : undefined}>
+    <main class="flex-1" data-editorial={Astro.url.pathname === '/' ? undefined : ''} data-bf={bf ? '' : undefined}>
       <slot />
     </main>
     <slot name="footer" />
