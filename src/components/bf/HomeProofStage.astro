@@ -2,6 +2,7 @@
 // Home hero, lower part: the bundle's client switcher and wide proof chart (from HomeHero.astro),
 // placed at the foot of the existing hero so the globe, headline, copy and buttons stay as they are.
 // Figures come from src/lib/bfProof.ts (published case studies). The curve is stylised.
+import GridSpotlight from './GridSpotlight.astro';
 import ProofStage from './ProofStage.astro';
 import { container, eyebrow as eb, label } from './classes';
 import type { ProofItem } from './scripts/proof';
@@ -12,9 +13,7 @@ const { items } = Astro.props;
 const first = items[0];
 ---
 <bf-spotlight class="relative block overflow-hidden bg-white text-ink">
-  <div aria-hidden="true" class="bf-grid pointer-events-none absolute inset-0 opacity-45"></div>
-  <div aria-hidden="true" class="bf-grid bf-spot pointer-events-none absolute inset-0"></div>
-  <div aria-hidden="true" class="bf-glow pointer-events-none absolute inset-0"></div>
+  <GridSpotlight />
   <bf-proof data-variant="wide" data-items={JSON.stringify(items)} class:list={[container, 'relative flex flex-col gap-4 pb-10 pt-10']} aria-labelledby="home-proof-title">
     <div class="flex flex-wrap items-start gap-x-10 gap-y-8">
       <div class="flex min-w-0 flex-[1_1_560px] flex-col gap-3">

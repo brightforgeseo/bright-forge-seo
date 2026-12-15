@@ -6,6 +6,7 @@ import '../styles/bf-effects.css';
 import AnalyticsScope from './AnalyticsScope.astro';
 import HeroTrust from './bf/HeroTrust.astro';
 import HomeHero from './bf/HomeHero.astro';
+import GridSpotlight from './bf/GridSpotlight.astro';
 import ProofResults from './bf/ProofResults.astro';
 import Breadcrumbs from './bf/Breadcrumbs.astro';
 import Button from './bf/Button.astro';
@@ -273,10 +274,11 @@ if (content && midCtaBeforeId) {
   </HomeHero>
 
   <!-- Article Content: navigation beside the article on wide screens, above it on phones -->
-  <section class="article-content" id="article-reading">
+  <section class="article-content bf-spot-host" id="article-reading">
+    <GridSpotlight variant="section" />
     <div class:list={[container, 'flex flex-wrap items-start gap-x-16 gap-y-8 pb-16 pt-12']}>
       {tableOfContents && tableOfContents.length > 0 && (
-        <aside class="table-of-contents-bf w-full min-w-0 rounded-[14px] border border-line bg-white p-5 lg:w-auto lg:min-w-60 lg:flex-[0_1_300px] lg:border-0 lg:p-0">
+        <aside class="table-of-contents-bf w-full min-w-0 rounded-[14px] border border-line bg-white p-5 lg:w-auto lg:min-w-60 lg:flex-[0_1_300px] lg:border-0 lg:bg-transparent lg:p-0">
           <BlogToc headings={tableOfContents} />
         </aside>
       )}
