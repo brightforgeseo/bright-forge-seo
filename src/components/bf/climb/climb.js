@@ -1,4 +1,4 @@
-// One custom element per page. Keep listeners local to it and release audio on navigation.
+// One custom element per page. Keep listeners local to it.
 class BrightForgeClimb extends HTMLElement {
   connectedCallback(){
     if(this.controller) return;
@@ -57,7 +57,6 @@ class BrightForgeClimb extends HTMLElement {
       if (!reduced.matches) $('.tour [aria-live]').animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'});
       if(focus || useLink) title.focus({preventScroll:true});
       if(tour.getBoundingClientRect().top<95) $('.sky').scrollIntoView({block:'start'});
-      chime(n);
     }
     $('[data-tour]').addEventListener('click',()=>showStep(0,true),{signal});
     pins.forEach((btn,n)=>btn.addEventListener('click',()=>showStep(n===current?-1:n),{signal}));
@@ -95,66 +94,6 @@ class BrightForgeClimb extends HTMLElement {
     $('.sky').addEventListener('pointerleave',()=>{pointerX=pointerY=0;scheduleMove();},{signal});
     window.addEventListener('scroll',()=>{if(window.scrollY<1000)scheduleMove();},{passive:true,signal});
 
-    // Ambient wind and soft tones are synthesised locally after the sound control is pressed.
-    let audio, master, muted=true, fadeTimer;
-    const sound = $('.audio-toggle');
-    function makeWind(){
-      const Ctx = window.AudioContext || window.webkitAudioContext;
-      audio=new Ctx();
-      master=audio.createGain();
-      master.gain.value=0;
-      master.connect(audio.destination);
-      const noise = audio.createBuffer(2,audio.sampleRate*7,audio.sampleRate);
-      for (let c=0;c<2;c++){
-        const values=noise.getChannelData(c);
-        for (let i=0;i<values.length;i++) values[i]=Math.random()*2-1;
-      }
-      [ [320,0.48,.065,130],[930,.105,.12,360],[2600,.028,.18,450] ].forEach(([freq,volume,speed,depth])=>{
-        const wind=audio.createBufferSource(), filter=audio.createBiquadFilter();
-        const gain=audio.createGain(), drift=audio.createOscillator(), level=audio.createGain();
-        wind.buffer=noise;
-        wind.loop=true;
-        gain.gain.value=volume;
-        filter.type='bandpass'; filter.frequency.value=freq; filter.Q.value=.85;
-        drift.frequency.value=speed; level.gain.value=depth;
-        drift.connect(level).connect(filter.frequency);
-        wind.connect(filter).connect(gain).connect(master);
-        drift.start(); wind.start(0,Math.random()*6);
-      });
-    }
-    function chime(n) {
-      if (!audio||muted||audio.state!=='running')return;
-      const at=audio.currentTime;
-      const note=audio.createOscillator(), gain=audio.createGain();
-      note.frequency.value=[329.63,392,493.88,659.25][n];
-      gain.gain.setValueAtTime(0,at);
-      gain.gain.linearRampToValueAtTime(.075,at+.04);
-      gain.gain.exponentialRampToValueAtTime(.00001,at+2.6);
-      note.connect(gain).connect(master);
-      note.start();note.stop(at+2.7);
-    }
-    sound.addEventListener('click',async()=>{
-      try {
-        if (!audio)makeWind();
-        clearTimeout(fadeTimer);
-        muted=!muted;
-        sound.setAttribute('aria-pressed',String(!muted));
-        $('.sound-label').textContent=muted?'Sound off':'Sound on';
-        if (!muted)await audio.resume();
-        master.gain.cancelScheduledValues(audio.currentTime);
-        master.gain.setTargetAtTime(muted?0:.46,audio.currentTime,.12);
-        if (muted) fadeTimer=setTimeout(()=>audio.suspend(),650);
-        else chime(Math.max(0,current));
-      } catch {
-        muted=true; sound.hidden=true;
-        audio?.close();
-      }
-    },{signal});
-    document.addEventListener('visibilitychange',()=>{
-      if(audio&&!muted) document.hidden ? audio.suspend() : audio.resume();
-    },{signal});
-
-    this.release = () => {clearTimeout(fadeTimer);if(audio && audio.state!=='closed')audio.close();};
     if(!planner)return;
     // The plan uses an answer from each of three questions, with an outcome specific to the business.
     const questions=[
@@ -262,7 +201,6 @@ class BrightForgeClimb extends HTMLElement {
   disconnectedCallback(){
     this.controller?.abort();
     this.controller=undefined;
-    this.release?.();
   }
 }
 if(!customElements.get('bf-climb'))customElements.define('bf-climb',BrightForgeClimb);
