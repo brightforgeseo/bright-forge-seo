@@ -3,8 +3,9 @@
 // It states in plain words what the service is, who it is for, how it works, how pricing works
 // and the usual timeline. Person structured data links to the author profile (no visible "reviewed by" claim:
 // owner did not review each page, removed 14 Dec 2026). Copy is per page; facts must already be published on the site.
-import Section from './Section.astro';
-import { eyebrow, h2 } from './classes';
+import FactIcon from './FactIcon.astro';
+import SummaryLinks from './SummaryLinks.astro';
+import './summary.css';
 import { authors } from '../../lib/authors.js';
 interface Fact { label: string; value: string }
 interface Link { label: string; href: string }
@@ -23,7 +24,7 @@ interface Props {
   eyebrow?: string;
   tone?: 'white' | 'tint';
 }
-const { title, answer, facts, related = [], relatedLabel = 'Related services', reviewer = 'ben-lowe', reviewed = '2026-12-14', id = 'short-answer', eyebrow: kicker = 'Before you read on', tone = 'white' } = Astro.props;
+const { title, answer, facts, related = [], relatedLabel = 'Related services', reviewer = 'ben-lowe', id = 'short-answer', eyebrow: kicker = 'Before you read on', tone = 'white' } = Astro.props;
 const person = authors[reviewer];
 const personLd = person && {
   '@context': 'https://schema.org',
@@ -39,29 +40,55 @@ const personLd = person && {
   workLocation: { '@type': 'Place', name: person.location },
 };
 ---
-<Section tone={tone} id={id} pad="py-14">
-  <div class="flex flex-wrap items-start gap-x-14 gap-y-8">
-    <div class="flex min-w-0 flex-[1_1_520px] flex-col gap-4">
-      <p class:list={['m-0', eyebrow]}>{kicker}</p>
-      <h2 class:list={[h2, 'text-ink [&_span]:text-forge-deep']} set:html={title} />
-      <p class="m-0 text-[19px] leading-[1.6] text-ink [&_a]:font-semibold [&_a]:underline [&_a]:underline-offset-4 hover:[&_a]:text-ember" set:html={answer} />
-      {related.length > 0 && (
-        <p class="m-0 text-[15px] leading-[1.7] text-ink-soft">
-          <span class="font-semibold text-ink">{relatedLabel}:</span>{' '}
-          {related.map((l, i) => (
-            <Fragment><a href={l.href} class="font-semibold text-ink underline underline-offset-4 hover:text-ember">{l.label}</a>{i < related.length - 1 ? ' · ' : ''}</Fragment>
-          ))}
-        </p>
-      )}
-    </div>
-    <dl class="m-0 flex min-w-0 flex-[0_1_400px] flex-col rounded-[18px] border border-line bg-tint p-6" aria-label="Key facts">
-      {facts.map((f, i) => (
-        <div class:list={['flex flex-col gap-1 py-3', i > 0 && 'border-t border-tint-line']}>
-          <dt class="text-xs font-semibold uppercase tracking-[0.14em] text-ember">{f.label}</dt>
-          <dd class="m-0 text-[15px] leading-[1.5] text-ink [&_a]:font-semibold [&_a]:underline" set:html={f.value} />
+<section data-bf id={id} class:list={['bf-brief', { 'brief-tint': tone === 'tint' }]}>
+  <div class="brief-inner mx-auto">
+    <div class="brief-columns grid items-start">
+      <div class="brief-intro min-w-0">
+        <p class="brief-kicker">{kicker}</p>
+        <h2 set:html={title} />
+        <p class="brief-copy" set:html={answer} />
+        <img class="brief-art" src="/images/climb/ridge.svg" alt="" width="600" height="145" loading="lazy" />
+      </div>
+      <bf-key-facts class="block min-w-0">
+        <div class="brief-heading flex items-center justify-between">
+          <p class="brief-label">Key facts</p>
+          <button type="button" hidden>Expand all</button>
         </div>
-      ))}
-    </dl>
+        {facts.map((fact, index) => (
+          <details open={index === 0}>
+            <summary>
+              <FactIcon label={fact.label} />
+              <span>{fact.label}</span>
+              <span class="brief-indicator" aria-hidden="true"></span>
+            </summary>
+            <p class="brief-detail" set:html={fact.value} />
+          </details>
+        ))}
+      </bf-key-facts>
+    </div>
+    <SummaryLinks label={relatedLabel} links={related} />
   </div>
   {personLd && <script type="application/ld+json" set:html={JSON.stringify(personLd)} />}
-</Section>
+</section>
+
+<script>
+  // Native disclosure controls work even before this optional shortcut loads.
+  class KeyFacts extends HTMLElement {
+    connectedCallback() {
+      const button = this.querySelector('button');
+      const items = Array.from(this.querySelectorAll('details'));
+      if (!button || items.length < 2) return;
+      const allOpen = () => items.every(item => item.open);
+      const sync = () => { button.textContent = allOpen() ? 'Collapse all' : 'Expand all'; };
+      button.onclick = () => {
+        const open = !allOpen();
+        items.forEach(item => { item.open = open; });
+        sync();
+      };
+      items.forEach(item => { item.ontoggle = sync; });
+      sync();
+      button.hidden = false;
+    }
+  }
+  if (!customElements.get('bf-key-facts')) customElements.define('bf-key-facts', KeyFacts);
+</script>

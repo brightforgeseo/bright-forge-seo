@@ -1,0 +1,267 @@
+/* The short answer, case introduction and editorial summaries share one frame. */
+section.bf-brief {
+  --brief-paper: #f7f7f2;
+  --brief-ink: #191a17;
+  --brief-orange: #ed4b16;
+  --brief-line: #d8d9d1;
+  --brief-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --brief-gap: clamp(2rem, 3.2vw, 3.6rem);
+  padding: clamp(3rem, 5vw, 5.6rem) 0 var(--brief-gap);
+  background: var(--brief-paper);
+  color: var(--brief-ink);
+  overflow-wrap: anywhere;
+  scroll-margin-top: 90px;
+}
+section.bf-brief.brief-tint { --brief-paper: #fff7ef; --brief-line: #e4d8cd }
+.bf-brief .brief-inner { width: min(88%, 1512px) }
+.bf-brief .brief-columns { grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 7% }
+.bf-brief .brief-kicker, .bf-brief .brief-label,
+.case-study-page > .overview-section .overview-grid > .case-summary-card h3 {
+  margin: 0;
+  color: #4b4e46;
+  font: 600 clamp(.75rem,.9vw,.94rem)/1.5 var(--brief-mono, ui-monospace, monospace);
+  letter-spacing: .085em;
+  text-transform: uppercase;
+}
+.bf-brief .brief-kicker { display: flex; gap: 1em; align-items: center; color: var(--brief-ink) }
+.bf-brief .brief-kicker::before { content: ""; width: 2.6em; height: 2px; flex: none; background: var(--brief-orange) }
+.bf-brief .brief-intro h2 {
+  color: var(--brief-ink);
+  margin: clamp(1.1rem,1.5vw,1.65rem) 0 0;
+  font: 720 clamp(2.125rem,3.65vw,4.1rem)/1.04 "Inter Variable", Inter, sans-serif;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+.bf-brief .brief-intro h2 span { color: #db4513 }
+.bf-brief .brief-copy {
+  margin: clamp(1.1rem,1.6vw,1.8rem) 0 0;
+  color: #363933;
+  font-size: clamp(1.06rem, 1.25vw, 1.27rem);
+  line-height: 1.63;
+  letter-spacing: -.014em;
+  text-wrap: pretty;
+}
+.bf-brief .brief-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: clamp(1.6rem,2.5vw,3rem) 0 0;
+  pointer-events: none;
+}
+.bf-brief .brief-detail {
+  margin: 0;
+  color: #4b4e47;
+  font-size: clamp(.96rem, 1.09vw, 1.1rem);
+  line-height: 1.6;
+  letter-spacing: -.01em;
+}
+.bf-brief :is(.brief-copy,.brief-detail) a {
+  color: var(--brief-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: .21em;
+  text-decoration-color: #a3a49d;
+}
+.bf-brief :is(a,summary,button):focus-visible {
+  outline: 2px solid #b83a0b;
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+.bf-brief :is(.brief-copy,.brief-detail) a:hover { color: #a9340a; text-decoration-color: currentColor }
+
+/* Keep the six topics legible as one path, even with multiple answers open. */
+bf-key-facts {
+  --node: clamp(2.375rem,2.9vw,3.1rem);
+  --inset: calc(var(--node) + clamp(.9rem,1.2vw,1.4rem));
+  --row: clamp(4.1rem,5vw,5.38rem);
+}
+bf-key-facts .brief-heading { margin-bottom: .68rem; gap: 1rem; min-height: 1.4rem }
+bf-key-facts button {
+  color: #a93509;
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: 1.4;
+  padding: .65rem .25rem;
+  margin: -.65rem -.25rem;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+bf-key-facts button:hover { text-decoration: underline; text-underline-offset: .2em }
+bf-key-facts details { position: relative; margin: 0; padding: 0; scroll-margin-top: 6rem }
+bf-key-facts details:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--node)/2);
+  top: calc(var(--row)/2);
+  height: 100%;
+  border-left: 1px dashed #b8bcb2;
+  pointer-events: none;
+}
+bf-key-facts details + details::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto var(--inset);
+  height: 1px;
+  background: var(--brief-line);
+}
+bf-key-facts summary {
+  display: grid;
+  grid-template-columns: var(--inset) 1fr auto;
+  align-items: center;
+  min-height: var(--row);
+  list-style: none;
+  cursor: pointer;
+  color: var(--brief-ink);
+  font-size: clamp(1.06rem,1.35vw,1.4rem);
+  font-weight: 640;
+  letter-spacing: -.03em;
+  line-height: 1.3;
+}
+bf-key-facts summary::-webkit-details-marker { display: none }
+bf-key-facts .brief-icon {
+  display: grid;
+  place-items: center;
+  width: var(--node);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #d6d8d0;
+  background: #fff;
+  position: relative;
+  box-shadow: 0 0 0 4px var(--brief-paper);
+}
+bf-key-facts .brief-icon svg { width: 51%; height: 51% }
+bf-key-facts [open] .brief-icon { color: #fff; background: var(--brief-orange); border-color: var(--brief-orange) }
+bf-key-facts .brief-indicator {
+  width: 1rem;
+  height: 1rem;
+  display: grid;
+  place-items: center;
+  margin: 0 .4rem 0 1rem;
+}
+bf-key-facts .brief-indicator::before, bf-key-facts .brief-indicator::after {
+  content: "";
+  grid-area: 1/1;
+  width: 100%;
+  height: 1.7px;
+  border-radius: 1px;
+  background: currentColor;
+}
+bf-key-facts .brief-indicator::after { transform: rotate(90deg) }
+bf-key-facts [open] .brief-indicator { color: #cc400e }
+bf-key-facts [open] .brief-indicator::after { transform: rotate(0) }
+.bf-brief bf-key-facts .brief-detail { margin-top: -.45rem; padding: 0 2.25rem 1.32rem var(--inset) }
+@media (hover:hover) {
+  bf-key-facts summary:hover { color: #ac3308 }
+  bf-key-facts summary:hover .brief-icon { border-color: var(--brief-orange) }
+}
+
+/* Service links form a single shelf. Reading lists use the same links in a column. */
+.bf-brief .brief-shelf { border-top: 1px solid var(--brief-line); margin-top: var(--brief-gap); padding-top: 1.65rem }
+.bf-brief .brief-links ul { grid-template-columns: repeat(var(--link-count),minmax(0,1fr)); gap: .75rem; margin: 1rem 0 0; padding: 0 }
+.bf-brief .brief-links li { list-style: none; margin: 0; padding: 0 }
+.bf-brief .brief-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .7rem;
+  height: 100%;
+  min-height: 3.85rem;
+  padding: .95rem clamp(.9rem,1.3vw,1.45rem);
+  border: 1px solid #dedfd8;
+  border-radius: .65rem;
+  color: var(--brief-ink);
+  background: #fff;
+  font-size: clamp(.92rem,1.02vw,1.05rem);
+  font-weight: 610;
+  line-height: 1.32;
+  letter-spacing: -.015em;
+  text-decoration: none;
+  text-wrap: balance;
+}
+.bf-brief .brief-links svg { flex: none; color: #d84810 }
+.bf-brief .brief-stack ul { grid-template-columns: 1fr; gap: 0 }
+.bf-brief .brief-stack a {
+  border: 0;
+  border-top: 1px solid var(--brief-line);
+  background: none;
+  border-radius: 0;
+  min-height: clamp(4rem,5.2vw,5.75rem);
+  font-size: clamp(1rem,1.2vw,1.25rem);
+  padding-inline: 0 .5rem;
+}
+.bf-brief .brief-stack li:last-child { border-bottom: 1px solid var(--brief-line) }
+.bf-brief .brief-links a:hover { border-color: #e56835; color: #aa3308 }
+.bf-brief .brief-links a:hover svg { transform: translate(2px,-2px) }
+.bf-brief.brief-profile { padding-bottom: clamp(3rem,5vw,5.6rem) }
+.brief-profile .brief-detail { margin-top: 1.2rem }
+.brief-blog .brief-art { max-width: 30rem }
+
+/* The comparison belongs in plain view below the case summary. */
+section.bf-brief.brief-case { padding-block: var(--brief-gap) }
+.brief-case .brief-inner { grid-template-columns: 1.55fr 1fr; gap: 5% }
+.brief-case .brief-art { margin: 0 }
+.case-study-page > .overview-section .overview-grid > .case-summary-card { padding: 1.85rem 0 0 }
+.case-study-page > .overview-section .overview-grid > .case-summary-card dl {
+  grid-template-columns: repeat(auto-fit,minmax(min(185px,100%),1fr));
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+.case-study-page > .overview-section .overview-grid > .case-summary-card dl > div {
+  padding: 1rem 0 0;
+  border-top: 1px solid #d8d9d1;
+  position: relative;
+}
+.case-study-page > .overview-section .overview-grid > .case-summary-card dl > div::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  width: 1.65rem;
+  height: 2px;
+  background: #ed4b16;
+}
+.case-study-page > .overview-section .overview-grid > .case-summary-card dt {
+  color: #64675f; font: 500 .86rem/1.4 "Inter Variable", Inter, sans-serif; letter-spacing: 0; text-transform: none;
+}
+.case-study-page > .overview-section .overview-grid > .case-summary-card dd {
+  color: #191a17; font: 610 1rem/1.45 "Inter Variable", Inter, sans-serif; letter-spacing: -.018em; overflow-wrap: anywhere;
+}
+@media (min-width: 961px) and (min-height: 790px) {
+  .bf-brief .brief-columns:has(bf-key-facts details[open] ~ details[open]) .brief-intro { position: sticky; top: 6.5rem }
+}
+@media (max-width: 1120px) {
+  .bf-brief .brief-columns { gap: 5% }
+  .bf-brief .brief-shelf ul { gap: .5rem }
+  .bf-brief .brief-shelf a { padding: .85rem; font-size: .92rem }
+}
+@media (max-width: 960px) {
+  .bf-brief .brief-inner { width: min(89.6%,45rem) }
+  .bf-brief .brief-columns, .brief-case .brief-inner { grid-template-columns: minmax(0,1fr); gap: 2rem }
+  .bf-brief .brief-intro h2 { font-size: clamp(2rem,6.9vw,3rem) }
+  .bf-brief .brief-art { max-width: 32rem; margin: 1.6rem auto 0 }
+  .brief-case .brief-art { margin: 0 auto }
+  .bf-brief .brief-shelf ul { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .bf-brief .brief-shelf li:last-child:nth-child(odd) { grid-column: 1/-1 }
+  .case-study-page > .overview-section .overview-grid > .case-summary-card dl { grid-template-columns: 1fr 1fr }
+  .case-study-page > .overview-section .overview-grid > .case-summary-card dl > div:last-child:nth-child(odd) { grid-column: 1/-1 }
+}
+@media (max-width: 580px) {
+  section.bf-brief { padding-block: 2.35rem }
+  .bf-brief .brief-copy { font-size: 1rem; line-height: 1.58 }
+  .bf-brief .brief-heading { margin-bottom: .38rem }
+  .bf-brief .brief-shelf ul { grid-template-columns: minmax(0,1fr) }
+  .bf-brief .brief-shelf a { min-height: 3.25rem; padding-inline: 1rem; font-size: .975rem }
+  .bf-brief bf-key-facts .brief-detail { padding-right: 0 }
+  .case-study-page > .overview-section .overview-grid > .case-summary-card dl { grid-template-columns: 1fr; gap: .95rem }
+  .case-study-page > .overview-section .overview-grid > .case-summary-card dl > div { gap: .28rem; padding-top: .8rem }
+}
+@media (prefers-reduced-motion:no-preference) {
+  bf-key-facts .brief-icon, bf-key-facts .brief-indicator::after, .bf-brief .brief-links a, .bf-brief .brief-links svg {
+    transition: color .2s, background-color .2s, border-color .2s, transform .22s;
+  }
+}
+@media print {
+  .bf-brief .brief-columns:has(bf-key-facts details[open] ~ details[open]) .brief-intro { position: static }
+  bf-key-facts button, bf-key-facts .brief-indicator { display: none }
+  bf-key-facts details::details-content { content-visibility: visible; display: block }
+}
