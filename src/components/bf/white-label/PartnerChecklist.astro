@@ -1,0 +1,191 @@
+---
+const questions = [
+  ["Can you inspect a real deliverable first?", ""],
+  ["Who checks the work before you see it?", "A senior SEO reviews every deliverable before client delivery."],
+  ["Who may speak to your client?", "Client contact stays with your agency unless you explicitly agree otherwise."],
+  ["Is the scope written down?", "We agree a written scope per client, with deliverables, timelines and reporting format, before the first task."],
+  ["Will risky tactics be flagged?", "We call them out to you. We do not sell spam link packages or ranking guarantees."],
+  ["Does the work fit the client's market?", "We research each client's own country and write in the English it uses, scoped in your billing currency."],
+];
+---
+<section id="choosing-a-partner" class="ed-section bg-white" aria-labelledby="partner-title">
+  <bf-partner-list class="ed-wrap mx-auto py-[72px]">
+    <div class="partner-intro">
+      <p class="ed-kicker">Choosing a partner</p>
+      <h2 id="partner-title" class="font-display">A checklist for choosing a <span>white&nbsp;label SEO partner</span></h2>
+      <p class="intro">Six questions worth putting to any provider before your client's name is on their work, with our answer to each.</p>
+      <div class="progress-box" hidden>
+        <div class="review-line">
+          <output aria-live="polite" aria-atomic="true">0 of {questions.length} reviewed</output>
+          <button type="button" class="reset" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg>
+            Reset
+          </button>
+        </div>
+        <div class="segments" aria-hidden="true">{questions.map(() => <i></i>)}</div>
+        <button class="copy" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2"/></svg>
+          <span aria-live="polite">Copy questions</span>
+        </button>
+        <svg class="paper" aria-hidden="true" viewBox="0 0 152 154" fill="none" stroke="#191a17" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <g transform="rotate(-10 74 77)">
+            <rect x="29" y="23" width="91" height="119" rx="8" fill="#191a17"/>
+            <rect x="25" y="19" width="91" height="119" rx="8" fill="#ff612b"/>
+            <rect x="33" y="28" width="75" height="101" rx="2" fill="#fff"/>
+            <path d="M51 34V20q0-4 4-4h7a9 9 0 0 1 18 0h7q4 0 4 4v14Z" fill="#f7f7f2"/>
+            <circle cx="71" cy="16" r="2" fill="#191a17"/>
+            {[49,74,99].map((y,i) => (
+              <g transform={'translate(43 '+y+')'}>
+                <rect width="13" height="13" rx="2" stroke-width="1.8"/>
+                {i<2 && <path d="m3 6 5 4L17 -3" stroke="#ed4b12" stroke-width="3.4"/>}
+                <path d="M24 3H54M24 10H44" stroke-width="2"/>
+              </g>
+            ))}
+          </g>
+          <g transform="rotate(34 115 88)">
+            <path d="M106 52h16v67l-8 17-8-17Z" fill="#fff"/>
+            <path d="M106 56h16v63l-8-3-8 3Z" fill="#ff612b"/>
+            <path d="M106 60V46q0-5 5-5h6q5 0 5 5v14Z" fill="#fff"/>
+            <path d="M106 53h16M114 61v55M111 129h6l-3 7Z" fill="#191a17"/>
+          </g>
+          <path d="m8 26 10 5M18 11l6 10M5 43l11-2" stroke="#fe5319" stroke-width="3"/>
+        </svg>
+        <label class="manual" hidden>Copy these six questions
+          <textarea readonly rows="7"></textarea>
+        </label>
+      </div>
+    </div>
+    <ul role="list">
+      {questions.map(([title,answer],index) => (
+        <li>
+          <label>
+            <input type="checkbox" aria-labelledby={'partner-item-'+index} autocomplete="off" />
+            <span class="box" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m4 10 4 4 8-9"/></svg></span>
+            <strong id={'partner-item-'+index}>{title}</strong>
+          </label>
+          <p>{answer || <>Ours is public: the <a href="#delivery-sample">dated handoff excerpt</a> from a review of our own website.</>}</p>
+        </li>
+      ))}
+    </ul>
+  </bf-partner-list>
+</section>
+<script>
+  class PartnerList extends HTMLElement {
+    connectedCallback() {
+      if (this.hasAttribute('data-ready')) return;
+      this.setAttribute('data-ready','');
+      const checks = [...this.querySelectorAll('input')];
+      const segments = [...this.querySelectorAll('.segments i')];
+      const reset = this.querySelector<HTMLButtonElement>('.reset')!;
+      const copy = this.querySelector<HTMLButtonElement>('.copy')!;
+      const message = copy.querySelector('span')!;
+      const manual = this.querySelector<HTMLElement>('.manual')!;
+      const questions = [...this.querySelectorAll('strong')].map((q,i) => (i+1)+'. '+q.textContent).join('\n');
+      const key = 'bf-partner-questions-v1';
+      try {
+        const saved = sessionStorage.getItem(key);
+        if (saved) checks.forEach((c,i) => c.checked = saved[i]==='1');
+      } catch { /* Reviewing works without browser storage. */ }
+      const refresh = () => {
+        const n = checks.filter(c => c.checked).length;
+        this.querySelector('output')!.textContent = n+' of '+checks.length+' reviewed';
+        segments.forEach((step,i) => step.toggleAttribute('data-done', i<n));
+        reset.disabled = n===0;
+        try {
+          if (n) sessionStorage.setItem(key,checks.map(c => Number(c.checked)).join(''));
+          else sessionStorage.removeItem(key);
+        } catch { /* Storage may be disabled. */ }
+      };
+      this.addEventListener('change',refresh);
+      reset.addEventListener('click', () => {
+        checks.forEach(c => c.checked = false);
+        refresh();
+      });
+      let timeout = 0;
+      copy.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(questions);
+          manual.hidden = true;
+          message.textContent = 'Questions copied';
+          window.clearTimeout(timeout);
+          timeout = window.setTimeout(() => message.textContent='Copy questions',2300);
+        } catch {
+          manual.hidden = false;
+          const field = manual.querySelector('textarea')!;
+          field.value = questions;
+          field.focus();
+          field.select();
+        }
+      });
+      refresh();
+      this.querySelector<HTMLElement>('.progress-box')!.hidden = false;
+    }
+  }
+  if (!customElements.get('bf-partner-list')) customElements.define('bf-partner-list',PartnerList);
+</script>
+<style>
+  bf-partner-list { display:grid; grid-template-columns:minmax(0,40fr) minmax(0,53fr); column-gap:7%; align-items:center; }
+  .partner-intro { min-width:0; }
+  #partner-title { margin-top:1rem; }
+  .intro { color:var(--ed-soft); font-size:clamp(1.02rem,1.23vw,1.16rem); margin:1.15rem 0 0; max-width:49ch; }
+  .progress-box {
+    margin-top:clamp(1.7rem,2.6vw,2.65rem); padding:1.35rem clamp(1.2rem,1.9vw,2rem) 1.7rem; border-radius:1.1rem;
+    color:#fafaf6; background:#191a17; position:relative; isolation:isolate; overflow:hidden;
+  }
+  .review-line, .segments { width:66%; display:flex; align-items:center; }
+  .review-line { justify-content:space-between; gap:.25rem; }
+  output { font-size:1rem; font-weight:610; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+  .segments { gap:5px; margin-top:.38rem; }
+  .segments i { flex:1; border-radius:6px; background:#545650; height:6px; }
+  .segments i[data-done] { background:#ff713c; }
+  .paper { position:absolute; width:29%; height:84%; top:8%; right:2.8%; z-index:-1; }
+  button { display:inline-flex; gap:.55rem; align-items:center; font-weight:600; cursor:pointer; min-height:44px; }
+  button svg, .box svg { width:1.08rem; height:1.08rem; stroke:currentColor; stroke-width:2; fill:none; stroke-linejoin:round; stroke-linecap:round; }
+  .reset { color:#fff; font-size:.88rem; font-weight:500; gap:.37rem; }
+  .reset svg { width:15px; }
+  .reset:disabled { color:#acaea6; cursor:default; }
+  .reset:enabled:hover { color:#ff996c; }
+  .copy { color:#191a17; background:white; padding:.6rem 1rem; font-size:.94rem; border-radius:.55rem; margin-top:1.6rem; }
+  .copy:hover { background:#ff8654; }
+  .manual { position:relative; background:#191a17; margin-top:1rem; }
+  .manual:not([hidden]) { display:block; }
+  .progress-box:has(.manual:not([hidden])) .paper { display:none; }
+  .manual textarea { display:block; padding:.6rem; width:100%; font-size:1rem; color:#191a17; background:white; }
+  ul { padding:0; margin:0; list-style:none; border-top:1px solid var(--ed-ink); }
+  li { margin:0; padding:1.15rem .5rem 1.17rem 2.85rem; border-bottom:1px solid var(--ed-line); position:relative; }
+  .progress-box[hidden], .manual[hidden] { display:none; }
+  li label { display:block; cursor:pointer; }
+  li label:after { content:''; position:absolute; inset:0; }
+  input, .box { position:absolute; top:1.26rem; left:.14rem; width:1.46rem; height:1.46rem; }
+  input { opacity:0; z-index:1; cursor:pointer; }
+  .box { display:grid; place-content:center; border-radius:.4rem; border:1.5px solid #888d83; color:transparent; pointer-events:none; }
+  li:hover .box { border-color:var(--ed-em); }
+  .box svg { stroke-width:2.8; }
+  input:checked + .box { background:var(--ed-orange); border-color:var(--ed-orange); color:var(--ed-ink); }
+  li:has(input:checked) { background:linear-gradient(90deg,transparent,#fff6ed 40%,transparent); }
+  strong { display:block; font-size:clamp(1.125rem,1.4vw,1.34rem); font-weight:645; letter-spacing:-.033em; line-height:1.31; }
+  li p { margin:.35rem 0 0; color:var(--ed-soft); line-height:1.48; max-width:64ch; }
+  li a { position:relative; z-index:1; color:var(--ed-rust); font-weight:580; text-decoration:underline; text-underline-offset:.21em; }
+  li a:hover { color:var(--ed-ink); }
+  input:focus-visible + .box, button:focus-visible, a:focus-visible { outline:3px solid #ff7a42; outline-offset:4px; }
+  @media(min-width:901px) and (max-width:1110px), (max-width:430px) {
+    .paper { width:25%; top:auto; bottom:6%; height:49%; right:5%; }
+    .review-line, .segments { width:100%; }
+  }
+  @media(max-width:900px) {
+    bf-partner-list { grid-template-columns:100%; }
+    .intro { max-width:65ch; }
+    .progress-box { margin-top:1.3rem; padding: .8rem 1.3rem 1.25rem; }
+    .copy { margin-top:1.22rem; }
+    li { padding:1.12rem 0 1.12rem 2.35rem; }
+    input, .box { left:0; top:1.13rem; width:1.33rem; height:1.33rem; }
+    .segments { margin-top:.24rem; }
+  }
+  @media(max-width:355px) { .paper { display:none; } }
+  @media(prefers-reduced-motion:no-preference) {
+    .box,.segments i,button { transition:background-color .2s,color .2s,border-color .2s; }
+    .paper { transition:transform .27s ease; }
+    .progress-box:has(i:last-child[data-done]) .paper { transform:rotate(7deg) translateY(-4%); }
+  }
+  @media(forced-colors:active) { input { opacity:1; } .box { display:none; } }
+</style>

@@ -1,0 +1,289 @@
+---
+const pages = [
+  { title:'Rankings and visibility', description:'Movement for the tracked terms.', icon:'M3 4v16h18M6 15l5-6 4 3 6-8m-6 0h6v6' },
+  { title:'Traffic and conversions', description:'What changed, and what the change does and does not show.', icon:'M4 20V9h4v11zM10 20V4h4v16zM16 20v-7h4v7z' },
+  { title:'Work completed', description:'What was done that month and why.', icon:'M21 12a9 9 0 1 1-5.5-8.3M8 11l4 4 9-10' },
+  { title:'Open issues and blockers', description:'Including anything waiting on access or approval.', icon:'M4 21V3m0 1c7-5 9 5 16 0v10c-7 5-9-5-16 0' },
+  { title:'Next priorities', description:'Ranked by impact and effort.', icon:'m3 7 9-5 9 5-9 5zM3 12l9 5 9-5M3 17l9 5 9-5' },
+  { title:'Notes for your account team', description:'Optional talking points before the client call.', icon:'M5 3h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9l-6 4v-4a2 2 0 0 1-1-2V5a2 2 0 0 1 2-2ZM8 8h8M8 12h5' },
+];
+const months = ['Jan','Feb','Mar','Apr','May','Jun'];
+const ranks = [19,24,22,26,31,38];
+const positions = ranks.map((value,i) => [i*100,160-value*4]);
+const line = 'M'+positions.map(([x,y]) => x+' '+y).join('L');
+const lists = [
+  [['Service pages','Rewrote three page titles to match the services people search for.'],['Internal links','Linked two popular guides to the booking page.'],['Tracking','Tested the enquiry form so each submission counts once.']],
+  [['Waiting for access','The analyst needs read access to check calls from organic search.'],['Waiting for approval','Your client needs to confirm the opening hours before we update the location page.']],
+  [['Check call tracking','High impact · Low effort','Include phone enquiries in the next comparison.'],['Update the location page','Medium impact · Low effort','Publish the new hours once the client confirms them.'],['Refresh older guides','Medium impact · Higher effort','Start with pages that have lost search traffic.']],
+];
+---
+<section id="monthly-report-contents" aria-labelledby="monthly-title" class="ed-section bg-tint">
+  <bf-report-preview class="ed-wrap mx-auto py-[72px]">
+    <div class="report-intro">
+      <p class="ed-kicker">Every month</p>
+      <h2 id="monthly-title" class="font-display">What the <span>monthly white&nbsp;label report</span> covers</h2>
+      <p class="intro">For retained clients, the report your agency presents is built from the same items each month, in your template and in plain English.</p>
+      <div class="chapters" role="group" aria-label="Report sections" hidden>
+        {pages.map(({title,icon},i) => (
+          <button type="button" aria-controls={'report-part-'+i} aria-pressed={i===0?'true':'false'}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icon}/></svg>
+            {title}
+            <svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+          </button>
+        ))}
+      </div>
+      <div class="picker" hidden>
+        <select aria-label="Choose a report section">
+          {pages.map(({title},i)=><option value={i}>{title}</option>)}
+        </select>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </div>
+    </div>
+    <div class="sheet">
+      <div class="mast">
+        <label class="agency">
+          <svg viewBox="0 0 32 32" fill="currentColor" stroke="none" aria-hidden="true">
+            <path d="M2 28 13 4h7L9 28Zm11 0 9-20 4 9-5 11Zm11 0 3.5-8 3.5 8Z"/>
+          </svg>
+          <input type="text" maxlength="36" placeholder="Your agency" autocomplete="off" spellcheck="false" aria-label="Enter your agency name for this preview" />
+          <svg class="pencil" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16-1 5 5-1L21 7l-4-4L4 16zm10-10 4 4"/></svg>
+        </label>
+        <span class="sample">Sample report</span>
+      </div>
+      <div class="sheets">
+        {pages.map(({title,description},i) => (
+          <div id={'report-part-'+i} class="page">
+            <h3>{title}</h3>
+            <p class="caption">{description}</p>
+            {i===0 && (
+              <div class="visibility">
+                <p class="chart-title">Keywords in Google’s top 10</p>
+                <div class="chart-stat"><strong>38</strong> of 60 <span>+7 since May</span></div>
+                <figure aria-label="Example keyword rankings from January to June">
+                  <div class="graph">
+                    <svg viewBox="0 0 500 160" aria-hidden="true" preserveAspectRatio="none">
+                      <defs><linearGradient id="partner-orange-fill" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="#ff6229" stop-opacity=".36"/><stop offset="1" stop-color="#ff6229" stop-opacity=".035"/>
+                      </linearGradient></defs>
+                      {[0,40,80,120,160].map(y=><path d={'M0 '+y+'H500'} stroke="#d8dbd1" stroke-dasharray="4 4"/>)}
+                      <path d={line+'V160H0Z'} fill="url(#partner-orange-fill)"/>
+                      <path d={line} fill="none" stroke="#ee490f" stroke-width="3.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+                    </svg>
+                    {positions.map(([x,y],j) => <span class="point" style={'left:'+x/5+'%;top:'+y/1.6+'%'}><b>{ranks[j]}</b><span class="sr-only"> in {months[j]}</span></span>)}
+                  </div>
+                  <figcaption aria-hidden="true">{months.map(m => <span>{m}</span>)}</figcaption>
+                </figure>
+              </div>
+            )}
+            {i===1 && (
+              <div class="traffic">
+                <table>
+                  <thead><tr><th>Organic search</th><th>May</th><th>June</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">Sessions</th><td>1,840</td><td>2,100</td></tr>
+                    <tr><th scope="row">Form enquiries</th><td>34</td><td>40</td></tr>
+                  </tbody>
+                </table>
+                <p>Six more people sent an enquiry form in June. We still need call tracking to compare total enquiries.</p>
+              </div>
+            )}
+            {i>=2 && i<=4 && (
+              <ol class="actions">
+                {lists[i-2].map((row,j) => (
+                  <li>
+                    <span class="symbol" aria-hidden="true">
+                      {i===4 ? j+1 : <svg viewBox="0 0 24 24"><path d={i===2 ? 'm5 12 5 5 9-10' : 'M12 5v9m0 4v1'}/></svg>}
+                    </span>
+                    <div><strong>{row[0]}</strong>{row.length===3 && <small>{row[1]}</small>}<p>{row[row.length-1]}</p></div>
+                  </li>
+                ))}
+              </ol>
+            )}
+            {i===5 && (
+              <div class="notes">
+                <span>Internal notes for the agency</span>
+                <blockquote>“Seven more keywords reached the top 10 this month. Have you noticed a change in the quality of the enquiries?”</blockquote>
+                <p>Before the call ends, confirm who can share access to call tracking and approve the opening hours.</p>
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+      <div class="foot">
+        <span>Illustrative data</span>
+        <div class="pager" hidden>
+          <button type="button" aria-label="Previous report section"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+          <span aria-hidden="true" class="count">01 / 06</span>
+          <button type="button" aria-label="Next report section"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+          <span role="status" class="sr-only"></span>
+        </div>
+      </div>
+    </div>
+  </bf-report-preview>
+</section>
+
+<script>
+  class ReportPreview extends HTMLElement {
+    connectedCallback() {
+      if(this.hasAttribute('data-ready')) return;
+      const picker = this.querySelector('select')!;
+      const chapters = [...this.querySelectorAll<HTMLButtonElement>('.chapters button')];
+      const pages = [...this.querySelectorAll<HTMLElement>('.page')];
+      const [previous,next] = this.querySelectorAll<HTMLButtonElement>('.pager button');
+      const total = pages.length;
+      const pad = (n:number) => String(n).padStart(2,'0');
+      let active = 0;
+      const show = (index:number, announce=true) => {
+        active = (index + total) % total;
+        chapters.forEach((c,i) => c.setAttribute('aria-pressed',String(i===active)));
+        pages.forEach((p,i) => p.inert = i!==active);
+        picker.selectedIndex = active;
+        this.querySelector('.count')!.textContent = pad(active+1)+' / '+pad(total);
+        if (announce) this.querySelector('[role=status]')!.textContent =
+          'Section '+(active+1)+' of '+total+'. '+pages[active].querySelector('h3')!.textContent;
+      };
+      chapters.forEach((btn,i) => {
+        btn.addEventListener('click',()=>show(i));
+        btn.addEventListener('keydown',e=>{
+          const to = ({ArrowDown:i+1,ArrowUp:i-1,Home:0,End:total-1} as Record<string,number>)[e.key];
+          if (to!==undefined) {
+            e.preventDefault();
+            show(to);
+            chapters[active].focus();
+          }
+        });
+      });
+      picker.addEventListener('change',()=>show(picker.selectedIndex));
+      previous.addEventListener('click',()=>show(active-1));
+      next.addEventListener('click',()=>show(active+1));
+      show(0,false);
+      this.querySelectorAll<HTMLElement>('.chapters,.picker,.pager').forEach(el=>el.hidden=false);
+      this.setAttribute('data-ready','');
+    }
+  }
+  if (!customElements.get('bf-report-preview')) customElements.define('bf-report-preview',ReportPreview);
+</script>
+<style>
+  bf-report-preview { display:grid; grid-template-columns:minmax(0,40fr) minmax(0,53fr); column-gap:7%; align-items:center; }
+  bf-report-preview [hidden] { display:none; }
+  #monthly-title { margin-top:1rem; }
+  p,figure,blockquote,ol { margin:0; }
+  .intro { color:var(--ed-soft); font-size:clamp(1.02rem,1.23vw,1.16rem); margin-top:1.15rem; max-width:49ch; }
+  button,select { cursor:pointer; font:inherit; }
+  :is(button,select,input):focus-visible { outline:3px solid #e3531d; outline-offset:3px; }
+  svg:not(.graph svg,.agency svg:first-child) { width:1.3rem; height:1.3rem; stroke:currentColor; stroke-width:1.8; fill:none; stroke-linejoin:round; stroke-linecap:round; flex-shrink:0; }
+  .chapters { margin-top:1.9rem; }
+  .chapters button {
+    width:100%; display:flex; align-items:center; gap:1rem; padding:.83rem 1.08rem; min-height:54px;
+    border-radius:.55rem; text-align:left; font-weight:570; color:var(--ed-ink); line-height:1.35;
+    font-size:clamp(1rem,1.26vw,1.17rem); letter-spacing:-.025em;
+  }
+  .chapters button + button { margin-top:.18rem; }
+  .chapters button:hover { background:#e9e9e2; }
+  .chapters button[aria-pressed=true] { background:#191a17; color:white; }
+  .chapters button[aria-pressed=true] svg { color:#ff7341; }
+  .chapters button .go { width:1.12rem; margin-left:auto; color:#75796e; }
+  .picker { position:relative; display:none; }
+  .picker svg { position:absolute; top:50%; right:.8rem; color:#ff7949; transform:translateY(-50%); pointer-events:none; }
+  .picker select { appearance:none; padding: .86rem 2.7rem .86rem .95rem; width:100%; color:white; background:#191a17; border-radius:.5rem; font-size:1rem; font-weight:590; }
+  .sheet {
+    position:relative; isolation:isolate; background:white; border:1px solid #d5d8ce; border-radius:.85rem; padding:0 clamp(1.8rem,3.2vw,3.5rem);
+    box-shadow:0 1px 1px #191a1710,0 7px 0 -1px white,0 7px 0 #d5d8ce,0 14px 0 -2px white,0 14px 0 -1px #d5d8ce,0 24px 50px -15px #22211522;
+    min-width:0; margin-bottom:.9rem;
+  }
+  .mast,.foot,.pager,.agency,.chart-stat { display:flex; align-items:center; }
+  .mast,.foot { justify-content:space-between; gap:.8rem; padding:1.45rem 0; }
+  .mast { border-bottom:1px solid var(--ed-line); }
+  .agency { gap:.52rem; position:relative; color:#191a17; cursor:text; min-width:0; }
+  .agency svg:first-child { width:2.05rem; height:2.05rem; flex-shrink:0; }
+  .agency input {
+    min-width:0; width:12.6rem; max-width:100%; padding:.2rem 1.5rem .2rem 0; background:transparent;
+    font-family:inherit; font-weight:680; font-size:clamp(1.03rem,1.44vw,1.48rem); letter-spacing:-.04em;
+    color:var(--ed-ink); border:0; border-radius:0; border-bottom:1px dashed #8e9188;
+  }
+  .agency input::placeholder { opacity:1; color:#191a17; }
+  .agency .pencil { width:1rem; height:1rem; position:absolute; right:.15rem; color:#62665b; pointer-events:none; }
+  .sample,.notes > span { font:600 .78rem/1.3 var(--ed-mono); letter-spacing:.065em; text-transform:uppercase; color:var(--ed-rust); }
+  .sample { border:1px solid #ffbaa0; padding:.42rem .68rem; border-radius:.28rem; text-align:center; background:#fff5ee; flex-shrink:0; }
+  .page { padding:clamp(1.55rem,2.55vw,2.65rem) 0 1.8rem; }
+  .page + .page { border-top:1px solid var(--ed-line); }
+  /* Stack the six panels in one grid cell to keep the pager steady at any width. */
+  [data-ready] .sheets { display:grid; grid-template-columns:minmax(0,1fr); }
+  [data-ready] .page[inert] { visibility:hidden; }
+  [data-ready] .page { grid-area:1/1; border-top:none; min-height:clamp(440px,33vw,512px); }
+  .page h3 { margin:0; font-weight:690; color:var(--ed-ink); letter-spacing:-.045em; font-size:clamp(1.6rem,2.3vw,2.24rem); line-height:1.15; }
+  .page p { color:var(--ed-soft); line-height:1.47; }
+  .caption { margin-top:.5rem; font-size:1.05rem; }
+  .visibility, .traffic, .actions, .notes { margin-top:clamp(1.2rem,2vw,2.2rem); }
+  .visibility .chart-title { color:var(--ed-ink); font-weight:550; }
+  .chart-stat { gap:.6rem; align-items:baseline; color:var(--ed-soft); font-size:1.13rem; margin-top:.36rem; }
+  .chart-stat strong { color:var(--ed-ink); font-size:clamp(2.65rem,3.7vw,3.8rem); line-height:1; font-weight:700; letter-spacing:-.065em; }
+  .chart-stat span { margin-left:auto; color:var(--ed-rust); font-weight:640; font-size:1rem; }
+  figure { margin:2.2rem .85rem 0; }
+  .graph { position:relative; height:clamp(8rem,10.8vw,11rem); }
+  .graph svg { width:100%; height:100%; }
+  .point { position:absolute; transform:translate(-50%,-50%); }
+  .point:after { display:block; content:''; width:10px; height:10px; border:2.5px solid #e54610; background:white; border-radius:50%; }
+  .point:last-child:after { background:#e54610; box-shadow:0 0 0 6px #ff561a23; }
+  .point b { position:absolute; bottom:calc(100% + .36rem); left:50%; transform:translateX(-50%); font-size:.9rem; font-weight:660; }
+  figcaption { display:flex; justify-content:space-between; margin:.65rem -.86rem 0; color:var(--ed-soft); font-size:.83rem; }
+  figcaption span { width:1.72rem; text-align:center; }
+  .traffic table { border-collapse:collapse; width:100%; text-align:right; margin:0 0 1.35rem; font-variant-numeric:tabular-nums; }
+  .traffic th,.traffic td { border-bottom:1px solid var(--ed-line); padding:.88rem 0; font-weight:560; }
+  .traffic th:first-child { text-align:left; }
+  .traffic thead { font-size:.9rem; color:var(--ed-soft); }
+  .traffic td { font-size:1.25rem; font-weight:680; }
+  .traffic td:last-child { color:var(--ed-rust); }
+  .actions { display:grid; gap:1.05rem; padding:0; list-style:none; }
+  .actions li { display:flex; align-items:start; gap:.8rem; font-size:1rem; }
+  .symbol { display:grid; width:1.75rem; height:1.75rem; flex-shrink:0; place-items:center; background:#ffebe1; color:var(--ed-rust); border-radius:50%; font-size:.92rem; font-weight:690; }
+  .symbol svg { stroke-width:2.35; }
+  .actions strong { color:var(--ed-ink); font-size:1.08rem; letter-spacing:-.025em; line-height:1.28; }
+  .actions small { display:block; color:var(--ed-rust); font-size:.875rem; font-weight:540; }
+  .notes { padding:1.3rem; border-left:3px solid var(--ed-orange); background:#faf8f4; }
+  .notes blockquote { margin:.8rem 0 1rem; color:var(--ed-ink); font-size:clamp(1.14rem,1.55vw,1.42rem); line-height:1.35; font-weight:565; letter-spacing:-.027em; }
+  .foot { border-top:1px solid var(--ed-line); padding:1.12rem 0; font-size:.87rem; color:var(--ed-soft); }
+  .pager { gap:1rem; font:540 .87rem/1.4 var(--ed-mono); color:var(--ed-ink); }
+  .pager button { border:1px solid #c7c9c1; border-radius:50%; width:44px; height:44px; display:grid; place-items:center; }
+  .pager button:hover { border-color:var(--ed-ink); color:white; background:var(--ed-ink); }
+  @media(min-width:901px) and (max-width:1080px) {
+    bf-report-preview { column-gap:5%; }
+    .agency input { width:10rem; }
+  }
+  @media(max-width:900px) {
+    bf-report-preview { grid-template-columns:100%; }
+    .intro { max-width:65ch; }
+    .chapters { display:none; }
+    .picker { display:block; margin-top:1.25rem; }
+    [data-ready] .page { min-height:400px; }
+  }
+  @media(max-width:560px) {
+    .sheet { padding:0 5%; }
+    .mast { padding:1rem 0; gap:.72rem; }
+    .agency { flex:1; gap:.34rem; }
+    .agency svg:first-child { width:1.55rem; height:1.55rem; }
+    .agency input { padding-right:1.1rem; font-size:1rem; width:100%; }
+    .agency .pencil { width:.87rem; right:0; }
+    .sample { font-size:.67rem; padding:.31rem .47rem; max-width:4.9rem; }
+    .page { padding:1.35rem 0; }
+    .caption { font-size:.98rem; }
+    [data-ready] .page { min-height:370px; }
+    .chart-stat { font-size:1rem; gap:.38rem; }
+    .chart-stat span { font-size:.88rem; }
+    .traffic th,.traffic td { font-size:.92rem; }
+    .traffic td { padding-left:.5rem; }
+    .actions li { gap:.65rem; font-size:.95rem; }
+    .notes { padding:.95rem; }
+    .pager { gap:.7rem; font-size:.79rem; flex-shrink:0; }
+    .foot { padding:.72rem 0; font-size:.79rem; }
+  }
+  @media(max-width:370px) {
+    .agency svg:first-child { display:none; }
+    .pager { gap:.5rem; }
+    .picker select { font-size:1rem; padding-left:.65rem; }
+  }
+  @media(prefers-reduced-motion:no-preference) {
+    [data-ready] .page:not([inert]) { animation:turn-page .23s ease-out; }
+    @keyframes turn-page { from { opacity:.35; transform:translateY(4px); } }
+  }
+</style>
