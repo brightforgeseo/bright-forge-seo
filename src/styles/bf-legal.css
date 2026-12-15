@@ -1,31 +1,125 @@
-/* Long-form policy and standards pages in the redesign's type and colours.
-   Scoped to .bf-legal so it only reaches the converted legal/editorial content;
-   the markup and every word stay as they were. Decorative Font Awesome icons are hidden. */
-.bf-legal { color: #4B5563; font-family: 'Inter', system-ui, -apple-system, sans-serif; font-size: 17px; line-height: 1.7; }
-.bf-legal > * + * { margin-top: 0; }
-.bf-legal .intro-text p { font-size: 19px; line-height: 1.65; color: #1A1F2B; margin: 0 0 1.15rem; }
-.bf-legal [class$="-section"]:not([class*="termination"]) { padding: 2.5rem 0 0; margin-top: 2.5rem; border-top: 1px solid #E3E6EB; }
-.bf-legal h2 { font-family: 'Outfit', system-ui, sans-serif; font-size: clamp(24px, 2.4vw, 30px); font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; color: #1A1F2B; margin: 0 0 1rem; text-wrap: balance; }
-.bf-legal h2 span { color: #B8430F; }
-.bf-legal h3, .bf-legal h4 { font-family: 'Outfit', system-ui, sans-serif; font-size: 19px; font-weight: 700; line-height: 1.3; color: #1A1F2B; margin: 0 0 .6rem; }
+/* Legal text and editorial standards share a narrow reading column and a chapter index. */
+section.ed-document {
+  display: grid;
+  grid-template-columns: minmax(245px, .43fr) minmax(0,1fr);
+  align-items: start;
+  column-gap: 7%;
+  width: min(88%, 1240px);
+  margin-inline: auto;
+  padding-block: clamp(3rem, 5.5vw, 5.5rem);
+  color: var(--ed-ink);
+  font-family: 'Inter Variable', Inter, sans-serif;
+  content-visibility: visible;
+}
+.ed-outline { position: sticky; top: 6.4rem; padding: 0; }
+.ed-outline details { margin: 0; border: 0; background: var(--ed-paper); border-radius: 1rem; padding: .6rem 1.2rem; }
+.ed-outline summary {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  padding: .72rem 0;
+  font: 580 .82rem/1.4 var(--ed-mono);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  list-style: none;
+  cursor: pointer;
+}
+.ed-outline summary::-webkit-details-marker { display: none; }
+.ed-outline summary svg { color: var(--ed-rust); }
+.ed-outline summary::after {
+  content: '';
+  width: .55rem;
+  height: .55rem;
+  border-right: 1.7px solid;
+  border-bottom: 1.7px solid;
+  transform: rotate(45deg);
+  margin: -.25rem .3rem 0 auto;
+}
+.ed-outline details[open] summary::after { transform: rotate(225deg); margin-top: .25rem; }
+.ed-outline ol { list-style: none; padding: 0; margin: 0; max-height: calc(100vh - 17rem); overflow-y: auto; overscroll-behavior: contain; }
+.ed-outline li { margin: 0; padding: 0; border-top: 1px solid var(--ed-line); }
+.ed-outline a {
+  display: flex;
+  align-items: baseline;
+  gap: .75rem;
+  min-height: 2.8rem;
+  padding: .75rem 0;
+  color: var(--ed-soft);
+  font-size: clamp(.925rem,1.04vw,1.04rem);
+  font-weight: 550;
+  letter-spacing: -.02em;
+  line-height: 1.35;
+  text-decoration: none;
+}
+.ed-outline a:focus-visible { outline-offset: -2px; }
+.ed-outline a span { font: 500 .78rem/1 var(--ed-mono); }
+.ed-outline a:is(:hover,[aria-current]) { color: var(--ed-rust); }
+.ed-outline a[aria-current] { font-weight: 670; }
+.bf-legal { color: var(--ed-soft); font-size: clamp(1.02rem,1.2vw,1.15rem); line-height: 1.68; letter-spacing: -.015em; overflow-wrap: anywhere; }
+.bf-legal .intro-text p { font-size: clamp(1.16rem,1.45vw,1.44rem); letter-spacing: -.025em; line-height: 1.55; color: var(--ed-ink); margin: 0; }
+.bf-legal > div + div { border-top: 1px solid var(--ed-line); margin-top: clamp(2rem,3vw,3rem); padding-top: clamp(2rem,3vw,3rem); }
+.bf-legal h2 {
+  font: 710 clamp(1.7rem,2.4vw,2.4rem)/1.12 'Inter Variable', Inter, sans-serif;
+  letter-spacing: -.047em;
+  color: var(--ed-rust);
+  margin: 0 0 1.35rem;
+  text-wrap: balance;
+  scroll-margin-top: 7.25rem;
+}
+.bf-legal h2 span, .bf-legal .ed-standard h2 { color: var(--ed-ink); }
+.bf-legal .ed-standard h2 span { color: #d9430f; }
+.bf-legal .ed-standard-number {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  font: 600 .94rem/1 var(--ed-mono);
+  color: var(--ed-rust);
+}
+.bf-legal .ed-standard-number::before { content: ''; width: 2.1rem; height: 2px; background: var(--ed-orange); }
+.bf-legal :is(h3,h4) { color: var(--ed-ink); font: 640 1.18rem/1.36 'Inter Variable', Inter, sans-serif; letter-spacing: -.027em; margin: 0 0 .6rem; }
 .bf-legal p { margin: 0 0 1rem; }
-.bf-legal ul { list-style: none; margin: 0 0 1rem; padding: 0; }
-.bf-legal li { position: relative; margin: .45rem 0; padding-left: 1.5rem; line-height: 1.6; }
-.bf-legal li::before { content: ''; position: absolute; left: 2px; top: .62em; width: 8px; height: 8px; border-radius: 9999px; background: #F26522; }
-.bf-legal a { color: #B8430F; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
-.bf-legal a:hover { color: #E2581C; }
-.bf-legal strong { color: #1A1F2B; font-weight: 700; }
-.bf-legal :is([class$="-grid"], [class$="-cards"], [class$="-sections"]) { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); margin: 1.25rem 0; }
-.bf-legal :is([class$="-card"], [class*="termination-section"]) { background: #fff; border: 1px solid #E3E6EB; border-radius: 14px; padding: 22px; margin: 1.25rem 0; }
-.bf-legal :is([class$="-grid"], [class$="-cards"], [class$="-sections"]) > * { margin: 0; }
-.bf-legal :is([class$="-card"], [class*="termination-section"]) > :last-child { margin-bottom: 0; }
-.bf-legal :is([class$="-item"]) { padding: .75rem 0; border-top: 1px solid #E3E6EB; }
-.bf-legal :is([class$="-item"]):first-child { border-top: 0; padding-top: 0; }
-.bf-legal :is([class$="-item"]) > :last-child { margin-bottom: 0; }
-.bf-legal [class$="-icon"], .bf-legal i[class*="fa-"] { display: none; }
-.bf-legal :is(.thank-you, .exercise-rights, .responsibility-note, .liability-limit) { background: #FFF6F0; border: 1px solid #F3E1D6; border-radius: 14px; padding: 22px; margin: 1.5rem 0; color: #1A1F2B; }
-.bf-legal :is(.thank-you, .exercise-rights, .responsibility-note, .liability-limit) > :last-child { margin-bottom: 0; }
-.bf-legal .contact-card { background: #1A1F2B; border-color: #1A1F2B; color: #C9CFD9; }
-.bf-legal .contact-card :is(h3, h4, strong) { color: #fff; }
-.bf-legal .contact-card a { color: #FFB36B; }
-.bf-legal .contact-card [class$="-item"] { border-color: rgba(255,255,255,.15); }
+.bf-legal p:last-child { margin: 0; }
+.bf-legal strong { color: var(--ed-ink); font-weight: 640; }
+.bf-legal ul { list-style: none; margin: 0 0 1em; padding: 0; }
+.bf-legal li, .bf-legal [class$="-item"] { position: relative; padding-left: 1.5rem; margin-block: .52rem; }
+.bf-legal li::before, .bf-legal [class$="-item"]::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: .78em;
+  width: .74rem;
+  height: 2px;
+  background: var(--ed-orange);
+}
+.bf-legal a { font-weight: 580; color: var(--ed-rust); text-decoration: underline; text-underline-offset: .17em; }
+.bf-legal a:hover { color: var(--ed-ink); }
+.bf-legal :is(.info-grid,.sharing-cards,.rights-grid,.termination-sections) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(18rem,100%),1fr));
+  gap: 1.9rem 2.8rem;
+  margin-block: 1.6rem;
+}
+.bf-legal :is(.info-grid,.sharing-cards,.rights-grid,.termination-sections) > div { border-top: 2px solid var(--ed-ink); padding-top: 1.2rem; }
+.bf-legal .responsibility-card { margin-top: 1.5rem; }
+.bf-legal :is([class$="-icon"],i[class*="fa-"]) { display: none; }
+.bf-legal :is(.thank-you,.exercise-rights,.responsibility-note,.liability-limit) {
+  border-left: 3px solid var(--ed-orange);
+  background: var(--ed-paper);
+  color: var(--ed-ink);
+  padding: 1.2rem clamp(1.1rem,2vw,1.8rem);
+  margin-top: 1.6rem;
+}
+.bf-legal .contact-card { padding: clamp(1.4rem,3vw,2.5rem); background: #191a17; color: #ebece6; border-radius: 1rem; }
+.bf-legal .contact-card h3 { color: #fff; margin-bottom: 1.35rem; }
+.bf-legal .contact-card a { color: #ff966e; }
+.bf-legal .contact-card a:hover { color: #fff; }
+@media (max-width: 900px) {
+  section.ed-document { grid-template-columns: minmax(0,1fr); width: min(89.6%, 740px); row-gap: 2.25rem; padding-block: 2.65rem; }
+  .ed-outline { position: static; }
+  .ed-outline ol { max-height: none; }
+  .ed-outline details { padding: .45rem 1rem; }
+}
+@media (max-height: 520px), print {
+  .ed-outline { position: static; }
+  .ed-outline ol { max-height: none; }
+}

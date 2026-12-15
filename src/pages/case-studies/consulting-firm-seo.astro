@@ -128,7 +128,7 @@ const proofItems = caseProofItems(chartableResults(caseStudyData.results), `Sear
   <CaseAnswer label="The case in one paragraph" answer={"Conscient (conscient.co.uk) is a UK B2B tech marketing and strategy agency. Comparing the last six months with the previous six, impressions jumped 86% but organic clicks rose a more modest 19%, from 13.2k to 15.7k. CTR fell from 3.3% to 2.1%. That gap is the interesting part. None of these figures measures whether the inquiries were any good."} />
 
   <!-- Key Metrics Section -->
-  <Section pad="pt-2 pb-14">
+  <Section data-case-part="facts" pad="pt-2 pb-14">
     <div class="flex flex-col gap-5">
       <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {caseStudyData.keyMetrics.map((metric) => (
@@ -143,7 +143,7 @@ const proofItems = caseProofItems(chartableResults(caseStudyData.results), `Sear
   </Section>
 
   <!-- Hero Image Section -->
-  <Section pad="pt-0 pb-14">
+  <Section data-case-part="report" pad="pt-0 pb-14">
     <div class="flex flex-col gap-5">
       <div class="flex flex-col gap-3 overflow-hidden rounded-[18px] border border-tint-line bg-white p-2.5 [&_img]:block [&_img]:h-auto [&_img]:w-full [&_img]:rounded-xl [&_p]:px-2 [&_p]:pb-1 [&_p]:text-sm [&_p]:text-ink-mute">
         <img src={caseStudyData.heroImage} alt={`${caseStudyData.client} Performance Dashboard`} />
@@ -152,7 +152,7 @@ const proofItems = caseProofItems(chartableResults(caseStudyData.results), `Sear
   </Section>
 
   <!-- Challenge Section -->
-  <Section>
+  <Section data-case-part="context">
     <div class="flex flex-col gap-5">
       <h2 class="section-title m-0 max-w-[780px] font-display text-[clamp(28px,2.8vw,38px)] font-bold leading-[1.1] tracking-[-0.02em] text-ink text-balance [&_span]:text-forge-deep">The <span>business question</span></h2>
       <p class="m-0 max-w-[780px] text-[17px] leading-[1.6] text-ink-soft">{caseStudyData.challenge}</p>
@@ -161,7 +161,7 @@ const proofItems = caseProofItems(chartableResults(caseStudyData.results), `Sear
   </Section>
 
   <!-- Solution Section -->
-  <Section tone="tint">
+  <Section data-case-part="context" tone="tint">
     <div class="flex flex-col gap-5">
       <h2 class="section-title m-0 max-w-[780px] font-display text-[clamp(28px,2.8vw,38px)] font-bold leading-[1.1] tracking-[-0.02em] text-ink text-balance [&_span]:text-forge-deep">What the <span>comparison shows</span></h2>
       <p class="m-0 max-w-[780px] text-[17px] leading-[1.6] text-ink-soft">{caseStudyData.solution}</p>
@@ -170,7 +170,7 @@ const proofItems = caseProofItems(chartableResults(caseStudyData.results), `Sear
   </Section>
 
   <!-- Strategy Section -->
-  <Section>
+  <Section data-case-part="plan">
     <div class="flex flex-col gap-5">
       <h2 class="section-title m-0 max-w-[780px] font-display text-[clamp(28px,2.8vw,38px)] font-bold leading-[1.1] tracking-[-0.02em] text-ink text-balance [&_span]:text-forge-deep"><span>Recommended follow-up checks</span></h2>
       <p class="m-0 max-w-[780px] text-[17px] leading-[1.6] text-ink-soft">This is what we would check next. Exact calendar dates and query filters are not displayed in the screenshot, so these review priorities start from the query report.</p>
@@ -190,7 +190,7 @@ const proofItems = caseProofItems(chartableResults(caseStudyData.results), `Sear
   </Section>
 
   <!-- Results Section -->
-  <Section tone="tint" id="results">
+  <Section data-case-part="comparison" tone="tint" id="results">
     <div class="flex flex-col gap-5">
       <h2 class="section-title m-0 max-w-[780px] font-display text-[clamp(28px,2.8vw,38px)] font-bold leading-[1.1] tracking-[-0.02em] text-ink text-balance [&_span]:text-forge-deep"><span>What moved</span></h2>
 
@@ -220,7 +220,7 @@ const proofItems = caseProofItems(chartableResults(caseStudyData.results), `Sear
   </Section>
 
   <!-- Key Takeaways Section -->
-  <Section tone="dark">
+  <Section data-case-part="conclusions" tone="dark">
     <div class="flex flex-col gap-5 [&_.section-title]:text-white [&_.section-title_span]:text-glow">
       <h2 class="section-title m-0 max-w-[780px] font-display text-[clamp(28px,2.8vw,38px)] font-bold leading-[1.1] tracking-[-0.02em] text-ink text-balance [&_span]:text-forge-deep"><span>The lessons for a B2B firm</span></h2>
 

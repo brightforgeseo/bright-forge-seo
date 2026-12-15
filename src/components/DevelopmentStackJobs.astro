@@ -1,16 +1,110 @@
 ---
-// Stack-specific jobs on the development pages, in the redesign's design (dark band, numbered tiles).
 import Section from './bf/Section.astro';
 import SectionHeading from './bf/SectionHeading.astro';
-import Tile from './bf/Tile.astro';
-import { autoGrid } from './bf/classes';
-import { escapeHtml } from '../lib/escapeHtml';
 interface Props { eyebrow?: string; title: string; intro?: string; jobs: { title: string; text: string }[] }
 const { eyebrow = 'In this stack', title, intro, jobs } = Astro.props;
+const platform = title.match(/<span>([^<]+)<\/span>/)?.[1];
+const graphic = (name: string) => {
+  if (/route|sitemap|render/i.test(name)) return 'routes';
+  if (/content|CMS|template|editor|metadata|publish/i.test(name)) return 'editor';
+  if (/stage|stag[ie]|release|recovery|deployment/i.test(name)) return 'deploy';
+  if (/API|plugin/i.test(name)) return 'connection';
+  return 'input';
+};
 ---
 <Section tone="dark" class="stack-work">
   <SectionHeading dark eyebrow={eyebrow} title={title} text={intro} />
-  <div class="grid gap-4" style={autoGrid(250)}>
-    {jobs.map((job, i) => <Tile tone="dark" kicker={String(i + 1).padStart(2, '0')} title={job.title} text={escapeHtml(job.text)} />)}
+  <div data-ed-options class="ed-stack">
+    <div data-ed-picker hidden role="group" aria-label="Choose a development task">
+      {jobs.map((job,i) => (
+        <button type="button" data-ed-select>
+          <span>{String(i+1).padStart(2,'0')}</span>
+          <strong>{job.title}</strong>
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+        </button>
+      ))}
+    </div>
+    <div class="stack-notes" aria-live="polite">
+      {jobs.map((job,i) => (
+        <article data-ed-sheet>
+          <div class="stack-drawing" aria-hidden="true">
+            <svg viewBox="0 0 236 130" fill="none" stroke="#191a17" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 115h156m14 0h44M2 115h2"/>
+              {graphic(job.title) === 'routes' ? <>
+                <path d="M118 52v33M43 85V67h150v18" />
+                {[{x:90,y:9},{x:15,y:84},{x:90,y:84},{x:165,y:84}].map(({x,y},pos) =>
+                  <g transform={`translate(${x} ${y})`}>
+                    <rect x="0" y="0" width="56" height={pos===0?42:31} rx="5" fill={pos===0?'#ff5119':'#fff'}/>
+                    <path d="M0 10h56M7 5h.2m5 0h.2M8 19h38M8 25h21"/>
+                  </g>
+                )}
+              </> : graphic(job.title) === 'connection' ? <>
+                <rect x="22" y="20" width="79" height="95" rx="8" fill="#fff"/>
+                <path d="M23 36h77M31 28h1m6 0h1m6 0h1M34 46h56v31H34zM34 87h34m-34 8h22"/>
+                {[0,1,2].map(i=><g transform={`translate(155 ${19+i*34})`}>
+                  <rect width="62" height="28" rx="5" fill="#ff5119"/>
+                  <path d="M8 14h4m7 0h34"/>
+                </g>)}
+                <path d="M101 66h54M130 66V33h25m-25 33v35h25"/>
+                <circle cx="130" cy="66" r="6" fill="#191a17"/>
+              </> : graphic(job.title) === 'deploy' ? <>
+                <rect x="22" y="21" width="147" height="94" rx="8" fill="#fff"/>
+                <path d="M23 36h145M32 28h1m6 0h1m6 0h1M47 88V54m-10 9 10-10 10 10M70 55h79m-79 11h52M70 77h60M70 88h25"/>
+                <circle cx="169" cy="76" r="39" fill="#ff5119"/><path d="m153 76 12 12 21-23" stroke-width="5"/>
+              </> : <>
+                <rect x="21" y="10" width="164" height="105" rx="7" fill="#fff"/>
+                <path d="M22 26h162M31 18h1m6 0h1m6 0h1"/>
+                {graphic(job.title) === 'editor' ? <>
+                  <path d="M36 41h44v36H36zM94 41h72M94 53h49M94 65h59M36 88h93M36 99h49"/>
+                  <path d="m127 100 11-24 58-58q4-4 8 0l12 12q4 4 0 8l-58 58z" fill="#ff5119"/>
+                  <path d="m138 76 20 20-31 4Z" fill="#fff"/><path d="m187 27 20 20m-24-5-38 38"/>
+                </> : <>
+                  <path d="M37 41h45M37 50h128v16H37zM37 79h60v19H37z"/>
+                  <path d="m137 55 76 24-28 10 17 18-13 13-17-19-12 27Z" fill="#ff5119"/>
+                  <path d="M137 41V31m-12 15-9-8m7 19h-11"/>
+                </>}
+              </>}
+            </svg>
+          </div>
+          <div>
+            <p class="stack-name">{platform} / {String(i+1).padStart(2,'0')}</p>
+            <h3>{job.title}</h3>
+            <p class="job-detail">{job.text}</p>
+          </div>
+        </article>
+      ))}
+    </div>
   </div>
 </Section>
+<script>
+  import './bf/editorial/workflow';
+</script>
+<style>
+  .ed-stack [hidden] { display:none; }
+  .ed-stack[data-enhanced] { display:grid; grid-template-columns: .8fr 1.2fr; align-items:center; gap:5%; }
+  .ed-stack [data-ed-picker] { border-bottom:1px solid var(--ed-line); }
+  .ed-stack button { width:100%; display:flex; align-items:center; gap:1.35rem; background:none; border:0; border-top:1px solid var(--ed-line); color:var(--ed-soft); text-align:left; cursor:pointer; padding:1.55rem .4rem; line-height:1.25; }
+  .ed-stack button span,.stack-name { font:520 .82rem var(--ed-mono); letter-spacing:.055em; }
+  .ed-stack button strong { font-size:clamp(1.05rem,1.4vw,1.4rem); letter-spacing:-.029em; font-weight:570; }
+  .ed-stack button svg { flex:none; margin-left:auto; opacity:.4; }
+  .ed-stack button:is(:hover,[aria-pressed=true]) { color:white; }
+  .ed-stack button[aria-pressed=true] :is(span,svg) { opacity:1; color:#ff875a; }
+  .stack-notes { display:grid; gap:1.2rem; min-width:0; }
+  .ed-stack article { display:grid; grid-template-columns:.68fr 1.32fr; align-items:center; gap:1.9rem; background:var(--ed-paper); padding:clamp(1.6rem,3vw,3rem); border-radius:1.1rem; color:#191a17; }
+  .stack-drawing svg { display:block; width:100%; max-width:15rem; margin:auto; }
+  .ed-stack .stack-name { color:#ad360e; text-transform:uppercase; margin:0; }
+  .ed-stack article h3 { color:#191a17; font-size:clamp(1.4rem,1.95vw,2rem); font-weight:675; line-height:1.15; letter-spacing:-.044em; margin:.85rem 0; }
+  .ed-stack article .job-detail { color:#51534d; margin:0; line-height:1.55; font-size:clamp(1rem,1.17vw,1.125rem); }
+  @media(max-width:1080px) {
+    .ed-stack[data-enhanced],.ed-stack article { grid-template-columns:1fr; gap:1.4rem; }
+    .ed-stack article { min-width:0; }
+    .ed-stack button { padding:1rem 0; gap:1rem; }
+    .stack-drawing svg { max-width:10rem; }
+  }
+  @media print {
+    .ed-stack[data-enhanced] { grid-template-columns:1fr; }
+    .ed-stack [data-ed-picker]:not([hidden]) { display:none; }
+    .ed-stack [data-ed-sheet][hidden] { display:grid; }
+    .ed-stack [data-ed-sheet] { break-inside:avoid; }
+  }
+</style>

@@ -1,25 +1,66 @@
 ---
-/**
- * Development showcase. Proof is Shinobi, the child-brand video site.
- * No client domains. No invented results.
- */
+import Section from './bf/Section.astro';
+import SectionHeading from './bf/SectionHeading.astro';
 const shinobi = "https://shinobiseo.com";
-import { autoGrid, container, eyebrow, eyebrowDark, h2 } from './bf/classes';
 ---
-
-<section class="studio bg-ink text-white" id="workbench" data-studio>
-  <div class:list={[container, 'flex flex-col gap-9 py-[72px]']}>
-    <div class="studio-intro flex max-w-[780px] flex-col gap-3">
-      <p class:list={['m-0', eyebrowDark]}>Live project</p>
-      <h2 class:list={[h2, 'text-white [&_span]:text-glow']}>Shinobi had to look different <span>and still bring inquiries</span></h2>
-      <p class="m-0 text-[17px] leading-[1.6] text-mist">Shinobi is our Philippines SEO studio for creative businesses. A standard agency template would have killed the idea. Equally, the style could not be allowed to get in the way of the message or of the routes Google needs to crawl. Try the live site below, then use the four build tabs to see why we chose the video hero, TanStack and Tailwind, the manga interface and the SEO structure.</p>
-    </div>
-    <div class="flex flex-wrap gap-2" aria-hidden="true"><span class="rounded-full border border-white/20 px-3 py-1 text-[12px] font-semibold uppercase tracking-[0.14em] text-mist">HERO VIDEO</span><span class="rounded-full border border-white/20 px-3 py-1 text-[12px] font-semibold uppercase tracking-[0.14em] text-mist">MANGA UI</span><span class="rounded-full border border-white/20 px-3 py-1 text-[12px] font-semibold uppercase tracking-[0.14em] text-mist">TANSTACK</span><span class="rounded-full border border-white/20 px-3 py-1 text-[12px] font-semibold uppercase tracking-[0.14em] text-mist">CASES</span><span class="rounded-full border border-white/20 px-3 py-1 text-[12px] font-semibold uppercase tracking-[0.14em] text-mist">STUDIO</span><span class="rounded-full border border-white/20 px-3 py-1 text-[12px] font-semibold uppercase tracking-[0.14em] text-mist">PARENT</span><span class="rounded-full border border-white/20 px-3 py-1 text-[12px] font-semibold uppercase tracking-[0.14em] text-mist">OG CARD</span></div>
-    <div class="crawl-wrap flex flex-col gap-3 rounded-[18px] border border-white/15 bg-white/5 p-6">
-      <div class="flex flex-wrap items-baseline justify-between gap-3">
-        <p class="m-0 font-display text-lg font-bold text-white">Shinobi routes a crawler can follow</p>
-        <p class="m-0 text-xs font-semibold uppercase tracking-[0.14em] text-glow">VIDEO.LIVE · PATH.ESTABLISHED</p>
+<Section tone="dark" id="workbench" class="studio" data-studio>
+  <SectionHeading dark eyebrow="Live project" title="Shinobi had to look different <span>and still bring inquiries</span>" text="Shinobi is our Philippines SEO studio for creative businesses. A standard agency template would have killed the idea. Equally, the style could not be allowed to get in the way of the message or of the routes Google needs to crawl. Try the live site below, then use the four build tabs to see why we chose the video hero, TanStack and Tailwind, the manga interface and the SEO structure." />
+  <div class="site-desktop">
+    <article class="reel" aria-label="Live Shinobi site demo">
+      <header>
+        <span class="traffic" aria-hidden="true"></span>
+        <a href={`${shinobi}/`} target="_blank" rel="noopener noreferrer">shinobiseo.com <span aria-hidden="true">↗</span></a>
+        <span class="live-pill">live</span>
+      </header>
+      <iframe class="reel-frame" src={`${shinobi}/`} title="Shinobi live site" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </article>
+    <article class="build-portfolio" aria-label="Interactive Shinobi build portfolio">
+      <p class="ed-kicker">Explore the build</p>
+      <h3>Four decisions behind the live Shinobi site</h3>
+      <div class="portfolio-tabs" role="tablist" aria-label="Shinobi build decisions" hidden>
+            <button type="button" role="tab" id="tab-hero" aria-controls="panel-hero" aria-selected="true" data-demo-tab="hero">01 Hero</button>
+            <button type="button" role="tab" id="tab-stack" aria-controls="panel-stack" aria-selected="false" tabindex="-1" data-demo-tab="stack">02 TanStack + Tailwind</button>
+            <button type="button" role="tab" id="tab-manga" aria-controls="panel-manga" aria-selected="false" tabindex="-1" data-demo-tab="manga">03 Manga UI</button>
+            <button type="button" role="tab" id="tab-seo" aria-controls="panel-seo" aria-selected="false" tabindex="-1" data-demo-tab="seo">04 SEO + handoff</button>
       </div>
+      <div class="portfolio-stage">
+        <section id="panel-hero" role="tabpanel" aria-labelledby="tab-hero" data-demo-panel="hero" class="insight" tabindex="0">
+          <p class="step-name">01 / Hero system</p>
+          <h4>The video builds the world. The copy still sells the job.</h4>
+          <p class="step-text">We used a full-bleed <code>hero.mp4</code> with a poster and muted loop to make Shinobi feel like a creative studio before the visitor reads a word. A manga-paper wash protects contrast, while the H1 stays plain and commercial: “The phone has to ring. Not just the report.”</p>
+          <div class="portfolio-points"><span>Full-bleed video</span><span>Readable H1</span><span>Mobile poster</span><span>Muted video loop</span></div>
+        </section>
+
+        <section id="panel-stack" role="tabpanel" aria-labelledby="tab-stack" data-demo-panel="stack" class="insight" tabindex="0">
+          <p class="step-name">02 / Technology</p>
+          <h4>TanStack Start for real routes. Tailwind for a custom visual system.</h4>
+          <p class="step-text">Shinobi is not an Astro build. We chose TanStack Start because the site needed React components, route-led pages and room to grow into interactive tools without becoming a one-page app. Tailwind let us build the ink borders, paper layers, stamps and responsive states as a consistent system instead of fighting a purchased theme.</p>
+          <div class="portfolio-points"><span>TanStack Start</span><span>React 19</span><span>Tailwind CSS</span><span>Nitro deployment</span></div>
+        </section>
+
+        <section id="panel-manga" role="tabpanel" aria-labelledby="tab-manga" data-demo-panel="manga" class="insight" tabindex="0">
+          <p class="step-name">03 / Art direction</p>
+          <h4>Manga suits the audience, so it runs through the whole interface.</h4>
+          <p class="step-text">Shinobi targets creative-industry businesses, so a normal agency grid would have made the brand forgettable. We built the interface around ink borders, speech panels, paper texture, a painted lockup and a red 参上 stamp. The style carries through navigation, cards and calls to action. It does not stop at the hero.</p>
+          <div class="portfolio-points"><span>Ink borders</span><span>Paper texture</span><span>Painted lockup</span><span>Consistent components</span></div>
+        </section>
+
+        <section id="panel-seo" role="tabpanel" aria-labelledby="tab-seo" data-demo-panel="seo" class="insight" tabindex="0">
+          <p class="step-name">04 / Search and ownership</p>
+          <h4>The creative idea still had to ship as a crawlable business site.</h4>
+          <p class="step-text">Home, cases, services, industries, development, blog, about and contact have their own routes. The studio URL redirects to About. Titles and H1s do different jobs. Bright Forge is labeled as the parent, the Open Graph image uses an absolute URL, and the contact path stays on the same domain. The result can be crawled, shared and handed over.</p>
+          <div class="portfolio-points"><span>Real routes</span><span>Title + H1</span><span>Parent labeled</span><span>Absolute OG card</span></div>
+        </section>
+      </div>
+    </article>
+  </div>
+  <div class="crawl-wrap">
+    <div>
+      <p class="step-name">VIDEO.LIVE · PATH.ESTABLISHED</p>
+      <p class="crawl-title">Shinobi routes a crawler can follow</p>
+      <div class="tagline" aria-hidden="true"><span>HERO VIDEO</span><span>MANGA UI</span><span>TANSTACK</span><span>CASES</span><span>STUDIO</span><span>PARENT</span><span>OG CARD</span></div>
+    </div>
+    <div class="crawl-visual">
       <svg class="crawl-map block h-auto w-full" viewBox="0 0 720 210" role="img" aria-label="Crawler moving through Shinobi Home, Cases, Studio, Services and Contact">
       <path class="crawl-track" stroke="#FF8A4C" stroke-width="2" stroke-dasharray="6 8" d="M80 110 C 180 40, 250 40, 360 110 S 540 180, 640 110" fill="none" />
       <g class="crawl-node" fill="#ffffff" transform="translate(80 110)">
@@ -40,170 +81,150 @@ import { autoGrid, container, eyebrow, eyebrowDark, h2 } from './bf/classes';
       <circle class="crawler" r="6" fill="#ffffff" />
     </svg>
     </div>
-    <div class="grid items-start gap-4" style={autoGrid(420)}>
-      <article class="reel flex flex-col overflow-hidden rounded-[18px] border border-white/15 bg-white/5" aria-label="Live Shinobi site demo">
-        <header class="flex items-center justify-between gap-3 border-b border-white/15 px-5 py-3">
-          <span class="text-sm font-semibold text-white">shinobiseo.com</span>
-          <span class="live-pill rounded-full bg-forge px-2.5 py-0.5 text-xs font-bold uppercase tracking-[0.1em] text-ink">live</span>
-        </header>
-        <iframe
-        class="reel-frame block aspect-[16/10] w-full border-0 bg-white"
-        src={`${shinobi}/`}
-        title="Shinobi live site"
-        loading="eager"
-        fetchpriority="high"
-        referrerpolicy="no-referrer-when-downgrade"
-      ></iframe>
-      </article>
-      <article class="build-portfolio flex flex-col gap-4 rounded-[18px] border border-white/15 bg-white/5 p-6 [&_code]:rounded [&_code]:bg-white/10 [&_code]:px-1.5 [&_code]:text-[0.9em]" aria-label="Interactive Shinobi build portfolio">
-      <p class="m-0 text-xs font-semibold uppercase tracking-[0.14em] text-glow">Explore the build</p>
-      <h3 class="m-0 font-display text-xl font-bold leading-tight text-white">Four decisions behind the live Shinobi site</h3>
-      <div class="portfolio-tabs flex flex-wrap gap-2" role="tablist" aria-label="Shinobi build decisions">
-        <button type="button" role="tab" class="min-h-11 cursor-pointer rounded-full border border-white/30 bg-transparent px-4 text-sm font-semibold text-white transition hover:border-forge aria-selected:border-forge aria-selected:bg-forge aria-selected:text-ink" id="tab-hero" aria-controls="panel-hero" aria-selected="true" data-demo-tab="hero">01 Hero</button>
-        <button type="button" role="tab" class="min-h-11 cursor-pointer rounded-full border border-white/30 bg-transparent px-4 text-sm font-semibold text-white transition hover:border-forge aria-selected:border-forge aria-selected:bg-forge aria-selected:text-ink" id="tab-stack" aria-controls="panel-stack" aria-selected="false" tabindex="-1" data-demo-tab="stack">02 TanStack + Tailwind</button>
-        <button type="button" role="tab" class="min-h-11 cursor-pointer rounded-full border border-white/30 bg-transparent px-4 text-sm font-semibold text-white transition hover:border-forge aria-selected:border-forge aria-selected:bg-forge aria-selected:text-ink" id="tab-manga" aria-controls="panel-manga" aria-selected="false" tabindex="-1" data-demo-tab="manga">03 Manga UI</button>
-        <button type="button" role="tab" class="min-h-11 cursor-pointer rounded-full border border-white/30 bg-transparent px-4 text-sm font-semibold text-white transition hover:border-forge aria-selected:border-forge aria-selected:bg-forge aria-selected:text-ink" id="tab-seo" aria-controls="panel-seo" aria-selected="false" tabindex="-1" data-demo-tab="seo">04 SEO + handoff</button>
-      </div>
-
-      <div class="portfolio-stage rounded-[14px] border border-white/15 bg-white/5 p-[22px]">
-        <section id="panel-hero" role="tabpanel" aria-labelledby="tab-hero" data-demo-panel="hero" class="flex flex-col gap-3 [&[hidden]]:hidden">
-          <p class="m-0 font-display text-sm font-bold text-glow">01 / Hero system</p>
-          <h4 class="m-0 font-display text-lg font-bold leading-snug text-white">The video builds the world. The copy still sells the job.</h4>
-          <p class="m-0 text-[15px] leading-[1.6] text-mist">We used a full-bleed <code>hero.mp4</code> with a poster and muted loop to make Shinobi feel like a creative studio before the visitor reads a word. A manga-paper wash protects contrast, while the H1 stays plain and commercial: “The phone has to ring. Not just the report.”</p>
-          <div class="portfolio-points flex flex-wrap gap-2"><span class="rounded-full bg-white/10 px-3 py-1 text-[13px] font-semibold text-white">Full-bleed video</span><span class="rounded-full bg-white/10 px-3 py-1 text-[13px] font-semibold text-white">Readable H1</span><span class="rounded-full bg-white/10 px-3 py-1 text-[13px] font-semibold text-white">Mobile poster</span><span class="rounded-full bg-white/10 px-3 py-1 text-[13px] font-semibold text-white">Muted video loop</span></div>
-        </section>
-
-        <section id="panel-stack" role="tabpanel" aria-labelledby="tab-stack" data-demo-panel="stack" class="flex flex-col gap-3 [&[hidden]]:hidden" hidden>
-          <p class="m-0 font-display text-sm font-bold text-glow">02 / Technology</p>
-          <h4 class="m-0 font-display text-lg font-bold leading-snug text-white">TanStack Start for real routes. Tailwind for a custom visual system.</h4>
-          <p class="m-0 text-[15px] leading-[1.6] text-mist">Shinobi is not an Astro build. We chose TanStack Start because the site needed React components, route-led pages and room to grow into interactive tools without becoming a one-page app. Tailwind let us build the ink borders, paper layers, stamps and responsive states as a consistent system instead of fighting a purchased theme.</p>
-          <div class="portfolio-points flex flex-wrap gap-2"><span class="rounded-full bg-white/10 px-3 py-1 text-[13px] font-semibold text-white">TanStack Start</span><span class="rounded-full bg-white/10 px-3 py-1 text-[13px] font-semibold text-white">React 19</span><span class="rounded-full bg-white/10 px-3 py-1 text-[13px] font-semibold text-white">Tailwind CSS</span><span class="rounded-full bg-white/10 px-3 py-1 text-[13px] font-semibold text-white">Nitro deployment</span></div>
-        </section>
-
-        <section id="panel-manga" role="tabpanel" aria-labelledby="tab-manga" data-demo-panel="manga" class="flex flex-col gap-3 [&[hidden]]:hidden" hidden>
-          <p class="m-0 font-display text-sm font-bold text-glow">03 / Art direction</p>
-          <h4 class="m-0 font-display text-lg font-bold leading-snug text-white">Manga suits the audience, so it runs through the whole interface.</h4>
-          <p class="m-0 text-[15px] leading-[1.6] text-mist">Shinobi targets creative-industry businesses, so a normal agency grid would have made the brand forgettable. We built the interface around ink borders, speech panels, paper texture, a painted lockup and a red 参上 stamp. The style carries through navigation, cards and calls to action. It does not stop at the hero.</p>
-          <div class="portfolio-points flex flex-wrap gap-2"><span class="rounded-full bg-white/10 px-3 py-1 text-[13px] font-semibold text-white">Ink borders</span><span class="rounded-full bg-white/10 px-3 py-1 text-[13px] font-semibold text-white">Paper texture</span><span class="rounded-full bg-white/10 px-3 py-1 text-[13px] font-semibold text-white">Painted lockup</span><span class="rounded-full bg-white/10 px-3 py-1 text-[13px] font-semibold text-white">Consistent components</span></div>
-        </section>
-
-        <section id="panel-seo" role="tabpanel" aria-labelledby="tab-seo" data-demo-panel="seo" class="flex flex-col gap-3 [&[hidden]]:hidden" hidden>
-          <p class="m-0 font-display text-sm font-bold text-glow">04 / Search and ownership</p>
-          <h4 class="m-0 font-display text-lg font-bold leading-snug text-white">The creative idea still had to ship as a crawlable business site.</h4>
-          <p class="m-0 text-[15px] leading-[1.6] text-mist">Home, cases, services, industries, development, blog, about and contact have their own routes. The studio URL redirects to About. Titles and H1s do different jobs. Bright Forge is labeled as the parent, the Open Graph image uses an absolute URL, and the contact path stays on the same domain. The result can be crawled, shared and handed over.</p>
-          <div class="portfolio-points flex flex-wrap gap-2"><span class="rounded-full bg-white/10 px-3 py-1 text-[13px] font-semibold text-white">Real routes</span><span class="rounded-full bg-white/10 px-3 py-1 text-[13px] font-semibold text-white">Title + H1</span><span class="rounded-full bg-white/10 px-3 py-1 text-[13px] font-semibold text-white">Parent labeled</span><span class="rounded-full bg-white/10 px-3 py-1 text-[13px] font-semibold text-white">Absolute OG card</span></div>
-        </section>
-      </div>
+  </div>
+</Section>
+<Section class="jobs-block">
+  <SectionHeading eyebrow="What we actually built on Shinobi" title="Five things we built for Shinobi: <span>a full studio site, no purchased theme</span>" />
+  <div class="jobs">
+    <article class="build-row">
+      <span aria-hidden="true">01</span>
+      <h3>Hero video with readable page content</h3>
+      <p>Full-bleed <code>hero.mp4</code>, poster, and a paper wash so the H1 stays readable on a phone. The motion sets the mood; the commercial line, “the phone has to ring”, still does the selling.</p>
     </article>
-    </div>
+    <article class="build-row">
+      <span aria-hidden="true">02</span>
+      <h3>A manga design system, drawn for this site</h3>
+      <p>Ink borders, speech panels, a 参上 stamp and a painted lockup. The header logo uses the lockup without its sunburst rays, while Facebook shares keep the full painted OG card.</p>
+    </article>
+    <article class="build-row">
+      <span aria-hidden="true">03</span>
+      <h3>TanStack routes</h3>
+      <p>Home, cases, SEO services, industries, development, blog, work, about and contact. Each is a separate page, and the studio URL redirects to About.</p>
+    </article>
+    <article class="build-row">
+      <span aria-hidden="true">04</span>
+      <h3>Parent proof, labeled</h3>
+      <p>Bright Forge is named as the parent. Case metrics reused from Bright Forge stay labeled as parent work, and no percentage is invented for the new brand.</p>
+    </article>
+    <article class="build-row">
+      <span aria-hidden="true">05</span>
+      <h3>Share card that Facebook can scrape</h3>
+      <p>A hardcoded absolute <code>og.jpg</code> that the navigation never uses: two jobs, two assets.</p>
+    </article>
   </div>
-</section>
-<section class="bg-white text-ink">
-  <div class:list={[container, 'flex flex-col gap-9 py-[72px]']}>
-    <div class="jobs-block flex flex-col gap-9">
-      <div class="flex max-w-[780px] flex-col gap-3">
-        <p class:list={['m-0', eyebrow]}>What we actually built on Shinobi</p>
-        <h2 class:list={[h2, 'text-ink [&_span]:text-forge-deep']}>Five things we built for Shinobi: <span>a full studio site, no purchased theme</span></h2>
-      </div>
-      <div class="jobs grid gap-4" style={autoGrid(300)}>
-      <article class:list={['job flex flex-col gap-2.5 rounded-[14px] border border-line bg-white p-[22px]', true && 'sm:col-span-2']}>
-        <p class="m-0 font-display text-sm font-bold text-ember">01</p>
-        <h3 class="m-0 font-display text-xl font-bold leading-tight text-ink">Hero video with readable page content</h3>
-        <p class="m-0 text-[15px] leading-[1.55] text-ink-soft [&_code]:rounded [&_code]:bg-tint [&_code]:px-1.5 [&_code]:text-[0.9em]">Full-bleed <code>hero.mp4</code>, poster, and a paper wash so the H1 stays readable on a phone. The motion sets the mood; the commercial line, “the phone has to ring”, still does the selling.</p>
-      </article>
-      <article class:list={['job flex flex-col gap-2.5 rounded-[14px] border border-line bg-white p-[22px]', false && 'sm:col-span-2']}>
-        <p class="m-0 font-display text-sm font-bold text-ember">02</p>
-        <h3 class="m-0 font-display text-xl font-bold leading-tight text-ink">A manga design system, drawn for this site</h3>
-        <p class="m-0 text-[15px] leading-[1.55] text-ink-soft [&_code]:rounded [&_code]:bg-tint [&_code]:px-1.5 [&_code]:text-[0.9em]">Ink borders, speech panels, a 参上 stamp and a painted lockup. The header logo uses the lockup without its sunburst rays, while Facebook shares keep the full painted OG card.</p>
-      </article>
-      <article class:list={['job flex flex-col gap-2.5 rounded-[14px] border border-line bg-white p-[22px]', false && 'sm:col-span-2']}>
-        <p class="m-0 font-display text-sm font-bold text-ember">03</p>
-        <h3 class="m-0 font-display text-xl font-bold leading-tight text-ink">TanStack routes</h3>
-        <p class="m-0 text-[15px] leading-[1.55] text-ink-soft [&_code]:rounded [&_code]:bg-tint [&_code]:px-1.5 [&_code]:text-[0.9em]">Home, cases, SEO services, industries, development, blog, work, about and contact. Each is a separate page, and the studio URL redirects to About.</p>
-      </article>
-      <article class:list={['job flex flex-col gap-2.5 rounded-[14px] border border-line bg-white p-[22px]', false && 'sm:col-span-2']}>
-        <p class="m-0 font-display text-sm font-bold text-ember">04</p>
-        <h3 class="m-0 font-display text-xl font-bold leading-tight text-ink">Parent proof, labeled</h3>
-        <p class="m-0 text-[15px] leading-[1.55] text-ink-soft [&_code]:rounded [&_code]:bg-tint [&_code]:px-1.5 [&_code]:text-[0.9em]">Bright Forge is named as the parent. Case metrics reused from Bright Forge stay labeled as parent work, and no percentage is invented for the new brand.</p>
-      </article>
-      <article class:list={['job flex flex-col gap-2.5 rounded-[14px] border border-line bg-white p-[22px]', false && 'sm:col-span-2']}>
-        <p class="m-0 font-display text-sm font-bold text-ember">05</p>
-        <h3 class="m-0 font-display text-xl font-bold leading-tight text-ink">Share card that Facebook can scrape</h3>
-        <p class="m-0 text-[15px] leading-[1.55] text-ink-soft [&_code]:rounded [&_code]:bg-tint [&_code]:px-1.5 [&_code]:text-[0.9em]">A hardcoded absolute <code>og.jpg</code> that the navigation never uses: two jobs, two assets.</p>
-      </article>
-      </div>
+</Section>
+<Section class="launch-block" tone="tint">
+  <div class="launch-grid">
+    <div>
+      <SectionHeading eyebrow="Launch sheet" title="Shinobi does not ship until <span>this list is true</span>" text="This is the same pass we run on a client build. This one is ours, so we can publish it line by line." />
+      <p class="launch-count" role="status" hidden></p>
     </div>
-    <div class="launch-grid flex flex-wrap items-start gap-x-14 gap-y-8">
-      <div class="flex min-w-0 flex-[1_1_340px] flex-col gap-3">
-        <p class:list={['m-0', eyebrow]}>Launch sheet</p>
-        <h2 class:list={[h2, 'text-ink [&_span]:text-forge-deep']}>Shinobi does not ship until <span>this list is true</span></h2>
-        <p class="m-0 text-[17px] leading-[1.6] text-ink-soft">This is the same pass we run on a client build. This one is ours, so we can publish it line by line.</p>
-      </div>
-      <ol class="launch-sheet m-0 flex min-w-0 flex-[1.4_1_480px] list-none flex-col gap-2.5 p-0">
-        <li class="flex items-center gap-4 rounded-[14px] border border-line bg-white px-5 py-3.5 text-[15px] font-semibold text-ink"><span class="font-display text-sm font-bold text-ember">01</span> Hero video and poster on the live host</li>
-        <li class="flex items-center gap-4 rounded-[14px] border border-line bg-white px-5 py-3.5 text-[15px] font-semibold text-ink"><span class="font-display text-sm font-bold text-ember">02</span> Title and H1 do different work</li>
-        <li class="flex items-center gap-4 rounded-[14px] border border-line bg-white px-5 py-3.5 text-[15px] font-semibold text-ink"><span class="font-display text-sm font-bold text-ember">03</span> Cases, services and contact return 200; Studio redirects to About</li>
-        <li class="flex items-center gap-4 rounded-[14px] border border-line bg-white px-5 py-3.5 text-[15px] font-semibold text-ink"><span class="font-display text-sm font-bold text-ember">04</span> Parent company named and linked</li>
-        <li class="flex items-center gap-4 rounded-[14px] border border-line bg-white px-5 py-3.5 text-[15px] font-semibold text-ink"><span class="font-display text-sm font-bold text-ember">05</span> Header lockup is not the Facebook card</li>
-        <li class="flex items-center gap-4 rounded-[14px] border border-line bg-white px-5 py-3.5 text-[15px] font-semibold text-ink"><span class="font-display text-sm font-bold text-ember">06</span> OG image is an absolute URL</li>
-        <li class="flex items-center gap-4 rounded-[14px] border border-line bg-white px-5 py-3.5 text-[15px] font-semibold text-ink"><span class="font-display text-sm font-bold text-ember">07</span> Contact form on the same domain</li>
-      </ol>
-    </div>
+    <ol class="launch-sheet">
+        <li><label><input type="checkbox" /><span>01</span>Hero video and poster on the live host</label></li>
+        <li><label><input type="checkbox" /><span>02</span>Title and H1 do different work</label></li>
+        <li><label><input type="checkbox" /><span>03</span>Cases, services and contact return 200; Studio redirects to About</label></li>
+        <li><label><input type="checkbox" /><span>04</span>Parent company named and linked</label></li>
+        <li><label><input type="checkbox" /><span>05</span>Header lockup is not the Facebook card</label></li>
+        <li><label><input type="checkbox" /><span>06</span>OG image is an absolute URL</label></li>
+        <li><label><input type="checkbox" /><span>07</span>Contact form on the same domain</label></li>
+    </ol>
   </div>
-</section>
+</Section>
+
 <script>
   const studio = document.querySelector('[data-studio]');
-  if (studio && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) studio.classList.add('is-live');
-        });
-      },
-      { threshold: 0.2 }
-    );
-    io.observe(studio);
-  } else if (studio) {
-    studio.classList.add('is-live');
-    studio.querySelectorAll('video').forEach((v) => v.pause());
-  }
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    document.querySelectorAll('[data-studio] video').forEach((v) => v.removeAttribute('autoplay'));
-  }
-
   if (studio) {
-    const tabs = Array.from(studio.querySelectorAll('[data-demo-tab]'));
-    const panels = Array.from(studio.querySelectorAll('[data-demo-panel]'));
-    const activateTab = (tab) => {
-      const target = tab.getAttribute('data-demo-tab');
-      tabs.forEach((item) => {
+    const tabs = Array.from(studio.querySelectorAll<HTMLButtonElement>('[data-demo-tab]'));
+    const panels = Array.from(studio.querySelectorAll<HTMLElement>('[data-demo-panel]'));
+    const activateTab = (tab: HTMLButtonElement) => {
+      tabs.forEach(item => {
         const active = item === tab;
         item.setAttribute('aria-selected', String(active));
-        item.setAttribute('tabindex', active ? '0' : '-1');
+        item.tabIndex = active ? 0 : -1;
       });
-      panels.forEach((panel) => {
-        panel.hidden = panel.getAttribute('data-demo-panel') !== target;
-      });
+      panels.forEach(panel => { panel.hidden = panel.dataset.demoPanel !== tab.dataset.demoTab; });
     };
     tabs.forEach((tab, index) => {
       tab.addEventListener('click', () => activateTab(tab));
-      tab.addEventListener('keydown', (event) => {
-        if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+      tab.addEventListener('keydown', event => {
+        const key = event.key;
+        if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(key)) return;
         event.preventDefault();
-        const step = event.key === 'ArrowRight' ? 1 : -1;
-        const next = tabs[(index + step + tabs.length) % tabs.length];
+        const step = key === 'ArrowRight' ? 1 : -1;
+        const next = tabs[key === 'Home' ? 0 : key === 'End' ? tabs.length - 1 : (index + step + tabs.length) % tabs.length];
         activateTab(next);
         next.focus();
       });
     });
+    activateTab(tabs[0]);
+    studio.querySelector<HTMLElement>('.portfolio-tabs')!.hidden = false;
+  }
+
+  const launch = document.querySelector('.launch-grid');
+  if (launch) {
+    const count = launch.querySelector<HTMLElement>('.launch-count')!;
+    const update = () => {
+      const n = launch.querySelectorAll('input:checked').length;
+      count.textContent = n ? n + ' of ' + launch.querySelectorAll('input').length + ' items reviewed' : 'Check off each item as you review the build.';
+    };
+    launch.addEventListener('change', update);
+    update();
+    count.hidden = false;
   }
 </script>
 <style>
-  /* The crawler dot follows the route on the map once the band is in view (not with reduced motion). */
-  .crawler { offset-path: path('M80 110 C 180 40, 250 40, 360 110 S 540 180, 640 110'); offset-distance: 0%; }
-  .studio.is-live .crawler { animation: crawl 7.5s ease-in-out infinite; }
-  .studio.is-live .live-pill { animation: pulse 1.8s ease-in-out infinite; }
-  @keyframes crawl { from { offset-distance: 0%; } to { offset-distance: 100%; } }
-  @keyframes pulse { 50% { opacity: .55; } }
-  @media (prefers-reduced-motion: reduce) { .studio.is-live .crawler, .studio.is-live .live-pill { animation: none; } }
+  .site-desktop { display:grid; grid-template-columns:1.22fr 1fr; gap:clamp(1.8rem,4vw,4rem); align-items:stretch; }
+  .reel { background:white; display:flex; flex-direction:column; border-radius:1rem; overflow:hidden; min-width:0; }
+  .reel header { display:flex; justify-content:space-between; gap:1rem; align-items:center; padding:.9rem 1.35rem; background:#ebeadf; color:#191a17; font:530 .84rem var(--ed-mono); }
+  .traffic { width:9px; height:9px; border-radius:50%; background:#191a17; box-shadow:15px 0 #191a17,30px 0 #191a17; margin-right:30px; }
+  .reel header a { text-decoration:none; color:#191a17; }
+  .reel header a:hover { text-decoration:underline; }
+  .live-pill { display:flex; align-items:center; gap:.42rem; text-transform:uppercase; font-size:.8rem; }
+  .live-pill::before { content:''; width:.6rem; height:.6rem; border-radius:50%; background:var(--ed-orange); }
+  .reel-frame { width:100%; flex:1 1 auto; min-height:30rem; border:0; }
+  .build-portfolio { min-width:0; align-self:center; }
+  .build-portfolio h3,.crawl-title { color:white; margin:1rem 0; font-size:clamp(1.45rem,2.15vw,2.3rem); font-weight:660; letter-spacing:-.045em; line-height:1.15; }
+  .portfolio-tabs:not([hidden]) { display:grid; grid-template-columns:1fr 1fr; gap:.5rem; margin:1.35rem 0 1.7rem; }
+  .portfolio-tabs button { background:none; border:1px solid #63655e; color:white; padding:.85rem .9rem; border-radius:.6rem; font-size:.94rem; font-weight:540; letter-spacing:-.01em; line-height:1.3; text-align:left; cursor:pointer; }
+  .portfolio-tabs button[aria-selected=true] { color:#191a17; background:var(--ed-orange); border-color:var(--ed-orange); font-weight:660; }
+  .portfolio-tabs button:hover { border-color:var(--ed-orange); }
+  .insight { background:none; padding:0; color:inherit; content-visibility:visible; }
+  .insight[hidden] { display:none; }
+  .portfolio-tabs[hidden] + .portfolio-stage .insight + .insight { margin-top:1.65rem; }
+  .step-name { color:var(--ed-rust); font:500 .82rem var(--ed-mono); text-transform:uppercase; letter-spacing:.065em; margin:0; }
+  .insight h4 { color:white; font:650 clamp(1.17rem,1.44vw,1.43rem)/1.25 var(--ed-font); letter-spacing:-.03em; margin:.75rem 0; }
+  .step-text { color:var(--ed-soft); margin:0; }
+  .portfolio-points,.tagline { display:flex; flex-wrap:wrap; gap:.45rem 1.1rem; margin-top:1.1rem; font-size:.88rem; }
+  .portfolio-points span::before { content:'✓'; color:#ff8556; margin-right:.42rem; }
+  .tagline { font:500 .75rem var(--ed-mono); letter-spacing:.055em; color:var(--ed-soft); }
+  .crawl-wrap { display:grid; grid-template-columns:1fr 1.6fr; align-items:center; gap:4%; border-top:1px solid var(--ed-line); padding-top:2.5rem; }
+  .crawler { offset-path:path('M80 110 C 180 40, 250 40, 360 110 S 540 180, 640 110'); offset-distance:0%; }
+  .crawl-map text { font-size:21px; fill:white; }
+  @keyframes visit-nodes { to { offset-distance:100%; } }
+  @media(prefers-reduced-motion:no-preference) { .crawler { animation:visit-nodes 7.5s ease-in-out infinite; } }
+  .jobs { border-bottom:1px solid var(--ed-line); }
+  .build-row { display:grid; grid-template-columns:3.5rem 1fr 1.55fr; align-items:start; gap:4%; border-top:1px solid var(--ed-line); padding:1.65rem 0; }
+  .build-row>span,.launch-sheet span { color:var(--ed-rust); font:550 .9rem var(--ed-mono); padding-top:.25rem; }
+  .build-row h3 { margin:0; color:var(--ed-ink); font-size:clamp(1.18rem,1.6vw,1.55rem); font-weight:650; line-height:1.25; letter-spacing:-.034em; }
+  .build-row p { margin:0; color:var(--ed-soft); font-size:clamp(1rem,1.15vw,1.12rem); }
+  .launch-grid { display:grid; grid-template-columns:.85fr 1.15fr; gap:7%; align-items:start; }
+  .launch-count { margin:1.5rem 0 0; font-weight:590; color:var(--ed-rust); }
+  .launch-sheet { list-style:none; margin:0; padding:.5rem clamp(1rem,2.25vw,2.15rem); background:#fff; border:1px solid var(--ed-line); border-radius:1rem; }
+  .launch-sheet li+li { border-top:1px solid var(--ed-line); }
+  .launch-sheet label { display:flex; align-items:center; gap:.8rem; cursor:pointer; padding:1rem 0; min-height:4.2rem; font-weight:535; line-height:1.45; }
+  .launch-sheet input { flex:none; width:1.32rem; height:1.32rem; accent-color:#e94b14; cursor:pointer; }
+  @media print { .site-desktop .reel, .portfolio-tabs:not([hidden]) { display:none; } .site-desktop,.insight[hidden] { display:block; } }
+  @media(max-width:990px) {
+    .site-desktop,.crawl-wrap,.launch-grid { grid-template-columns:minmax(0,1fr); gap:1.75rem; }
+    .reel-frame { min-height:clamp(23rem,64vh,34rem); }
+    .crawl-map text { font-size:25px; }
+    .build-row { grid-template-columns:2rem 1fr; gap:.65rem .8rem; }
+    .build-row p { grid-column:2; }
+  }
+  @media(max-width:480px) {
+    .portfolio-tabs button { padding:.7rem; font-size:.89rem; }
+    .traffic { display:none; }
+    .crawl-visual { margin-inline:-4%; }
+    .crawl-map text { font-size:28px; }
+  }
 </style>
