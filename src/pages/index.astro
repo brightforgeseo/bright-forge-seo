@@ -1,4 +1,5 @@
 ---
+import { summitCard } from '../lib/socialImage';
 import MainLayout from '../layouts/MainLayout.astro';
 import homepageFaqs from '../data/homepageFaqs.json';
 import LegacyHeader from '../components/LegacyHeader.astro';
@@ -40,7 +41,7 @@ const latestPosts = featured.length === 3
 const title = "SEO Agency Philippines | Bright Forge";
 const description = "Bright Forge is an SEO agency in Quezon City led by Ben Lowe, with 15+ years in search. Named team and 25 published case studies. Request an SEO review.";
 const type = "company";
-const image = "/images/og-image.jpg";
+const image = summitCard;
 const breadcrumbs = [
   { name: 'Home', url: '/' }
 ];
@@ -124,7 +125,7 @@ const orgLd = {
   name: 'Bright Forge SEO',
   url: 'https://brightforge.com.ph/',
   logo: 'https://brightforge.com.ph/images/logo-bright-forge.png',
-  image: 'https://brightforge.com.ph/images/og-image.jpg',
+  image: new URL(image, 'https://brightforge.com.ph').href,
   description: 'SEO agency in Quezon City, Metro Manila, working for businesses in the Philippines and internationally.',
   telephone: '+63-969-620-6182',
   email: 'seo@brightforgeseo.com',
@@ -153,7 +154,7 @@ const terms = [
   title="SEO Agency Philippines | Bright Forge"
   description="SEO built around what you sell, not just keyword rankings. We improve how buyers find your website and inquire. Request an SEO review."
   type="company"
-  image="/images/og-image.jpg"
+  image={image}
   breadcrumbs={[
     { name: 'Home', url: '/' }
   ]}
@@ -170,7 +171,7 @@ const terms = [
     eyebrow="British-led SEO, based in the Philippines"
     sub="Bright Forge is an SEO agency in Quezon City, Philippines, owned and founded by Sassin Lowe. Ben Lowe, our SEO Director, has been doing SEO for more than 15 years. We take on businesses here and overseas whose websites have to bring in inquiries, and we publish the Search Console figures behind the work."
     items={homeProof}
-    primary={{ label: 'Get my SEO plan', href: '/contact/' }}
+    primary={{ label: 'Get My SEO Plan', href: '/contact/' }}
     secondary={{ label: 'See case studies', href: '/case-studies/' }}
     showCredentials
   >

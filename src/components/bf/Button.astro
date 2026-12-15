@@ -14,9 +14,11 @@ const variants = {
   ghost: 'border border-line-strong text-ink hover:border-forge hover:bg-forge/10',
   'ghost-dark': 'border border-white/30 text-white hover:border-forge hover:bg-forge/10',
 };
+const plan = /^\/contact\/?(?:[?#]|$)/.test(href);
+const genericReview = plan && /^request an seo review$/i.test((await Astro.slots.render('default')).trim());
 ---
-<a href={href} class:list={[base, variants[variant], extra]} {...rest}>
-  <slot />
+<a href={href} data-seo-plan={plan || undefined} class:list={[base, variants[variant], extra]} {...rest}>
+  {genericReview ? 'Get My SEO Plan' : <slot />}
   {arrow && (
     <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M6 4h6v6" /></svg>
   )}

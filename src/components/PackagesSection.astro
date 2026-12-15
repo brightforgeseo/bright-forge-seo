@@ -108,7 +108,7 @@ const offers = [
         </ul>
         <div class="mt-auto flex flex-col gap-3 border-t border-line pt-4">
           <div class="flex flex-col"><span class="text-xs font-semibold uppercase tracking-[0.14em] text-ink-mute">Commercial model</span><strong class="text-[15px] text-ink">{offer.model}</strong></div>
-          <a href={offer.href} data-analytics-event={`offer_${offer.index}_cta`} class:list={['inline-flex min-h-11 items-center justify-center gap-2 rounded-[10px] px-4 text-[15px] font-semibold no-underline transition duration-200', offer.featured ? 'bg-forge text-ink hover:shadow-[0_12px_32px_rgba(242,101,34,0.35)]' : 'border border-line-strong text-ink hover:border-forge hover:bg-forge/10']}>
+          <a href={offer.href} data-seo-plan={offer.href === '/contact/' || undefined} data-analytics-event={`offer_${offer.index}_cta`} class:list={['inline-flex min-h-11 items-center justify-center gap-2 rounded-[10px] px-4 text-[15px] font-semibold no-underline transition duration-200', offer.featured ? 'bg-forge text-ink hover:shadow-[0_12px_32px_rgba(242,101,34,0.35)]' : 'border border-line-strong text-ink hover:border-forge hover:bg-forge/10']}>
             {offer.cta}
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" /></svg>
           </a>
@@ -123,6 +123,6 @@ const offers = [
       <h3 class="m-0 font-display text-[26px] font-extrabold leading-[1.15] tracking-[-0.02em] text-white">Describe the site, market and main commercial problem.</h3>
       <p class="m-0 text-[16px] leading-[1.6] text-mist">We will recommend the narrowest sensible next step. That may be a diagnostic, a migration scope, an AI-search assessment or an ongoing program, and occasionally it is none of them yet.</p>
     </div>
-    <a href="/contact/" data-analytics-event="offers_final_review_cta" class="relative inline-flex min-h-[52px] items-center gap-2.5 rounded-[10px] bg-forge px-6 text-base font-semibold text-ink no-underline transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(242,101,34,0.35)]">Request an SEO review</a>
+    <a href="/contact/" data-seo-plan data-analytics-event="offers_final_review_cta" class="relative inline-flex min-h-[52px] items-center gap-2.5 rounded-[10px] bg-forge px-6 text-base font-semibold text-ink no-underline transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(242,101,34,0.35)]">Get My SEO Plan</a>
   </div>
 </Section>

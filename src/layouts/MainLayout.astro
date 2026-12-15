@@ -265,8 +265,8 @@ const isHome = Astro.url.pathname === '/';
     </main>
     <slot name="footer" />
 
-    <!-- Contact popup - appears after 45 seconds on non-contact pages -->
-    {!disableContactPopup && <ContactPopup />}
+    <!-- The enquiry form opens only when a visitor selects a plan CTA. -->
+    {!disableContactPopup && !/^\/thanks\/?$/.test(Astro.url.pathname) && <ContactPopup />}
     <LeadTracking />
 
     {!/^\/(contact|thanks)\/?$/.test(Astro.url.pathname) && (

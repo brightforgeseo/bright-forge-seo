@@ -16,16 +16,14 @@ class BrightForgeClimb extends HTMLElement {
     const tour = $('.tour');
     const next = $('.next');
     const finish = $('.cl-finish');
-    const action = $('.cl-links a[href]');
+    const action = $('.cl-primary[data-seo-plan], .cl-links a[href]');
     if(finish && action){
       finish.href=action.href;
+      if(action.hasAttribute('data-seo-plan')) finish.setAttribute('data-seo-plan','');
       finish.textContent=action.textContent.trim();
     }
     const pins = all('.pin');
     let current = -1;
-    const pausePopup = () => {
-      try { sessionStorage.setItem('popupShown','1'); } catch { /* Storage is optional. */ }
-    };
     function showStep(n,focus=false){
       current=n;
       const active=n>=0;
@@ -39,7 +37,6 @@ class BrightForgeClimb extends HTMLElement {
         if(focus) $('[data-tour]').focus({preventScroll:true});
         return;
       }
-      pausePopup();
       const item=steps[n];
       $('.count').textContent=String(n+1).padStart(2,'0')+' / 04';
       const title=$('#climb-step-title');
@@ -56,7 +53,7 @@ class BrightForgeClimb extends HTMLElement {
       const useLink=Boolean(last && finish && action);
       if(finish) finish.hidden=!useLink;
       next.hidden=useLink;
-      next.textContent=last?(planner?'Get my SEO plan':'Restart tour'):'Next step';
+      next.textContent=last?'Restart tour':'Next step';
       if (!reduced.matches) $('.tour [aria-live]').animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'});
       if(focus || useLink) title.focus({preventScroll:true});
       if(tour.getBoundingClientRect().top<95) $('.sky').scrollIntoView({block:'start'});
@@ -66,7 +63,6 @@ class BrightForgeClimb extends HTMLElement {
     pins.forEach((btn,n)=>btn.addEventListener('click',()=>showStep(n===current?-1:n),{signal}));
     $('.next').addEventListener('click',()=>{
       if(current<steps.length-1)showStep(current+1);
-      else if(planner)openPlanner();
       else showStep(0,true);
     },{signal});
     $('.end').addEventListener('click',()=>showStep(-1,true),{signal});
@@ -209,18 +205,21 @@ class BrightForgeClimb extends HTMLElement {
           '<ol class="priorities">'+planData().map(([title,copy])=>'<li><strong>'+title+'</strong>'+copy+'</li>').join('')+'</ol>'+
           '<div class="plan-actions"><a href="'+booking+'" class="cl-btn cl-dark" target="_blank" rel="noopener">'+icon('calendar')+'Book a call</a>'+
           '<button class="cl-btn copy-plan" aria-live="polite" data-copy>'+icon('duplicate')+'Copy plan</button></div>'+
-          '<div class="plan-tools"><button data-edit>Edit answers</button><button data-save>Download plan (.txt)</button></div><a class="mt-5 inline-block font-semibold text-ember underline" data-analytics-event="hero_review_request" href="'+review+'">Request an SEO Review</a>';
+          '<div class="plan-tools"><button data-edit>Edit answers</button><button data-save>Download plan (.txt)</button></div><a class="mt-5 inline-block font-semibold text-ember underline" data-analytics-event="hero_review_request" data-seo-plan href="'+review+'">Request a review from our team</a>';
       }
       planner.scrollTop=0;
       if (planner.open) $('#climb-plan-title').focus({preventScroll:true});
     }
     function openPlanner(){
-      pausePopup();
       renderPlan();
       planner.showModal();
       $('#climb-plan-title').focus({preventScroll:true});
     }
-    all('[data-plan]').forEach(btn=>btn.addEventListener('click',openPlanner,{signal}));
+    // The original instant planner is an optional, email-free route from Base camp.
+    document.querySelector('#contact-popup-overlay [data-plan]')?.addEventListener('click', e=>{
+      e.currentTarget.closest('dialog').close();
+      openPlanner();
+    },{signal});
     planner.addEventListener('click',async (e)=>{
       const btn=e.target.closest('button');
       if (!btn)return;
