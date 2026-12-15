@@ -99,10 +99,6 @@ function createReader(grid: HTMLElement, name: string, items: HTMLElement[]) {
   stage.append(art,grid,stepper);
   grid.setAttribute('aria-live','polite');
   grid.setAttribute('aria-atomic','true');
-  grid.addEventListener('beforematch',ev=>{
-    const index = items.findIndex(el=>el.contains(ev.target as Node));
-    if (index>=0) select(index);
-  });
   select(0);
 }
 
@@ -111,7 +107,7 @@ function enhance() {
   const slug = blocks[0]?.dataset.edService;
   if (!slug || slug === 'development') return;
   const target = groups[slug] ?? 'included';
-  const areas = blocks.filter(el => el.id === target);
+  const areas = slug === 'seo-services-philippines' ? [] : blocks.filter(el => el.id === target);
   if (!areas.length) areas.push(...blocks.filter(el => !el.id && el.querySelector('.ed-heading')));
   for (const section of areas) {
     const grids = section.querySelectorAll<HTMLElement>(':scope > .ed-wrap > div.grid');
@@ -126,16 +122,18 @@ function enhance() {
 }
 enhance();
 
-// Mobile tables retain their real header and table semantics. Show the scroll hint
-// and keyboard focus only where the complete table does not fit.
-document.querySelectorAll<HTMLElement>('[data-ed-service] .pf-table-wrap').forEach((wrap)=>{
-  const caption = make('span','ed-table-hint','Scroll to compare columns →');
-  caption.hidden = true;
-  wrap.after(caption);
+// Preserve real column and row headers. Each comparison can also be read down a narrow screen.
+document.querySelectorAll<HTMLTableElement>('[data-ed-service] table').forEach(table => {
+  const headers = Array.from(table.querySelectorAll('thead th'), el => el.textContent?.trim() || '');
+  const rows = Array.from(table.querySelectorAll('tbody tr'));
+  if (headers.length < 2 || rows.some(row => row.children.length !== headers.length)) return;
+  for (const row of rows) {
+    Array.from(row.children).forEach((cell,i)=>cell.setAttribute('data-ed-column',headers[i]));
+  }
+  table.classList.add('ed-comparison');
+  const wrap = table.parentElement!;
   const fit = () => {
-    const clipped = wrap.scrollWidth > wrap.clientWidth + 1;
-    caption.hidden = !clipped;
-    if (clipped) {
+    if (wrap.scrollWidth > wrap.clientWidth + 1) {
       wrap.tabIndex = 0;
       wrap.setAttribute('role','region');
       wrap.setAttribute('aria-label','Scrollable comparison table');
