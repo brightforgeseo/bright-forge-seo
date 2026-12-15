@@ -108,10 +108,14 @@
 }
 @media (scripting:none) and (max-width:1000px), (scripting:none) and (hover:none) and (pointer:coarse){
  /* Native disclosures remain reachable when scripting is disabled. */
- .bf-summit:not(.sm-ready) .sm-bar {flex-wrap:wrap;height:auto}
+ .bf-summit:not(.sm-ready) {position:relative}
+ .bf-summit:not(.sm-ready) .sm-bar {display:block;height:auto;padding-block:12px}
+ .bf-summit:not(.sm-ready) .sm-logo {display:block;margin-bottom:12px}
  .bf-summit:not(.sm-ready) .sm-toggle,.bf-summit:not(.sm-ready) .sm-top {display:none}
- .bf-summit:not(.sm-ready) .sm-list,.bf-summit:not(.sm-ready) .sm-panel {display:block;position:static;width:100%;padding:0;height:auto;max-height:60dvh;overflow:auto}
- .bf-summit:not(.sm-ready) .sm-list > *,.bf-summit:not(.sm-ready) .sm-primary {display:flex;flex-direction:column}
+ .bf-summit:not(.sm-ready) .sm-list,.bf-summit:not(.sm-ready) .sm-panel {display:block;position:static;width:100%;padding:0;height:auto;max-height:none;overflow:visible}
+ .bf-summit:not(.sm-ready) .sm-list > * {display:block}
+ .bf-summit:not(.sm-ready) .sm-list .sm-primary {display:flex}
+ .bf-summit:not(.sm-ready) .sm-group[open] summary .sm-icon {transform:rotate(180deg)}
 }
 /* Scaled versions of the original paths and landmarks in the menu. */
 .sm-feature{--dx:0;--dy:0;--paper:#f9f9f6;--accent:#ff501c;--ash:#171815;position:relative;display:flex;flex-direction:column;align-self:stretch;isolation:isolate;overflow:hidden;background:var(--paper);border-radius:15px;box-shadow:inset 0 0 0 1px #17181512;color:var(--ash)}
