@@ -1,0 +1,172 @@
+---
+import { getClimb, type Stop } from './climb/route';
+import ProofStage from './ProofStage.astro';
+import type { ProofItem } from './scripts/proof';
+import './climb/climb.css';
+
+interface Props {
+  eyebrow?: string;
+  sub?: string;
+  items?: ProofItem[];
+  primary?: { label: string; href: string };
+  secondary?: { label: string; href: string };
+  trust?: string[];
+  pickerLabel?: string;
+  titleId?: string;
+  caseLink?: boolean;
+  chapters?: Array<{ id: string; title: string; level: number }>;
+}
+const {
+  eyebrow, sub, items = [], primary, secondary, trust = [], pickerLabel,
+  titleId = 'bf-climb-title', caseLink = false, chapters
+} = Astro.props;
+const { scene, steps, isHome, kind } = getClimb(Astro.url.pathname, chapters);
+const first = items[0];
+const pick = pickerLabel ?? (items.length > 1 ? 'Pick a client, see the data' : 'Published result');
+const hasBody = Astro.slots.has('body');
+const showMore = Astro.slots.has('aside') || Astro.slots.has('note') || !!first || !!trust.length || Astro.slots.has('default');
+const review = primary?.href || '/contact/';
+const tourLabel = kind === 'article' ? 'Explore this article' : kind === 'case' ? 'Explore this climb' : 'Explore my climb';
+---
+<bf-climb class="block font-sans text-ink" data-kind={kind} data-steps={JSON.stringify(steps)} data-review={review}>
+  <svg width="0" height="0" class="absolute" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="climb-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.7 3v4m8.6-4v4M3 10h18M8 14h.2m3.8 0h.2m3.8 0h.2M8 17.5h.2m3.8 0h.2"/></symbol>
+      <symbol id="climb-map" viewBox="0 0 24 24"><path d="m2.5 6 6.3-3 6.4 3 6.3-3v15l-6.3 3-6.4-3-6.3 3zM8.8 3v15m6.4-12v15"/></symbol>
+
+      <symbol id="climb-cross" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+      <symbol id="climb-duplicate" viewBox="0 0 24 24"><rect width="13" height="13" x="8.5" y="8.5" rx="2.5"/><path d="M15.5 5V4A2 2 0 0 0 13.5 2H4a2 2 0 0 0-2 2v9.5a2 2 0 0 0 2 2h1"/></symbol>
+      <symbol id="climb-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+
+      <symbol id="climb-bird" viewBox="0 0 38 17"><path fill="currentColor" d="M.3 2.5C9.8 1.6 14 5.2 18.5 10.4 24.4 4.1 29.8.4 37.7.3 30.9 2.9 25.6 8.5 21 13l-1.2 2.6-2.4-1.4C12.8 9.2 9 5.3.3 2.5Z"/></symbol>
+    </defs>
+  </svg>
+  <section class="sky relative isolate overflow-clip" aria-labelledby={titleId}>
+    <div class="terrain absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+      <img class="far max-w-none" src={scene.src} alt="" width="1536" height="1024"/>
+    </div>
+    <div class="stage relative mx-auto flex items-center">
+      <div class="copy relative z-[3] min-w-0">
+        <div class="intro">
+          <slot name="above" />
+          {eyebrow && <div class="cl-kicker">{eyebrow}</div>}
+          <h1 id={titleId} class="cl-head m-0 font-sans font-bold text-ink">
+            <slot name="headline" />
+          </h1>
+          {sub && <p class="cl-intro">{sub}</p>}
+          {hasBody && (
+            <div class="cl-body flex flex-col gap-3 [&_p]:m-0 [&_a]:font-semibold [&_a]:text-ember [&_a]:underline">
+              <slot name="body" />
+            </div>
+          )}
+          <div class="cl-actions flex flex-wrap items-center">
+            {isHome && (
+              <button type="button" class="cl-btn cl-primary" data-plan data-analytics-event="hero_primary_cta" aria-haspopup="dialog">
+                <svg aria-hidden="true" class="ic"><use href="#climb-map" /></svg>
+                {primary?.label ?? 'Get my SEO plan'}
+              </button>
+            )}
+            {Astro.slots.has('actions') && <div class="cl-links contents"><slot name="actions" /></div>}
+            <button type="button" class="tour-link inline-flex items-center font-bold" data-tour data-analytics-event="hero_explore_climb">
+              <span class="play rounded-full"><svg viewBox="0 0 12 14" width="11" height="12" aria-hidden="true"><path fill="currentColor" d="M1.1 1.8a1.1 1.1 0 0 1 1.7-1L11 6a1.2 1.2 0 0 1 0 2l-8.2 5.2a1.1 1.1 0 0 1-1.7-1z"/></svg></span>
+              {tourLabel}
+            </button>
+          </div>
+          {secondary && <a href={secondary.href} data-analytics-event="hero_secondary_cta" class="cl-secondary inline-flex items-center gap-2 font-semibold underline underline-offset-4 hover:text-ember">{secondary.label}</a>}
+          {isHome && <noscript><a class="underline" href={review}>Request an SEO Review</a></noscript>}
+        </div>
+        <div class="tour" hidden>
+          <div class="tour-heading flex items-center gap-5">
+            <div class="cl-kicker">{kind === 'article' ? 'In this article' : kind === 'case' ? 'Case study' : 'Our approach'}</div>
+            <span class="count font-mono text-sm text-ember"></span>
+          </div>
+          <div aria-live="polite" aria-atomic="true">
+            <h2 id="climb-step-title" class="m-0 font-sans font-bold" tabindex="-1"></h2>
+            <p class="cl-intro"></p>
+            <a class="cl-destination mt-4 inline-flex font-semibold text-ember underline underline-offset-4" hidden></a>
+          </div>
+          <div class="cl-actions flex flex-wrap items-center">
+            <button type="button" class="cl-btn cl-primary next">Next step</button>
+            {!isHome && kind !== 'article' && <a class="cl-btn cl-primary cl-finish" data-analytics-event="hero_climb_cta" hidden></a>}
+            <button type="button" class="tour-link inline-flex items-center font-bold end"><span class="play rounded-full"><svg aria-hidden="true" class="ic"><use href="#climb-cross" /></svg></span>End tour</button>
+          </div>
+        </div>
+      </div>
+      <div class="scenery pointer-events-none" style={{'--scene':'url('+scene.src+')'}}>
+            <div style={scene.sun} class="sun" aria-hidden="true"></div>
+            <div class="flock" aria-hidden="true">
+              <svg viewBox="0 0 220 135">
+                <use href="#climb-bird" x="0" y="78" width="25" height="13" transform="rotate(14 10 85)"/>
+                <use href="#climb-bird" x="47" y="32" width="35" height="18" transform="rotate(-14 52 43)"/>
+                <use href="#climb-bird" x="104" y="71" width="19" height="9" transform="rotate(10 120 79)"/>
+                <use href="#climb-bird" x="157" y="9" width="23" height="12" transform="rotate(-18 165 12)"/>
+                <use href="#climb-bird" x="69" y="113" width="15" height="8" transform="rotate(-25 79 111)"/>
+              </svg>
+            </div>
+            <div class="peak">
+              <img src={scene.src} fetchpriority="high" width="1536" height="1024" alt="A snow-covered mountain with a route winding up to its summit" class="peak-image max-w-none">
+              <svg class="route" viewBox="0 0 1536 1024" aria-hidden="true">
+                <defs>
+                  <path id="climb-trail" d={scene.path}/>
+                </defs>
+                <use href="#climb-trail" class="stroke-backing"/>
+                <use href="#climb-trail" class="stroke-path"/>
+              </svg>
+
+              <div class="stops" role="group" aria-label="Explore the route">
+                {steps.map((step: Stop, i: number) => (
+                  <button type="button" class:list={['pin', {'summit': i === steps.length-1}]}
+                    style={{'--x': scene.points[i][0]/1536*100+'%', '--y': scene.points[i][1]/1024*100+'%'}}
+                    aria-label={'Explore ' + step.label} aria-pressed="false">
+                    {i === steps.length-1 ? <span class="flag"><svg viewBox="0 0 60 78" aria-hidden="true"><path class="cloth" d="M5 3Q17 -1 31 4T58 5L57 34Q44 39 31 34T5 33Z"/><path stroke="currentColor" stroke-width="3.4" d="M5 2v74" stroke-linecap="round"/></svg></span> : <span class="point"></span>}
+                    <span class="bubble">{step.label}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+      <button class="audio-toggle" aria-label="Mountain ambience" aria-pressed="false"><span class="waves" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="sound-label">Sound off</span></button>
+    </div>
+  </section>
+  {showMore && (
+    <div class="cl-proof mx-auto flex flex-col gap-5 pb-9 pt-7">
+      {trust.length > 0 && (
+        <ul class="m-0 flex list-none flex-wrap gap-x-6 gap-y-2 p-0 text-sm text-ink-soft [&_a]:text-ink-soft [&_a]:no-underline hover:[&_a]:text-ember [&_strong]:text-ink">
+          {trust.map(t => <li set:html={t} />)}
+        </ul>
+      )}
+      {(Astro.slots.has('note') || Astro.slots.has('aside')) && (
+        <div class="flex flex-wrap items-start gap-x-10 gap-y-5">
+          {Astro.slots.has('note') && <div class="min-w-0 flex-[1_1_480px] text-sm leading-normal text-ink-mute"><slot name="note" /></div>}
+          {Astro.slots.has('aside') && <div class="min-w-0 flex-[1_1_360px]"><slot name="aside" /></div>}
+        </div>
+      )}
+      <slot />
+      {first && (
+        <bf-proof class="block pt-2" data-variant="wide" data-items={JSON.stringify(items)}>
+          <div class="mb-5 flex flex-wrap items-center gap-3">
+            <p class="m-0 mr-2 text-sm font-semibold text-ink">{pick}</p>
+            {items.map((item, i) => (
+              <button type="button" data-tab aria-pressed={i===0 ? 'true' : 'false'} class="flex min-h-11 items-center justify-between gap-3 rounded-xl border border-line bg-white px-4 py-2 text-left text-sm font-semibold text-ink transition hover:border-forge aria-pressed:border-forge aria-pressed:bg-tint">
+                <span>{item.name}</span><span class="font-bold text-ember">{item.chip}</span>
+              </button>
+            ))}
+          </div>
+          <ProofStage item={first} />
+          {caseLink && <a data-link href={first.href ?? '/case-studies/'} class="mt-2 inline-block font-semibold text-ink underline underline-offset-4 hover:text-ember">Read the <span data-name>{first.name}</span> case study</a>}
+        </bf-proof>
+      )}
+    </div>
+  )}
+  {isHome && (
+    <dialog id="climb-planner" class="mx-auto" aria-labelledby="climb-plan-title">
+      <button type="button" class="cl-close" aria-label="Close planner"><svg class="ic" aria-hidden="true"><use href="#climb-cross"/></svg></button>
+      <div id="climb-plan-content"></div>
+    </dialog>
+  )}
+</bf-climb>
+<script>
+  import './scripts/proof';
+  import './scripts/interactions';
+  import './climb/climb.js';
+</script>

@@ -5,7 +5,7 @@
 import Breadcrumbs from './Breadcrumbs.astro';
 import CaseMetricStage from './CaseMetricStage.astro';
 import HeroTrust from './HeroTrust.astro';
-import { container, eyebrow as eb, h1 } from './classes';
+import ClimbHero from './ClimbHero.astro';
 import type { ProofItem } from './scripts/proof';
 interface Props {
   /** H1 HTML; a <span> marks the orange key phrase */
@@ -24,24 +24,20 @@ const plainTitle = title.replace(/<[^>]*>/g, '');
 // Same rule as the previous hero (ForgeHero): with no <span> given, the last one or two words carry the accent.
 const titleHtml = title.includes('<span') ? title : title.replace(/(\S+(?:\s+\S+)?)$/, '<span>$1</span>');
 ---
-<section class="relative overflow-hidden bg-white text-ink">
-  <div aria-hidden="true" class="bf-grid bf-grid-fade pointer-events-none absolute inset-0"></div>
-  <div class:list={[container, 'relative flex flex-col gap-5 pb-12 pt-11']}>
-    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Case Studies', href: '/case-studies/' }, { label: current }]} />
-    <p class:list={['m-0', eb]}>{eyebrow ?? current}</p>
-    <h1 class:list={[h1, 'max-w-[900px] [&_span]:text-forge-deep']} set:html={titleHtml} />
+<ClimbHero eyebrow={eyebrow ?? current}>
+  <Breadcrumbs slot="above" items={[{ label: 'Home', href: '/' }, { label: 'Case Studies', href: '/case-studies/' }, { label: current }]} />
+  <Fragment slot="headline" set:html={titleHtml} />
+  <Fragment slot="body">
     {meta.length > 0 && (
       <ul class="m-0 flex list-none flex-wrap gap-2 p-0">
         {meta.map((m) => <li class="rounded-full border border-line-strong bg-white px-3.5 py-1.5 text-[13px] font-semibold text-ink [&_a]:text-ember [&_a]:underline" set:html={m} />)}
       </ul>
     )}
-    <div class="flex max-w-[760px] flex-col gap-3 text-[17px] leading-[1.6] text-ink-soft [&_.hero-subtitle]:font-display [&_.hero-subtitle]:text-[21px] [&_.hero-subtitle]:font-semibold [&_.hero-subtitle]:leading-snug [&_.hero-subtitle]:text-ink [&_a]:font-semibold [&_a]:text-ember [&_a]:underline [&_p]:m-0">
-      <slot />
-    </div>
-    {Astro.slots.has('actions') && <div class="mt-1 flex flex-wrap gap-3"><slot name="actions" /></div>}
-    <HeroTrust context={plainTitle} />
-    {items.length > 0 && <CaseMetricStage items={items} />}
-    <slot name="stage" />
-    <p class="m-0 text-[13px] text-ink-mute">{items.length > 0 && 'The start and end points are published Search Console totals. The line joining them is drawn for illustration, not plotted from daily data. '}Every case we publish gives its dates and says where its data stops. <a href="/case-studies/" class="font-semibold text-ink underline hover:text-ember">Explore our work</a></p>
-  </div>
-</section>
+    <slot />
+  </Fragment>
+  {Astro.slots.has('actions') && <slot slot="actions" name="actions" />}
+  <HeroTrust context={plainTitle} />
+  {items.length > 0 && <CaseMetricStage items={items} />}
+  <slot name="stage" />
+  <p class="m-0 text-[13px] text-ink-mute">{items.length > 0 && 'The start and end points are published Search Console totals. The line joining them is drawn for illustration, not plotted from daily data. '}Every case we publish gives its dates and says where its data stops. <a href="/case-studies/" class="font-semibold text-ink underline hover:text-ember">Explore our work</a></p>
+</ClimbHero>

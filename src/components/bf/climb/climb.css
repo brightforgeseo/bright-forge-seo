@@ -1,0 +1,251 @@
+/* Tailwind handles layout, spacing and typography. Keep the artwork and its controls local. */
+bf-climb {
+  --ink:#171815; --muted:#4e504c; --paper:#f9f9f6; --red:#b63d0f;
+  --accent:#ff501c; --line:#d6d7d1; --size:min(1vw,18px);
+  --mono:ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --frame:min(88%,1512px);
+}
+bf-climb [hidden]{display:none!important}
+bf-climb .cl-head,bf-climb .cl-body,bf-climb .tour{overflow-wrap:anywhere}
+bf-climb:not(:defined) :is([data-tour],[data-plan],.audio-toggle,.pin){visibility:hidden}
+bf-climb .cl-actions .cl-btn.cl-finish{height:auto;min-height:52px;line-height:1.25;padding-block:.8em;max-width:100%;text-align:center;white-space:normal}
+bf-climb .ic{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+bf-climb .sky{background:var(--paper);color:var(--ink);overflow:clip;overflow-anchor:none;scroll-margin-top:110px}
+bf-climb .stage,bf-climb .cl-proof{width:var(--frame)}
+bf-climb .stage{min-height:clamp(580px,46.5vw,840px)}
+bf-climb .sky:after,bf-climb .sun:after{content:'';position:absolute;inset:0;pointer-events:none;background:url('/images/climb/grain.svg');opacity:.08;mix-blend-mode:multiply}
+bf-climb .sky:after{z-index:6}
+bf-climb .copy{padding:clamp(36px,4.2vw,76px) 0 clamp(66px,5.4vw,100px);width:53%}
+bf-climb .intro>nav{margin:0 0 1.4rem}
+bf-climb .cl-kicker{display:flex;align-items:center;gap:.9em;color:var(--ink);font:500 clamp(.78rem,.95vw,1.02rem)/1.5 var(--mono);letter-spacing:.055em;text-transform:uppercase}
+bf-climb .cl-kicker:before{content:"";width:2.65em;flex:none;height:2px;background:var(--accent)}
+bf-climb h1.cl-head,bf-climb .tour h2{color:var(--ink);font-size:clamp(2.55rem,4.25vw,4.8rem);letter-spacing:-.063em;line-height:1.035;font-weight:700;margin:.39em 0 .36em -.04em;text-wrap:balance;overflow-wrap:anywhere}
+bf-climb h1.cl-head .bf-hollow{color:var(--ink);-webkit-text-stroke:0}
+bf-climb h1.cl-head span:not(.block):not(.bf-hollow),bf-climb .cl-head .text-forge-deep,bf-climb .tour h2 span,bf-climb dialog h2 span{color:#df4513}
+bf-climb[data-kind=home] h1.cl-head{font-size:clamp(2.8rem,4.32vw,4.72rem);line-height:1.01}
+bf-climb .cl-intro,bf-climb .cl-body{margin:0;max-width:94%;color:#434540;font-size:clamp(1rem,1.32vw,1.32rem);letter-spacing:-.022em;line-height:1.55;text-wrap:pretty}
+bf-climb .cl-intro+.cl-body{margin-top:.9em}
+bf-climb .cl-body .hero-subtitle{font-weight:600;font-size:1.075em;line-height:1.35}
+bf-climb .cl-actions{column-gap:clamp(15px,1.9vw,34px);row-gap:14px;margin-top:clamp(25px,2.1vw,42px)}
+bf-climb .cl-links>a{border-radius:50px;line-height:1.25;min-height:52px;padding:.8em 1.36em;max-width:100%}
+bf-climb .cl-links>a svg{display:none}
+bf-climb .cl-links>a:not(:first-child){order:2;border:0;background:none;padding:0;text-decoration:underline;text-underline-offset:4px;min-height:32px}
+bf-climb .cl-secondary{margin-top:1.1rem;font-size:.97rem;letter-spacing:-.02em}
+bf-climb .play{width:2.28em;height:2.28em;display:grid;place-items:center;border:1.5px solid currentColor;transition:transform .2s;flex:none}
+bf-climb .play svg:not(.ic){margin-left:2px}
+bf-climb .tour-link{letter-spacing:-.036em;min-height:44px;gap:.72em;line-height:1.2;white-space:nowrap;font-size:clamp(.96rem,1.13vw,1.25rem)}
+bf-climb .tour-link:hover{color:var(--red)}
+bf-climb .tour-link:hover .play{transform:scale(1.08)}
+bf-climb .tour h2{font-size:clamp(3.25rem,5.8vw,6rem);line-height:.99;margin-top:.35em;outline:none}
+bf-climb .tour .cl-intro{max-width:min(90%,27em)}
+bf-climb .tour .next{min-width:9.5em}
+bf-climb :is(.intro.enter,.tour:not([hidden])){animation:climbIn .32s ease-out}
+bf-climb .cl-primary{background:#df400e;color:white}
+bf-climb .cl-dark{background:#171815;color:white}
+bf-climb .cl-btn{text-decoration:none;cursor:pointer}
+bf-climb dialog{margin:auto;max-width:calc(100% - 1.5rem);font-size:1rem;line-height:1.5;box-sizing:border-box}
+bf-climb dialog h2{font-weight:700;color:var(--ink)}
+bf-climb dialog p{margin:0}
+bf-climb .priorities,bf-climb dialog p{color:var(--muted);line-height:1.5;letter-spacing:-.02em}
+bf-climb :is(.dialog-footer,.plan-actions){display:flex;align-items:center;justify-content:space-between}
+bf-climb .plan-options button{text-align:left}
+bf-climb .mono{font-family:var(--mono)}
+body:has(bf-climb dialog[open]){overflow:hidden}
+@keyframes climbIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+bf-climb .cl-btn{display:inline-flex;align-items:center;justify-content:center;gap:.65em;height:clamp(54px,4.2vw,72px);padding:0 1.68em;border-radius:50px;font-size:clamp(1rem,1.17vw,1.28rem);font-weight:700;line-height:1.1;letter-spacing:-.035em;white-space:nowrap;transition:background .2s,box-shadow .2s,transform .2s,color .2s}
+bf-climb .cl-btn:hover{transform:translateY(-3px);box-shadow:0 8px 20px #1c160d1a}
+bf-climb .cl-primary:hover{background:#d03606}
+bf-climb .cl-dark:hover{background:#383a34}
+bf-climb .cl-btn:active{transform:translateY(0)}
+bf-climb .cl-btn .ic{width:1.2em;height:1.2em}
+bf-climb .scenery{position:absolute;width:83%;aspect-ratio:1.5;right:-9.7%;bottom:calc(var(--size)*-7.65);z-index:2;pointer-events:none}
+bf-climb .peak,bf-climb .peak-image,bf-climb .route{position:absolute;inset:0;width:100%;height:100%}
+bf-climb .peak-image{mask-image:linear-gradient(90deg,transparent 0,#0002 6%,#000b 16%,black 26%);user-select:none}
+bf-climb .terrain{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+bf-climb .far{position:absolute;bottom:-14vw;width:95vw;height:34vw;left:-18vw;transform:scaleX(-1);opacity:.27;filter:grayscale(1);mask-image:linear-gradient(90deg,transparent,#000 23%,#000 39%,transparent 87%)}
+bf-climb .sun{position:absolute;width:47%;aspect-ratio:1;border-radius:50%;background:linear-gradient(150deg,#ff5a1e 20%,#ff4917 65%,#fa4c1c);left:41%;top:-2.6%;isolation:isolate;overflow:hidden;will-change:transform}
+bf-climb .sun:after{opacity:.24}
+bf-climb .flock{position:absolute;width:19%;left:23.5%;top:10%;color:#24241f;will-change:transform}
+bf-climb .flock svg{width:100%;overflow:visible}
+bf-climb .flock use{animation:climb-glide 9s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 50%}
+bf-climb .flock use:nth-child(2n){animation-delay:-4s;animation-duration:8s}
+bf-climb .flock use:nth-child(3n){animation-delay:-7s}
+@keyframes climb-glide{0%{translate:0 0;rotate:-2deg}46%{translate:4px -5px;rotate:3deg}100%{translate:12px 4px;rotate:-5deg}}
+bf-climb .route{stroke-linecap:round;stroke-linejoin:round;fill:none;stroke-dasharray:9 11;mask-image:linear-gradient(#000 0 81%,transparent 99%)}
+bf-climb .stroke-backing{stroke:white;stroke-width:7;opacity:.92}
+bf-climb .stroke-path{stroke:var(--accent);stroke-width:4.5}
+bf-climb .exploring .route{animation:climb-march 1.6s linear infinite}
+@keyframes climb-march{to{stroke-dashoffset:-40}}
+bf-climb .pin{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:clamp(46px,4vw,68px);aspect-ratio:1;display:grid;place-items:center;border-radius:50%;pointer-events:auto;z-index:2}
+bf-climb .point{position:relative;display:grid;place-items:center;width:54%;aspect-ratio:1;border-radius:50%;background:var(--accent);border:2px solid white;box-shadow:0 1px 6px #38130038,0 0 0 6px #fff6;transition:transform .25s,background .25s}
+bf-climb .point:after,bf-climb .point:before{content:'';position:absolute;border-radius:2px;width:48%;height:2px;background:white}
+bf-climb .point:after{transform:rotate(90deg)}
+bf-climb .pin:after{content:'';width:60%;aspect-ratio:1;position:absolute;border-radius:inherit;border:1px solid white;animation:climb-pulse 4s ease-out infinite;opacity:0}
+bf-climb .pin:nth-child(2):after{animation-delay:1.2s}bf-climb .pin:nth-child(3):after{animation-delay:2.5s}
+@keyframes climb-pulse{0%{transform:scale(.95);opacity:0}10%{opacity:.9}55%,100%{transform:scale(1.75);opacity:0}}
+bf-climb .pin:is(:hover,:focus-visible,[aria-pressed=true]) .point{background:var(--ink);transform:scale(1.15)}
+bf-climb .pin[aria-pressed=true] .point:after{display:none}
+bf-climb .pin.summit:after{display:none}
+bf-climb .pin.summit{transform:translate(-9%,-94%);width:5.4%;aspect-ratio:60/78;color:var(--ink);border-radius:8%}
+bf-climb .flag,bf-climb .flag svg{width:100%;height:100%}
+bf-climb .cloth{fill:currentColor;transform-origin:10% 5%;animation:climb-flag 3s ease-in-out alternate infinite}
+@keyframes climb-flag{from{transform:skewY(-4deg) scaleX(.97)}to{transform:skewY(4deg) scaleX(1)}}
+bf-climb .pin:is(:hover,:focus-visible,[aria-pressed=true]){z-index:5}
+bf-climb .bubble{position:absolute;top:50%;transform:translate(-5px,-50%);left:96%;font-size:clamp(.8rem,.95vw,1.1rem);line-height:1.2;font-weight:700;letter-spacing:-.02em;white-space:nowrap;padding:.7em 1em;color:white;background:var(--ink);border-radius:20px;box-shadow:0 2px 8px #0001;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+bf-climb .summit .bubble{left:110%;top:30%}
+bf-climb .pin:is(:hover,:focus-visible,[aria-pressed=true]) .bubble{opacity:1;transform:translate(0,-50%)}
+bf-climb .audio-toggle{position:absolute;z-index:4;right:-2%;bottom:5.4%;display:flex;gap:.65rem;align-items:center;justify-content:center;font-size:.875rem;color:#fff;padding:.6rem 1rem;line-height:1.2;letter-spacing:-.02em;border:1px solid #ffffff65;background:#17181575;border-radius:999px;backdrop-filter:blur(10px);transition:background .18s}
+bf-climb .audio-toggle:hover{background:#171815c0}
+bf-climb .waves{height:16px;display:flex;align-items:center;gap:2px}
+bf-climb .waves i{height:6px;width:2px;border-radius:1px;background:currentColor}
+bf-climb .waves i:nth-child(2){height:11px;animation-delay:-.5s}bf-climb .waves i:nth-child(3){height:16px;animation-delay:-.3s}bf-climb .waves i:nth-child(4){height:9px;animation-delay:-.7s}
+bf-climb [aria-pressed=true] .waves i{animation-name:climb-wave;animation-duration:.65s;animation-iteration-count:infinite;animation-direction:alternate}
+@keyframes climb-wave{0%{scale:1 .45}100%{scale:1 1.3}}
+bf-climb dialog{width:min(94%,36rem);max-width:none;max-height:92vh;max-height:92dvh;padding:clamp(1.5rem,3.2vw,3rem);color:var(--ink);border:0;border-radius:25px;background:#fafaf7;box-shadow:0 18px 100px #13141526;overscroll-behavior:contain}
+bf-climb dialog::backdrop{background:#11130f8a;backdrop-filter:blur(5px)}
+bf-climb dialog[open]{animation:climbIn .3s ease}
+bf-climb dialog h2{font-size:clamp(2rem,3.1vw,2.8rem);line-height:1.06;letter-spacing:-.055em;margin:.72em 0 .55em;outline:none}
+bf-climb dialog p,bf-climb .priorities{font-size:1rem}
+bf-climb dialog p+p{margin:1em 0}
+bf-climb .cl-close{display:grid;place-items:center;position:absolute;right:1rem;top:1rem;background:#ecece7;border-radius:50%;width:2.5rem;height:2.5rem;z-index:2}
+bf-climb .cl-close:hover{background:#e2e2da}
+bf-climb dialog .cl-kicker{font-size:.8rem;margin-top:.3rem}
+bf-climb dialog .cl-btn{font-size:1rem;height:50px}
+bf-climb .plan-options{display:grid;gap:10px;margin:1.6rem 0}
+bf-climb .plan-options button{line-height:1.4;padding:.95em 1.15em;display:flex;align-items:center;justify-content:space-between;border-radius:12px;border:1px solid var(--line);background:#fff;letter-spacing:-.025em;transition:border-color .2s,background .2s}
+bf-climb .plan-options button:after{content:"";flex-shrink:0;width:15px;height:15px;border-radius:50%;border:1px solid #c4c4c0;margin-left:1rem}
+bf-climb .plan-options button:hover,bf-climb .plan-options .selected{border-color:var(--accent);background:#fff6f1}
+bf-climb .plan-options .selected:after,bf-climb .plan-options button:hover:after{background:var(--accent);border-color:var(--accent);box-shadow:inset 0 0 0 3px white}
+bf-climb .dialog-footer{font-size:.9rem;color:var(--muted);gap:1em}
+bf-climb .dialog-footer button,bf-climb .edit-plan{font-size:1rem;text-decoration:underline;text-underline-offset:3px;color:var(--ink)}
+bf-climb .dialog-footer button:hover,bf-climb .edit-plan:hover{color:var(--red)}
+bf-climb .dialog-footer .mono{color:var(--red)}
+bf-climb #climb-planner.finished{width:min(94%,43rem)}
+bf-climb .answer-summary{font-size:.93rem;color:var(--muted);margin-bottom:1.2rem}
+bf-climb .priorities{list-style:none;padding:0;margin:1.45em 0 1.2em;line-height:1.5}
+bf-climb .priorities li{border-top:1px solid var(--line);padding:1em 0}
+bf-climb .priorities strong{display:block;color:var(--ink);margin-bottom:.25em;letter-spacing:-.035em}
+bf-climb .plan-actions{justify-content:start;gap:1em;flex-wrap:wrap}
+bf-climb .copy-plan{box-shadow:inset 0 0 0 1px #babcb4;color:var(--ink)}
+bf-climb .copy-plan:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+bf-climb textarea{width:100%;height:140px;resize:vertical;border:1px solid var(--line);margin:1em 0;font:inherit}
+bf-climb .plan-tools{display:flex;align-items:center;justify-content:space-between;gap:1.2em;margin-top:1.3rem}
+bf-climb .plan-tools button,bf-climb .plan-tools a{font-size:.9375rem;text-underline-offset:4px;text-decoration:underline}
+bf-climb .plan-tools button:hover,bf-climb .plan-tools a:hover{color:var(--red)}
+bf-climb #climb-plan-content>*{animation:climbIn .25s ease}
+
+
+
+bf-climb .far{bottom:calc(var(--size)*-23.5);width:calc(var(--size)*99);height:calc(var(--size)*34);left:calc(50% - var(--size)*71);opacity:.15}
+bf-climb .sky{background:var(--paper)}
+bf-climb .scenery{width:79%;right:-10.5%;bottom:calc(var(--size)*-6.1)}
+bf-climb .peak-image{mask-image:linear-gradient(90deg,transparent 1%,#0001 12%,#000b 24%,black 33%)}
+bf-climb .flock{width:16%;left:24%;top:8%}
+bf-climb .sky .route{mask-image:none}
+bf-climb .sky .pin{padding:0;background:none;border:none}
+bf-climb .summit .bubble{left:auto;right:112%;top:30%}
+bf-climb .sky .point{color:white}
+bf-climb .pin:nth-child(3) .bubble{left:auto;right:97%}
+bf-climb .sky .audio-toggle{bottom:4%;font-weight:400}
+bf-climb .cl-btn{font-weight:700}
+bf-climb .cl-btn.cl-primary{background:#d83b0a}
+bf-climb .cl-btn.cl-primary:hover{background:#bb3206}
+bf-climb .cl-body p, bf-climb .cl-body li{overflow-wrap:anywhere}
+bf-climb .cl-proof:empty{display:none}
+bf-climb .cl-head a{text-decoration:underline}
+bf-climb .cl-proof [data-chart]{max-width:none}
+bf-climb .cl-proof bf-proof{overflow:visible}
+bf-climb .tour .cl-destination{font-size:1.05rem}
+bf-climb .cl-destination:hover{color:var(--ink)}
+bf-climb .intro>nav ol{font-size:.84rem}
+bf-climb .tour h2:focus{outline:none}
+bf-climb .sky .pin[aria-pressed="true"] .bubble{pointer-events:none}
+bf-climb a:focus-visible,bf-climb button:focus-visible{outline:3px solid #1760b3;outline-offset:5px}
+bf-climb .sky .cl-kicker{font-weight:600;color:#40433c}
+bf-climb .sky .cl-intro,bf-climb .sky .cl-body{max-width:min(95%,615px)}
+@media(min-width:1750px){
+ bf-climb .peak:before{content:"";position:absolute;inset:0 auto 0 calc(100% - 1px);width:100%;background:var(--scene) center/100% 100%;transform:scaleX(-1);mask-image:linear-gradient(90deg,transparent 54%,black 94%)}
+}
+@media(max-width:1180px){
+ bf-climb .stage{min-height:560px}
+ bf-climb h1.cl-head{font-size:3.95vw}
+ bf-climb[data-kind="home"] h1.cl-head{font-size:4.22vw}
+ bf-climb .scenery{width:81%;right:-11.75%;bottom:-5.15vw}
+ bf-climb .tour h2{font-size:5.8vw}
+ bf-climb .flock{width:16%;left:25%}
+ bf-climb .cl-kicker{font-size:.78rem;letter-spacing:.035em}
+ bf-climb .cl-actions{gap:1.1rem}
+ bf-climb .copy .cl-btn,bf-climb .cl-links>a{padding-inline:1.22em}
+ bf-climb .pin:nth-child(2) .bubble{left:auto;right:97%}
+}
+@media(max-width:990px){
+ bf-climb{--frame:91%}
+ bf-climb .stage{min-height:510px}
+ bf-climb .copy{width:54%;padding-bottom:4.25rem}
+ bf-climb .scenery{width:80%;right:-11.2%;bottom:-4.8vw}
+ bf-climb .copy .cl-btn,bf-climb .cl-links>a{font-size:.93rem;gap:.5em;min-height:46px}
+ bf-climb .tour-link{font-size:.9rem;gap:.5em}
+ bf-climb .tour-link .play{width:2em;height:2em}
+ bf-climb .cl-kicker{font-size:.75rem}
+ bf-climb .audio-toggle{right:-1%;font-size:.8rem}
+ bf-climb .cl-actions{gap:1rem}
+ bf-climb .pin:not(.summit){width:44px}
+ bf-climb .point{width:55%}
+}
+@media(max-width:800px){
+ bf-climb{--frame:89.6%}
+ bf-climb .stage{min-height:0;display:flow-root}
+ bf-climb .copy{width:100%;padding:clamp(30px,5.2vw,46px) 0 0}
+ bf-climb .copy .cl-kicker{font-size:clamp(.75rem,2.55vw,.86rem);letter-spacing:.015em;gap:.72em}
+ bf-climb .copy .cl-kicker:before{width:2em}
+ bf-climb .intro>nav{margin-bottom:1rem}
+ bf-climb h1.cl-head{font-size:clamp(2.1rem,7.8vw,3.35rem);line-height:1.06;margin-top:.55em;margin-bottom:.47em}
+ bf-climb[data-kind=home] h1.cl-head{font-size:clamp(2.75rem,10.65vw,4.6rem);line-height:1.01;text-wrap:balance}
+ bf-climb[data-kind=home] h1.cl-head .block{display:inline}
+ bf-climb .sky .cl-intro,bf-climb .sky .cl-body{font-size:clamp(1rem,3.85vw,1.13rem);line-height:1.47;max-width:100%}
+ bf-climb .cl-actions{margin-top:1.5rem;gap:14px}
+ bf-climb .copy .cl-btn{font-size:clamp(.875rem,3.35vw,1rem);height:clamp(48px,11.4vw,54px);gap:.5em;padding-inline:1.18em}
+ bf-climb .copy .tour-link{font-size:clamp(.875rem,3.35vw,1rem);gap:.55em}
+ bf-climb .tour h2{font-size:clamp(2.55rem,11vw,5.15rem)}
+ bf-climb .cl-secondary{margin-top:.85rem;font-size:.95rem}
+ bf-climb .scenery{position:relative;width:135%;right:auto;bottom:auto;margin-top:clamp(34px,8vw,54px);margin-left:-20%;margin-bottom:-9%;transform:translateY(1px)}
+ bf-climb .peak-image{mask-image:none}
+ bf-climb .flock{width:21%;left:15%;top:10%}
+ bf-climb .sun{width:51%;left:38%;top:-2.6%}
+ bf-climb .far{display:none}
+ bf-climb .pin:not(.summit){width:clamp(44px,11vw,50px)}
+ bf-climb .pin.summit{width:6%;min-width:28px}
+ bf-climb .pin.summit:before{content:'';position:absolute;inset:-5px -12px}
+ bf-climb .pin.summit .bubble{top:35%}
+ bf-climb .pin:nth-child(2) .bubble{left:50%;right:auto;top:auto;bottom:105%;transform:translate(-50%,0)}
+ bf-climb .pin:nth-child(1) .bubble{left:55%;top:90%;transform:translate(-50%,0)}
+ bf-climb .bubble{font-size:.8rem}
+ bf-climb .route{stroke-dasharray:12 13}
+ bf-climb .stroke-backing{stroke-width:10}
+ bf-climb .stroke-path{stroke-width:6}
+ bf-climb .sky .audio-toggle{right:0;bottom:18px;gap:.5em;padding:.6rem .75rem;font-size:.8rem}
+ bf-climb .cl-links>a:first-child{padding-inline:1.25em}
+ bf-climb .cl-links>a:not(:first-child){display:flex;flex-basis:100%}
+ bf-climb .plan-actions{gap:.65rem}
+ bf-climb .plan-actions .cl-btn{font-size:.875rem;height:46px;padding:0 1.13em}
+ bf-climb .tour .cl-intro{max-width:100%}
+}
+@media(max-width:400px){
+ bf-climb .copy .cl-btn{padding-inline:1.07em;font-size:.85rem}
+ bf-climb .copy .tour-link{font-size:.84rem;gap:.5em}
+ bf-climb .cl-actions{gap:.76rem}
+ bf-climb .copy .cl-kicker{font-size:.75rem}
+ bf-climb .cl-proof [data-period],bf-climb .cl-proof [data-from-caption]{max-width:164px}
+ bf-climb .plan-actions .cl-btn svg{display:none}
+}
+@media(max-width:355px){
+ bf-climb .copy .cl-btn .ic{display:none}
+ bf-climb .copy .cl-kicker{letter-spacing:.005em}
+ bf-climb .cl-actions{gap:.6rem}
+ bf-climb .tour-link{font-size:.81rem}
+ bf-climb .pin:nth-child(1) .bubble{left:73%}
+}
+@media(prefers-reduced-motion:reduce){
+ bf-climb *,bf-climb *:before,bf-climb *:after{animation:none!important;transition:none!important}
+}
