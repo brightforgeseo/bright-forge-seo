@@ -1,0 +1,142 @@
+---
+/* The skyline is a local illustration. Reuse the window and tree shapes across buildings. */
+const blocks = [
+  [56,36,30],[89,52,42],[134,33,58],[167,31,41],[208,44,32],[242,50,66],
+  [298,34,54],[335,39,65],[391,42,52],[479,58,66],[537,56,96],[578,18,78],
+  [604,32,75],[653,27,72],[692,51,60],[772,52,49],[819,19,33],
+];
+const towers = [
+  [160,34,80,0],[196,34,106,1],[238,42,87,0],[283,53,140,1],[337,28,95,0],
+  [534,46,102,0],[581,42,149,1],[627,31,112,0],[666,49,128,1],[720,42,90,0]
+];
+const trees = [[9,.6],[35,.78],[69,.87],[94,.68],[129,.95],[159,.66],[185,.7],[227,.45],[272,.6],[335,.78],[367,.6],[392,.68],[504,.72],[532,.8],[598,.48],[631,.68],[649,.5],[712,.72],[763,.9],[796,.78],[827,.86],[858,.6]];
+---
+<svg class="cityscape" aria-hidden="true" viewBox="0 0 880 262" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="qc-sun" x2="0" y2="1">
+      <stop stop-color="var(--qc-sky-top)"/><stop offset=".91" stop-color="var(--qc-sky-bottom)"/>
+    </linearGradient>
+    <pattern id="qc-glass" width="9" height="10" patternUnits="userSpaceOnUse">
+      <path fill="var(--qc-pane)" d="M1 0h5v7H1z"/>
+    </pattern>
+    <pattern id="qc-shade" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path d="M0 2h6" stroke="var(--qc-shade)" stroke-width="2"/>
+    </pattern>
+    <g id="qc-tree">
+      <path d="M0 9V-36" stroke="var(--qc-tree)" stroke-width="3"/>
+      <path d="M-12-14C-25-16-28-33-15-37-14-48-2-55 8-46 21-48 27-36 22-28 32-18 15-9 6-13 2-10-8-10-12-14Z" fill="var(--qc-tree)"/>
+      <path d="M-8-30l9 10 11-13M1-20v10" stroke="var(--qc-shadow)" fill="none" stroke-width="1.6"/>
+    </g>
+    <g id="qc-palm">
+      <path d="M1 0Q-5-54 2-98Q0-63 7 0Z"/>
+      <path d="M2-97Q-33-130-59-91L-40-99-43-95Q-21-105 2-94Q-39-102-42-65L-29-77-29-72Q-16-90 2-94Q-21-83-10-56L-6-73-4-70Q-5-84 4-95Q19-85 19-61Q36-86 9-96Q30-93 46-73L44-82 54-74Q49-101 8-99Q27-113 50-103L47-107 59-101Q37-129 5-104Q23-120 11-141Q-2-122 2-102Q-4-131-27-132Q-20-112 2-97Z"/>
+    </g>
+    <g id="qc-spire" stroke="var(--qc-ink)" stroke-width="1.8" stroke-linejoin="round">
+      <path d="M-14 0-8-135H7L14 0Z" fill="var(--qc-stone)"/>
+      <path d="M2-135H7L14 0H3Z" fill="var(--qc-shadow)"/>
+      <path d="M-7-128-12-6M-2-128-4-6" fill="none" stroke-width="1.2"/>
+      <path d="M-10-135h20v6h-20Z" fill="var(--qc-ink)"/>
+      <path d="M-7-135-4-149-13-165-3-158 0-163 3-158 13-165 5-149 8-135Z" fill="var(--qc-ink)" stroke="none"/>
+      <circle cy="-161" r="3" fill="var(--qc-ink)" stroke="none"/>
+    </g>
+    <g id="qc-car" stroke="var(--qc-ink)" stroke-width="2" stroke-linejoin="round">
+      <path d="M1 25V8Q1 3 6 3H113Q119 3 119 9V25Z" fill="#f9f5e9"/>
+      <path d="M2 20H118" stroke="#ff602b" stroke-width="4"/>
+      <path fill="#242523" stroke="none" d="M7 7h13v8H7zm18 0h14v8H25zm19 0h10v15H44zm15 0h13v8H59zm18 0h13v8H77zm18 0h10v15H95zm14 0h6v8h-6z"/>
+      <path d="M14 26h16m62 0h16M20 2H45m41 0h14" stroke-width="3"/>
+    </g>
+    <clipPath id="qc-track"><path d="M112 195h673v43H112Z"/></clipPath>
+  </defs>
+
+  <!-- Sky and the distant city -->
+  <circle cx="451" cy="138" r="119" fill="url(#qc-sun)"/>
+  <g class="noon" fill="var(--qc-paper)">
+    <path d="M302 121h128l-6 5H300zm12 19h77l-4 4h-73zm162-64h80v4h-86zm27 14h74v3h-81z"/>
+    <path d="M130 116h111m-90-8h42m405-66h70m-23 12h58m35 65h77" stroke="#d1cec1" stroke-width="1.7"/>
+  </g>
+  <g class="dusk" fill="#ffdaa7">
+    <path d="M512 52a25 25 0 1 0 26 35 28 28 0 0 1-26-35Z"/>
+    <path d="m402 62 2 6 6 2-6 2-2 6-2-6-6-2 6-2Zm70-22 1.5 5 5 1.5-5 1.5-1.5 5-1.5-5-5-1.5 5-1.5ZM365 102l1 4 4 1-4 1-1 4-1-4-4-1 4-1Z"/>
+    <circle cx="439" cy="43" r="1.7"/><circle cx="385" cy="89" r="1.7"/><circle cx="492" cy="90" r="2"/><circle cx="458" cy="75" r="1.5"/>
+  </g>
+  <g fill="var(--qc-far)">
+    {blocks.map(([x,w,h])=><path d={'M'+x+' 228v-'+h+'h'+(w/4)+'v-8h'+w/2+'v8h'+(w/4)+'v'+h+'Z'}/>)}
+  </g>
+  <!-- Towers with a lit face and a shaded return -->
+  {towers.map(([x,w,h,style])=>(
+    <g transform={'translate('+x+' '+(228-h)+')'} stroke="var(--qc-ink)" stroke-width="1.6" stroke-linejoin="round">
+      <rect x={w*.15} y="-7" width={w*.5} height="10" fill="var(--qc-roof)"/>
+      {style===1 && <path d={'M'+w*.3+' -7v-14m5 14v-6'}/>}
+      <rect width={w} height={h} fill="var(--qc-facade)"/>
+      <rect x={w*.72} width={w*.28} height={h} fill="var(--qc-shadow)"/>
+      <rect x="3" y="4" width={w*.7-4} height={h-7} stroke="none" fill={style?'url(#qc-shade)':'url(#qc-glass)'}/>
+      {style===1 && <path d={'M'+w*.25+' 0v'+h+'m'+w*.22+' -'+h+'v'+h} stroke-width="1"/>}
+    </g>
+  ))}
+  <!-- Quezon Memorial Shrine, with its three pylons -->
+  <g transform="translate(451 213)">
+    <use href="#qc-spire" transform="translate(0 -11)"/>
+    <use href="#qc-spire" transform="translate(-25 0) scale(.97)"/>
+    <use href="#qc-spire" transform="translate(25 0) scale(.97)"/>
+    <g stroke="var(--qc-ink)" stroke-width="2" fill="var(--qc-stone)">
+      <path d="M-26-44a26 26 0 0 1 52 0v21h-52Z"/>
+      <path d="M-44-36v-8h88v8zm3 0v27h82v-27Z"/>
+      <path d="M-51-9H51V5H-51Z"/>
+      <path d="M-34-36v27m9-27v27m9-27v27m9-27v27m14-27v27m9-27v27m9-27v27m9-27v27" stroke-width="4"/>
+    </g>
+  </g>
+  <g fill="none" stroke="var(--qc-ink)" stroke-linecap="round">
+    <path d="M249 51q8 0 12 7 2-7 12-10m-47 25q5-1 9 5 2-5 10-7m314-41q6-2 10 5 3-6 11-6" stroke-width="2.6"/>
+  </g>
+  <g fill="var(--qc-ink)">
+    <use href="#qc-palm" transform="translate(118 239) rotate(7) scale(.76)"/>
+    <use href="#qc-palm" transform="translate(85 254) rotate(-12) scale(.47)"/>
+    <use href="#qc-palm" transform="translate(794 252) rotate(-6) scale(.93)"/>
+    <use href="#qc-palm" transform="translate(828 252) rotate(10) scale(.59)"/>
+  </g>
+  <path d="M51 247V224H802V258Z" fill="var(--qc-shadow)"/>
+  {trees.map(([x,s])=><use href="#qc-tree" transform={'translate('+x+' 250) scale('+s+')'}/>)}
+  <!-- The train only moves when a visitor changes the skyline. -->
+  <g clip-path="url(#qc-track)">
+    <g class="metro">
+      <use href="#qc-car"/><use href="#qc-car" x="122"/>
+      <g transform="translate(244 0)">
+        <path d="M1 25V8Q1 3 6 3H84Q97 3 108 25Z" stroke="var(--qc-ink)" stroke-width="2" fill="#faf7ed"/>
+        <path d="M2 20H103" stroke="#ff602b" stroke-width="4"/>
+        <path d="M7 7h14v8H7zm19 0h14v8H26zm19 0h10v15H45zm15 0h14v8H60zm22 0h10l9 10H82Z" fill="#20211f"/>
+        <path d="M14 26h16m50 0h16M12 2h29" stroke="var(--qc-ink)" stroke-width="3"/>
+      </g>
+    </g>
+  </g>
+  <path d="M0 262Q6 251 37 246L115 236 130 229H755L783 239Q837 239 868 249L880 262Z" fill="var(--qc-ink)"/>
+  <path d="M139 233H757" stroke="#f3d8b7" stroke-width="2"/>
+  <path d="M142 241H765" stroke="#fc5a20" stroke-width="3"/>
+  <g fill="var(--qc-ink)">
+    {[[74,.62],[128,.88],[157,.53],[704,.52],[731,.65],[769,.99],[804,.73]].map(([x,s])=><use href="#qc-tree" transform={'translate('+x+' 258) scale('+s+')'} style="--qc-tree:var(--qc-ink)"/>)}
+  </g>
+</svg>
+<style>
+  .cityscape {
+    --qc-paper:#faf9f4; --qc-sky-top:#ff5621; --qc-sky-bottom:#ffbc76;
+    --qc-stone:#fff7df; --qc-ink:#1c1e1b; --qc-roof:#77796f; --qc-far:#d7d5c9;
+    --qc-facade:#fffbed; --qc-shadow:#72766e; --qc-pane:#8a8b7c; --qc-shade:#989e92; --qc-tree:#474a43;
+    width:100%; height:auto; display:block; overflow:hidden;
+  }
+  .dusk { opacity:0; }
+  .metro { transform:translate(237px,201px); }
+  :global([data-evening]) .cityscape {
+    --qc-sky-top:#171a24; --qc-sky-bottom:#675464; --qc-stone:#ffc58d; --qc-ink:#191c22; --qc-roof:#464655;
+    --qc-far:#b0a6a9; --qc-facade:#3e4148; --qc-shadow:#2b2e35; --qc-pane:#ffbd6b; --qc-shade:#ee995c; --qc-tree:#343639;
+  }
+  :global([data-evening]) .noon { opacity:0; }
+  :global([data-evening]) .dusk { opacity:1; }
+  @media (prefers-reduced-motion:no-preference) {
+    :global([data-depart]) .metro { animation:qc-ride 4.6s cubic-bezier(.53,.02,.49,1) both; }
+    @keyframes qc-ride {
+      0% { transform:translate(237px,201px); }
+      49.9% { transform:translate(800px,201px); }
+      50% { transform:translate(-252px,201px); }
+      100% { transform:translate(237px,201px); }
+    }
+  }
+</style>

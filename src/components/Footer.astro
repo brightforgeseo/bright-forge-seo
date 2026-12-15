@@ -1,450 +1,196 @@
 ---
-// Modern Footer component
 import { currentLogo } from '../utils/seasonalLogo';
+import FooterSkyline from './FooterSkyline.astro';
+import './bf/home/footer.css';
+
+const directory = [
+  { title: 'SEO services', links: [
+    ['/seo-services-philippines/', 'SEO Services'],
+    ['/seo-audit-services/', 'SEO Audits'],
+    ['/technical-seo-services-philippines/', 'Technical SEO'],
+    ['/on-page-seo-services-philippines/', 'On-Page SEO'],
+    ['/keyword-research-services/', 'Keyword Research'],
+    ['/content-seo-services-philippines/', 'Content SEO Services'],
+    ['/backlink-seo-services-philippines/', 'Backlink SEO Services'],
+    ['/ai-search-optimization-services-philippines/', 'AI Search Optimization'],
+    ['/local-seo-for-google-maps-and-gbp/', 'Local SEO for Google Maps and GBP'],
+  ] },
+  { title: 'Solutions', links: [
+    ['/white-label-seo-services-philippines/', 'White Label SEO Services'],
+    ['/ecommerce-seo-services/', 'Ecommerce SEO Services'],
+    ['/international-seo-services/', 'International SEO Services'],
+    ['/saas-seo-services/', 'SaaS SEO Services'],
+    ['/b2b-seo-services/', 'B2B SEO Services'],
+    ['/construction-seo-services/', 'Construction SEO'],
+    ['/legal-seo-services/', 'Legal SEO'],
+    ['/website-migration-services/', 'Website Migration'],
+    ['/development/', 'Web Design and Development'],
+  ] },
+  { title: 'Company', links: [
+    ['/', 'Home'],
+    ['/about-us/', 'About Us'],
+    ['/contact/', 'Contact'],
+    ['/authors/ben-lowe/', 'Ben Lowe'],
+    ['/authors/sassin-lowe/', 'Sassin Lowe'],
+    ['/authors/jani-a-canonero/', 'Jani A. Cañonero'],
+    ['/authors/jewe-o-manalo/', 'Jewe O. Manalo'],
+    ['/editorial-standards/', 'Editorial Standards'],
+  ] },
+  { title: 'Resources', links: [
+    ['/blog/', 'Blog'],
+    ['/seo-command-centre/', 'SEO Command Centre'],
+    ['/case-studies/', 'Case Studies'],
+    ['/case-studies/phoenix-spa-beauty-seo/', 'Beauty SEO case study'],
+    ['/case-studies/car-recycling-seo/', 'Car recycling SEO case'],
+    ['/case-studies/consulting-firm-seo/', 'Consulting SEO case'],
+    ['/site-index/', 'Site index'],
+  ] },
+];
+const current = Astro.url.pathname;
 ---
-
-<footer class="footer-modern">
-  <div class="footer-main">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="footer-grid">
-        <!-- Company Info -->
-        <div class="footer-brand">
-          <a href="/" class="footer-logo">
-            <img
-              src={currentLogo}
-              data-seasonal-logo
-              alt="Bright Forge SEO Philippines"
-              width="261"
-              height="54"
-              loading="lazy"
-              decoding="async"
-            />
+<footer class="bf-foot">
+  <bf-site-footer>
+    <div class="bf-foot-mast">
+      <div class="bf-foot-wrap bf-foot-horizon">
+        <div class="bf-foot-brand">
+          <a href="/" class="bf-foot-logo">
+            <img src={currentLogo} data-seasonal-logo alt="Bright Forge SEO Philippines"
+              width="261" height="54" loading="lazy" decoding="async" />
           </a>
-          <p class="footer-description">
-            Bright Forge SEO is an SEO agency based in Quezon City, working with clients in the Philippines and around the world.
-          </p>
-          <div class="social-links">
-            <a href="https://www.facebook.com/profile.php?id=61572104414148" aria-label="Facebook" class="social-link">
-              <i class="fab fa-facebook-f"></i>
-              <span class="sr-only">Facebook</span>
-            </a>
-            <a href="https://www.linkedin.com/company/bright-forge-seo/" aria-label="LinkedIn" class="social-link">
-              <i class="fab fa-linkedin-in"></i>
-              <span class="sr-only">LinkedIn</span>
-            </a>
+          <p>Bright Forge SEO is an SEO agency based in Quezon City, working with clients in the Philippines and around the world.</p>
+          <div class="bf-foot-time" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>
+            <span>Quezon City</span><time></time><span>PHT</span>
           </div>
         </div>
-
-        <!-- Our Services -->
-        <div class="footer-links">
-          <h2 class="footer-heading">Our Services</h2>
-          <ul>
-            <li><a href="/seo-services-philippines/">SEO Services</a></li>
-            <li><a href="/development/">Web Design and Development</a></li>
-            <li><a href="/technical-seo-services-philippines/">Technical SEO</a></li>
-            <li><a href="/seo-audit-services/">SEO Audits</a></li>
-            <li><a href="/website-migration-services/">Website Migration</a></li>
-            <li><a href="/local-seo-for-google-maps-and-gbp/">Local SEO for Google Maps and GBP</a></li>
-            <li><a href="/on-page-seo-services-philippines/">On-Page SEO</a></li>
-            <li><a href="/keyword-research-services/">Keyword Research</a></li>
-            <li><a href="/content-seo-services-philippines/">Content SEO Services</a></li>
-            <li><a href="/backlink-seo-services-philippines/">Backlink SEO Services</a></li>
-            <li><a href="/ai-search-optimization-services-philippines/">AI Search Optimization</a></li>
-            <li><a href="/seo-command-centre/">SEO Command Centre</a></li>
-            <li><a href="/white-label-seo-services-philippines/">White Label SEO Services</a></li>
-            <li><a href="/ecommerce-seo-services/">Ecommerce SEO Services</a></li>
-            <li><a href="/saas-seo-services/">SaaS SEO Services</a></li>
-            <li><a href="/construction-seo-services/">Construction SEO</a></li>
-            <li><a href="/legal-seo-services/">Legal SEO</a></li>
-            <li><a href="/international-seo-services/">International SEO Services</a></li>
-            <li><a href="/b2b-seo-services/">B2B SEO Services</a></li>
-          </ul>
-        </div>
-
-        <!-- Quick Links -->
-        <div class="footer-links">
-          <h2 class="footer-heading">Quick Links</h2>
-          <ul>
-            <li><a href="/">Home</a></li>
-            <li><a href="/about-us/">About Us</a></li>
-            <li><a href="/authors/ben-lowe/">Ben Lowe</a></li>
-            <li><a href="/authors/sassin-lowe/">Sassin Lowe</a></li>
-            <li><a href="/authors/jani-a-canonero/">Jani A. Cañonero</a></li>
-            <li><a href="/authors/jewe-o-manalo/">Jewe O. Manalo</a></li>
-            <li><a href="/editorial-standards/">Editorial Standards</a></li>
-            <li><a href="/case-studies/">Case Studies</a></li>
-            <li><a href="/case-studies/phoenix-spa-beauty-seo/">Beauty SEO case study</a></li>
-            <li><a href="/case-studies/car-recycling-seo/">Car recycling SEO case</a></li>
-            <li><a href="/case-studies/consulting-firm-seo/">Consulting SEO case</a></li>
-            <li><a href="/blog/">Blog</a></li>
-            <li><a href="/site-index/">Site index</a></li>
-            <li><a href="/contact/">Contact</a></li>
-            <li><a href="/privacy-policy/">Privacy Policy</a></li>
-            <li><a href="/terms-of-service/">Terms of Service</a></li>
-          </ul>
-        </div>
-
-        <!-- Contact Us -->
-        <div class="footer-contact">
-          <h2 class="footer-heading">Contact Us</h2>
-          <div class="contact-items">
-            <div class="contact-item">
-              <div class="contact-icon">
-                <i class="fas fa-map-marker-alt"></i>
-              </div>
-              <p>Kathleen Place 4, Block 16, Lot 37, Armani Street, 75 S Francisco, Novaliches, Quezon City, 1116 Metro Manila</p>
-            </div>
-            <div class="contact-item">
-              <div class="contact-icon">
-                <i class="fas fa-phone"></i>
-              </div>
-              <a href="tel:+639696206182">(+63) 969 620 6182</a>
-            </div>
-            <div class="contact-item">
-              <div class="contact-icon">
-                <i class="fas fa-envelope"></i>
-              </div>
-              <a href="mailto:seo@brightforgeseo.com">seo@brightforgeseo.com</a>
-            </div>
-          </div>
+        <div class="bf-foot-city">
+          <FooterSkyline/>
+          <button type="button" class="bf-foot-mode" hidden aria-label="Switch skyline to night">
+            <svg viewBox="0 0 24 24" class="moon" aria-hidden="true"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg>
+            <svg viewBox="0 0 24 24" class="sun" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+            <span>Night view</span>
+          </button>
         </div>
       </div>
     </div>
-  </div>
 
-  <div class="footer-bottom">
-    <div class="max-w-7xl mx-auto px-6">
-      <p>&copy; {new Date().getFullYear()} Bright Forge SEO Philippines. All Rights Reserved.</p>
+    <div class="bf-foot-wrap">
+      <div class="bf-foot-columns">
+        <div class="bf-foot-reach">
+          <p class="bf-foot-title">Get in touch</p>
+          <address>
+            <div class="bf-foot-mail">
+              <a href="mailto:seo@brightforgeseo.com">seo@brightforgeseo.com</a>
+              <button class="bf-foot-copy" hidden type="button" title="Copy email address" aria-label="Copy email address">
+                <svg class="duplicate" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2"/></svg>
+                <svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 13 5 5L20 6"/></svg>
+              </button>
+              <span role="status" class="bf-foot-status"></span>
+            </div>
+            <a class="bf-foot-phone" href="tel:+639696206182">(+63) 969 620 6182</a>
+            <p>Kathleen Place 4, Block 16, Lot 37, Armani Street, 75 S Francisco, Novaliches, Quezon City, 1116 Metro Manila</p>
+          </address>
+          <div class="bf-foot-social">
+            <a href="https://www.facebook.com/profile.php?id=61572104414148" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 22v-9h3l.5-3.5H14V7.3c0-1 .3-1.8 1.9-1.8H18V2.3c-.4 0-1.6-.3-3-.3-3.1 0-5.1 1.9-5.1 5.2v2.3H7V13h2.9v9Z"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/company/bright-forge-seo/" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="4.5" cy="4.5" r="2.2"/><path d="M2.5 8.3h4V21h-4zM9.2 8.3H13V10c.7-1.1 2-2 4-2 4.1 0 4.8 2.7 4.8 6.1V21h-4v-6.2c0-1.5 0-3.3-2.1-3.3-2.2 0-2.5 1.6-2.5 3.2V21h-4Z"/></svg>
+            </a>
+          </div>
+        </div>
+        <nav aria-label="Footer">
+          {directory.map(({title,links},idx) => (
+            <div class="bf-foot-group">
+              <p class="bf-foot-title">{title}</p>
+              <button class="bf-foot-toggle" type="button" aria-expanded="false" aria-controls={'bf-foot-links-'+idx}>
+                {title}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16"/><path d="M12 4v16"/></svg>
+              </button>
+              <ul id={'bf-foot-links-'+idx} role="list">
+                {links.map(([href,text]) => <li><a href={href} aria-current={current===href?'page':undefined}>{text}</a></li>)}
+              </ul>
+            </div>
+          ))}
+        </nav>
+      </div>
+
+      <div class="bf-foot-base">
+        <p>&copy; {new Date().getFullYear()} Bright Forge SEO Philippines. All Rights Reserved.</p>
+        <div class="bf-foot-policy">
+          <a href="/privacy-policy/">Privacy Policy</a>
+          <a href="/terms-of-service/">Terms of Service</a>
+        </div>
+        <button type="button" class="bf-foot-up" aria-label="Back to top" hidden>
+          Back to top
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+        </button>
+      </div>
     </div>
-  </div>
+  </bf-site-footer>
 </footer>
-
-<style>
-  .footer-modern {
-    background: linear-gradient(135deg, #ffffff 0%, #f7f8fa 40%, #ffffff 100%);
-    color: #19212e;
-    margin-top: 0 !important;
-    position: relative;
-    z-index: 1;
-  }
-
-  .footer-main {
-    padding: 4rem 0 3rem;
-  }
-
-  .footer-grid {
-    display: grid;
-    grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
-    gap: 3rem;
-  }
-
-  /* Brand section */
-  .footer-brand {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-    justify-content: flex-start;
-  }
-
-  .footer-logo {
-    display: block;
-    width: fit-content;
-  }
-
-  .footer-logo img {
-    width: 246px;
-    max-width: 100%;
-    height: auto;
-    object-fit: contain;
-    margin: 0;
-  }
-
-  /* Let the light footer show through the white canvas of the Christmas artwork. */
-  .footer-logo img[src*="bright-forge-christmas-"] {
-    mix-blend-mode: multiply;
-  }
-
-  .footer-description {
-    font-size: 0.9375rem;
-    color: #465365;
-    line-height: 1.7;
-    margin: 0;
-    max-width: 280px;
-  }
-
-  .social-links {
-    display: flex;
-    gap: 10px;
-  }
-
-  .social-link {
-    width: 40px;
-    height: 40px;
-    border-radius: 12px;
-    background: rgba(255, 255, 255, 0.06);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #465365;
-    font-size: 14px;
-    transition: all 0.2s ease;
-    text-decoration: none;
-  }
-
-  .social-link:hover {
-    background: #f0622a;
-    color: #19212e;
-    transform: translateY(-2px);
-  }
-
-  /* Footer headings */
-  .footer-heading {
-    font-size: 0.875rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: #19212e;
-    margin-bottom: 1.25rem;
-    padding-bottom: 0.75rem;
-    position: relative;
-  }
-
-  .footer-heading::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 32px;
-    height: 2px;
-    background: #f0622a;
-    border-radius: 2px;
-  }
-
-  /* Footer links */
-  .footer-links ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .footer-links a {
-    font-size: 0.9375rem;
-    color: #465365;
-    text-decoration: none;
-    transition: all 0.2s ease;
-    display: inline-block;
-  }
-
-  .footer-links a:hover {
-    color: #19212e;
-    transform: translateX(4px);
-  }
-
-  /* Contact section */
-  .contact-items {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-  }
-
-  .contact-item {
-    display: flex;
-    gap: 12px;
-    align-items: flex-start;
-  }
-
-  .contact-icon {
-    width: 36px;
-    height: 36px;
-    border-radius: 10px;
-    background: rgba(255, 255, 255, 0.06);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #b83e12;
-    font-size: 14px;
-    flex-shrink: 0;
-  }
-
-  .contact-item p,
-  .contact-item a {
-    font-size: 0.875rem;
-    color: #465365;
-    line-height: 1.6;
-    margin: 0;
-    text-decoration: none;
-    transition: color 0.2s ease;
-  }
-
-  .contact-item a:hover {
-    color: #19212e;
-  }
-
-  /* Footer bottom */
-  .footer-bottom {
-    border-top: 1px solid rgba(25, 33, 46, 0.06);
-    padding: 1.25rem 0;
-    padding-bottom: calc(1.25rem + env(safe-area-inset-bottom));
-  }
-
-  .footer-bottom p {
-    font-size: 0.8125rem;
-    color: #465365;
-    text-align: center;
-    margin: 0;
-  }
-
-  /* Safe area support */
-  .footer-modern::after {
-    content: '';
-    display: block;
-    height: env(safe-area-inset-bottom);
-    background: transparent;
-  }
-
-  /* Responsive */
-  @media (max-width: 1024px) {
-    .footer-grid {
-      grid-template-columns: 1fr 1fr;
-      gap: 2.5rem;
+<script>
+  class SiteFooter extends HTMLElement {
+    private clockTimer = 0;
+    private choice: boolean | null = null;
+    private clock = new Intl.DateTimeFormat('en-US', {timeZone:'Asia/Manila',hour:'2-digit',minute:'2-digit',hour12:true});
+    private refresh = () => {
+      const now = new Date();
+      const time = this.querySelector('time')!;
+      time.textContent = this.clock.format(now);
+      time.dateTime = now.toISOString();
+      const hour = (now.getUTCHours()+8)%24;
+      this.sky(this.choice ?? (hour < 6 || hour >= 18));
+      clearTimeout(this.clockTimer);
+      this.clockTimer = window.setTimeout(this.refresh,60000-now.getTime()%60000);
+    };
+    private sky(evening:boolean) {
+      const scene = this.querySelector('.bf-foot-city')!;
+      scene.toggleAttribute('data-evening',evening);
+      const mode = scene.querySelector('button')!;
+      mode.setAttribute('aria-label',evening?'Switch skyline to day':'Switch skyline to night');
+      mode.querySelector('span')!.textContent = evening?'Day view':'Night view';
     }
-
-    .footer-brand {
-      grid-column: 1 / -1;
+    disconnectedCallback() { clearTimeout(this.clockTimer); }
+    connectedCallback() {
+      this.refresh();
+      if (this.hasAttribute('data-ready')) return;
+      this.querySelectorAll<HTMLButtonElement>('.bf-foot-toggle').forEach(button=>{
+        button.addEventListener('click',()=>button.setAttribute('aria-expanded',String(button.getAttribute('aria-expanded')!=='true')));
+      });
+      const city = this.querySelector('.bf-foot-city')!;
+      city.querySelector('button')!.addEventListener('click',()=>{
+        this.choice = !city.hasAttribute('data-evening');
+        this.sky(this.choice);
+        city.setAttribute('data-depart','');
+      });
+      city.addEventListener('animationend',()=>city.removeAttribute('data-depart'));
+      const email = this.querySelector<HTMLAnchorElement>('.bf-foot-mail a')!;
+      const copy = this.querySelector<HTMLButtonElement>('.bf-foot-copy')!;
+      const status = this.querySelector<HTMLElement>('.bf-foot-status')!;
+      let reset = 0;
+      copy.addEventListener('click', async ()=>{
+        try {
+          await navigator.clipboard.writeText(email.textContent!.trim());
+          status.textContent = 'Email copied';
+          copy.setAttribute('data-copied','');
+        } catch {
+          const range = document.createRange();
+          range.selectNodeContents(email);
+          const selection = window.getSelection();
+          selection?.removeAllRanges();
+          selection?.addRange(range);
+          status.textContent = 'Email selected. Use Copy.';
+        }
+        clearTimeout(reset);
+        reset = window.setTimeout(()=>{ status.textContent='';copy.removeAttribute('data-copied'); },2600);
+      });
+      this.querySelector('.bf-foot-up')!.addEventListener('click',()=>{
+        document.querySelector<HTMLElement>('body > header a, .sm-logo, body > nav a')?.focus({preventScroll:true});
+        window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+      });
+      this.querySelectorAll<HTMLElement>('[hidden]').forEach(el=>el.hidden=false);
+      this.setAttribute('data-ready','');
     }
   }
-
-  @media (max-width: 640px) {
-    .footer-main {
-      padding: 3rem 0 2rem;
-    }
-
-    .footer-grid {
-      grid-template-columns: 1fr;
-      gap: 2rem;
-    }
-
-    .footer-brand {
-      text-align: center;
-      align-items: center;
-    }
-
-    .footer-description {
-      max-width: 100%;
-    }
-
-    .footer-heading {
-      text-align: center;
-    }
-
-    .footer-heading::after {
-      left: 50%;
-      transform: translateX(-50%);
-    }
-
-    .footer-links ul {
-      align-items: center;
-    }
-
-    .footer-links a:hover {
-      transform: none;
-    }
-
-    .contact-items {
-      align-items: center;
-    }
-
-    .contact-item {
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-    }
-  }
-</style>
-
-<style>
-  /* Brand/contact row above a compact, balanced link directory. */
-  .footer-modern .footer-main { padding: 64px 0 40px; }
-  .footer-modern .footer-grid {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    column-gap: 28px;
-    row-gap: 44px;
-    align-items: start;
-  }
-  .footer-modern .footer-brand {
-    grid-column: 1 / 3;
-    grid-row: 1;
-    gap: 20px;
-    padding: 12px 28px 0 0;
-  }
-  .footer-modern .footer-logo img { width: 252px; }
-  .footer-modern .footer-description { max-width: 360px; font-size: 15px; line-height: 1.75; }
-  .footer-modern .social-link {
-    width: 44px;
-    height: 44px;
-    border: 1px solid #e1e5eb;
-    border-radius: 12px;
-    background: #f3f4f6;
-    color: #19212e;
-  }
-  .footer-modern .social-link:hover { background: #f0622a; border-color: #f0622a; }
-  .footer-modern .footer-contact {
-    grid-column: 3 / 6;
-    grid-row: 1;
-    background: #f3f4f6;
-    border: 1px solid #e1e5eb;
-    border-radius: 20px;
-    padding: 28px 30px;
-  }
-  .footer-modern .footer-heading {
-    font-size: 18px;
-    line-height: 1.3;
-    font-weight: 700;
-    letter-spacing: -.02em;
-    text-transform: none;
-    margin: 0 0 22px;
-    padding-bottom: 14px;
-    text-align: left;
-  }
-  .footer-modern .footer-heading::after { width: 28px; left: 0; transform: none; }
-  .footer-modern .contact-items { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 24px; }
-  .footer-modern .contact-item:first-child { grid-column: 1 / -1; }
-  .footer-modern .contact-item { align-items: flex-start; flex-direction: row; text-align: left; gap: 12px; }
-  .footer-modern .contact-icon { width: 34px; height: 34px; background: #ffffff; color: #cf4b1c; }
-  .footer-modern .contact-item :is(p,a) { font-size: 14px; line-height: 1.65; padding-top: 5px; overflow-wrap: anywhere; }
-  .footer-modern .footer-links { padding-top: 30px; border-top: 1px solid #e1e5eb; min-width: 0; }
-  .footer-modern .footer-links:nth-child(2) { grid-column: 1 / 4; grid-row: 2; }
-  .footer-modern .footer-links:nth-child(3) { grid-column: 4 / 6; grid-row: 2; }
-  .footer-modern .footer-links ul { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px 22px; align-items: start; }
-  .footer-modern .footer-links:nth-child(3) ul { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .footer-modern .footer-links li { min-width: 0; }
-  .footer-modern .footer-links a { font-size: 14px; line-height: 1.55; padding: 4px 0; }
-  .footer-modern .footer-links a:hover { color: #a63c15; transform: none; text-decoration: underline; text-underline-offset: 4px; }
-  .footer-modern .footer-bottom { border-top: 1px solid #e1e5eb; padding-top: 20px; padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
-  .footer-modern .footer-bottom p { text-align: left; font-size: 12px; letter-spacing: .01em; }
-  @media (max-width: 1024px) {
-    .footer-modern .footer-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 32px; }
-    .footer-modern .footer-brand { grid-column: 1; grid-row: 1; padding-right: 0; }
-    .footer-modern .footer-contact { grid-column: 2; grid-row: 1; padding: 24px; }
-    .footer-modern .contact-items { grid-template-columns: 1fr; gap: 16px; }
-    .footer-modern .footer-links:nth-child(2) { grid-column: 1; grid-row: 2; }
-    .footer-modern .footer-links:nth-child(3) { grid-column: 2; grid-row: 2; }
-    .footer-modern .footer-links ul { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px 18px; }
-  }
-  @media (max-width: 640px) {
-    .footer-modern .footer-main { padding: 40px 0 28px; }
-    .footer-modern .footer-grid { grid-template-columns: 1fr; gap: 30px; }
-    .footer-modern .footer-brand { grid-column: 1; grid-row: 1; text-align: left; align-items: flex-start; padding: 0; }
-    .footer-modern .footer-logo img { width: 236px; }
-    .footer-modern .footer-description { max-width: 100%; }
-    .footer-modern .footer-contact { grid-column: 1; grid-row: 2; padding: 24px 20px; border-radius: 16px; }
-    .footer-modern .footer-links:nth-child(2) { grid-column: 1; grid-row: 3; }
-    .footer-modern .footer-links:nth-child(3) { grid-column: 1; grid-row: 4; }
-    .footer-modern .footer-links { padding-top: 24px; }
-    .footer-modern .footer-links a { display: inline-flex; align-items: center; min-height: 44px; width: 100%; padding: 6px 0; }
-    .footer-modern .footer-bottom p { line-height: 1.8; }
-  }
-</style>
+  if (!customElements.get('bf-site-footer')) customElements.define('bf-site-footer',SiteFooter);
+</script>
