@@ -12,5 +12,11 @@ class Coverage(unittest.TestCase):
   self.assertFalse((ROOT/'src/pages/seo-consultancy.astro').exists())
  def test_desktop_mobile_discover_consultancy_on_existing_route(self):
   s=(ROOT/'src/components/LegacyHeader.astro').read_text()
-  self.assertEqual(s.count('SEO Audits &amp; Consultancy'),2)
+  # Both layouts render the same links. Check the route and label in the SEO group.
+  seo=s.split("id: 'seo'",1)[1].split('extras:',1)[0]
+  self.assertEqual(seo.count("name: 'SEO Audits & Consultancy', href: '/seo-audit-services/'"),1)
+  shared=s.split('id="mobile-menu"',1)[1]
+  self.assertIn('group.links.map',shared)
+  self.assertIn('href={link.href}',shared)
+  self.assertIn('{link.name}',shared)
 if __name__=='__main__':unittest.main()
