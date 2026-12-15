@@ -1,24 +1,7 @@
 ---
-// Case study metric switcher (variant of MetricStage): each tab also states the
-// published before and after figures, so every metric is readable without JavaScript.
-import ProofStage from './ProofStage.astro';
+import ResultComparison from './ResultComparison.astro';
 import type { ProofItem } from './scripts/proof';
 interface Props { items: ProofItem[]; }
 const { items } = Astro.props;
 ---
-<bf-proof data-variant="wide" data-rotate="false" data-items={JSON.stringify(items)} class="flex flex-col gap-5">
-  <div class="flex flex-wrap gap-2 pt-2" aria-label="Case study summary metrics">
-    {items.map((m, i) => (
-      <button type="button" data-tab aria-pressed={i === 0 ? 'true' : 'false'} class="group flex min-h-[60px] cursor-pointer flex-col items-start gap-0.5 rounded-xl border border-line-strong bg-white px-[18px] py-2.5 text-left text-ink transition aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white">
-        <span class="text-[13px] font-medium">{m.name}</span>
-        <span class="font-display text-lg font-bold">{m.chip}</span>
-        <span class="text-xs text-ink-mute group-aria-pressed:text-mist">{m.fromLabel} to {m.toLabel}</span>
-      </button>
-    ))}
-  </div>
-  <ProofStage item={items[0]} />
-</bf-proof>
-
-<script>
-  import './scripts/proof';
-</script>
+{items.length > 0 && <ResultComparison items={items} metrics />}
