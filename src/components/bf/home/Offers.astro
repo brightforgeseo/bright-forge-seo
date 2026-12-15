@@ -1,0 +1,213 @@
+---
+const offers = [
+  {
+    index: '01',
+    eyebrow: 'DIAGNOSE',
+    option: 'SEO audit',
+    title: 'SEO Diagnostic & 90-Day Roadmap',
+    summary: 'A defined review of the technical, content, authority and conversion issues most likely to be holding back qualified organic growth, written up as a roadmap you can act on with us or without us.',
+    bestFor: 'Businesses that want evidence and an ordered list of priorities before committing to ongoing SEO.',
+    model: 'Scoped diagnostic project',
+    includes: [
+      'Technical, content and commercial opportunity review',
+      'Priority roadmap with impact and implementation detail',
+      'Search, conversion and measurement baseline',
+      'Senior findings review and recommended next step'
+    ],
+    href: '/seo-audit-services/',
+    cta: 'Explore the audit scope',
+    featured: true
+  },
+  {
+    index: '02',
+    eyebrow: 'PROTECT',
+    option: 'Site migration',
+    title: 'Migration & Ranking Recovery Support',
+    summary: 'Protection before launch, or diagnosis after it, for businesses changing domains, platforms, templates or site architecture. The aim is to keep the rankings you already earn through the change.',
+    bestFor: 'Website migrations, redesigns, unexplained traffic loss and other high-risk technical changes.',
+    model: 'Pre-launch or recovery scope',
+    includes: [
+      'Baseline crawl and priority-page inventory',
+      'Redirect, canonical, indexation and staging checks',
+      'Launch monitoring and post-change validation',
+      'Recovery priorities tied to evidence'
+    ],
+    href: '/website-migration-services/',
+    cta: 'Discuss migration support'
+  },
+  {
+    index: '03',
+    eyebrow: 'STRENGTHEN',
+    option: 'AI search',
+    title: 'AI Search Visibility Assessment',
+    summary: 'An evidence-led assessment of whether your entities, content, schema and proof give search engines and AI answer tools strong material to understand and cite. It reports what is missing and promises no citations.',
+    bestFor: 'Established sites with sound SEO foundations that now need an AI-search readiness plan.',
+    model: 'Standalone assessment',
+    includes: [
+      'Entity and service-understanding review',
+      'Content structure and answer-readiness checks',
+      'Schema, sourceworthiness and proof gaps',
+      'Prioritized actions that support SEO first'
+    ],
+    href: '/ai-search-optimization-services-philippines/',
+    cta: 'Review AI-search readiness'
+  },
+  {
+    index: '04',
+    eyebrow: 'GROW',
+    option: 'Monthly SEO',
+    title: 'Ongoing SEO Growth Program',
+    summary: 'Senior strategy and governed monthly delivery across technical SEO, content, authority, conversion and reporting, scoped around your site and your market.',
+    bestFor: 'Businesses with clear growth goals, the capacity to implement changes and a need for someone to own SEO month after month.',
+    model: 'Monthly program after fit review',
+    includes: [
+      'Quarterly priorities and monthly implementation plan',
+      'Technical, content, CRO and authority work',
+      'SEO Management Sheet with accountable actions',
+      'Reporting tied to visibility, inquiries and next steps'
+    ],
+    href: '/contact/',
+    cta: 'Discuss an ongoing program'
+  }
+];
+---
+<section class="fh" id="packages" aria-labelledby="fh-packages-heading">
+  <div class="fh-wrap">
+    <div class="intro">
+      <div>
+        <p class="fh-tag">Four ways to start</p>
+        <h2 class="fh-title" id="fh-packages-heading">Four ways to start, <span>each scoped to one problem</span>.</h2>
+      </div>
+      <p class="fh-copy">We do not sell bronze, silver and gold. Each route below answers a different situation: you need a diagnosis, you are about to change the site, you want to know how AI answers treat you, or you need the work done every month. We review fit first, define the deliverables in writing and recommend an ongoing program only when the evidence justifies one. Prices are not published. You get them in the proposal.</p>
+    </div>
+    <div class="chooser">
+      <div class="options" role="radiogroup" aria-label="Choose an SEO scope">
+        {offers.map((offer, i) => (
+          <label>
+            <input type="radio" name="fh-scope" value={offer.index} checked={offer.featured} aria-controls={'fh-offer-' + offer.index} />
+            <svg width="42" height="42" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              {i === 0 && <><circle cx="18" cy="18" r="13"/><path d="m27.5 27.5 11 11M12 20v2m6-6v6m6-10v10"/></>}
+              {i === 1 && <><path d="M4 17V6h22v11zM18 38V27h22v11zM9 22v11h4M32 11h5v10m-4-4 4 4 4-4"/><path d="M8 10h.2m14 21h.2"/></>}
+              {i === 2 && <><path d="M18 6C16 16 14 20 4 22c10 2 12 6 14 16 2-10 4-14 14-16-10-2-12-6-14-16zM34 3v12m-6-6h12m-5 20v9m-4.5-4.5h9"/></>}
+              {i === 3 && <><path d="M6 37V25m9 12V22m9 15V27m9 10V21M4 19l12-9 9 6L38 5M28 5h10v10"/></>}
+            </svg>
+            <span>
+              <span class="micro">{offer.index} / {offer.eyebrow}</span>
+              <strong>{offer.option}</strong>
+            </span>
+          </label>
+        ))}
+      </div>
+      {offers.map((offer) => (
+        <article id={'fh-offer-' + offer.index} aria-labelledby={'fh-offer-title-' + offer.index}>
+          <div class="scope">
+            {offer.featured && <p class="recommend">Recommended first step</p>}
+            <h3 id={'fh-offer-title-' + offer.index}>{offer.title}</h3>
+            <p class="fh-copy">{offer.summary}</p>
+            <div class="fit">
+              <span class="micro">Best for</span>
+              <p class="fh-copy">{offer.bestFor}</p>
+            </div>
+          </div>
+          <div class="includes">
+            <span class="micro">What's included</span>
+            <ul>
+              {offer.includes.map((item) => (
+                <li>
+                  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5" /></svg>
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <div class="model">
+              <span class="micro">Commercial model</span>
+              <strong>{offer.model}</strong>
+            </div>
+            <a href={offer.href} data-seo-plan={offer.href === '/contact/' || undefined} data-analytics-event={`offer_${offer.index}_cta`} class="fh-btn">
+              {offer.cta}
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" /></svg>
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+    <ul class="signals" aria-label="How Bright Forge scopes SEO work">
+      {['Defined deliverables', 'Suitability criteria', 'Evidence before activity'].map((p) => <li>{p}</li>)}
+    </ul>
+    <div class="review">
+      <div>
+        <span class="micro">Not sure which route fits?</span>
+        <h3>Describe the site, market and main commercial problem.</h3>
+        <p class="fh-copy">We will recommend the narrowest sensible next step. That may be a diagnostic, a migration scope, an AI-search assessment or an ongoing program, and occasionally it is none of them yet.</p>
+      </div>
+      <a href="/contact/" data-seo-plan data-analytics-event="offers_final_review_cta" class="fh-btn fh-outline">Get My SEO Plan</a>
+    </div>
+  </div>
+</section>
+<style>
+  .intro { display:grid; grid-template-columns:.9fr 1.1fr; gap:5vw; align-items:center; margin-bottom:clamp(26px,3.6vw,52px); }
+  .intro .fh-title { max-width:18ch; }
+  .intro .fh-copy { margin:0; }
+  .micro { display:block; font:600 12px/1.4 var(--fh-mono); text-transform:uppercase; letter-spacing:.08em; color:var(--fh-rust); }
+  .chooser { background:var(--fh-paper); border-radius:20px; }
+  .options { display:none; }
+  article { display:grid; gap:clamp(30px,5vw,76px); grid-template-columns:1fr 1fr; padding:clamp(28px,3.7vw,58px); }
+  article + article { border-top:1px solid var(--fh-line); }
+  @supports selector(:has(*)) {
+    .options { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; padding:7px; border-radius:20px 20px 0 0; border-bottom:1px solid var(--fh-line); }
+    article { display:none; }
+    article + article { border:0; }
+    .chooser:has(input[value="01"]:checked) #fh-offer-01,
+    .chooser:has(input[value="02"]:checked) #fh-offer-02,
+    .chooser:has(input[value="03"]:checked) #fh-offer-03,
+    .chooser:has(input[value="04"]:checked) #fh-offer-04 { display:grid; }
+  }
+  label { position:relative; display:flex; align-items:center; gap:clamp(10px,1.4vw,22px); padding:clamp(14px,1.7vw,26px); border-radius:14px; cursor:pointer; transition:background-color .18s,color .18s; }
+  label input { position:absolute; width:1px; height:1px; opacity:0; }
+  label:hover { background:#ebece5; }
+  label:has(input:checked) { color:#fff; background:var(--fh-ink); }
+  label:has(input:focus-visible) { outline:3px solid var(--fh-rust); outline-offset:2px; }
+  label .micro { color:var(--fh-soft); font-size:11px; letter-spacing:.06em; }
+  label:has(input:checked) :is(.micro,svg) { color:#ff804f; }
+  label strong { display:block; margin-top:5px; font-size:clamp(18px,1.55vw,24px); line-height:1.1; font-weight:660; letter-spacing:-.035em; }
+  label svg { flex-shrink:0; width:clamp(28px,2.9vw,44px); height:auto; }
+  .recommend { display:flex; align-items:center; gap:8px; margin:0 0 10px; font-size:14px; font-weight:600; color:var(--fh-rust); }
+  .recommend::before,.signals li::before { content:""; width:7px; height:7px; border-radius:50%; background:var(--fh-accent); }
+  h3 { font-family:inherit; font-size:clamp(26px,2.55vw,40px); line-height:1.08; font-weight:690; letter-spacing:-.04em; color:var(--fh-ink); margin:0; }
+  .scope > .fh-copy { margin:16px 0 0; }
+  .fit { border-left:2px solid var(--fh-accent); padding-left:16px; margin-top:24px; }
+  .fit .fh-copy { margin:6px 0 0; color:var(--fh-ink); }
+  ul { list-style:none; margin:0; padding:0; }
+  .includes ul { margin:14px 0 22px; display:grid; gap:12px; }
+  .includes li { display:flex; gap:10px; font-size:16px; line-height:1.48; }
+  .includes li svg { flex-shrink:0; color:var(--fh-rust); margin-top:3px; }
+  .includes .model { border-top:1px solid var(--fh-line); padding:20px 0; }
+  .model strong { display:block; margin-top:5px; font-weight:620; }
+  .signals { display:flex; justify-content:center; flex-wrap:wrap; gap:8px 30px; margin-top:18px; }
+  .signals li { display:flex; align-items:center; gap:8px; color:var(--fh-soft); font-size:14px; }
+  .review { display:flex; align-items:center; justify-content:space-between; gap:32px; padding-top:clamp(28px,3.5vw,48px); margin-top:clamp(28px,3.5vw,48px); border-top:1px solid var(--fh-line); }
+  .review h3 { font-size:clamp(22px,2vw,30px); margin:10px 0; line-height:1.18; }
+  .review .fh-copy { margin:0; max-width:85ch; }
+  .review a { flex-shrink:0; }
+  @media (max-width:1000px) {
+    label { flex-direction:column; align-items:flex-start; }
+    .intro { grid-template-columns:1fr; gap:16px; }
+    .intro .fh-title { max-width:none; }
+  }
+  @media (max-width:760px) {
+    .options { grid-template-columns:repeat(2,1fr); gap:4px; }
+    label { flex-direction:row; align-items:center; padding:12px; }
+    label strong { font-size:17px; }
+    label .micro { font-size:10px; }
+    article { grid-template-columns:1fr; gap:24px; padding:24px 20px; }
+    .review { flex-direction:column; align-items:stretch; gap:20px; }
+    .includes a { width:100%; }
+    .signals { gap:5px 16px; }
+    .signals li { font-size:12px; }
+  }
+  @media (max-width:475px) {
+    label { flex-direction:column; align-items:flex-start; gap:8px; }
+    label svg { width:24px; }
+    label strong { font-size:16px; }
+  }
+</style>

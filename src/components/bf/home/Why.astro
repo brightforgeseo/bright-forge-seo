@@ -1,0 +1,110 @@
+---
+const {
+  badge = "WHO DOES THE WORK",
+  title = "The People and Working Rules Behind",
+  titleHighlight = "Your SEO Campaign",
+  titleEnd = "",
+  description = "What matters in an agency is who decides what gets done on your site, and what gets checked before it reaches you. At Bright Forge, that is the people below, working to six rules."
+} = Astro.props;
+const features = [
+  { title: "15+ Years of SEO Experience", description: "Ben Lowe is our SEO Director, with more than fifteen years in technical SEO, content, local search and international campaigns. He holds a marketing degree from London Metropolitan University and leads the strategy, commercial judgment and quality standards behind client work." },
+  { title: "Reports You Can Check", description: "Rankings and traffic are reported alongside calls, forms, qualified inquiries and the work completed that month. You can set what we did against what moved, and question either." },
+  { title: "A Named Team in Quezon City", description: "Our SEO Director, Ben Lowe, works with our owner and founder, Sassin Lowe, Head of Team Jani A. Cañonero and SEO Expert Jewe O. Manalo. Every action has an owner and every change is checked after release. There is no anonymous back office." }
+];
+const bottomFeatures = [
+  { title: "AI Search, Built on SEO", description: "We work on entities, content structure, schema and the proof that makes a page worth citing. AI visibility sits on top of sound SEO rather than replacing it, and we will not promise you citations." },
+  { title: "Technical Discipline", description: "A recommendation without evidence does not leave our office. Each one carries its priority and the detail a developer needs, and after release we check whether the change actually worked." },
+  { title: "Clear Owners, Prompt Replies", description: "Each piece of work has a named owner, so a question goes to the person doing the job. Updates come on the schedule agreed in your proposal. Our office hours are Monday to Friday, 9:00 AM to 6:00 PM." }
+];
+const checks = ['We agree what the review will cover', 'You hear the recommended next step before any proposal', 'Terms are agreed in writing before work starts'];
+const rules = [...features, ...bottomFeatures];
+---
+<section class="fh fh-ink" id="why-choose-us-section" aria-labelledby="fh-rules-heading">
+  <div class="fh-wrap">
+    <div class="principles">
+      <div class="intro">
+        <p class="fh-tag">{badge}</p>
+        <h2 id="fh-rules-heading" class="fh-title">{title} <span>{titleHighlight}</span>{titleEnd ? ' ' + titleEnd : ''}</h2>
+        <p class="fh-lead">{description}</p>
+      </div>
+      <div class="rules">
+        {rules.map((rule, i) => (
+          <details name="fh-principle" open={i === 0}>
+            <summary>
+              <h3>
+                <span class="number" aria-hidden="true">0{i + 1}</span>
+                <span>{rule.title}</span>
+                <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.65">
+                  <path d="M4 12h16"/><path class="vertical" d="M12 4v16"/>
+                </svg>
+              </h3>
+            </summary>
+            <p class="fh-copy">{rule.description}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+    <div class="review">
+      <div>
+        <h3>Want a senior opinion on your site first?</h3>
+        <p class="fh-copy">Start with a preliminary SEO review. We look at the search, technical and conversion signals that stand out on your site before we recommend any work.</p>
+      </div>
+      <ul>
+        {checks.map((check) => (
+          <li>
+            <svg aria-hidden="true" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="10" cy="10" r="8.5"/><path d="M6.5 10.2l2.4 2.4 4.6-4.8"/>
+            </svg>
+            {check}
+          </li>
+        ))}
+      </ul>
+      <div class="actions">
+        <a href="/contact/#contactForm" data-seo-plan class="fh-btn">
+          Get My SEO Plan
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M6 4h6v6" /></svg>
+        </a>
+        <a href="/case-studies/" class="fh-btn fh-outline">View Case Studies</a>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .principles { display:grid; grid-template-columns: .94fr 1.06fr; gap:clamp(36px,6vw,110px); }
+  .intro .fh-title { max-width:19ch; }
+  .intro .fh-lead { max-width:48ch; margin-block:24px 0; }
+  .rules { --indent:clamp(42px,4.2vw,62px); }
+  .rules details { border-top:1px solid var(--fh-line); }
+  .rules details:last-child { border-bottom:1px solid var(--fh-line); }
+  summary { list-style:none; cursor:pointer; }
+  summary::-webkit-details-marker { display:none; }
+  h3 { font-family:inherit; color:var(--fh-ink); letter-spacing:-.032em; margin:0; }
+  summary h3 { display:grid; grid-template-columns:var(--indent) 1fr auto; align-items:center; padding:22px 0; font-size:clamp(18px,1.6vw,24px); font-weight:630; line-height:1.24; }
+  .number { font:500 14px/1 var(--fh-mono); letter-spacing:.04em; color:var(--fh-soft); }
+  summary svg { margin-left:14px; }
+  summary:hover .number, summary:hover svg, [open] :is(svg,.number) { color:var(--fh-accent); }
+  .vertical { transform-origin:center; transition:transform .18s ease; }
+  [open] .vertical { transform:scaleY(0); }
+  .rules .fh-copy { margin:-6px 26px 24px var(--indent); }
+  .review { display:grid; align-items:center; grid-template-columns:1.16fr 1fr auto; margin-top:clamp(40px,5vw,75px); padding-top:clamp(30px,3vw,46px); gap:clamp(24px,3vw,50px); border-top:1px solid var(--fh-line); }
+  .review h3 { font-size:clamp(22px,1.8vw,30px); line-height:1.15; font-weight:670; }
+  .review .fh-copy { font-size:15px; margin:12px 0 0; }
+  .review ul { list-style:none; margin:0; padding:0; display:grid; gap:10px; }
+  .review li { display:flex; align-items:flex-start; gap:12px; font-size:15px; line-height:1.5; }
+  .review li svg { color:var(--fh-accent); flex-shrink:0; margin-top:.1em; }
+  .actions { display:grid; gap:10px; }
+  @media (max-width:1000px) {
+    .review { grid-template-columns:1fr 1fr; }
+    .actions { grid-column:1/-1; display:flex; flex-wrap:wrap; }
+  }
+  @media (max-width:840px) {
+    .principles { grid-template-columns:1fr; gap:28px; }
+    .intro .fh-title, .intro .fh-lead { max-width:none; }
+    .intro .fh-lead { margin-block-start:16px; }
+    .rules { --indent:34px; }
+    summary h3 { padding-block:19px; }
+    .rules .fh-copy { margin-right:0; }
+    .review { grid-template-columns:1fr; margin-top:0; border-top:none; }
+  }
+  @media (max-width:500px) { .actions { display:grid; } }
+</style>

@@ -1,0 +1,197 @@
+---
+const starPath = "M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z";
+
+const googleBadgePaths = [
+  { d: "M21.805 10.023H12.18v3.955h5.538c-.238 1.29-1.452 3.786-5.538 3.786-3.33 0-6.046-2.757-6.046-6.159s2.715-6.159 6.046-6.159c1.895 0 3.166.808 3.893 1.505l2.653-2.56C16.957 3.124 14.74 2.16 12.18 2.16 6.628 2.16 2.16 6.628 2.16 12.18s4.468 10.02 10.02 10.02c5.782 0 9.616-4.064 9.616-9.786 0-.657-.07-1.157-.156-1.572l-.835-.819z", fill: "#4285F4" },
+  { d: "M3.545 7.344l3.26 2.392C7.617 8.01 9.774 6.6 12.18 6.6c1.895 0 3.166.808 3.893 1.505l2.653-2.56C16.957 3.124 14.74 2.16 12.18 2.16c-3.755 0-6.98 2.155-8.635 5.184z", fill: "#EA4335" },
+  { d: "M12.18 21.84c2.51 0 4.617-.831 6.155-2.258l-2.843-2.334c-.803.544-1.837.871-3.312.871-3.072 0-5.678-2.075-6.605-4.867L2.11 15.7c1.633 3.063 4.881 6.14 10.07 6.14z", fill: "#34A853" },
+  { d: "M21.805 10.023H12.18v3.955h5.538c-.455 1.208-1.384 2.226-2.617 2.87l2.843 2.334c1.659-1.532 2.892-3.813 2.892-6.354 0-.657-.07-1.157-.156-1.572l-.875-.233z", fill: "#FBBC05" }
+];
+
+const testimonials = [
+
+  {
+    quote: "I am very happy with the results from BrightForge! My site gets more visitors and my business is growing. They explain things clearly and make the process easy. Great service all around.",
+    name: "RJ Go",
+    meta: "Local Guide · 34 reviews",
+    initial: "R",
+    avatarClass: "av-r",
+    reviewLink: "https://www.google.com/maps/contrib/110455532132624140129/reviews?hl=en"
+  },
+  {
+    quote: "We've been working with Bright Forge SEO for about three years now and they've been great. Really solid all-round SEO.",
+    name: "Louise Maclean",
+    meta: "Business Owner",
+    initial: "L",
+    avatarClass: "av-l",
+    reviewLink: "https://www.google.com/maps/contrib/113085747629835627237/place/ChIJE2gAZiKxlzMRs_CdsvEp-4I/@14.7046174,121.0444284,17z/data=!4m6!1m5!8m4!1e1!2s113085747629835627237!3m1!1e1?hl=en&entry=ttu"
+  },
+  {
+    quote: "I have hired these guys a few times and I'm never disappointed. If you want a great SEO in Quezon City or anywhere, you can't go wrong with Bright Forge SEO.",
+    name: "Rich Devman",
+    meta: "Local Guide · 167 reviews",
+    initial: "R",
+    avatarClass: "av-ri",
+    reviewLink: "https://www.google.com/maps/contrib/107541256675907093604/place/ChIJE2gAZiKxlzMRs_CdsvEp-4I/@14.7046174,78.8569284,3z/data=!4m6!1m5!8m4!1e1!2s107541256675907093604!3m1!1e1?hl=en&entry=ttu"
+  },
+
+  {
+    quote: "We've been working with Ben and Bright Forge SEO for over 18 months, with the primary focus being our SEO needs. They deliver excellent results.",
+    name: "UK Auction List",
+    meta: "Property Auctions Platform",
+    initial: "U",
+    avatarClass: "av-u",
+    reviewLink: "https://www.google.com/maps/contrib/113689117491192336436/place/ChIJE2gAZiKxlzMRs_CdsvEp-4I/@32.9703675,60.2359234,3z/data=!4m6!1m5!8m4!1e1!2s113689117491192336436!3m1!1e1?hl=en&entry=ttu"
+  },
+
+];
+---
+<section class="fh fh-ink testimonials-section" aria-labelledby="bf-reviews-title" data-home-reviews>
+  <div class="fh-wrap">
+    <header class="review-top">
+      <div>
+        <p class="fh-tag">Google reviews</p>
+        <h2 id="bf-reviews-title" class="fh-title">What clients say on Google,<br/><span>quoted word for word</span></h2>
+      </div>
+      <div class="google-rating">
+        <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none">{googleBadgePaths.map(p => <path d={p.d} fill={p.fill} />)}</svg>
+        <strong>5.0</strong> on Google
+        <span class="review-stars" role="img" aria-label="5 out of 5 stars">
+          {[0,1,2,3,4].map(() => <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="currentColor"><path d={starPath}/></svg>)}
+        </span>
+      </div>
+    </header>
+    <div class="review-reader">
+      <div class="review-nav" role="group" aria-label="Choose a reviewer" hidden>
+        {testimonials.map((t, i) => (
+          <button type="button" data-review-select={i} aria-controls={`bf-client-review-${i}`} aria-pressed={i === 0}>
+            <span class="review-face" aria-hidden="true">{t.initial}</span>
+            <span>{t.name}</span>
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h19m-7-7 7 7-7 7"/></svg>
+          </button>
+        ))}
+      </div>
+      <div>
+        <div class="review-quotes" aria-live="polite" aria-atomic="true">
+          {testimonials.map((t, i) => (
+            <a id={`bf-client-review-${i}`} href={t.reviewLink} class="tm-card" target="_blank" rel="noopener noreferrer" data-review={i}>
+              <div class="review-stars" role="img" aria-label="5 out of 5 stars">
+                {[0,1,2,3,4].map(() => <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="currentColor"><path d={starPath}/></svg>)}
+              </div>
+              <p>“{t.quote}”</p>
+              <div class="review-credit">
+                <strong>{t.name}</strong>
+                <span>{t.meta}</span>
+              </div>
+              <span class="review-source">Read on Google
+                <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14" /></svg>
+              </span>
+            </a>
+          ))}
+        </div>
+        <div class="review-pager" hidden>
+          <button type="button" aria-label="Previous review" data-review-step="-1">
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 12H3m7-7-7 7 7 7"/></svg>
+          </button>
+          <span aria-hidden="true"><strong data-review-number>01</strong> / {String(testimonials.length).padStart(2, '0')}</span>
+          <button type="button" aria-label="Next review" data-review-step="1">
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12h19m-7-7 7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-home-reviews]').forEach(root => {
+    const choices = [...root.querySelectorAll<HTMLButtonElement>('[data-review-select]')];
+    const reviews = [...root.querySelectorAll<HTMLAnchorElement>('[data-review]')];
+    const number = root.querySelector('[data-review-number]');
+    if (!reviews.length || choices.length !== reviews.length || !number) return;
+    let current = 0;
+    const show = (index: number) => {
+      current = (index + reviews.length) % reviews.length;
+      reviews.forEach((review, i) => {
+        review.inert = i !== current;
+        review.setAttribute('aria-hidden', String(i !== current));
+        choices[i].setAttribute('aria-pressed', String(i === current));
+      });
+      number.textContent = String(current + 1).padStart(2, '0');
+    };
+    choices.forEach((btn, i) => btn.addEventListener('click', () => show(i)));
+    root.querySelectorAll<HTMLButtonElement>('[data-review-step]').forEach(btn => {
+      btn.addEventListener('click', () => show(current + Number(btn.dataset.reviewStep)));
+    });
+    root.classList.add('review-ready');
+    root.querySelectorAll<HTMLElement>('.review-nav, .review-pager').forEach(el => el.hidden = false);
+    show(0);
+  });
+</script>
+
+<style>
+  .review-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: clamp(2rem,3vw,3.5rem);
+  }
+  .review-stars, .google-rating { display: flex; align-items: center; }
+  .review-stars { color: #ff8c53; gap: .12rem; }
+  .google-rating { padding-bottom: .3rem; gap: .4rem; font-size: .94rem; flex-wrap: wrap; }
+  .google-rating strong { font-size: 1.2rem; margin-left: .2rem; }
+  .google-rating .review-stars { padding-left: .4rem; }
+  .review-reader, .review-quotes { display: grid; gap: 2rem; }
+  .review-ready .review-reader { grid-template-columns: .95fr 2fr; gap: clamp(2rem,7vw,7.5rem); }
+  .review-nav { align-self: start; border-top: 1px solid var(--fh-line); }
+  .review-nav button {
+    width: 100%;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 1rem;
+    padding: 1.4rem .2rem;
+    align-items: center;
+    font-size: clamp(1rem,1.3vw,1.25rem);
+    font-weight: 570;
+    text-align: left;
+    line-height: 1.25;
+    color: var(--fh-soft);
+    border-bottom: 1px solid var(--fh-line);
+  }
+  .review-face { border-radius: 50%; background: #393a36; display: grid; place-items: center; width: 2.65rem; aspect-ratio: 1; font-weight: 650; }
+  .review-nav svg { color: var(--fh-rust); opacity: 0; }
+  .review-nav button[aria-pressed=true] { color: var(--fh-ink); border-color: var(--fh-accent); }
+  .review-nav button[aria-pressed=true] .review-face { background: var(--fh-accent); color: #191a17; }
+  .review-nav button:is(:hover,:focus-visible,[aria-pressed=true]) svg { opacity: 1; }
+  .review-ready .tm-card { grid-area: 1 / 1; }
+  .tm-card { display: block; color: var(--fh-ink); text-decoration: none; align-self: start; }
+  .tm-card[aria-hidden=true] { visibility: hidden; }
+  .tm-card p { margin: 1.2rem 0 1.5rem; font-weight: 520; font-size: clamp(1.5rem,2.4vw,2.35rem); line-height: 1.26; letter-spacing: -.035em; }
+  .review-credit { display: flex; flex-wrap: wrap; gap: .3rem 1rem; align-items: baseline; }
+  .review-credit strong { font-size: 1.1rem; }
+  .review-credit span { color: var(--fh-soft); font-size: .92rem; }
+  .review-source { display: inline-flex; align-items: center; gap: .2rem; padding-top: .4rem; color: var(--fh-rust); font-size: .93rem; text-decoration: underline; text-underline-offset: .2em; font-weight: 600; }
+  .tm-card:is(:hover,:focus-visible) .review-source { color: white; }
+  .review-pager { display: flex; align-items: center; gap: 1rem; margin-top: 1.8rem; font: 500 .9rem var(--fh-mono); color: var(--fh-soft); }
+  .review-pager strong { color: var(--fh-ink); }
+  .review-pager button { display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid #797a74; border-radius: 50%; color: var(--fh-ink); }
+  .review-pager button:is(:hover,:focus-visible) { background: var(--fh-ink); color: #191a17; }
+  @media(prefers-reduced-motion:no-preference) {
+    .tm-card[aria-hidden=false] { animation: reveal-review .28s ease-out; }
+    .review-pager button, .review-face { transition: background .2s, color .2s; }
+  }
+  @keyframes reveal-review { from { opacity: .25; transform: translateY(.4rem); } }
+  @media(max-width: 800px) {
+    .review-ready .review-reader { grid-template-columns: 1fr; gap: 1.8rem; }
+    .review-nav { display: grid; grid-template-columns: repeat(2, 1fr); gap: .55rem; border: 0; }
+    .review-nav button { font-size: .9rem; display: flex; justify-content: center; border: 1px solid var(--fh-line); border-radius: .6rem; padding: .75rem .25rem; min-height: 46px; text-align: center; }
+    .review-nav button[aria-pressed=true] { background: var(--fh-accent); color: #191a17; font-weight: 680; }
+    .review-nav button svg, .review-face { display: none; }
+    .review-pager { margin-top: 1.35rem; }
+  }
+  @media(max-width: 360px) {
+    .review-nav button { font-size: .8rem; }
+  }
+</style>

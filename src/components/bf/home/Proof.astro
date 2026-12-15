@@ -1,0 +1,214 @@
+---
+const {
+  badge = 'Trusted by',
+  title = "Companies we have",
+  titleHighlight = 'worked with',
+  description = 'ThermoPest, Phoenix Eco Spa, Matthew Jeffery, WeForest and SO ECO are among the businesses we have worked with. ThermoPest\'s six-month Search Console comparison is published as a named case study, and every review further down this page links to its public Google source.'
+} = Astro.props;
+const clients = [
+  { name: 'ThermoPest', logo: '/images/clients/Ai-1.webp' },
+  { name: 'Phoenix Eco Spa', logo: '/images/clients/EcoSpa1080x700px6-640w.webp' },
+  { name: 'Matthew Jeffery', logo: '/images/clients/Logo-Matthew-Jeffery-1.svg' },
+  { name: 'WeForest', logo: '/images/clients/WF_Logo-color .webp' },
+  { name: 'SO ECO', logo: '/images/clients/cropped-apple-touch-icon (1).webp' }
+];
+const awards = [
+  { img: '/images/awards/top-clutch-seo-company-philippines-2025-288.webp', title: 'Top SEO Company', by: 'Clutch Philippines 2025', href: 'https://clutch.co/ph/seo-firms/international' },
+  { img: '/images/awards/top-clutch-seo-company-manila-2025-288.webp', title: 'Top SEO Company Manila', by: 'Clutch 2025', href: 'https://clutch.co/ph/seo-firms/manila' },
+  { img: '/images/awards/top-clutch-seo-company-ecommerce-philippines-288.webp', title: 'Top E-commerce SEO Company', by: 'Clutch Philippines', href: 'https://clutch.co/ph/seo-firms/ecommerce-industry/manila' }
+];
+const star = 'M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z';
+const reviewSource = "https://www.google.com/maps/contrib/116331598386131030776/place/ChIJE2gAZiKxlzMRs_CdsvEp-4I/@33.1283139,60.4938897,3z/data=!4m6!1m5!8m4!1e1!2s116331598386131030776!3m1!1e1?hl=en&entry=ttu";
+---
+<section class="fh" aria-label="Companies we have worked with">
+  <div class="fh-wrap">
+    <header class="proof-top">
+      <div>
+        <p class="fh-tag">{badge}</p>
+        <h2 class="fh-title">{title} <span>{titleHighlight}</span></h2>
+      </div>
+      <p class="fh-copy">{description}</p>
+    </header>
+    <ul class="brand-row">
+      {clients.map(client => (
+        <li>
+          <img src={client.logo} alt={client.name} width="160" height="64" loading="lazy" decoding="async" />
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<section class="fh fh-paper">
+  <div class="fh-wrap proof-rank">
+    <div>
+      <p class="fh-tag">Recognition</p>
+      <h2 class="fh-title">Clutch Listings You Can <span>Check for Yourself</span></h2>
+      <p class="fh-copy">Clutch names Bright Forge a top SEO company in the Philippines and in Manila for 2025, and a top e-commerce SEO company in the Philippines. Each badge links to the Clutch directory page it comes from, so you can check the listing at source.</p>
+    </div>
+    <div class="clutch-list">
+      {awards.map(a => (
+        <a class="award-card" href={a.href} target="_blank" rel="noopener noreferrer" data-analytics-event="clutch_evidence_click">
+          <img src={a.img} alt={a.title} width="144" height="144" loading="lazy" decoding="async" />
+          <div>
+            <span class="award-by">{a.by}</span>
+            <h3>{a.title}</h3>
+            <span class="award-label">View Clutch evidence</span>
+          </div>
+          <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M5 19 19 5M5 5h14v14" />
+          </svg>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="fh fh-ink">
+  <div class="fh-wrap proof-play">
+    <div>
+      <p class="fh-tag">A named client review</p>
+      <h2 class="fh-title">TeamStats, <span>in the Client's Own Words</span></h2>
+      <figure class="team-quote">
+        <div class="rating" role="img" aria-label="5 out of 5 stars">
+          {[0, 1, 2, 3, 4].map(() => <svg aria-hidden="true" width="19" height="19" viewBox="0 0 20 20" fill="currentColor"><path d={star} /></svg>)}
+        </div>
+        <blockquote><p>"Working with Bright Forge SEO has been a huge benefit for TeamStats. They understand our needs and deliver consistently."</p></blockquote>
+        <figcaption>
+          <a href={reviewSource} target="_blank" rel="noopener noreferrer" data-analytics-event="featured_review_source">
+            <span class="team-id" aria-hidden="true">TS</span>
+            <span>
+              <strong>Tom Stanbury</strong>
+              <span class="team-link">View the public Google source</span>
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14" /></svg>
+            </span>
+          </a>
+        </figcaption>
+      </figure>
+    </div>
+    <div class="team-evidence">
+      <div class="team-print" aria-hidden="true">
+        <div class="team-result">
+          <span>Organic clicks</span>
+          <strong>200k <svg width="36" height="26" viewBox="0 0 36 26" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M1 13h32M22 2l11 11-11 11"/></svg> 268k</strong>
+        </div>
+        <svg class="tactics" viewBox="0 0 552 288" fill="none">
+          <g fill="#8c2205" opacity=".11">
+            {[0,1,2,3,4,5].map(i => <rect x={18 + i * 86} y="10" width="43" height="268" />)}
+          </g>
+          <g stroke="#fff7e6" stroke-width="2">
+            <path d="M18 10h516v268H18zM276 10v268M18 63h72v162H18M18 106h28v76H18M534 63h-72v162h72M534 106h-28v76h28M18 121H5v46h13m516 0h13v-46h-13"/>
+            <path d="M90 110a42 42 0 0 1 0 68M462 110a42 42 0 0 0 0 68M18 24a14 14 0 0 0 14-14m488 0a14 14 0 0 0 14 14m0 240a14 14 0 0 0-14 14m-488 0a14 14 0 0 0-14-14"/>
+            <circle cx="276" cy="144" r="45"/>
+            {[65,276,487].map(x => <circle cx={x} cy="144" r="2" fill="#fff7e6" />)}
+          </g>
+          <g stroke="#211e18" stroke-width="4.5" stroke-linecap="round">
+            {[[112,83],[122,158],[203,188],[286,78],[363,179],[419,101],[442,203],[505,159]].map(([x,y]) =>
+              <path transform={`translate(${x} ${y})`} d="M-7-7 7 7M-7 7 7-7" />)}
+          </g>
+          <g stroke="#211e18" fill="#fff7e6" stroke-width="3">
+            {[[44,137],[120,47],[134,218],[217,106],[251,238],[339,61],[358,137],[395,227],[470,98]].map(([x,y]) =>
+              <circle cx={x} cy={y} r="10" />)}
+          </g>
+          <g stroke="#211e18" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M150 207Q225 153 235 225M267 235L343 151M375 130L453 103M485 104L529 126" stroke-dasharray="6 7"/>
+            <path d="M222 218l13 7 5-15M327 153l16-2-1 16M440 96l13 7-6 14M523 111l6 15-16 3"/>
+          </g>
+          <circle class="play-ball" r="7" fill="#211e18" stroke="white" stroke-width="2" />
+        </svg>
+      </div>
+      <p class="fh-copy">TeamStats is a UK football team management app, and the review sits beside a published figure. In our <a href="/case-studies/football-app-seo/">TeamStats case study</a>, Search Console shows organic clicks rising from 200k to 268k across three months, compared with the same period a year earlier.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .proof-top, .proof-rank, .proof-play {
+    display: grid;
+    grid-template-columns: 1fr 1.13fr;
+    gap: clamp(2rem, 7vw, 8rem);
+    align-items: center;
+  }
+  .proof-top .fh-copy { margin: 0; max-width: 64ch; }
+  .brand-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    border-block: 1px solid var(--fh-line);
+    padding: 1.8rem 0;
+    margin: 2.75rem 0 0;
+    list-style: none;
+  }
+  .brand-row li { flex: 1; display: flex; justify-content: center; padding: 0 1rem; }
+  .brand-row img { width: 100%; max-width: 168px; height: 72px; object-fit: contain; }
+  .proof-rank .fh-copy { margin-top: 1.5rem; max-width: 48ch; }
+  .clutch-list { border-top: 1px solid var(--fh-line); }
+  .award-card {
+    display: grid;
+    grid-template-columns: clamp(80px, 7vw, 108px) 1fr auto;
+    align-items: center;
+    gap: clamp(1rem, 2vw, 2rem);
+    padding: 1.15rem .6rem 1.15rem 0;
+    color: var(--fh-ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--fh-line);
+  }
+  .award-card img { width: 100%; height: auto; }
+  .award-card h3 { font: inherit; font-weight: 700; font-size: clamp(1.1rem,1.5vw,1.4rem); line-height: 1.2; color: inherit; letter-spacing: -.035em; margin: .25rem 0; }
+  .award-by { display: block; color: var(--fh-rust); font: 600 .78rem/1.4 var(--fh-mono); text-transform: uppercase; letter-spacing: .045em; }
+  .award-label { color: var(--fh-soft); font-size: .875rem; font-weight: 550; text-decoration: underline; text-underline-offset: .18em; }
+  .award-card:is(:hover,:focus-visible) :is(.award-label,svg) { color: var(--fh-rust); }
+  .proof-play { grid-template-columns: 1.15fr 1fr; }
+  .team-quote { margin: 2rem 0 0; border-top: 1px solid var(--fh-line); padding-top: 2rem; }
+  .rating { color: #ff8143; display: flex; gap: .15rem; }
+  .team-quote blockquote, .team-quote p { margin: 0; padding: 0; border: 0; }
+  .team-quote blockquote p { margin: 1rem 0 1.6rem; color: var(--fh-ink); font-size: clamp(1.5rem,2.2vw,2.3rem); letter-spacing: -.035em; font-weight: 520; line-height: 1.28; text-wrap: pretty; }
+  .team-quote a { display: inline-flex; align-items: center; gap: .9rem; color: var(--fh-ink); text-decoration: none; }
+  .team-id { width: 3.1rem; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; color: #1b1b18; background: #ff8143; font-weight: 750; letter-spacing: -.04em; flex: none; }
+  .team-quote strong { display: block; font-size: 1.06rem; }
+  .team-link, .team-quote a svg { font-size: .88rem; color: var(--fh-soft); }
+  .team-quote a svg { display: inline; vertical-align: middle; }
+  .team-link, .team-evidence a { text-decoration: underline; text-underline-offset: .18em; }
+  .team-evidence a { color: var(--fh-ink); font-weight: 650; }
+  .team-quote a:is(:hover,:focus-visible) .team-link, .team-evidence a:is(:hover,:focus-visible) { color: #ff965e; }
+  .team-print { background: #ff571e; border-radius: 1.1rem; color: #171814; padding: clamp(.9rem,1.65vw,1.75rem); }
+  .team-result { display: flex; justify-content: space-between; align-items: center; gap: .55rem; flex-wrap: wrap; padding: .1rem 2.8% .9rem; }
+  .team-result span { font: 700 .8rem/1.25 var(--fh-mono); text-transform: uppercase; letter-spacing: .05em; }
+  .team-result strong { display: flex; align-items: center; gap: .3em; font-size: clamp(1.6rem,2.6vw,2.8rem); font-weight: 740; line-height: 1; letter-spacing: -.055em; }
+  .team-result svg { width: 1em; }
+  .tactics { width: 100%; height: auto; display: block; }
+  .team-evidence .fh-copy { margin: 1.25rem 0 0; }
+  .play-ball { offset-path: path('M134 218 Q224 148 251 238 L358 137 L470 98 L540 131'); offset-distance: 100%; }
+  @supports not (offset-path: path('M0 0 L1 1')) { .play-ball { transform: translate(540px,131px); } }
+  @media (prefers-reduced-motion: no-preference) {
+    .award-card svg, .award-card img { transition: transform .2s; }
+    .award-card:is(:hover,:focus-visible) svg { transform: translate(3px, -3px); }
+    .award-card:is(:hover,:focus-visible) img { transform: rotate(-4deg); }
+    .team-evidence:is(:hover,:focus-within) .play-ball { animation: fh-pass 1.8s forwards; }
+  }
+  @keyframes fh-pass {
+    0% { offset-distance: 0%; }
+    25%, 32% { offset-distance: 28%; }
+    54%, 61% { offset-distance: 58%; }
+    80%, 87% { offset-distance: 83%; }
+    100% { offset-distance: 100%; }
+  }
+  @media(max-width: 850px) {
+    .proof-top, .proof-rank, .proof-play { grid-template-columns: 1fr; gap: 2rem; }
+    .proof-top { gap: 1rem; }
+    .proof-rank .fh-copy { max-width: none; margin-top: 1rem; }
+    .brand-row { flex-wrap: wrap; gap: 1.4rem 0; padding: 1.5rem 0; margin-top: 1.7rem; }
+    .brand-row li { flex: 0 1 33%; padding: 0 .55rem; }
+    .brand-row img { height: 56px; }
+    .team-evidence { max-width: 630px; }
+  }
+  @media(max-width: 520px) {
+    .award-card { grid-template-columns: 64px 1fr 20px; padding-right: 0; gap: .8rem; }
+    .award-card svg { width: 19px; }
+    .award-by { font-size: .7rem; }
+    .team-quote { margin-top: 1.5rem; padding-top: 1.5rem; }
+    .team-id { width: 2.6rem; }
+    .team-link { font-size: .8rem; }
+    .team-result span { font-size: .69rem; }
+  }
+</style>

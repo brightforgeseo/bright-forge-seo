@@ -1,0 +1,109 @@
+---
+interface Props {
+  latestPosts: {
+    slug: string;
+    featuredImage?: string;
+    tags?: string[];
+    publishDate: string;
+    title: string;
+    excerpt?: string;
+  }[];
+}
+const { latestPosts } = Astro.props;
+const dateFormat = new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+---
+
+<section class="fh fh-paper guides" id="seo-guides" aria-labelledby="guides-heading">
+  <div class="fh-wrap">
+    <p class="fh-tag">From the blog</p>
+    <div class="intro">
+      <h2 id="guides-heading" class="fh-title">Guides for <span>Choosing and Budgeting</span> SEO</h2>
+      <p class="fh-lead">Written for the person about to commission SEO in the Philippines: what it costs, how to compare agencies, and when a consultant is the better choice.</p>
+    </div>
+
+    <div class="editions">
+      {latestPosts.map((post, index) => (
+        <article class:list={{ feature: index === 0 }}>
+          <div class="photo">
+            <img src={post.featuredImage || '/images/blog/default-blog.png'} alt={post.title} width="400" height="250" loading="lazy" decoding="async" />
+          </div>
+          <div class="story">
+            <p class="metadata">
+              <span>{post.tags?.[0] || 'SEO'}</span>
+              <time datetime={post.publishDate}>{dateFormat.format(new Date(post.publishDate))}</time>
+            </p>
+            <h3><a href={`/blog/${post.slug}/`}>{post.title}</a></h3>
+            <p class="dek">{post.excerpt}</p>
+            <a class="read" href={`/blog/${post.slug}/`} aria-label={`Read Article, ${post.title}`}>
+              Read Article
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M6 4h6v6" /></svg>
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+    <a class="fh-btn fh-outline" href="/blog/">
+      View All Blog Posts
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M6 4h6v6" /></svg>
+    </a>
+  </div>
+</section>
+
+<style>
+  .intro, .editions { display: grid; grid-template-columns: 1fr 1.05fr; column-gap: clamp(32px, 4.4vw, 76px); }
+  .intro { align-items: end; row-gap: 18px; margin-bottom: clamp(26px, 3vw, 46px); }
+  .intro .fh-lead { margin: 0; max-width: 54ch; }
+  .editions { row-gap: clamp(22px, 2.2vw, 36px); }
+  .editions:empty { display: none; }
+  .editions article { position: relative; min-width: 0; }
+  .feature { grid-row: span 2; }
+  .editions article:not(.feature) {
+    display: grid;
+    grid-template-columns: minmax(0, .52fr) minmax(0, 1fr);
+    gap: clamp(18px, 2vw, 32px);
+    align-content: start;
+  }
+  .editions article:nth-child(n+3) { padding-top: clamp(22px, 2.2vw, 36px); border-top: 1px solid var(--fh-line); }
+  .photo { align-self: start; overflow: hidden; border-radius: 12px; background: #e5e5dd; }
+  .photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .4s ease; }
+  .feature .photo { margin-bottom: 22px; border-radius: 16px; }
+  .feature .photo img { aspect-ratio: 1.9; }
+  .metadata { display: flex; align-items: center; gap: 5px 14px; flex-wrap: wrap; color: var(--fh-soft); font-size: 13px; line-height: 1.35; }
+  .metadata span { color: var(--fh-rust); font: 600 12px/1.4 var(--fh-mono); letter-spacing: .07em; text-transform: uppercase; }
+  .story h3 { margin: 12px 0; font-size: clamp(21px, 1.8vw, 28px); line-height: 1.16; letter-spacing: -.04em; font-weight: 680; }
+  .feature h3 { font-size: clamp(26px, 2.35vw, 38px); }
+  .story h3 a { color: var(--fh-ink); text-decoration: none; }
+  .story h3 a::after { content: ""; position: absolute; inset: 0; }
+  .story .dek { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; color: var(--fh-soft); font-size: 15px; line-height: 1.52; }
+  .feature .dek { font-size: 16px; -webkit-line-clamp: 3; }
+  .story .read { position: relative; display: inline-flex; align-items: center; gap: 8px; color: var(--fh-ink); font-size: 15px; font-weight: 630; min-height: 44px; margin-top: 6px; text-decoration: underline; text-underline-offset: 4px; }
+  .read svg { transition: transform .2s; }
+  .editions article:is(:hover, :focus-within) .photo img { transform: scale(1.035); }
+  .editions article:is(:hover, :focus-within) .read { color: var(--fh-rust); }
+  .editions article:is(:hover, :focus-within) .read svg { transform: translate(2px,-2px); }
+  .guides .fh-btn { margin-top: clamp(22px, 2.2vw, 36px); }
+
+  @media (max-width: 1040px) {
+    .intro, .editions { grid-template-columns: 1fr; }
+    .intro .fh-lead { max-width: 72ch; }
+    .feature { grid-row: auto; }
+    .editions article.feature { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+    .feature .photo { margin: 0; }
+    .feature .photo img { aspect-ratio: 4 / 3; }
+    .editions article:nth-child(2) { border-top: 1px solid var(--fh-line); padding-top: 22px; }
+    .editions article:not(.feature) { grid-template-columns: .36fr 1fr; gap: 26px; }
+    .photo img { aspect-ratio: 1.6; }
+  }
+  @media (max-width: 720px) {
+    .editions article.feature { display: block; }
+    .feature .photo { margin-bottom: 18px; }
+    .feature .photo img { aspect-ratio: 1.7; }
+    .editions article:not(.feature) { grid-template-columns: 29% 1fr; gap: 15px; }
+    .editions article:not(.feature) .photo img { aspect-ratio: 1.1; }
+    .editions article:not(.feature) .story { display: contents; }
+    .editions article:not(.feature) h3 { align-self: center; margin: 0; font-size: clamp(18px, 4.6vw, 23px); }
+    .editions article:not(.feature) :is(.metadata,.dek,.read) { grid-column: 1 / -1; }
+    .editions article:not(.feature) .metadata { grid-row: 1; }
+    .editions article:not(.feature) .read { justify-self: start; margin-top: -8px; }
+  }
+</style>
