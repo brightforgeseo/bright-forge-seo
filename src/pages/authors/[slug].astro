@@ -10,7 +10,9 @@ import HeroTrust from '../../components/bf/HeroTrust.astro';
 import Section from '../../components/bf/Section.astro';
 import SectionHeading from '../../components/bf/SectionHeading.astro';
 import Faq from '../../components/bf/Faq.astro';
-import { autoGrid, eyebrow, h2, label } from '../../components/bf/classes';
+import SummaryLinks from '../../components/bf/SummaryLinks.astro';
+import '../../components/bf/summary.css';
+import { autoGrid, label } from '../../components/bf/classes';
 import { authors, getAuthorBySlug, displayAuthorName } from '../../lib/authors.js';
 import { getAllBlogPosts } from '../../lib/contentful.js';
 
@@ -134,20 +136,15 @@ const services = serviceMap.filter(([re]) => author.expertise.some((e) => re.tes
   </PageHero>
 
   <!-- Answer-first summary -->
-  <section id="short-answer" class="bg-white text-ink">
-    <div class="mx-auto flex w-full max-w-[1200px] flex-col gap-4 px-6 py-14">
-      <p class:list={['m-0', eyebrow]}>In short</p>
-      <h2 class:list={[h2, 'text-ink [&_span]:text-forge-deep']}>Who is <span>{author.name}</span>?</h2>
-      <p class="author-summary m-0 [max-width:820px] text-[19px] leading-[1.6] text-ink">{summary}</p>
-      {services.length > 0 && (
-        <p class="m-0 text-[15px] leading-[1.7] text-ink-soft">
-          <span class="font-semibold text-ink">Services {firstName} works on:</span>{' '}
-          {services.map(([t, h], i) => (
-            <Fragment><a href={h} class="font-semibold text-ink underline underline-offset-4 hover:text-ember">{t}</a>{i < services.length - 1 ? ' · ' : ''}</Fragment>
-          ))}
-        </p>
-      )}
-      <p class="m-0 text-[15px] leading-[1.7] text-ink-soft">See the <a href="/about-us/" class="font-semibold text-ink underline underline-offset-4 hover:text-ember">full team</a>, our <a href="/editorial-standards/" class="font-semibold text-ink underline underline-offset-4 hover:text-ember">editorial standards</a> and <a href="/case-studies/" class="font-semibold text-ink underline underline-offset-4 hover:text-ember">case studies</a>.</p>
+  <section id="short-answer" data-bf class="bf-brief brief-profile">
+    <div class="brief-inner brief-columns mx-auto grid items-start">
+      <div class="brief-intro min-w-0">
+        <p class="brief-kicker">In short</p>
+        <h2>Who is <span>{author.name}</span>?</h2>
+        <p class="author-summary brief-copy">{summary}</p>
+        <p class="brief-detail">See the <a href="/about-us/">full team</a>, our <a href="/editorial-standards/">editorial standards</a> and <a href="/case-studies/">case studies</a>.</p>
+      </div>
+      <SummaryLinks label={`Services ${firstName} works on`} links={services.map(([label, href]) => ({ label, href }))} stacked />
     </div>
   </section>
 
@@ -232,4 +229,3 @@ const services = serviceMap.filter(([re]) => author.expertise.some((e) => re.tes
   <ContactBand />
   <Footer slot="footer" />
 </MainLayout>
-
