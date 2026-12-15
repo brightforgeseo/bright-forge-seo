@@ -1,0 +1,31 @@
+---
+import SummaryLinks from './SummaryLinks.astro';
+import './summary.css';
+
+const guides = [
+  { label: 'How much SEO costs in the Philippines', href: '/blog/how-much-does-seo-cost-in-the-philippines-in-2026/' },
+  { label: 'Technical vs on-page vs content SEO', href: '/blog/technical-seo-vs-on-page-seo-vs-content-seo/' },
+  { label: 'Website migration SEO checklist', href: '/blog/website-migration-seo-checklist/' },
+  { label: 'Why cheap link building fails', href: '/blog/why-cheap-link-building-in-the-philippines-fails/' },
+];
+const services = [
+  { label: 'SEO services', href: '/seo-services-philippines/' },
+  { label: 'Technical SEO', href: '/technical-seo-services-philippines/' },
+  { label: 'Local SEO', href: '/local-seo-for-google-maps-and-gbp/' },
+  { label: 'AI search optimization', href: '/ai-search-optimization-services-philippines/' },
+  { label: 'Link building', href: '/backlink-seo-services-philippines/' },
+];
+---
+<section id="short-answer" data-bf class="bf-brief brief-blog">
+  <div class="brief-inner mx-auto">
+    <div class="brief-columns grid items-start">
+      <div class="brief-intro min-w-0">
+        <p class="brief-kicker">From the blog</p>
+        <p class="brief-copy"><slot /></p>
+        <img class="brief-art" src="/images/climb/ridge.svg" alt="" width="600" height="145" loading="lazy" />
+      </div>
+      <SummaryLinks label="Start with" links={guides} stacked />
+    </div>
+    <SummaryLinks label="Related services" links={services} />
+  </div>
+</section>
