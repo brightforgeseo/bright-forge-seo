@@ -1,0 +1,159 @@
+---
+const checks = [
+  ['Canonical host', 'Check that the sitemap, internal links and Search Console all use your preferred HTTPS host.'],
+  ['Crawl access', 'Check robots.txt and the live HTML for rules that block important pages from search.'],
+  ['XML sitemaps', 'Check that your sitemap lists only indexable canonical URLs and uses accurate modification dates.'],
+  ['Duplicate URLs', 'Check canonical tags on key pages, filtered listings and paginated results for unintended duplicates.'],
+  ['Redirects and errors', 'Crawl for broken links and check that old URLs redirect directly to the correct replacement pages.'],
+  ['Mobile performance', 'Test key templates on a phone and check that content loads and forms work.'],
+  ['Structured data', 'Check that each template’s structured data matches what people can see on the page.'],
+  ['Search Console', 'Review the Pages report for indexing issues and filter performance by your main commercial URLs.'],
+  ['CMS and hosting', 'Check for conflicting SEO plugins, expired certificates and cached noindex headers on the live site.'],
+  ['Weekly checks', 'Recheck crawl rules, canonicals, indexing changes and mobile forms every week and after deployments.'],
+];
+---
+<details class="bf-checklist">
+  <summary>
+    <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m2 6 2 2 4-5m-6 15 2 2 4-5M12 6h10M12 18h10"/>
+    </svg>
+    <span>Ten-point SEO checklist</span>
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+      <path d="M3 10h14"/><path class="stem" d="M10 3v14"/>
+    </svg>
+  </summary>
+  <div class="sheet">
+    <div data-tools hidden>
+      <div class="score" role="status" aria-atomic="true"></div>
+      <progress aria-label="Completed checks" max={checks.length} value="0"></progress>
+      <div class="storage" role="status">Changes are saved in this browser.</div>
+    </div>
+    <ol role="list">
+      {checks.map(([name, task], i) => (
+        <li data-title={name}>
+          <strong><span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{name}</strong>
+          <div class="task">{task}</div>
+          <div class="actions" role="group" aria-label={name} data-tools hidden>
+            <label><input type="checkbox" autocomplete="off"/> Done</label>
+            <button class="flag" type="button" aria-pressed="false">
+              <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" fill="none">
+                <path d="M4 18V3h12l-3 4 3 4H4"/>
+              </svg>
+              Flag issue
+            </button>
+            <button class="note" type="button" aria-expanded="false" aria-controls={`bf-check-note-${i}`}>Add note</button>
+          </div>
+          <textarea hidden id={`bf-check-note-${i}`} aria-label={`Notes for ${name}`} rows="3" placeholder="Record a URL, finding or next step" autocomplete="off"></textarea>
+        </li>
+      ))}
+    </ol>
+    <button type="button" class="export" data-tools hidden>Export checklist (.txt)</button>
+  </div>
+</details>
+
+<script>
+  document.querySelectorAll<HTMLDetailsElement>('.bf-checklist').forEach(root => {
+    const key = 'bf:technical-seo:1';
+    const storage = root.querySelector<HTMLElement>('.storage')!;
+    const score = root.querySelector<HTMLElement>('.score')!;
+    const progress = root.querySelector('progress')!;
+    const rows = Array.from(root.querySelectorAll('li'));
+    const warn = () => { storage.textContent = 'Browser storage unavailable. Export the checklist before leaving.'; };
+    let saved;
+    try { saved = JSON.parse(localStorage.getItem(key) || '[]'); } catch { warn(); }
+    const items = rows.map((row, i) => {
+      const value = saved?.[i];
+      return {
+        state: value?.state === 'done' || value?.state === 'flagged' ? value.state : 'pending',
+        note: typeof value?.note === 'string' ? value.note : '',
+      };
+    });
+    function persist() {
+      try { localStorage.setItem(key, JSON.stringify(items)); } catch { warn(); }
+    }
+    function tally() {
+      const count = items.filter(item => item.state === 'done').length;
+      const flags = items.filter(item => item.state === 'flagged').length;
+      progress.value = count;
+      score.textContent = `${count} of ${items.length} done · ${flags} flagged`;
+    }
+    rows.forEach((row, i) => {
+      const item = items[i];
+      const done = row.querySelector('input')!;
+      const flag = row.querySelector<HTMLButtonElement>('.flag')!;
+      const note = row.querySelector<HTMLButtonElement>('.note')!;
+      const field = row.querySelector('textarea')!;
+      field.value = item.note;
+      function render() {
+        done.checked = item.state === 'done';
+        flag.setAttribute('aria-pressed', String(item.state === 'flagged'));
+        note.setAttribute('aria-expanded', String(!field.hidden));
+        note.textContent = field.hidden ? (item.note.trim() ? 'View note' : 'Add note') : 'Hide note';
+      }
+      function setState(state: 'done' | 'pending' | 'flagged') {
+        item.state = state;
+        render();
+        tally();
+        persist();
+      }
+      done.addEventListener('change', () => setState(done.checked ? 'done' : 'pending'));
+      flag.addEventListener('click', () => setState(item.state === 'flagged' ? 'pending' : 'flagged'));
+      note.addEventListener('click', () => {
+        field.hidden = !field.hidden;
+        render();
+        if (!field.hidden) field.focus();
+      });
+      field.addEventListener('input', () => { item.note = field.value; persist(); });
+      render();
+    });
+    tally();
+    root.querySelector('.export')!.addEventListener('click', () => {
+      const lines = ['Bright Forge · Technical SEO checklist', score.textContent, ''];
+      rows.forEach((row, i) => {
+        const {state, note} = items[i];
+        const name = row.dataset.title;
+        lines.push(`${i + 1}. ${name} [${state === 'pending' ? 'TO DO' : state.toUpperCase()}]`, row.querySelector('.task')!.textContent);
+        if (note.trim()) lines.push(note.trim());
+        lines.push('');
+      });
+      const link = document.createElement('a');
+      link.download = 'Bright-Forge-SEO-Checklist.txt';
+      link.href = URL.createObjectURL(new Blob([lines.join('\n')], {type: 'text/plain;charset=utf-8'}));
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(link.href), 10000);
+    });
+    root.querySelectorAll<HTMLElement>('[data-tools]').forEach(el => { el.hidden = false; });
+  });
+</script>
+
+<style>
+  .bf-checklist { margin:1.2rem 0 2rem; background:var(--paper,#fbfaf6); color:var(--ink,#15191c); border:1px solid var(--rule,#deded9); border-radius:14px; font:450 1rem/1.55 "Inter Variable",Inter,sans-serif; letter-spacing:-.016em; }
+  .bf-checklist [hidden], .bf-checklist[open] .stem { display:none; }
+  .bf-checklist summary { display:flex; align-items:center; gap:.75rem; padding:1rem clamp(.85rem,3vw,1.5rem); cursor:pointer; list-style:none; font-weight:680; line-height:1.3; }
+  .bf-checklist summary::-webkit-details-marker { display:none; }
+  .bf-checklist summary svg { color:var(--rust,#bd400d); flex:none; }
+  .bf-checklist summary span { flex:1; }
+  .bf-checklist .sheet { padding:0 clamp(.85rem,3vw,1.5rem) 1.25rem; }
+  .bf-checklist .score { font-weight:650; font-variant-numeric:tabular-nums; }
+  .bf-checklist progress { display:block; width:100%; height:.45rem; margin:.6rem 0; accent-color:var(--rust,#bd400d); }
+  .bf-checklist .storage { color:#525655; font-size:.9rem; }
+  .bf-checklist ol { margin:1rem 0 0; padding:0; list-style:none; }
+  .bf-checklist li { margin:0; padding:1.1rem 0; border-top:1px solid var(--rule,#deded9); }
+  .bf-checklist strong { display:flex; gap:.7rem; font-weight:700; }
+  .bf-checklist strong span { color:var(--rust,#bd400d); font-variant-numeric:tabular-nums; }
+  .bf-checklist .task { margin:.28rem 0 .5rem; color:#454b4b; }
+  .bf-checklist .actions { display:flex; flex-wrap:wrap; align-items:center; gap:.3rem .6rem; }
+  .bf-checklist :is(button,label) { display:inline-flex; align-items:center; justify-content:center; cursor:pointer; gap:.36rem; min-height:44px; font:610 .91rem/1.3 "Inter Variable",Inter,sans-serif; letter-spacing:-.015em; }
+  .bf-checklist input { margin:0; width:1.2rem; height:1.2rem; accent-color:var(--rust,#bd400d); }
+  .bf-checklist button { background:none; border:1px solid transparent; border-radius:9px; padding:.5rem .6rem; color:inherit; }
+  .bf-checklist .note { text-decoration:underline; text-underline-offset:.2rem; }
+  .bf-checklist .flag { border-color:var(--rule,#deded9); background:white; }
+  .bf-checklist .flag[aria-pressed=true] { color:var(--rust,#bd400d); border-color:currentColor; background:#fff1e9; }
+  .bf-checklist .flag[aria-pressed=true] svg { fill:currentColor; }
+  .bf-checklist textarea { display:block; width:100%; min-height:5rem; margin-top:.6rem; padding:.7rem; border:1px solid #999d9b; border-radius:8px; background:white; font:inherit; color:inherit; resize:vertical; }
+  .bf-checklist .export { background:var(--rust,#bd400d); color:white; padding:.7rem 1.1rem; }
+  .bf-checklist :is(summary,label,button):hover { text-decoration:underline; text-underline-offset:.2rem; }
+  .bf-checklist :focus-visible { outline:3px solid var(--hot,#ff5c19); outline-offset:3px; }
+</style>
