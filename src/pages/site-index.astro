@@ -1,161 +1,123 @@
 ---
-import '../components/bf/editorial/company.css';
-import PageHero from '../components/bf/PageHero.astro';
-import Breadcrumbs from '../components/bf/Breadcrumbs.astro';
-import HeroTrust from '../components/bf/HeroTrust.astro';
-import ContactBand from '../components/bf/ContactBand.astro';
 import MainLayout from '../layouts/MainLayout.astro';
 import LegacyHeader from '../components/LegacyHeader.astro';
 import Footer from '../components/Footer.astro';
+import ContactBand from '../components/bf/ContactBand.astro';
+import { getDirectory } from '../lib/siteDirectory.js';
 import { getAllBlogPosts } from '../lib/contentful.js';
 import { topicSections } from '../lib/blogDisplay.js';
+import '../styles/directory.css';
 
-const posts = await getAllBlogPosts();
-const topics = topicSections(posts, 3);
-
-const services = [
-  { href: '/international-seo-services/', label: 'International SEO' },
-  { href: '/b2b-seo-services/', label: 'B2B SEO' },
-  { href: '/local-seo-for-google-maps-and-gbp/', label: 'Local SEO for Google Maps and GBP' },
-  { href: '/technical-seo-services-philippines/', label: 'Technical SEO' },
-  { href: '/content-seo-services-philippines/', label: 'Content SEO' },
-  { href: '/on-page-seo-services-philippines/', label: 'On-page SEO' },
-  { href: '/backlink-seo-services-philippines/', label: 'Link building' },
-  { href: '/seo-audit-services/', label: 'SEO audits' },
-  { href: '/keyword-research-services/', label: 'Keyword research' },
-  { href: '/ai-search-optimization-services-philippines/', label: 'AI search' },
-  { href: '/white-label-seo-services-philippines/', label: 'White label SEO' },
-  { href: '/seo-command-centre/', label: 'SEO Command Centre' },
-  { href: '/ecommerce-seo-services/', label: 'Ecommerce SEO' },
-  { href: '/saas-seo-services/', label: 'SaaS SEO' },
-  { href: '/legal-seo-services/', label: 'Legal SEO' },
-  { href: '/construction-seo-services/', label: 'Construction SEO' },
-  { href: '/home-services-seo/', label: 'Home services SEO' },
-  { href: '/website-migration-services/', label: 'Website migration' },
-  { href: '/development/', label: 'Web development' }
-];
-
-const markets = [
-  { href: '/seo-services-philippines/', label: 'Philippines' },
-  { href: '/international-seo-services/', label: 'International SEO' }
-];
-
-const company = [
-  { href: '/', label: 'Home' },
-  { href: '/about-us/', label: 'About' },
-  { href: '/authors/ben-lowe/', label: 'Ben Lowe' },
-  { href: '/authors/sassin-lowe/', label: 'Sassin Lowe' },
-  { href: '/authors/jani-a-canonero/', label: 'Jani A. Cañonero' },
-  { href: '/authors/jewe-o-manalo/', label: 'Jewe O. Manalo' },
-  { href: '/editorial-standards/', label: 'Editorial standards' },
-  { href: '/case-studies/', label: 'Case studies' },
-  { href: '/blog/', label: 'Blog' },
-  { href: '/blog/topics/', label: 'Blog topics' },
-  { href: '/contact/', label: 'Contact' }
-];
-
-const groups = [
-  { title: 'Company', items: company },
-  { title: 'Markets', items: markets },
-  { title: 'Topics', items: topics.map((topic) => ({ href: `/blog/topics/#${topic.slug}`, label: topic.label })) },
-  { title: 'Services', items: services },
-  { title: 'Articles', items: posts.map(post => ({ href: `/blog/${post.slug}/`, label: post.title })) },
-];
+const groups = await getDirectory();
+const total = groups.reduce((sum, group) => sum + group.items.length, 0);
+const topics = topicSections(await getAllBlogPosts(), 3);
+const icons: Record<string, string> = {
+  all: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+  services: 'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0ZM16 16l5 5M7 12l3-3 2 2 2-3',
+  industries: 'M2 21h20M4 21V4h10v17M14 10h6v11M8 8h2M8 12h2M8 16h2M17 14h.2M17 17h.2',
+  development: 'M8 7l-6 5 6 5m8-10 6 5-6 5M14 3l-4 18',
+  cases: 'M3 5h18v15H3zM8 5V3h8v2M7 16v-3m5 3V9m5 7v-5',
+  articles: 'M3 4h7l2 2 2-2h7v15h-7l-2 2-2-2H3zM12 6v15M6 9h3M6 13h3M15 9h3M15 13h3',
+  company: 'M15 21v-2a6 6 0 0 0-12 0v2M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0Zm4-4a4 4 0 0 1 0 8m1 3q4 1 4 7',
+};
+const filters = [{id:'all',title:'All pages',count:total}, ...groups.map(({id,title,items}) => ({id,title,count:items.length}))];
 ---
 
-<MainLayout
-  bf
-  title="Site Index | Bright Forge"
-  description="A plain list of Bright Forge service pages, markets, people and articles. Use it to reach a page without hunting the menu."
-  noindex={true}
->
+<MainLayout bf title="Site Index | Bright Forge"
+  description="Search Bright Forge pages by service, industry or topic. Find case studies, web development options, articles and team profiles."
+  noindex={true}>
   <LegacyHeader slot="header" />
-  <PageHero eyebrow="Site index">
-    <Breadcrumbs slot="above" items={[{ label: 'Home', href: '/' }, { label: 'Site index' }]} />
-    <Fragment slot="title">Service directory <span>and articles</span></Fragment>
-    <Fragment slot="body"><p>Find Bright Forge services by specialism or country, meet the team, or browse the article directory below. For the site's XML inventory, use the <a href="/sitemap.xml">sitemap</a>.</p></Fragment>
-    <Fragment slot="note"><HeroTrust context="Service directory and articles" /><p class="m-0 mt-2">Every page on the site, in one list. We are a British-led SEO team in Quezon City. <a href="/case-studies/" class="font-semibold text-ink underline hover:text-ember">Explore our work</a></p></Fragment>
-  </PageHero>
-  <div class="index-main ed-company" data-ed-directory>
-    <div class="index-aside">
-      <div class="directory-search" hidden>
-        <label for="directory-query">Find a page</label>
-        <div class="directory-input">
-          <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-          <input id="directory-query" type="search" autocomplete="off" placeholder="Search by title" aria-controls="directory-links" />
+  <div class="directory" data-directory>
+    <svg width="0" height="0" aria-hidden="true" class="absolute">
+      <symbol id="dir-arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+      <!-- The shared enquiry dialog uses this symbol on pages without a climb. -->
+      <symbol id="climb-bird" viewBox="0 0 38 17"><path fill="currentColor" d="M0 2Q12 1 19 10Q27 0 38 0Q26 5 19 16Q10 6 0 2Z"/></symbol>
+    </svg>
+    <div class="dir-mast">
+      <div class="dir-wrap dir-mast-inner">
+        <div class="dir-intro">
+          <nav aria-label="Breadcrumb" class="dir-trail"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Site index</span></nav>
+          <h1>Site <span>index.</span></h1>
+          <p>Find a service, explore client results or look up an article.</p>
+          <div class="dir-search" data-tools hidden role="search" aria-label="Site index">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 5.5 5.5"/></svg>
+            <input type="search" aria-label="Search the site index" id="directory-query" aria-controls="directory-links" placeholder={'Search ' + total + ' pages'} autocomplete="off" />
+            <kbd aria-hidden="true">/</kbd>
+            <button type="button" data-clear aria-label="Clear search" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+          </div>
         </div>
-        <div class="directory-status">
-          <span role="status" aria-live="polite"></span>
-          <button hidden type="button">Clear search</button>
+        <img src="/images/directory-map.svg" alt="" width="640" height="360" class="dir-map" />
+      </div>
+    </div>
+    <div class="dir-wrap dir-body">
+      <aside class="dir-side" aria-label="Page filters">
+        <p class="dir-label">Browse by section</p>
+        <nav class="dir-filters" aria-label="Site index sections">
+          {filters.map(({id,title,count}) => (
+            <a href={id==='all' ? '#directory-links' : '#directory-'+id} data-filter={id} aria-current={id==='all'?'true':undefined}>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d={icons[id]}/></svg>
+              {title}<span>{count}</span>
+            </a>
+          ))}
+        </nav>
+        <a class="dir-xml" href="/sitemap.xml"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM14 3v5h5m-9 3-2 3 2 3m4-6 2 3-2 3"/></svg>XML sitemap<svg aria-hidden="true"><use href="#dir-arrow"/></svg></a>
+      </aside>
+      <div class="dir-main">
+        <div class="dir-bar" data-tools hidden>
+          <label class="dir-mobile">
+            <span class="sr-only">Choose a section</span>
+            <select aria-controls="directory-links">
+              {filters.map(f => <option value={f.id}>{f.title}</option>)}
+            </select>
+          </label>
+          <div class="dir-summary" role="status" aria-live="polite"></div>
+          <a class="dir-quick" href="/sitemap.xml">XML sitemap <svg aria-hidden="true"><use href="#dir-arrow"/></svg></a>
+          <button class="dir-sort" type="button" aria-pressed="false" aria-controls="directory-links">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h12M3 11h8M3 16h4M18 8v12m-4-4 4 4 4-4"/></svg>Sort A–Z
+          </button>
+        </div>
+        <div id="directory-links">
+          {groups.map(({id,title,items},i) => (
+            <section id={'directory-'+id} data-group={id} data-group-title={title} aria-labelledby={'dir-title-'+id}>
+              <h2 id={'dir-title-'+id}><span aria-hidden="true">{String(i+1).padStart(2,'0')}</span>{title}</h2>
+              {id==='articles' && topics.length>0 &&
+                <details class="dir-topics">
+                  <summary>Browse by topic</summary>
+                  <div>{topics.map(topic => <a href={'/blog/topics/#'+topic.slug}>{topic.label}</a>)}</div>
+                </details>
+              }
+              <ul>
+                {items.map(item => (
+                  <li>
+                    <a data-directory-page href={item.href} data-keywords={item.keywords}>
+                      <span>{item.label}</span><svg aria-hidden="true"><use href="#dir-arrow"/></svg>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              {items.length > 16 &&
+                <button class="dir-more" type="button" hidden>Show all {items.length} links
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg>
+                </button>}
+            </section>
+          ))}
+        </div>
+        <div class="dir-empty" hidden>
+          <h2>No matching <span>pages.</span></h2>
+          <p>Try a shorter search or look in another section.</p>
+          <button type="button">Reset filters</button>
+        </div>
+        <div class="dir-bottom">
+          <a href="/sitemap.xml">XML sitemap <svg aria-hidden="true"><use href="#dir-arrow"/></svg></a>
+          <a href="#directory-query" data-tools hidden>Back to search ↑</a>
         </div>
       </div>
-      <nav aria-label="Site index sections">
-        {groups.map(group => (
-          <a href={'#directory-' + group.title.toLowerCase()}>{group.title}<span>{group.items.length}</span></a>
-        ))}
-      </nav>
-    </div>
-    <div id="directory-links">
-      {groups.map((group, i) => (
-        <section id={'directory-' + group.title.toLowerCase()} class="directory-section">
-          {group.title === 'Articles' && <p class="company-tag">Blog</p>}
-          <h2><span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{group.title}</h2>
-          <ul>
-            {group.items.map(item => (
-              <li>
-                <a href={item.href} class="company-route">{item.label}
-                  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M4 12L12 4M5 4h7v7" /></svg>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
-      <p class="directory-empty" hidden>No matching links. Try a shorter search or clear the search to see everything.</p>
     </div>
   </div>
   <ContactBand />
-  <Footer />
+  <Footer slot="footer" />
 </MainLayout>
 
 <script>
-  const directory = document.querySelector('[data-ed-directory]');
-  if (directory) {
-    const tools = directory.querySelector<HTMLElement>('.directory-search')!;
-    const search = tools.querySelector('input')!;
-    const reset = tools.querySelector('button')!;
-    const status = tools.querySelector('[role=status]')!;
-    const empty = directory.querySelector<HTMLElement>('.directory-empty')!;
-    const normalize = (text: string) => text.normalize('NFD').toLowerCase()
-      .replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
-    const groups = Array.from(directory.querySelectorAll<HTMLElement>('.directory-section'), section => ({
-      section,
-      jump: directory.querySelector<HTMLAnchorElement>('nav a[href="#' + section.id + '"]')!,
-      rows: Array.from(section.querySelectorAll('li'), row => ({ row, name: normalize(row.textContent ?? '') })),
-    }));
-    function update() {
-      const tokens = normalize(search.value).split(' ');
-      let total = 0;
-      for (const { section, jump, rows } of groups) {
-        const n = rows.filter(({row, name}) => {
-          row.hidden = !tokens.every(token => name.includes(token));
-          return !row.hidden;
-        }).length;
-        jump.querySelector('span')!.textContent = String(n);
-        jump.hidden = section.hidden = n === 0;
-        total += n;
-      }
-      status.textContent = total === 1 ? '1 link' : total + ' links';
-      empty.hidden = total > 0;
-      reset.hidden = search.value.length === 0;
-    }
-    reset.addEventListener('click', () => {
-      search.value = '';
-      update();
-      search.focus();
-    });
-    search.addEventListener('input', update);
-    tools.hidden = false;
-    update();
-  }
+  import '../components/bf/scripts/directory';
 </script>

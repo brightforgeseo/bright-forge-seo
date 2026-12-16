@@ -31,14 +31,17 @@ def test_thanks_qualifies_response_and_does_not_assert_delivery():
 def test_site_index_scope_and_country_wayfinding():
     s = (P / 'site-index.astro').read_text()
     assert 'Every public page' not in s
-    assert 'Service directory' in s
-    markets = s.split('const markets = [')[1].split('];')[0]
-    services = s.split('const services = [')[1].split('];')[0]
-    assert "label: 'Philippines'" in markets
-    for href in ['/b2b-seo-services/', '/international-seo-services/']:
-        assert href not in markets
+    assert 'noindex={true}' in s
+    assert 'await getDirectory()' in s
+    assert 'await getDirectory()' in (P / 'sitemap.xml.js').read_text()
+    directory = (P.parent / 'lib/siteDirectory.js').read_text()
+    services = directory.split("['services', 'SEO services', [")[1].split(']],')[0]
+    for href in ['/seo-services-philippines/', '/b2b-seo-services/', '/international-seo-services/']:
         assert href in services
-    assert 'posts.map((post)' in s
+    for country in ['uk', 'usa', 'australia', 'new-zealand']:
+        assert f'/seo-services-{country}/' not in directory
+    assert 'await getAllBlogPosts()' in directory
+    assert 'data-directory-page' in s
     assert 'href="/sitemap.xml"' in s
 
 
