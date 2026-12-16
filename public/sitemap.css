@@ -1,0 +1,65 @@
+/* The native XML elements also work when the browser ignores the XSL transform. */
+@font-face{font-family:Inter;src:url(/fonts/inter-latin.woff2) format('woff2');font-weight:100 900;font-display:swap}
+* {box-sizing:border-box}
+body,urlset {display:block;margin:0;background:white;color:#191a17;font:450 1rem/1.5 Inter,system-ui,sans-serif;letter-spacing:-.018em}
+nav,main,footer,.hero,urlset {width:min(88%,1140px);margin-inline:auto}
+header {background:#f7f7f2;border-bottom:1px solid #d8dbd1}
+nav,footer,.hero,summary,li,url {display:flex;align-items:center;justify-content:space-between;gap:1.25rem}
+nav,footer {padding-block:1.5rem}
+nav {border-bottom:1px solid #d8dbd1}
+nav img {display:block;max-width:100%;mix-blend-mode:multiply}
+nav a:first-child {width:min(41%,200px)}
+a {color:inherit;text-decoration:none}
+a:focus-visible,summary:focus-visible {outline:3px solid #b6390e;outline-offset:3px}
+a:hover,summary:hover {color:#b6390e}
+.search {padding:.75rem 1.15rem;border-radius:99px;font-size:.96rem;font-weight:600;color:#fff;background:#191a17}
+.search span {margin-left:.6rem;color:#ff875e}
+.search:hover {color:#fff;background:#a23608}
+.hero {padding-block:2.4rem;position:relative}
+.hero img {height:auto;width:39%;max-width:375px}
+.hero p {font-size:1.14rem;max-width:46ch;margin:0;color:#50534c}
+.label,time,lastmod,summary span {font:500 .89rem/1.5 ui-monospace,monospace;letter-spacing:0}
+.hero .label {display:flex;align-items:center;gap:.7rem;font-size:.82rem;letter-spacing:.065em;text-transform:uppercase}
+.label:before {content:"";height:2px;width:2rem;background:#ff5119}
+h1,urlset:before {margin:1rem 0;font-size:clamp(3rem,6vw,5.5rem);line-height:1;font-weight:735;letter-spacing:-.075em}
+h1 span {color:#d6420e}
+main {padding-block:1.35rem 2rem}
+details {border-bottom:1px solid #d8dbd1}
+summary {cursor:pointer;justify-content:flex-start;list-style:none;font-size:clamp(1.38rem,2.4vw,1.95rem);font-weight:670;letter-spacing:-.048em;line-height:1.15;padding-block:1.55rem;gap:.8rem}
+summary::-webkit-details-marker {display:none}
+summary span {color:#b6390e;font-size:.89rem}
+summary:after {content:"+";margin-left:auto;color:#b6390e;font-size:1.6rem;font-weight:450;line-height:1}
+details[open] summary:after {content:"−"}
+ul {margin:0;padding:0 0 1.4rem}
+li,url {list-style:none;border-top:1px solid #e1e3de;padding:.85rem .65rem}
+li:before {content:"";width:13px;height:13px;flex:none;background:linear-gradient(-45deg,transparent 44%,currentColor 45% 55%,transparent 56%);border-top:1.7px solid;border-right:1.7px solid;color:#b6390e}
+url:before {content:"";width:6px;height:6px;flex:none;background:#d6420e;border-radius:50%}
+li:hover,url:hover {background:#f7f7f2}
+li a,loc {display:block;flex:1;min-width:0;overflow-wrap:anywhere;font-weight:535}
+.domain,time,lastmod {color:#5e625a;font-weight:420}
+time,lastmod {white-space:nowrap}
+footer {padding:0 0 3rem;font-size:.94rem;font-weight:540}
+urlset {padding-bottom:3rem}
+urlset:before {content:"XML sitemap";display:flex;align-items:center;padding:1.2em 0 .85em;border-top:1px solid #d8dbd1;background:url(/images/directory-map.svg) right center / auto 92% no-repeat}
+urlset:after {display:block;content:"Bright Forge  /  brightforge.com.ph/site-index/";padding:2rem 0}
+@media(max-width:720px){
+  .hero {padding-block:2rem}
+  .hero img {position:absolute;width:31%;top:.55rem;right:0}
+  .hero .label {font-size:.66rem;letter-spacing:0;gap:.4rem}
+  .label:before {width:1.1rem}
+  h1 {font-size:clamp(2.38rem,8.7vw,3.3rem);margin-top:1.5rem}
+  .hero p {font-size:1rem}
+  nav {gap:.45rem;padding-block:1.1rem}
+  .search {font-size:.8rem;padding:.65rem .82rem}
+  .search span {margin-left:.15rem}
+  li,url {display:grid;grid-template-columns:auto 1fr;align-items:start;gap:.2rem .65rem;padding:.8rem 0;font-size:.94rem}
+  li:before {margin-top:.3rem}
+  url:before {margin-top:.5rem}
+  time,lastmod {grid-column:2;font-size:.8rem}
+  urlset:before {font-size:9vw;background-size:31% auto}
+  footer {gap:.3rem;font-size:.86rem}
+}
+@media(max-width:450px){
+  .hero img {width:27%;top:.8rem}
+  h1 {margin-top:2rem}
+}

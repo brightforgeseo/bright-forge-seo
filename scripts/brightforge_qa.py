@@ -17,9 +17,13 @@ import sys
 import time
 import urllib.request
 import xml.etree.ElementTree as ET
+from collections import Counter
+from datetime import datetime
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import Iterable
+
+from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
@@ -181,26 +185,53 @@ def check_sitemap() -> None:
     except ET.ParseError as exc:
         fail(f"sitemap XML parse failed: {exc}")
     ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
-    locs = [el.text or "" for el in tree.findall(".//sm:loc", ns)]
-    if not locs:
-        locs = [el.text or "" for el in tree.findall(".//loc")]
-    if len(locs) != len(set(locs)):
-        dupes = sorted({loc for loc in locs if locs.count(loc) > 1})
+    entries = tree.findall("sm:url", ns)
+    locs = [entry.findtext("sm:loc", "", ns) for entry in entries]
+    dupes = [loc for loc, count in Counter(locs).items() if count > 1]
+    if dupes:
         fail(f"duplicate sitemap URLs: {dupes[:10]}")
     if f"{BASE_URL}/seo-command-centre/" not in locs:
         fail("/seo-command-centre/ missing from sitemap")
-    missing_built = []
-    for loc in locs:
-        if not loc.startswith(BASE_URL):
+
+    # Inspect the output independently of the route lists that generate both maps.
+    lastmod = {loc: entry.findtext("sm:lastmod", "", ns) for loc, entry in zip(locs, entries)}
+    expected = set()
+    directory = route_to_dist_path("/site-index/")
+    if not directory.exists():
+        fail("missing HTML site index")
+    for path in html_files():
+        if path.name != "index.html":  # Skip 404.html, form detection and verification files.
             continue
-        route = loc.removeprefix(BASE_URL)
-        if not route:
-            route = "/"
-        if not route_to_dist_path(route).exists():
-            missing_built.append(loc)
-    if missing_built:
-        fail("sitemap URLs missing built HTML: " + ", ".join(missing_built[:10]))
-    ok(f"sitemap valid with {len(locs)} URLs")
+        html = path.read_text(encoding="utf-8")
+        head = BeautifulSoup(html.partition("</head>")[0], "html.parser")
+        robots = head.select('meta[name="robots" i], meta[name="googlebot" i]')
+        if any(re.search(r"\b(noindex|none)\b", tag.get("content", ""), re.I) for tag in robots):
+            continue
+        if path == directory:
+            fail("/site-index/ must remain noindex")
+        url = page_url_from_dist_file(path)
+        if [tag.get("href") for tag in head.select('link[rel~="canonical"]')] != [url]:
+            fail(f"expected one self-canonical link on {url}")
+        expected.add(url)
+        modified = head.select_one('meta[property="article:modified_time"]')
+        if modified and url in lastmod:
+            raw = modified.get("content", "")
+            try:
+                edited = datetime.strptime(raw, "%B %d, %Y") if "," in raw else datetime.fromisoformat(raw)
+            except ValueError:
+                fail(f"invalid article modification date on {url}: {raw!r}")
+            if lastmod[url][:10] != edited.date().isoformat():
+                fail(f"sitemap lastmod for {url} is {lastmod[url]!r}, expected {edited.date()}")
+
+    listed = set(locs)
+    if listed != expected:
+        fail(f"XML sitemap missing {sorted(expected - listed)[:10]}, unexpected {sorted(listed - expected)[:10]}")
+    index = BeautifulSoup(directory.read_text(encoding="utf-8"), "html.parser")
+    links = Counter(a.get("href", "") for a in index.select("#directory-links a[data-directory-page]"))
+    routes = Counter(url.removeprefix(BASE_URL) for url in expected)
+    if links != routes:
+        fail(f"site index missing {list(routes - links)[:10]}, extra or repeated {list(links - routes)[:10]}")
+    ok(f"XML sitemap and site index match all {len(locs)} canonical indexable pages")
 
 
 def check_h1_spans() -> None:
