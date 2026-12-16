@@ -1,0 +1,2327 @@
+{
+  "a-technical-seo-checklist-for-philippine-sites": {
+    "deck": "Before you commission another page, check whether Google can find the ones your customers already use to enquire.",
+    "topic": "Technical SEO",
+    "insight": "Follow a service page from the sitemap to a working enquiry form on a phone.",
+    "why": "A plugin can block a page listed in the sitemap, and a mobile template can hide the only way to get in touch.",
+    "rank": 7,
+    "minutes": 9,
+    "ending": "Philippine Sites",
+    "placement": "1-confirm-the-host-google-should-index",
+    "label": "URL inspector",
+    "play": {
+      "type": "host",
+      "heading": "Which URL should Google index?",
+      "prompt": "A business has three versions of its homepage. The team has chosen the secure, non-www version. Explore what each should return.",
+      "article": 10
+    }
+  },
+  "accidental-noindex-after-a-redesign": {
+    "deck": "A redesign looks great on launch day. A week later, your service pages start disappearing from Google. Where do you look first?",
+    "topic": "Technical SEO",
+    "insight": "Look for noindex in both the page source and the HTTP response headers.",
+    "why": "A developer can clear the staging setting in the CMS while the server still sends an instruction to exclude the page.",
+    "rank": 9,
+    "minutes": 10,
+    "ending": "a Redesign",
+    "placement": "where-the-instruction-hides-after-a-theme-change",
+    "label": "You decide",
+    "play": {
+      "type": "choice",
+      "heading": "Catch the instruction that escaped staging",
+      "prompt": "A redesigned collection has vanished from search. Its HTML says index, follow. The live response also contains X-Robots-Tag: noindex. Which change would you ship?",
+      "options": [
+        {
+          "label": "Request indexing again",
+          "feedback": "The next visit will find the same exclusion. Save the request for a response you have checked.",
+          "correct": false
+        },
+        {
+          "label": "Remove the live header rule",
+          "feedback": "The more restrictive instruction wins. Trace the header to the server or CDN, clear any cached copy and check the public response again.",
+          "correct": true
+        },
+        {
+          "label": "Block the collection in robots.txt",
+          "feedback": "Blocking the crawl makes it harder for search engines to see a corrected response. Keep this collection accessible.",
+          "correct": false
+        }
+      ],
+      "article": 11
+    }
+  },
+  "answer-engine-revolution": {
+    "deck": "When a search engine writes the answer itself, a single paragraph from your site might be the only part a buyer sees.",
+    "topic": "AI search",
+    "insight": "Give each important answer enough context to make sense on its own.",
+    "why": "A clear claim, its source and any limits belong together so an answer engine can quote the passage without losing what matters.",
+    "rank": 21,
+    "minutes": 39,
+    "ending": "Revolution",
+    "placement": "opening",
+    "label": "Before and after",
+    "play": {
+      "type": "rewrite",
+      "heading": "Give the answer a life of its own",
+      "prompt": "Imagine an answer engine lifts just one paragraph from a workshop’s booking page. Can a reader tell whether to bring a bike in on Saturday?",
+      "before": {
+        "sample": "We’re happy to take them on weekdays. For weekends at this location you’ll need to book one in advance.",
+        "why": "The paragraph relies on a heading and a branch selector. Taken alone, it loses both the location and the service."
+      },
+      "after": {
+        "sample": "Our Quezon City workshop accepts walk-in bicycle repairs Monday to Friday. Saturday repairs at this branch require an appointment.",
+        "why": "The service, place and exception travel together. Keep the same rule on the branch listing so readers can verify it."
+      },
+      "article": 12
+    }
+  },
+  "astro-partial-hydration-and-seo-what-googlebot-sees-and-why-it-matters": {
+    "deck": "The product details look perfect in your browser. How much of that page arrived before the first script ran?",
+    "topic": "Web development",
+    "insight": "Compare the original HTML with the rendered page on every important Astro template.",
+    "why": "A client-only component can leave essential copy out of the first response, making discovery depend on whether a crawler runs JavaScript.",
+    "rank": 24,
+    "minutes": 16,
+    "ending": "and Why It Matters",
+    "placement": "astro-partial-hydration-the-core-mechanic",
+    "label": "Explore the cases",
+    "play": {
+      "type": "switch",
+      "heading": "Read the page before JavaScript runs",
+      "prompt": "Three Astro builds show the same price once the page settles. Inspect what a reader gets in the first HTML response when the price sits inside each component.",
+      "cases": [
+        {
+          "label": "client:visible",
+          "evidence": "₱2,400 · Choose a size",
+          "verdict": "Price already visible",
+          "why": "Astro renders the component into HTML. The size picker becomes interactive when it enters the viewport."
+        },
+        {
+          "label": "client:only",
+          "evidence": "Loading product…",
+          "verdict": "Only the fallback arrived",
+          "why": "This version skips server rendering for the component. Move the price into the page HTML and keep the picker interactive."
+        },
+        {
+          "label": "server:defer",
+          "evidence": "Checking your local price…",
+          "verdict": "Another request is needed",
+          "why": "The island renders on the server, but its result arrives separately. Include the standard price in the initial response if it applies to everyone."
+        }
+      ],
+      "article": 13
+    }
+  },
+  "astro-vs-wordpress-for-seo-how-to-choose-the-right-one-for-your-website": {
+    "deck": "Picture a Friday afternoon when your editor needs to publish a new service page. Who can get it live, and how quickly?",
+    "topic": "Web development",
+    "insight": "Test the publishing routine alongside page speed before you choose a platform.",
+    "why": "Astro can deliver lean pages with little JavaScript. WordPress gives editors a familiar way to publish independently, though plugins can add overhead.",
+    "rank": 5,
+    "minutes": 18,
+    "ending": "Your Website",
+    "placement": "opening",
+    "label": "Platform comparison",
+    "play": {
+      "type": "platform",
+      "heading": "Which team is doing the publishing?",
+      "prompt": "Choose the closest match and see how the same two platforms behave on an ordinary workday.",
+      "article": 14
+    }
+  },
+  "brand-serp-what-shows-when-someone-googles-your-company": {
+    "deck": "After a referral, your next customer may Google your name and find an old address, a review and someone else’s description of your business.",
+    "topic": "SEO strategy",
+    "insight": "Look at the whole results page a prospective customer sees after a referral.",
+    "why": "Your homepage may rank first while an outdated profile, unanswered review or conflicting map listing gives buyers a reason to hesitate.",
+    "rank": 25,
+    "minutes": 11,
+    "ending": "Googles Your Company",
+    "placement": "the-blocks-google-usually-assembles",
+    "label": "Explore the cases",
+    "play": {
+      "type": "switch",
+      "heading": "Follow a referral through Google",
+      "prompt": "A studio moved from Makati to Pasig last month. A buyer searches its name before setting off. Open each result and work out who can fix the directions.",
+      "cases": [
+        {
+          "label": "Official site",
+          "evidence": "Contact us · Pasig studio. Footer · Visit our Makati showroom.",
+          "verdict": "Check the shared footer",
+          "why": "One old address can appear on every page. Correct the shared details and check that the directions link uses the new entrance."
+        },
+        {
+          "label": "Maps",
+          "evidence": "Makati · Open today · Get directions",
+          "verdict": "Move the map pin",
+          "why": "The buyer can start navigating without visiting your site. Update the existing Business Profile address and pin, then check the public route."
+        },
+        {
+          "label": "Trade directory",
+          "evidence": "Member since 2019 · Showroom in Makati",
+          "verdict": "Ask the directory editor",
+          "why": "Editing your own website leaves this listing untouched. Send the editor the exact listing URL and the new contact page as evidence."
+        }
+      ],
+      "article": 15
+    }
+  },
+  "building-seo-into-development-from-day-one": {
+    "deck": "A catalogue can look finished at launch while search engines struggle to find the products. The time to catch that is during development.",
+    "topic": "Web development",
+    "insight": "Agree how each template will expose content and links before development starts.",
+    "why": "A single rendering decision can affect every product. Testing a representative page on staging and again after release catches problems while the team can still act.",
+    "rank": 26,
+    "minutes": 21,
+    "ending": "from day one",
+    "placement": "url-structure-strategy-that-scales",
+    "label": "Put it in order",
+    "play": {
+      "type": "sequence",
+      "heading": "Rehearse the move before launch",
+      "prompt": "A shop is replacing product IDs in its web addresses with readable names. Put the work in order so a customer using last year’s bookmark still finds the same shoe.",
+      "steps": [
+        {
+          "label": "Collect old URLs and product IDs",
+          "why": "Combine the crawl with landing pages and linked URLs to catch old addresses the current menu misses."
+        },
+        {
+          "label": "Match each ID to its new URL",
+          "why": "The ID lets you build a direct redirect to the right model even when its display name has changed."
+        },
+        {
+          "label": "Replay the old URLs on staging",
+          "why": "With the redirects in place, check each old address reaches its intended product in one hop and returns a final 200."
+        }
+      ],
+      "article": 16
+    }
+  },
+  "canonical-tag-strategy-preventing-duplicate-content-issues": {
+    "deck": "When several URLs show the same product, the right fix depends on which versions your customers still need to use.",
+    "topic": "Technical SEO",
+    "insight": "Redirect a permanent move and reserve canonical tags for duplicates that must stay accessible.",
+    "why": "Google weighs several signals when choosing a URL. Internal links pointing to one version and a sitemap listing another can undermine your preferred address.",
+    "rank": 27,
+    "minutes": 11,
+    "ending": "Content Issues",
+    "placement": "start-with-url-decisions-not-html",
+    "label": "Explore the cases",
+    "play": {
+      "type": "switch",
+      "heading": "Choose a home for each shoe",
+      "prompt": "A shop has three extra ways to reach its Pace trainer. Inspect each address and see which pages should have an identity of their own.",
+      "cases": [
+        {
+          "label": "Email campaign",
+          "evidence": "/pace/?utm_source=email shows the exact same shoe and offer as /pace/.",
+          "verdict": "Point back to /pace/",
+          "why": "Keep the campaign link for measurement and declare the clean URL as canonical. Use that same address for internal links."
+        },
+        {
+          "label": "Wide fit",
+          "evidence": "/pace-wide/ has a different last, its own sizing guide and shoppers searching specifically for it.",
+          "verdict": "Give it its own canonical",
+          "why": "A wider fit answers a distinct buying question. Link to the wide version directly and give it its own product details."
+        },
+        {
+          "label": "Retired address",
+          "evidence": "/shoes/pace-2021/ is an obsolete address for the unchanged model now sold at /pace/.",
+          "verdict": "Redirect the old address",
+          "why": "A canonical is a hint about which URL to show in search. A permanent redirect also takes people with old bookmarks to the current page."
+        }
+      ],
+      "article": 17
+    }
+  },
+  "case-study-content-that-ranked-but-did-not-generate-enquiries": {
+    "deck": "Four service pages attracted 4,800 organic clicks and recorded no enquiries. We traced the gap from the search result to the form.",
+    "topic": "Search data",
+    "insight": "Submit a test enquiry and follow it through analytics and the sales inbox.",
+    "why": "A tracking fault can hide real leads. Once you know the records are reliable, check what searchers expected and where the form lost them.",
+    "rank": 10,
+    "minutes": 10,
+    "ending": "Generate Enquiries",
+    "placement": "position-two-and-an-empty-pipeline",
+    "label": "You decide",
+    "play": {
+      "type": "choice",
+      "heading": "Where did the enquiries go?",
+      "prompt": "Four service pages earned 4,800 organic clicks and recorded zero enquiry events. Before you rewrite a word, which check could distinguish a lost lead from a lost measurement?",
+      "options": [
+        {
+          "label": "Trace one test enquiry end to end",
+          "feedback": "Submit a uniquely named enquiry and check the confirmation, inbox, CRM and analytics event. The first missing record tells you where to investigate.",
+          "correct": true
+        },
+        {
+          "label": "Group the queries by buying intent",
+          "feedback": "That can explain why visitors hesitate. It still leaves open whether the business receives enquiries that analytics misses.",
+          "correct": false
+        },
+        {
+          "label": "Move the form above the fold",
+          "feedback": "A more visible form might help visitors. If successful submissions go unrecorded, the new layout could still show zero.",
+          "correct": false
+        }
+      ],
+      "article": 18
+    }
+  },
+  "case-study-technical-debt-that-blocked-rankings": {
+    "deck": "Googlebot kept crawling filtered URLs while the pages that sold the products waited for indexing. The crawl logs showed us where to start.",
+    "topic": "Technical SEO",
+    "insight": "Group crawl requests by template and compare them with the pages missing from the index.",
+    "why": "Thousands of similar URLs and a chain of old redirects helped explain why publishing more articles had made little difference.",
+    "rank": 14,
+    "minutes": 9,
+    "ending": "That Blocked Rankings",
+    "placement": "js-rendering-that-left-google-with-a-shell",
+    "label": "Put it in order",
+    "play": {
+      "type": "sequence",
+      "heading": "Rescue a category from technical debt",
+      "prompt": "An important collection is excluded from search. Even when it loads, the product links only appear after JavaScript runs. Put the repair and its checks in order.",
+      "steps": [
+        {
+          "label": "Trace the live exclusion",
+          "why": "Check crawl access, response headers and the declared canonical to find which template rule is keeping this collection out."
+        },
+        {
+          "label": "Correct the rule and render links",
+          "why": "Apply the fix to the affected collection template and include ordinary product links in its initial HTML."
+        },
+        {
+          "label": "Fetch the repaired production page",
+          "why": "A public fetch after deployment can confirm the exclusion is gone and the product links survive the live cache."
+        }
+      ],
+      "article": 19
+    }
+  },
+  "competitor-seo-analysis-tracking-methodologies-and-performance-benchmarks": {
+    "deck": "The page that keeps beating you on a buyer’s question may belong to a company your sales team barely recognises.",
+    "topic": "SEO strategy",
+    "insight": "Track the pages that repeatedly appear for a fixed set of buyer questions.",
+    "why": "Comparing their evidence, format and next steps over time reveals which gaps could change a purchase decision and which you can leave alone.",
+    "rank": 28,
+    "minutes": 10,
+    "ending": "Benchmarks",
+    "placement": "build-a-comparison-set-from-real-result-pages",
+    "label": "You decide",
+    "play": {
+      "type": "choice",
+      "heading": "Pick a rival worth studying",
+      "prompt": "You rent meeting rooms by the hour in Makati. You have time to study one competitor before rewriting the booking page. Which result would teach you the most?",
+      "options": [
+        {
+          "label": "A national office landlord",
+          "feedback": "It may be a familiar industry name. A page selling annual leases has little to teach you about booking one hour this afternoon.",
+          "correct": false
+        },
+        {
+          "label": "A popular guide to running meetings",
+          "feedback": "Its audience wants a better agenda. Traffic to that guide tells you little about what a local renter needs to see.",
+          "correct": false
+        },
+        {
+          "label": "A local venue ranking across hourly searches",
+          "feedback": "It competes for the same booking across several query variants. Compare how quickly a visitor can check capacity, price and availability.",
+          "correct": true
+        }
+      ],
+      "article": 20
+    }
+  },
+  "content-gap-analysis-identifying-high-value-keyword-opportunities": {
+    "deck": "Your next article idea might already be on the site, buried three clicks deep or split between two pages.",
+    "topic": "Content",
+    "insight": "Assign a page to each buyer question before you look at competitor keywords.",
+    "why": "A missing answer may justify a new page. A hidden one might need only a clearer heading or a better internal link.",
+    "rank": 29,
+    "minutes": 9,
+    "ending": "Keyword Opportunities",
+    "placement": "identify-four-types-of-highvalue-gaps",
+    "label": "Explore the cases",
+    "play": {
+      "type": "switch",
+      "heading": "Does this question need another page?",
+      "prompt": "Buyers ask whether a furniture shop delivers upstairs. Open three versions of the shop’s content inventory and see how the same search can call for different work.",
+      "cases": [
+        {
+          "label": "Missing answer",
+          "evidence": "The delivery guide lists cities and charges. Nobody mentions stairs or lifts.",
+          "verdict": "Add a verified answer",
+          "why": "Ask the delivery team about floor limits and extra charges. Put their rule beside the existing delivery fees."
+        },
+        {
+          "label": "Buried answer",
+          "evidence": "A clear upstairs delivery policy exists, but only a link inside the order confirmation leads to it.",
+          "verdict": "Move the link earlier",
+          "why": "Customers need this answer before paying. Link to the policy from bulky items beside the delivery estimate."
+        },
+        {
+          "label": "Competing answers",
+          "evidence": "The FAQ promises free stair carry. An older guide lists a fee per floor.",
+          "verdict": "Settle the contradiction",
+          "why": "Verify the current rule and choose one page to maintain it. Make the other page point readers to that answer."
+        }
+      ],
+      "article": 21
+    }
+  },
+  "content-refresh-cycles-timing-triggers-and-measurement-frameworks": {
+    "deck": "A pricing guide can go stale in a week. A useful definition might hold up for years. How do you decide what deserves attention?",
+    "topic": "Content",
+    "insight": "Set review dates according to how quickly the facts behind each page change.",
+    "why": "A change in pricing, search results or source material can justify an update well before the page starts losing clicks.",
+    "rank": 30,
+    "minutes": 27,
+    "ending": "Frameworks",
+    "placement": "how-content-decays-in-modern-search-environments",
+    "label": "Put it in order",
+    "play": {
+      "type": "sequence",
+      "heading": "Make a refresh you can measure",
+      "prompt": "A software tutorial still ranks, but readers keep asking where the export button went. Put the edit in order so you can tell whether the new instructions helped.",
+      "steps": [
+        {
+          "label": "Count export questions before editing",
+          "why": "Record questions per thousand tutorial visits over four full weeks so a traffic spike alone cannot inflate the result."
+        },
+        {
+          "label": "Publish the new route and log it",
+          "why": "Replace the obsolete steps and screenshot, then mark the release date so you know which readers saw the change."
+        },
+        {
+          "label": "Compare the next four full weeks",
+          "why": "Use the same question rate and check for another software release before crediting the change to your edit."
+        }
+      ],
+      "article": 22
+    }
+  },
+  "core-web-vitals-on-wordpress-in-2026": {
+    "deck": "A WordPress page can ace a speed test and still feel sluggish to customers. Real visits help you work out why.",
+    "topic": "Web development",
+    "insight": "Identify which Core Web Vital fails for visitors before changing the theme.",
+    "why": "A slow opening image, a delayed tap and a shifting layout point to different causes. Each calls for a different test.",
+    "rank": 4,
+    "minutes": 10,
+    "ending": "in 2026",
+    "placement": "cls-on-a-wordpress-page",
+    "label": "Live demonstration",
+    "play": {
+      "type": "shift",
+      "heading": "Catch the layout shift",
+      "prompt": "Try to open the article while its lead image loads. Then reserve space for the image and try again.",
+      "article": 23
+    }
+  },
+  "crawl-budget-optimisation-strategic-resource-allocation-for-large-sites": {
+    "deck": "When a shop generates more filter URLs than product pages, its crawl logs can reveal what Google keeps coming back for.",
+    "topic": "Technical SEO",
+    "insight": "Check whether crawlers revisit low-value combinations while fresh products wait for discovery.",
+    "why": "This work matters most on large, fast-changing sites where new URLs appear faster than search engines can usefully revisit them.",
+    "rank": 31,
+    "minutes": 11,
+    "ending": "for Large Sites",
+    "placement": "when-crawl-budget-optimization-is-worth-prioritising",
+    "label": "You decide",
+    "play": {
+      "type": "choice",
+      "heading": "Spend the next crawl wisely",
+      "prompt": "A marketplace’s logs show repeated visits to every permutation of three sort controls. Hundreds of new product pages linked only through those lists have yet to be fetched. What would you test first?",
+      "options": [
+        {
+          "label": "Put all sorted lists in the sitemap",
+          "feedback": "This advertises more routes through the same stock. Keep the sitemap focused on the product and category addresses you want discovered.",
+          "correct": false
+        },
+        {
+          "label": "Build a direct path through unsorted categories",
+          "feedback": "Give products ordinary links through paginated categories, then stop generating redundant sort links. Check logs for the time from publication to first fetch.",
+          "correct": true
+        },
+        {
+          "label": "Block every sorted URL immediately",
+          "feedback": "Those lists currently provide the only links to new stock. Cutting that route first could make discovery even harder.",
+          "correct": false
+        }
+      ],
+      "article": 24
+    }
+  },
+  "digital-marketing-vs-seo-for-philippine-smes": {
+    "deck": "A business that needs calls this week faces a different decision from one trying to win repeat searches across Quezon City.",
+    "topic": "SEO strategy",
+    "insight": "Choose the channel according to how customers find you and when you need enquiries.",
+    "why": "Paid ads can reach buyers quickly, Maps helps nearby customers choose a business and organic pages can keep attracting searches over time.",
+    "rank": 32,
+    "minutes": 8,
+    "ending": "for Philippine SMEs",
+    "placement": "separate-the-jobs",
+    "label": "Explore the cases",
+    "play": {
+      "type": "switch",
+      "heading": "Plan a bakery’s next sale",
+      "prompt": "One Quezon City bakery has three different sales problems. Pick a brief and see where you would put the first hour of marketing work.",
+      "cases": [
+        {
+          "label": "Today’s surplus",
+          "evidence": "Twenty boxes of pastries need collecting by 6 pm today.",
+          "verdict": "Reach existing customers now",
+          "why": "Post the offer to local followers with the pickup cutoff and a way to reserve. A new search page needs more time than the pastries have."
+        },
+        {
+          "label": "Weekly orders",
+          "evidence": "Office managers already search for breakfast tray delivery in Quezon City.",
+          "verdict": "Make the offer searchable",
+          "why": "Build a local ordering page showing portions, minimum spend and cutoffs. Track confirmed tray orders from search."
+        },
+        {
+          "label": "New creation",
+          "evidence": "A pull-apart calamansi loaf sells out at tastings. Almost nobody knows its name.",
+          "verdict": "Show the first bite",
+          "why": "Film someone pulling the loaf apart and share a tasting invitation. Give curious viewers a clear way to order while they learn the name."
+        }
+      ],
+      "article": 25
+    }
+  },
+  "duplicate-title-tags-at-scale": {
+    "deck": "Hundreds of identical page titles often have a single cause. One missing field can make an entire catalogue fall back to the same label.",
+    "topic": "Technical SEO",
+    "insight": "Group duplicate titles by template and look for the fallback rule they share.",
+    "why": "Changing the title formula and testing products with missing fields can resolve the existing duplicates and prevent the next batch.",
+    "rank": 18,
+    "minutes": 9,
+    "ending": "at Scale",
+    "placement": "why-titles-collide-when-the-site-grows",
+    "label": "Before and after",
+    "play": {
+      "type": "rewrite",
+      "heading": "Repair two hundred titles at once",
+      "prompt": "Every trail shoe inherits its parent category’s title. Flip the template and check what a shopper would see for two different models.",
+      "before": {
+        "sample": "Trail running shoes | Ridge\nTrail running shoes | Ridge",
+        "why": "The template reads only the category and shop name. Editing individual titles leaves the same fault in the next product import."
+      },
+      "after": {
+        "sample": "Tala 2 waterproof trail shoe | Ridge\nAmihan 4 wide-fit trail shoe | Ridge",
+        "why": "Pull the model and a verified distinguishing feature from each product record. Test models missing a feature so a blank field cannot break the title."
+      },
+      "article": 26
+    }
+  },
+  "e-commerce-product-page-optimisation-technical-seo-and-conversion-elements": {
+    "deck": "A shopper selects a size. Does the price change, is it in stock, and does Google see the same offer?",
+    "topic": "Ecommerce",
+    "insight": "Compare the selected variant’s price and availability across the page, product markup and shopping feed.",
+    "why": "A customer needs to know exactly which item will arrive. Inconsistent product data can make an otherwise persuasive listing hard to trust.",
+    "rank": 33,
+    "minutes": 8,
+    "ending": "Conversion Elements",
+    "placement": "start-with-the-product-truth",
+    "label": "You decide",
+    "play": {
+      "type": "choice",
+      "heading": "Find the price that got left behind",
+      "prompt": "Selecting a 1 litre flask changes the displayed price to ₱950. The selected variant’s structured offer still says ₱650, the price of the 500 ml flask. What would you fix?",
+      "options": [
+        {
+          "label": "Connect both prices to the selected variant",
+          "feedback": "Read the displayed price and structured offer from the same product record. Test each variant’s direct URL and check stock status too.",
+          "correct": true
+        },
+        {
+          "label": "Keep the cheapest offer on every variant",
+          "feedback": "The lower price belongs to a different flask. Someone landing on the larger size would find a price they cannot get for that item.",
+          "correct": false
+        },
+        {
+          "label": "Hard-code ₱950 into the structured offer",
+          "feedback": "That repairs one snapshot. A price change or another size selection will reopen the mismatch.",
+          "correct": false
+        }
+      ],
+      "article": 27
+    }
+  },
+  "e-e-a-t-for-service-businesses": {
+    "deck": "Before customers hire a service business, they need a way to judge work they cannot yet inspect. Your website can give them one.",
+    "topic": "Content",
+    "insight": "Name the person who did the work and show how they did it.",
+    "why": "A short account of a real job, supported by original photos or measurements, gives buyers evidence they can weigh before making an enquiry.",
+    "rank": 34,
+    "minutes": 13,
+    "ending": "Businesses",
+    "placement": "firsthand-proof-beats-adjectives",
+    "label": "Before and after",
+    "play": {
+      "type": "rewrite",
+      "heading": "Let a buyer inspect the promise",
+      "prompt": "A homeowner is comparing two versions of a plumber’s service page. Which wording gives them a way to judge the work before agreeing to a repair?",
+      "before": {
+        "sample": "Our trusted experts use advanced techniques to deliver the highest standard of leak detection and exceptional customer care.",
+        "why": "The buyer still has to guess what the visit covers, what they will see and when they can decline extra work."
+      },
+      "after": {
+        "sample": "Our plumber checks exposed pipework and photographs visible leaks. If we need to open a wall, we explain why and quote separately before you decide.",
+        "why": "A named role, a piece of evidence and a clear limit make the promise checkable. Publish only the process the team actually follows."
+      },
+      "article": 28
+    }
+  },
+  "ecommerce-category-pages-that-can-rank": {
+    "deck": "A category page can hold hundreds of products and still give shoppers little help choosing one. Start with a single collection.",
+    "topic": "Ecommerce",
+    "insight": "Use shoppers’ language in the heading and explain what distinguishes the products in that collection.",
+    "why": "Useful buying guidance gives the category a purpose of its own. Clear internal links and consistent canonical URLs help search engines find it.",
+    "rank": 35,
+    "minutes": 11,
+    "ending": "That Can Rank",
+    "placement": "unique-copy-that-only-this-category-can-own",
+    "label": "Before and after",
+    "play": {
+      "type": "rewrite",
+      "heading": "Try the category name swap",
+      "prompt": "Imagine replacing “dining tables” with “desk lamps” in this collection introduction. Flip the copy and see where the swap stops working.",
+      "before": {
+        "sample": "Explore our range of dining tables. Discover stylish designs, quality materials and options to suit every room and budget.",
+        "why": "Almost any product name fits. A shopper with a small dining room still has no way to narrow the range."
+      },
+      "after": {
+        "sample": "Shopping for a dining table for four? Filter by width, then compare the gap between the legs with the combined width of two chairs.",
+        "why": "The sentence gives shoppers a measurement they can use immediately. Show leg spacing on the product pages so they can finish the check."
+      },
+      "article": 29
+    }
+  },
+  "faceted-navigation-seo-without-index-bloat": {
+    "deck": "Every colour, size and brand filter adds another route through your catalogue. Which combinations deserve a place in search results?",
+    "topic": "Ecommerce",
+    "insight": "Give a filtered view its own landing page only when shoppers actively search for that selection.",
+    "why": "A popular product combination may deserve a distinct title and buying advice. Changing the sort order rarely gives shoppers a new reason to search.",
+    "rank": 12,
+    "minutes": 8,
+    "ending": "Index Bloat",
+    "placement": "triage-facets-before-you-touch-robots",
+    "label": "Explore the cases",
+    "play": {
+      "type": "switch",
+      "heading": "Give each filter a job",
+      "prompt": "A shoe shop can generate thousands of addresses from four filters. Try three combinations and decide which one deserves a place in search.",
+      "cases": [
+        {
+          "label": "Wide trail shoes",
+          "evidence": "Regular searches, a stable range of 36 pairs and a fit guide written for wide feet.",
+          "verdict": "Build a landing page",
+          "why": "This selection serves a distinct need. Give it a stable URL, a specific title, a self-referencing canonical and a link from trail shoes."
+        },
+        {
+          "label": "Lowest price first",
+          "evidence": "The same 36 pairs appear in a different order.",
+          "verdict": "Keep it a control",
+          "why": "Sorting is useful while shopping. Let the control reorder the list without creating another crawlable link for every sort order."
+        },
+        {
+          "label": "Adult and infant",
+          "evidence": "A malformed filter URL demands a single pair in two mutually exclusive age groups.",
+          "verdict": "Reject the impossible combination",
+          "why": "Stop generating links to this impossible state and return a 404 for the invalid URL. A valid range temporarily out of stock is a different case."
+        }
+      ],
+      "article": 30
+    }
+  },
+  "getting-cited-in-google-ai-overviews-eligibility-vs-control": {
+    "deck": "Your page ranks second, yet Google’s AI Overview cites someone else. What can you change, and where does your influence end?",
+    "topic": "AI search",
+    "insight": "Check that Google indexes the page and can show a snippet from it.",
+    "why": "An eligible page still competes for selection on each query. The sources Google shows can vary with language, device and timing.",
+    "rank": 36,
+    "minutes": 12,
+    "ending": "Eligibility vs Control",
+    "placement": "eligibility-is-a-filter-not-a-lever",
+    "label": "You decide",
+    "play": {
+      "type": "choice",
+      "heading": "Find the invisible stop sign",
+      "prompt": "Your pricing guide ranks third. The answer is right under the heading, but the page carries a nosnippet directive. Before chasing an AI Overview citation, what would you investigate?",
+      "options": [
+        {
+          "label": "Move the answer above the heading",
+          "correct": false,
+          "feedback": "A clearer answer helps readers. Moving it cannot override a rule that prevents Google from using a snippet."
+        },
+        {
+          "label": "Check why snippets are disabled",
+          "correct": true,
+          "feedback": "Ask the publisher whether the restriction is intentional. If it can be lifted, verify the change on the live page. Eligibility still leaves the citation decision to Google."
+        },
+        {
+          "label": "Add a second FAQ",
+          "correct": false,
+          "feedback": "Another answer would inherit the same page-level restriction. Check the directives before duplicating content."
+        }
+      ],
+      "article": 31
+    }
+  },
+  "google-ads-vs-seo-in-the-philippines": {
+    "deck": "Paid ads can fill a quiet week while organic pages build visibility. How do you tell which channel brings in customers worth keeping?",
+    "topic": "SEO strategy",
+    "insight": "Use the same definition of a qualified enquiry for paid and organic search.",
+    "why": "Keep the channels separate in reporting so you can compare the calls and bookings each brings in against the time and money invested.",
+    "rank": 37,
+    "minutes": 11,
+    "ending": "the Philippines",
+    "placement": "cost-shape-not-just-cost-size",
+    "label": "Explore the cases",
+    "play": {
+      "type": "switch",
+      "heading": "Which channel really cost less?",
+      "prompt": "A Manila repair shop spends ₱24,000 on ads and ₱18,000 on SEO in one month. Follow the figures from clicks to jobs the team can actually quote.",
+      "cases": [
+        {
+          "label": "Clicks",
+          "evidence": "Ads get 1,200 clicks. Organic search gets 600.",
+          "verdict": "Ads look cheaper",
+          "why": "Divide each spend by clicks. Ads cost ₱20 per click and SEO works out at ₱30. Neither figure tells you who needed a repair."
+        },
+        {
+          "label": "Enquiries",
+          "evidence": "Ads bring 60 enquiries. Organic search brings 30.",
+          "verdict": "Ads still lead",
+          "why": "That’s ₱400 per paid enquiry and ₱600 per organic enquiry. Now remove requests for jobs outside the shop’s service area."
+        },
+        {
+          "label": "Qualified leads",
+          "evidence": "The shop can quote 12 paid enquiries and 18 organic ones.",
+          "verdict": "The result flips",
+          "why": "Ads cost ₱2,000 per qualified lead and SEO costs ₱1,000. Check several months before reallocating budget, as this month’s organic traffic can reflect earlier work."
+        }
+      ],
+      "article": 32
+    }
+  },
+  "google-apps-script-for-seo-automation-beyond-spreadsheets": {
+    "deck": "If Monday starts with the same Search Console export every week, a small script could give you that morning back.",
+    "topic": "Search data",
+    "insight": "Schedule the data collection and give someone responsibility for acting on the report.",
+    "why": "Apps Script can refresh a shared sheet on a schedule. The team still needs to decide which changes deserve investigation and who follows up.",
+    "rank": 38,
+    "minutes": 14,
+    "ending": "beyond spreadsheets",
+    "placement": "content-audit-automation",
+    "label": "Put it in order",
+    "play": {
+      "type": "sequence",
+      "heading": "Rescue an interrupted audit",
+      "prompt": "A scheduled script stops halfway through a 3,000-page audit. The team wants to restart safely. Put the recovery steps in order so completed URLs stay completed.",
+      "steps": [
+        {
+          "label": "Read the saved row statuses",
+          "why": "Find the last confirmed results before asking the script to fetch anything again."
+        },
+        {
+          "label": "Run 100 unfinished URLs",
+          "why": "Use the status column to choose a manageable batch and leave already completed rows alone."
+        },
+        {
+          "label": "Save results and mark successful rows",
+          "why": "Only mark a URL complete once its result is safely written, so the next run can retry failures."
+        }
+      ],
+      "article": 33
+    }
+  },
+  "google-business-profile-and-local-pack-work-in-the-philippines": {
+    "deck": "Your Google listing is verified, yet a nearby competitor keeps appearing on Maps. Their choice of business category could help explain the difference.",
+    "topic": "Local SEO",
+    "insight": "Match the primary category to your main service and check the address across public profiles.",
+    "why": "An old unit number or a conflicting phone number can confuse customers. Distance still affects which businesses appear for each searcher.",
+    "rank": 39,
+    "minutes": 13,
+    "ending": "in the Philippines",
+    "placement": "why-a-verified-pin-still-misses-the-pack",
+    "label": "You decide",
+    "play": {
+      "type": "choice",
+      "heading": "What changed across the river?",
+      "prompt": "A verified bike shop appears in the local pack outside its door and disappears 8 km away. Both searches used the same phrase and phone. What should the owner test first?",
+      "options": [
+        {
+          "label": "Search from points between the two",
+          "correct": true,
+          "feedback": "Keep the query and device fixed. A consistent fade with distance points towards proximity and gives you a useful map of where the shop competes."
+        },
+        {
+          "label": "Change the shop’s primary category",
+          "correct": false,
+          "feedback": "Check whether the current category describes the main service. A result that changes with the searcher’s location gives little evidence of a category error."
+        },
+        {
+          "label": "Add the distant district to the name",
+          "correct": false,
+          "feedback": "Keep the name customers see on the sign. Inserting a district cannot move the storefront closer to the searcher."
+        }
+      ],
+      "article": 34
+    }
+  },
+  "google-business-profile-verification-in-the-philippines": {
+    "deck": "A missing unit number or an inbox nobody checks can stall verification for a Philippine business. A little preparation helps.",
+    "topic": "Local SEO",
+    "insight": "Check which verification methods Google offers before arranging a recording or waiting for a postcard.",
+    "why": "If Google requests a video, plan a continuous recording that shows the location, the business itself and your authority to manage it.",
+    "rank": 8,
+    "minutes": 11,
+    "ending": "in the Philippines",
+    "placement": "what-google-offers-and-what-we-cannot-pick",
+    "label": "Put it in order",
+    "play": {
+      "type": "sequence",
+      "heading": "Direct a one-take verification video",
+      "prompt": "Google offers video verification for a shop inside a mall. Plan a continuous walk from the public entrance to the stockroom, keeping faces and private documents out of frame.",
+      "steps": [
+        {
+          "label": "Show the mall’s street entrance",
+          "why": "Start with a recognisable street marker and building name so the viewer can place the shop on the map."
+        },
+        {
+          "label": "Follow the corridor to the shop sign",
+          "why": "The uninterrupted route connects that location to permanent signage matching the business name on the profile."
+        },
+        {
+          "label": "Unlock the staff-only stockroom",
+          "why": "Access beyond the public area helps demonstrate management of the shop without filming sensitive records."
+        }
+      ],
+      "article": 35
+    }
+  },
+  "google-search-console-geotargeting-configuration-and-regional-performance": {
+    "deck": "Global clicks look steady, but your Philippine pages are losing ground. A country filter can reveal what the headline total hides.",
+    "topic": "Search data",
+    "insight": "Compare each regional group of pages against searches from its intended country.",
+    "why": "Search Console’s country filter shows where visibility changed. Investigate page language, canonical URLs and hreflang if the wrong regional pages keep appearing.",
+    "rank": 40,
+    "minutes": 16,
+    "ending": "Regional Performance",
+    "placement": "hreflang-configuration-and-validation",
+    "label": "Explore the cases",
+    "play": {
+      "type": "switch",
+      "heading": "Trace the wrong country page",
+      "prompt": "Searchers in Australia keep landing on the Philippine service page. Inspect three possible clues in the regional setup and see which change each one calls for.",
+      "cases": [
+        {
+          "label": "Canonical",
+          "evidence": "The Australian page declares /ph/repairs/ as its canonical URL.",
+          "verdict": "Conflicting page signals",
+          "why": "If the two services have distinct local prices and terms, point each canonical at its own regional URL. Check Google’s selected canonical afterwards."
+        },
+        {
+          "label": "Return link",
+          "evidence": "The Philippine page names its Australian alternate. The Australian page lists only itself.",
+          "verdict": "Missing return link",
+          "why": "Give both pages matching hreflang sets, including themselves. The Australian page needs to point back to its Philippine counterpart."
+        },
+        {
+          "label": "Destination",
+          "evidence": "Every Philippine service page lists /au/ as its Australian equivalent.",
+          "verdict": "The wrong match",
+          "why": "The homepage cannot stand in for every service. Pair equivalent pages and leave out a regional alternate where none exists."
+        }
+      ],
+      "article": 36
+    }
+  },
+  "how-long-seo-takes-when-the-site-has-low-authority": {
+    "deck": "A new site may get indexed within weeks and still wait months for competitive rankings. What should be happening in between?",
+    "topic": "SEO strategy",
+    "insight": "Check whether Google finds and indexes your priority pages before judging early ranking progress.",
+    "why": "Links from established sites take time to earn. Meanwhile, clear internal links can help Google discover service pages on a young domain.",
+    "rank": 41,
+    "minutes": 13,
+    "ending": "Has Low Authority",
+    "placement": "referring-domains-are-the-slow-variable",
+    "label": "Put it in order",
+    "play": {
+      "type": "sequence",
+      "heading": "Spend the first three mornings wisely",
+      "prompt": "A new site has one service page. A staging rule blocks indexing, the page never explains pricing and a trade association wants a useful resource to share. What comes first?",
+      "steps": [
+        {
+          "label": "Clear and verify the indexing block",
+          "why": "Remove the staging rule from the public page and confirm Google can fetch an indexable version."
+        },
+        {
+          "label": "Add a worked pricing example",
+          "why": "The accessible page now needs an answer worth sharing with people who are weighing up suppliers."
+        },
+        {
+          "label": "Send the finished guide to the association",
+          "why": "A relevant publisher can judge the real resource and decide whether it deserves a link."
+        }
+      ],
+      "article": 37
+    }
+  },
+  "how-much-does-seo-cost-in-the-philippines-in-2026": {
+    "deck": "Two agencies can quote the same monthly fee and deliver very different amounts of work. What does each quote actually cover?",
+    "topic": "SEO pricing",
+    "insight": "Ask which pages the fee covers and who will put the recommended changes live.",
+    "why": "The four price bands give you a starting budget. A written scope shows how much of the audit, implementation, content and reporting that budget buys.",
+    "rank": 3,
+    "minutes": 15,
+    "ending": "in 2026",
+    "placement": "what-the-four-market-bands-usually-cover",
+    "label": "Budget explorer",
+    "play": {
+      "type": "budget",
+      "heading": "What could the monthly fee cover?",
+      "prompt": "Move the monthly budget to compare the four broad ranges in this article. These figures illustrate typical fees.",
+      "article": 38
+    }
+  },
+  "how-to-choose-an-seo-agency-in-the-philippines": {
+    "deck": "Before you sign a retainer, ask the agency to walk you through one real change from diagnosis to publication.",
+    "topic": "SEO strategy",
+    "insight": "Ask who owns implementation, what evidence you will see and what you keep if you leave.",
+    "why": "A named lead should be able to explain the affected URLs, show a dated comparison in Search Console and describe how the team verified the fix.",
+    "rank": 42,
+    "minutes": 12,
+    "ending": "in the Philippines",
+    "placement": "scope-that-names-urls-and-work",
+    "label": "Before and after",
+    "play": {
+      "type": "rewrite",
+      "heading": "Put a proposal to the handover test",
+      "prompt": "Imagine the person who sold you the project leaves tomorrow. Could the next person tell which work was promised and who would publish it?",
+      "before": {
+        "sample": "Monthly technical optimisation, content enhancements and a comprehensive performance report.",
+        "why": "The scope gives no URL, owner or way to tell whether a change ever reached the public site."
+      },
+      "after": {
+        "sample": "In May, Mia will fix duplicate titles on /repairs/ and /servicing/. Your developer will deploy them. Mia will verify both live URLs and log the changes.",
+        "why": "A replacement lead could locate the pages, chase the right person and check the record against the live output."
+      },
+      "article": 39
+    }
+  },
+  "how-to-compare-search-console-with-a-rank-tracker": {
+    "deck": "A tracker says your page has disappeared. Search Console still shows impressions for the same query. Both reports can be right.",
+    "topic": "Search data",
+    "insight": "Match the query, country, device, dates and landing page before comparing positions.",
+    "why": "A tracker captures a specific search at a particular moment. Search Console averages position across the impressions recorded within your filters.",
+    "rank": 43,
+    "minutes": 10,
+    "ending": "With a Rank Tracker",
+    "placement": "read-the-search-console-view-before-reading-the-position",
+    "label": "Explore the cases",
+    "play": {
+      "type": "switch",
+      "heading": "Watch a ranking fall without moving",
+      "prompt": "A rank tracker keeps reporting position 3 for one phrase. Search Console’s page average falls. Switch views to uncover the arithmetic behind both readings.",
+      "cases": [
+        {
+          "label": "Original phrase",
+          "evidence": "100 impressions at position 3 in both months.",
+          "verdict": "The phrase held steady",
+          "why": "The tracker follows this one phrase. Filter Search Console to that query and page to see the same stable pattern in this example."
+        },
+        {
+          "label": "New phrase",
+          "evidence": "This month adds 100 impressions at position 15 for a second phrase.",
+          "verdict": "More searches see the page",
+          "why": "The new phrase sits outside the tracker’s list. It contributes a second set of impressions to the page report."
+        },
+        {
+          "label": "Whole page",
+          "evidence": "Last month averaged 3. This month averages 9 across 200 impressions.",
+          "verdict": "The mix changed",
+          "why": "Both phrases have equal impressions, so positions 3 and 15 average to 9. The original phrase lost no ground."
+        }
+      ],
+      "article": 40
+    }
+  },
+  "how-to-keep-an-seo-change-log-for-ranking-changes": {
+    "deck": "A rewrite gets approved on Monday, deployed on Wednesday and spotted on Friday. Which date belongs beside the ranking chart?",
+    "topic": "Search data",
+    "insight": "Log the time a change went live and keep evidence from the public URL.",
+    "why": "A dated copy of the previous page, the exact edit and a Search Console baseline give you something reliable to compare when rankings move.",
+    "rank": 13,
+    "minutes": 10,
+    "ending": "for Ranking Changes",
+    "placement": "record-enough-detail-to-reconstruct-the-change",
+    "label": "Before and after",
+    "play": {
+      "type": "rewrite",
+      "heading": "Leave a trail for future you",
+      "prompt": "Clicks fell after a title change. You have one line in the release log and five minutes to decide what to compare. Which details make that possible?",
+      "before": {
+        "sample": "Updated the repairs page last week. Check rankings later.",
+        "why": "You cannot recover the old wording or tell when visitors first saw the new title."
+      },
+      "after": {
+        "sample": "8 May, 10am PHT · Ana · /repairs/ · “Repairs” became “Laptop Repairs in Cebu” · Live HTML saved · Compare Philippine mobile clicks for 1–7 and 9–15 May.",
+        "why": "This gives you a specific change, owner, evidence and repeatable comparison. The dates alone still cannot prove what caused the drop."
+      },
+      "article": 41
+    }
+  },
+  "how-to-rank-on-google-in-the-philippines": {
+    "deck": "A repair shop in Cebu and a supplier with nationwide delivery need different kinds of visibility. Start with how their customers search.",
+    "topic": "SEO strategy",
+    "insight": "Decide whether customers need a nearby business on Maps or a page explaining a service.",
+    "why": "The area you genuinely serve shapes the listings you maintain, the wording on your pages and the searches worth measuring.",
+    "rank": 23,
+    "minutes": 10,
+    "ending": "the Philippines",
+    "placement": "decide-which-google-you-mean",
+    "label": "You decide",
+    "play": {
+      "type": "choice",
+      "heading": "Which Google result needs attention?",
+      "prompt": "A Parañaque contractor’s service page ranks well in ordinary results. Nearby customers tap Directions on competitors’ listings and never see the contractor among the map results. Where would you start?",
+      "options": [
+        {
+          "label": "Expand the service page introduction",
+          "correct": false,
+          "feedback": "The page already appears in ordinary search. Start by investigating the separate surface where nearby customers choose a business."
+        },
+        {
+          "label": "Bid on the business name",
+          "correct": false,
+          "feedback": "A branded ad would target people who already know the contractor. It would leave the local map visibility question unanswered."
+        },
+        {
+          "label": "Inspect the Business Profile and local results",
+          "correct": true,
+          "feedback": "Check the category, location details and linked page. Repeat the same local query from nearby points to see how distance changes the results."
+        }
+      ],
+      "article": 42
+    }
+  },
+  "how-to-read-a-ranking-drop-in-search-console": {
+    "deck": "The chart turns down on Monday. Before rewriting a page, find out which searches, devices and URLs account for the loss.",
+    "topic": "Search data",
+    "insight": "Separate falling clicks from falling impressions and check whether average position moved too.",
+    "why": "A seasonal dip in demand and a technical fault can produce similar graphs. Comparing affected pages with stable ones helps narrow the investigation.",
+    "rank": 0,
+    "minutes": 15,
+    "ending": "Search Console",
+    "placement": "when-clicks-impressions-and-position-disagree",
+    "label": "Chart explorer",
+    "play": {
+      "type": "chart",
+      "heading": "What really fell on Monday?",
+      "prompt": "Search clicks have dropped. Switch metrics to find the clue that changes what you investigate first.",
+      "article": 43
+    }
+  },
+  "how-to-verify-an-seo-fix-on-a-live-website": {
+    "deck": "The developer has closed the ticket. Now open the exact page a customer sees and check what actually changed.",
+    "topic": "Technical SEO",
+    "insight": "Check the live response, test the enquiry path and inspect another page using the same template.",
+    "why": "A shared template can fix one URL while breaking another. Search Console’s live test then helps confirm what Google can fetch.",
+    "rank": 20,
+    "minutes": 10,
+    "ending": "on a Live Website",
+    "placement": "check-the-output-that-carries-the-fix",
+    "label": "Explore the cases",
+    "play": {
+      "type": "switch",
+      "heading": "Follow the old booking link",
+      "prompt": "The developer promised a single permanent redirect from /book/ to /appointments/. Open each response trace and decide whether you would sign off the redirect.",
+      "cases": [
+        {
+          "label": "Test A",
+          "evidence": "GET /appointments/ → 200",
+          "verdict": "Only the destination passed",
+          "why": "The new page loads, but nobody tested the old link. Start at /book/ to find out what happens to returning visitors."
+        },
+        {
+          "label": "Test B",
+          "evidence": "GET /book/ → 301 /booking/ → 301 /appointments/ → 200",
+          "verdict": "One hop too many",
+          "why": "The address bar ends in the right place. The response trace exposes an extra redirect through /booking/ that the release was supposed to remove."
+        },
+        {
+          "label": "Test C",
+          "evidence": "GET /book/ → 301 /appointments/ → 200",
+          "verdict": "Redirect verified",
+          "why": "The original link reaches the intended destination in one permanent hop. Now check that the appointment form still works before closing the wider release."
+        }
+      ],
+      "article": 44
+    }
+  },
+  "keyword-cannibalization-diagnosis-identification-resolution-and-prevention": {
+    "deck": "Two pages can mention the same phrase without competing. Trouble starts when Google keeps sending customers to the wrong one.",
+    "topic": "Content",
+    "insight": "Follow one query across landing pages in Search Console and look for repeated switching.",
+    "why": "If both pages answer the same need, combining them may help. Distinct buyer questions can justify keeping both and clarifying their roles.",
+    "rank": 17,
+    "minutes": 20,
+    "ending": "and Prevention",
+    "placement": "the-symptoms-that-actually-signal-harm",
+    "label": "You decide",
+    "play": {
+      "type": "choice",
+      "heading": "Which pair is competing with itself?",
+      "prompt": "Three pairs of pages mention laptop repair. You have time to investigate just one pair for harmful overlap. Which has the strongest evidence?",
+      "options": [
+        {
+          "label": "Two booking pages keep swapping positions",
+          "correct": true,
+          "feedback": "They serve the same buyer and repeatedly exchange places. Check the query and page history for lost clicks or bookings before choosing a page to keep."
+        },
+        {
+          "label": "A price guide and a booking page",
+          "correct": false,
+          "feedback": "Someone researching costs can need a different page from someone ready to book. Check their actual queries before combining them."
+        },
+        {
+          "label": "Separate Cebu and Davao branch pages",
+          "correct": false,
+          "feedback": "Real branches can answer different local searches with the same service wording. Look for the wrong branch winning a city query before intervening."
+        }
+      ],
+      "article": 45
+    }
+  },
+  "keyword-density-in-2026-dead-metric-or-misunderstood-signal": {
+    "deck": "An editor wants another twelve mentions of a keyword. Would any of them make the page more useful to the reader?",
+    "topic": "Content",
+    "insight": "Name the subject early, answer the related questions and read the draft aloud for repetition.",
+    "why": "A keyword percentage cannot tell you whether a page covers what the reader came to learn or repeats the same point unnecessarily.",
+    "rank": 19,
+    "minutes": 11,
+    "ending": "misunderstood signal?",
+    "placement": "the-problem-with-fixed-density-targets",
+    "label": "Before and after",
+    "play": {
+      "type": "rewrite",
+      "heading": "Make every mention earn its place",
+      "prompt": "A customer wants to know if someone can collect a broken laptop today. Read each opening aloud. Which version would save them a phone call?",
+      "before": {
+        "sample": "Our Cebu laptop repair team offers Cebu laptop repair for anyone who needs reliable Cebu laptop repair.",
+        "why": "Three repetitions use up the first sentence without answering where the team collects or when to book."
+      },
+      "after": {
+        "sample": "Need laptop repair in Cebu City? Book by 11am for same-day collection in Lahug or Banilad.",
+        "why": "The service and city appear naturally. The spare words now answer two buying questions about timing and coverage."
+      },
+      "article": 46
+    }
+  },
+  "local-seo-for-restaurants-and-clinics-in-the-philippines": {
+    "deck": "A diner wants a table tonight. A parent needs a clinic nearby. Both need accurate opening hours and a clear way to book.",
+    "topic": "Local SEO",
+    "insight": "Follow the route from the Maps listing to a confirmed reservation or appointment.",
+    "why": "Check the map pin, opening hours and phone number against the website, then try the booking process from a phone.",
+    "rank": 44,
+    "minutes": 9,
+    "ending": "in the Philippines",
+    "placement": "maps-and-the-profile-come-before-the-blog",
+    "label": "You decide",
+    "play": {
+      "type": "choice",
+      "heading": "Find the leak between Maps and dinner",
+      "prompt": "A restaurant gets plenty of taps from Maps. On a phone, the booking link opens a PDF menu with a number printed at the bottom. What would you change first?",
+      "options": [
+        {
+          "label": "Photograph the remaining menu items",
+          "correct": false,
+          "feedback": "Useful photos can help people choose a dish. The people in this example already tapped to reserve a table."
+        },
+        {
+          "label": "Send booking taps to a reservation page",
+          "correct": true,
+          "feedback": "Link to the correct branch, show today’s hours and test a reservation on a phone. Count successful bookings alongside taps."
+        },
+        {
+          "label": "Publish a neighbourhood dining guide",
+          "correct": false,
+          "feedback": "More discovery would send extra diners into the same dead end. Walk through the existing reservation journey first."
+        }
+      ],
+      "article": 47
+    }
+  },
+  "long-tail-keyword-strategy-beyond-search-volume-metrics": {
+    "deck": "A question that comes up on every sales call may show no search volume. That alone is a poor reason to ignore it.",
+    "topic": "Content",
+    "insight": "Collect precise buyer questions from sales calls, support tickets and your own site search.",
+    "why": "Group questions that lead to the same decision. One useful page can cover several variations without creating a separate URL for each.",
+    "rank": 45,
+    "minutes": 17,
+    "ending": "Search Volume Metrics",
+    "placement": "the-best-longtail-opportunities-hide-in-sources-most-teams-ignore",
+    "label": "Explore the cases",
+    "play": {
+      "type": "switch",
+      "heading": "Give three zero-volume queries a home",
+      "prompt": "A printer offers short-run packaging in Cebu. A keyword tool shows zero searches for three phrases. Inspect each one alongside what the sales team knows.",
+      "cases": [
+        {
+          "label": "New service",
+          "evidence": "“Food-safe takeaway sleeves Cebu” appears in six quotes. The printer makes them but has no page.",
+          "verdict": "Build a dedicated page",
+          "why": "Buyers repeatedly ask for a product the business can supply. Explain materials, minimum quantities and the quote process using evidence from those conversations."
+        },
+        {
+          "label": "Existing product",
+          "evidence": "“Minimum order for 100 custom boxes” keeps coming up. The box page omits quantities.",
+          "verdict": "Improve the existing page",
+          "why": "The buyer has already chosen the product. Add the minimum order and a worked example where that buyer is making the decision."
+        },
+        {
+          "label": "Wrong audience",
+          "evidence": "“Free box template for school projects” appears in site search. The printer sells finished packaging only.",
+          "verdict": "Skip this one",
+          "why": "There is genuine interest, but the requested download would serve a different audience from the one buying print runs."
+        }
+      ],
+      "article": 48
+    }
+  },
+  "measuring-seo-by-enquiries-not-traffic": {
+    "deck": "Organic traffic climbed, yet the sales inbox looks exactly the same. Can you trace an enquiry back to the page that earned it?",
+    "topic": "Search data",
+    "insight": "Agree what qualifies as an enquiry and connect genuine calls and submissions to landing pages.",
+    "why": "Tapping a phone number shows intent. Checking which calls connected and what customers asked for gives sales a more useful measure of search performance.",
+    "rank": 2,
+    "minutes": 12,
+    "ending": "Not Traffic",
+    "placement": "traffic-that-never-reaches-a-form",
+    "label": "Enquiry simulator",
+    "play": {
+      "type": "leads",
+      "heading": "Can fewer visits win more work?",
+      "prompt": "Last month, 2,000 visits brought in 20 enquiries. Change this month’s traffic and enquiry rate to see which month wins.",
+      "article": 49
+    }
+  },
+  "multi-location-local-seo-without-doorway-pages": {
+    "deck": "Take the city name off a location page. Could a customer still tell which branch they were about to call?",
+    "topic": "Local SEO",
+    "insight": "Give each branch a page that answers questions only its own team can answer.",
+    "why": "Opening hours, staff photos and services available at that address give customers a reason to choose one branch over another.",
+    "rank": 46,
+    "minutes": 12,
+    "ending": "Doorway Pages",
+    "placement": "unique-location-pages-that-survive-if-the-others-vanish",
+    "label": "Before and after",
+    "play": {
+      "type": "rewrite",
+      "heading": "Could a customer recognise this branch?",
+      "prompt": "Cover the city name in each example. See whether a customer could still tell which branch to choose and how to get there.",
+      "before": {
+        "sample": "Our Cebu branch provides quality repairs throughout Cebu. Contact our national team to learn about our Cebu services.",
+        "why": "Swap in another city and the whole paragraph still works. Customers have to contact head office for even the simplest detail."
+      },
+      "after": {
+        "sample": "Our Cebu counter sits beside the west lift on level two. Bring laptops here on Saturdays until 4pm. Book a slot with the branch technician.",
+        "why": "A landmark, a service window and a local booking route give the branch a purpose. Confirm all three with staff before publishing."
+      },
+      "article": 50
+    }
+  },
+  "nap-consistency-for-philippine-businesses": {
+    "deck": "Your shop sign, Facebook page and Google listing each give a different phone number. Which one reaches the counter?",
+    "topic": "Local SEO",
+    "insight": "Agree one version of the business name, address and phone number before updating listings.",
+    "why": "Start with the website, Google Business Profile and Facebook. Once those records agree, check which old directory entries still send customers elsewhere.",
+    "rank": 47,
+    "minutes": 8,
+    "ending": "Businesses",
+    "placement": "what-has-to-match-and-what-does-not",
+    "label": "Put it in order",
+    "play": {
+      "type": "sequence",
+      "heading": "Untangle a branch move",
+      "prompt": "Maps lists unit 4B, Facebook says 4D and the footer shows an old mobile number. Put the clean-up in order so you can verify what changed.",
+      "steps": [
+        {
+          "label": "Record the live versions side by side",
+          "why": "Keep a dated copy of every name, address and number before someone overwrites the evidence."
+        },
+        {
+          "label": "Have the branch approve one record",
+          "why": "Compare the differences with the sign and unit details, then test the phone number with someone on site."
+        },
+        {
+          "label": "Correct owned listings and chase duplicates",
+          "why": "Publish the approved details on channels you control first, then use them as a reference when requesting directory corrections."
+        }
+      ],
+      "article": 51
+    }
+  },
+  "out-of-stock-product-management-preserving-seo-value-and-user-experience": {
+    "deck": "A supplier expects fresh stock next week. A second product has gone for good. Both say sold out, yet each needs a different page.",
+    "topic": "Ecommerce",
+    "insight": "Keep the original product page live when you expect the item to return.",
+    "why": "Tell shoppers when you expect stock, if you know. Reserve permanent redirects for discontinued products with a genuinely close replacement.",
+    "rank": 48,
+    "minutes": 10,
+    "ending": "and User Experience",
+    "placement": "start-with-a-productstate-decision-not-one-out-of-stock-bucket",
+    "label": "Explore the cases",
+    "play": {
+      "type": "switch",
+      "heading": "Decide the fate of a sold-out kettle",
+      "prompt": "The last orange kettle has sold. Change the warehouse update to see what should happen to the product page.",
+      "cases": [
+        {
+          "label": "Back next week",
+          "evidence": "The supplier confirms a new shipment for Friday. The cream version is still in stock.",
+          "verdict": "Keep the page live",
+          "why": "Show the confirmed return date and offer a restock alert. Make it clear that shoppers can still buy the cream kettle today."
+        },
+        {
+          "label": "New model",
+          "evidence": "The supplier has retired this model. Its direct successor fits the same base and has the same capacity.",
+          "verdict": "Redirect to the successor",
+          "why": "A permanent redirect works because the new kettle meets the same need. Explain the model change and confirm compatibility on the destination page."
+        },
+        {
+          "label": "End of line",
+          "evidence": "The range has been retired. No equivalent kettle exists and the page has no manuals or support information.",
+          "verdict": "Retire the URL",
+          "why": "Return a 404 or 410 and remove the old URL from the sitemap. The error page can still offer a link to browse other kettles."
+        }
+      ],
+      "article": 52
+    }
+  },
+  "outsource-seo-to-the-philippines-vs-hire-in-house": {
+    "deck": "Does your next SEO hire need a seat in weekly engineering meetings, or do you need several specialists for a few hours each?",
+    "topic": "SEO strategy",
+    "insight": "Name the person inside your business who can set priorities and approve changes.",
+    "why": "An outsourced team can cover writing, technical work and reporting. Someone still has to decide which recommendations fit the product and when to release them.",
+    "rank": 16,
+    "minutes": 11,
+    "ending": "vs Hire In-House",
+    "placement": "where-outsourcing-to-the-philippines-wins",
+    "label": "You decide",
+    "play": {
+      "type": "choice",
+      "heading": "Hand over the night shift",
+      "prompt": "Your London team is signing off. A Quezon City team starts before you return, and only your London lead can approve live changes. Which brief makes the best use of the gap?",
+      "options": [
+        {
+          "label": "Publish every redirect the crawl suggests",
+          "feedback": "A crawler can spot a broken link. It cannot decide which replacement page serves the same customer need, and the approver is offline.",
+          "correct": false
+        },
+        {
+          "label": "Map broken links and draft repair tickets",
+          "feedback": "The morning review can start with affected URLs, proposed destinations and evidence. The team has advanced the work without guessing which changes it can publish.",
+          "correct": true
+        },
+        {
+          "label": "Pause all work until London returns",
+          "feedback": "The approval rule applies to publishing. Crawling, gathering examples and mapping internal links can all happen while London sleeps.",
+          "correct": false
+        }
+      ],
+      "article": 53
+    }
+  },
+  "performance-based-seo-in-the-philippines-what-the-contract-must-define": {
+    "deck": "A former customer finds you on Google and sends an enquiry. Would your agency charge for that lead?",
+    "topic": "SEO pricing",
+    "insight": "Ask both sides to calculate the fee independently using the same sample results.",
+    "why": "If the totals differ, settle which leads qualify, which report decides their source and what the starting figures were before you sign.",
+    "rank": 49,
+    "minutes": 9,
+    "ending": "Contract Must Define",
+    "placement": "define-the-outcome-before-discussing-the-fee",
+    "label": "Before and after",
+    "play": {
+      "type": "rewrite",
+      "heading": "Can you calculate the same invoice?",
+      "prompt": "Two new customers send three forms via organic search this month. Both want the agreed service in the target area. Compare the sample payment clauses and work out the fee.",
+      "before": {
+        "sample": "We charge ₱500 for every organic lead.",
+        "why": "One side could bill ₱1,500 for three forms. The other could expect ₱1,000 for two people. The contract leaves both readings open."
+      },
+      "after": {
+        "sample": "Charge ₱500 once per new customer per month for eligible enquiries. Count the first form attributed to organic search under the agreed CRM rules.",
+        "why": "If both qualify under those rules, the fee is ₱1,000. The full agreement still needs to define eligibility, attribution and who resolves disputed records."
+      },
+      "article": 54
+    }
+  },
+  "review-velocity-without-fake-reviews": {
+    "deck": "A steady flow of genuine reviews starts with a small change to the way your team signs off a job.",
+    "topic": "Local SEO",
+    "insight": "Send the same neutral review invitation to every customer after a completed job.",
+    "why": "A direct link makes it easy to respond. Leave the rating and wording to the customer, and keep rewards out of the request.",
+    "rank": 50,
+    "minutes": 8,
+    "ending": "Fake Reviews",
+    "placement": "what-google-does-not-allow",
+    "label": "Before and after",
+    "play": {
+      "type": "rewrite",
+      "heading": "Spot the hidden filter in this text",
+      "prompt": "A repair shop texts customers as soon as they collect their phones. Read each version as someone whose repair took a week longer than promised.",
+      "before": {
+        "sample": "Happy with the repair? Give us five stars on Google. If anything went wrong, please message the shop instead.",
+        "why": "Only happy customers get a clear invitation to review. The wording steers everyone else away from leaving their public feedback."
+      },
+      "after": {
+        "sample": "Thanks for using our repair service. If you’d like to share how it went, here’s our Google review link. You can also reply here for help.",
+        "why": "Every customer receives the same invitation and can choose their rating. Help remains available whatever they decide to share publicly."
+      },
+      "article": 55
+    }
+  },
+  "robots-txt-mistakes-that-block-google": {
+    "deck": "A staging rule can survive a careful redesign and stop Google crawling the entire site. The live file reveals what slipped through.",
+    "topic": "Technical SEO",
+    "insight": "Check that Google can crawl a page before relying on its noindex instruction.",
+    "why": "A robots.txt block can prevent Google from reading that instruction. Test a real URL against the rules on the public host.",
+    "rank": 51,
+    "minutes": 10,
+    "ending": "Block Google",
+    "placement": "sitewide-disallow-left-on-production",
+    "label": "Explore the cases",
+    "play": {
+      "type": "switch",
+      "heading": "Test the slash that changes everything",
+      "prompt": "A shop wants to block the /sale/ directory while keeping /sales-training/ crawlable. Try each rule on those two paths, assuming no other rules apply.",
+      "cases": [
+        {
+          "label": "Bare prefix",
+          "evidence": "Disallow: /sale",
+          "verdict": "Both paths blocked",
+          "why": "Both paths start with the same five characters. The crawler sees a matching prefix even when the next character is the s in sales."
+        },
+        {
+          "label": "Directory",
+          "evidence": "Disallow: /sale/",
+          "verdict": "Only the sale directory",
+          "why": "The slash sets a boundary. The rule catches /sale/shoes/ too, while /sales-training/ stays open to crawling."
+        },
+        {
+          "label": "Exact match",
+          "evidence": "Disallow: /sale/$",
+          "verdict": "Only the directory landing page",
+          "why": "The dollar sign matches the end of the path. Google can still crawl /sale/shoes/, which defeats the aim of blocking the whole directory."
+        }
+      ],
+      "article": 56
+    }
+  },
+  "schema-markup-implementation-beyond-basic-structured-data": {
+    "deck": "Your website names the publisher, identifies the author and groups product variants. Does the underlying markup show how those details fit together?",
+    "topic": "Technical SEO",
+    "insight": "Connect the people, organisations and products in your markup to facts visible on the page.",
+    "why": "A template change can leave old details in the structured data. Compare the rendered page with its markup after each release.",
+    "rank": 52,
+    "minutes": 15,
+    "ending": "Basic Structured Data",
+    "placement": "what-search-engines-actually-use-structured-data-for",
+    "label": "Put it in order",
+    "play": {
+      "type": "sequence",
+      "heading": "Catch a price mismatch before launch",
+      "prompt": "A product page displays ₱950 while its structured data says ₱750. Put the repair and release checks in order.",
+      "steps": [
+        {
+          "label": "Confirm the actual selling price",
+          "why": "Both numbers look plausible, so first establish which price customers should see and pay."
+        },
+        {
+          "label": "Connect both outputs and validate the template",
+          "why": "Use the same verified price field for the page and the markup, then compare the two in a test render before deployment."
+        },
+        {
+          "label": "Release and sample live product pages",
+          "why": "Check several products in production to catch stale prices or variants that followed a different template path."
+        }
+      ],
+      "article": 57
+    }
+  },
+  "search-intent-classification-aligning-content-strategy-with-user-behaviour": {
+    "deck": "A shopper searching for the best running shoes may still be deciding what matters. What would help them choose?",
+    "topic": "Content",
+    "insight": "Look at the pages already ranking before you decide what to write.",
+    "why": "A results page full of comparisons suggests readers still need help weighing options. A guide can explain trade-offs before offering a purchase link.",
+    "rank": 53,
+    "minutes": 20,
+    "ending": "with User Behaviour",
+    "placement": "the-intent-taxonomy-that-still-works",
+    "label": "Explore the cases",
+    "play": {
+      "type": "switch",
+      "heading": "Follow one runner through three searches",
+      "prompt": "The product stays the same. Switch between searches to see when a guide, a comparison or a shop page earns the click.",
+      "cases": [
+        {
+          "label": "Learn",
+          "evidence": "How do I know if my running shoes are worn out?",
+          "verdict": "Show the warning signs",
+          "why": "Help the runner inspect the sole and cushioning. They are still deciding whether they need a replacement."
+        },
+        {
+          "label": "Compare",
+          "evidence": "Best running shoes for wide feet under ₱5,000",
+          "verdict": "Narrow the shortlist",
+          "why": "Compare suitable models by width, fit and price. Show the trade-offs so the runner can rule out the wrong pair."
+        },
+        {
+          "label": "Buy",
+          "evidence": "Buy wide running shoes size 9 Cebu delivery",
+          "verdict": "Show what can ship",
+          "why": "Make width, size, available stock and delivery terms easy to check. Each extra click delays a purchase the runner is ready to make."
+        }
+      ],
+      "article": 58
+    }
+  },
+  "semantic-keywords-and-lsi-integration-a-surgical-approach-to-content": {
+    "deck": "A service page can contain every related phrase in a keyword report and still leave a buyer with unanswered questions.",
+    "topic": "Content",
+    "insight": "Turn questions from customers into sections that explain how the service works.",
+    "why": "Check the language buyers use against the search results. A missing explanation gives you a stronger reason to edit than a missing synonym.",
+    "rank": 54,
+    "minutes": 16,
+    "ending": "Approach to Content",
+    "placement": "why-the-semantic-keyword-checklist-approach-fails",
+    "label": "Before and after",
+    "play": {
+      "type": "rewrite",
+      "heading": "Trade a keyword list for an answer",
+      "prompt": "A shopper wants to know whether a sofa will fit through the front door. Which product description helps them decide?",
+      "before": {
+        "sample": "Our compact modular sofas offer space-saving seating, flexible furniture layouts and stylish solutions for small living rooms.",
+        "why": "The vocabulary fits the topic. The shopper still has to call to find out how the sofa arrives."
+      },
+      "after": {
+        "sample": "The sofa arrives in two boxes. The widest is 74 cm across. Measure the clear doorway with the door open and check tight turns along the delivery route.",
+        "why": "A verified box measurement gives the reader something to compare with their doorway. Ask the supplier for that figure before writing the page."
+      },
+      "article": 59
+    }
+  },
+  "seo-consultant-vs-agency-in-the-philippines": {
+    "deck": "Who will write the copy, change the website and check the result? Those answers narrow the choice of SEO provider surprisingly quickly.",
+    "topic": "SEO strategy",
+    "insight": "List the work due in the next 90 days and assign each job an owner.",
+    "why": "A consultant can diagnose the problem, a freelancer can tackle a defined task and an agency can coordinate several specialists through delivery.",
+    "rank": 55,
+    "minutes": 15,
+    "ending": "in the Philippines",
+    "placement": "name-the-work-before-you-name-the-hire",
+    "label": "You decide",
+    "play": {
+      "type": "choice",
+      "heading": "Fill the missing seat on the team",
+      "prompt": "Your developer and writer have time next month. Neither knows why enquiries fell after a redesign. You need a diagnosis and a ranked plan they can implement. Who best fits that brief?",
+      "options": [
+        {
+          "label": "A freelancer to rewrite ten pages",
+          "feedback": "You have chosen the remedy before finding the cause. A broken form or a lost redirect could make those rewrites irrelevant.",
+          "correct": false
+        },
+        {
+          "label": "An agency to run monthly production",
+          "feedback": "That buys delivery capacity your team already has. It becomes useful if the investigation reveals more work than the team can handle.",
+          "correct": false
+        },
+        {
+          "label": "A consultant to investigate and brief",
+          "feedback": "Ask for evidence, priorities and a way to verify each fix. Your developer and writer can then own the implementation.",
+          "correct": true
+        }
+      ],
+      "article": 60
+    }
+  },
+  "seo-for-accounting-firms-in-the-philippines": {
+    "deck": "A shop owner looking for a bookkeeper and a finance manager preparing for an audit need different reasons to call your firm.",
+    "topic": "SEO strategy",
+    "insight": "Give each service its own page and name the qualified people who deliver it.",
+    "why": "A prospect can then judge whether the firm handles their type of work and share the right details in their first enquiry.",
+    "rank": 56,
+    "minutes": 11,
+    "ending": "in the Philippines",
+    "placement": "give-each-substantial-service-a-clear-home",
+    "label": "Before and after",
+    "play": {
+      "type": "rewrite",
+      "heading": "Would this firm take your backlog?",
+      "prompt": "You run a shop in Pasig and have six months of unposted transactions. Compare two opening paragraphs from a sample bookkeeping page.",
+      "before": {
+        "sample": "We offer comprehensive accounting solutions for businesses across the Philippines. Get in touch for personalised support.",
+        "why": "The page gives you no way to distinguish a catch-up project from an ongoing monthly service."
+      },
+      "after": {
+        "sample": "Behind on your books? We handle one-off bookkeeping backlogs for Pasig retailers. Tell us how many months are missing and roughly how many transactions you process each month.",
+        "why": "The page names the job, the customer and the first two details the firm needs to judge whether it can help."
+      },
+      "article": 61
+    }
+  },
+  "seo-for-bpo-firms-in-the-philippines": {
+    "deck": "Organic traffic is climbing, but every new enquiry lands in recruitment. What would an overseas buyer find on your BPO website?",
+    "topic": "SEO strategy",
+    "insight": "Report sales enquiries from service pages separately from applications through the careers section.",
+    "why": "A surge in searches for shifts or salaries can hide weak visibility for the outsourcing services your sales team wants to sell.",
+    "rank": 57,
+    "minutes": 8,
+    "ending": "the Philippines",
+    "placement": "name-the-buyer-query-before-you-name-the-keyword-tool",
+    "label": "You decide",
+    "play": {
+      "type": "choice",
+      "heading": "Which BPO page earned its budget?",
+      "prompt": "A BPO wants more overseas sales opportunities. Each of these pages attracted organic visitors last month. Which result gives the strongest reason to expand a page for buyers?",
+      "options": [
+        {
+          "label": "Helpdesk page, three qualified proposal requests",
+          "feedback": "Sales confirmed each request came from a suitable prospect. Check which searches and markets brought those buyers in.",
+          "correct": true
+        },
+        {
+          "label": "Careers page, 800 completed applications",
+          "feedback": "A strong recruitment result can dominate a combined dashboard. Keep it in the hiring report so it cannot disguise a quiet sales month.",
+          "correct": false
+        },
+        {
+          "label": "Contact page, 70 unclassified form submissions",
+          "feedback": "Those forms could include suppliers, applicants and existing customers. Separate them by purpose before counting new sales opportunities.",
+          "correct": false
+        }
+      ],
+      "article": 62
+    }
+  },
+  "seo-for-cebu-businesses-without-a-fake-office": {
+    "deck": "A team in Quezon City can run a Cebu campaign. What matters on Maps is where your business actually serves customers.",
+    "topic": "Local SEO",
+    "insight": "Build your local pages around places where your business can fulfil the work.",
+    "why": "If your team travels to customers in Mandaue, explain that coverage and show evidence of local work. There’s no need to invent a branch.",
+    "rank": 58,
+    "minutes": 11,
+    "ending": "Without a Fake Office",
+    "placement": "why-a-fake-branch-is-a-bad-strategy",
+    "label": "You decide",
+    "play": {
+      "type": "choice",
+      "heading": "Where would you put the pin?",
+      "prompt": "A Cebu City contractor travels to Toledo for installations. Customers never visit the contractor’s base. A Quezon City agency manages the site. What should the listing show?",
+      "options": [
+        {
+          "label": "The agency’s staffed Quezon City office",
+          "feedback": "The agency handles marketing. Its address tells a customer nothing about where the installation team works.",
+          "correct": false
+        },
+        {
+          "label": "The contractor’s real service area",
+          "feedback": "Hide the base address and describe the places the contractor actually serves. A Toledo project example can show customers what the team does there.",
+          "correct": true
+        },
+        {
+          "label": "A second branch at a Toledo mailbox",
+          "feedback": "A completed job proves coverage. A mailbox cannot receive installation customers or establish a genuine staffed branch.",
+          "correct": false
+        }
+      ],
+      "article": 63
+    }
+  },
+  "seo-for-real-estate-businesses-in-the-philippines": {
+    "deck": "Someone comparing condos across a city needs a shortlist. Someone searching for a named development needs the facts about that project.",
+    "topic": "SEO strategy",
+    "insight": "Keep lasting development details separate from the changing availability of individual units.",
+    "why": "Give buyers a page where they can research the project, then link to current listings that a named team member keeps up to date.",
+    "rank": 59,
+    "minutes": 10,
+    "ending": "in the Philippines",
+    "placement": "give-each-page-a-distinct-role",
+    "label": "Explore the cases",
+    "play": {
+      "type": "switch",
+      "heading": "Find a home for each search",
+      "prompt": "Three people are interested in the same Quezon City condo market. Change the search to see which page each person needs first.",
+      "cases": [
+        {
+          "label": "Browse",
+          "evidence": "Two-bedroom condos for sale in Quezon City",
+          "verdict": "A location listing page",
+          "why": "Show available properties with enough detail to compare price, floor area and neighbourhood. One building would narrow the choice too soon."
+        },
+        {
+          "label": "Inspect",
+          "evidence": "Does the development I shortlisted have visitor parking?",
+          "verdict": "A development page",
+          "why": "Keep verified building amenities and policies together. A single unit changing hands should leave these details easy to find."
+        },
+        {
+          "label": "Sell",
+          "evidence": "Who can help me sell my Quezon City condo?",
+          "verdict": "A seller service page",
+          "why": "Introduce the agent, explain which properties they represent and show what happens after an owner asks for a valuation."
+        }
+      ],
+      "article": 64
+    }
+  },
+  "seo-for-small-businesses-in-the-philippines": {
+    "deck": "A customer finds you on Maps, opens your service page and tries to call. How much of that journey works on a phone?",
+    "topic": "Local SEO",
+    "insight": "Test the route from your Google Business Profile to a real enquiry.",
+    "why": "Confirm the listing is accurate, the page names the job and area, and the phone number works with a tap. Then check call tracking.",
+    "rank": 60,
+    "minutes": 8,
+    "ending": "in the Philippines",
+    "placement": "local-visibility-before-national-ambition",
+    "label": "You decide",
+    "play": {
+      "type": "choice",
+      "heading": "Spend the shop’s last spare hour",
+      "prompt": "A repair shop gets map views on Saturdays but very few calls. Its Google profile says closed on Saturdays, even though the shop opens at nine. What should the owner do first?",
+      "options": [
+        {
+          "label": "Publish a Saturday repair guide",
+          "feedback": "A guide might help future customers, but today’s caller is deciding whether anyone will pick up the phone.",
+          "correct": false
+        },
+        {
+          "label": "Target a nationwide repair keyword",
+          "feedback": "A wider audience adds enquiries the shop may be unable to serve. It also leaves local customers looking at the wrong hours.",
+          "correct": false
+        },
+        {
+          "label": "Correct the hours and test the call",
+          "feedback": "Confirm the hours match the website, then tap the number on a phone. Compare calls on the next few Saturdays to see what changed.",
+          "correct": true
+        }
+      ],
+      "article": 65
+    }
+  },
+  "service-area-business-vs-storefront-on-google-maps": {
+    "deck": "Where do you meet customers? A bakery, a mobile plumber and a clinic offering home visits need different settings on Google Maps.",
+    "topic": "Local SEO",
+    "insight": "Choose the listing type according to where customers meet your team in person.",
+    "why": "A staffed shop with permanent signage can welcome visitors. A business that only travels to customers should hide its address. Hybrid businesses do both.",
+    "rank": 61,
+    "minutes": 9,
+    "ending": "on Google Maps",
+    "placement": "the-three-types-google-describes",
+    "label": "Explore the cases",
+    "play": {
+      "type": "switch",
+      "heading": "Follow the customer, then choose the listing",
+      "prompt": "Imagine three ways to run the same bicycle repair business. Where does the mechanic meet customers in each version?",
+      "cases": [
+        {
+          "label": "Workshop only",
+          "evidence": "Customers bring bikes to a signed, staffed workshop during opening hours. The mechanic stays on site.",
+          "verdict": "A storefront business",
+          "why": "Show the workshop address and the hours customers can bring in their bikes."
+        },
+        {
+          "label": "Mobile mechanic",
+          "evidence": "The mechanic keeps tools at home and rides out to every repair. Nobody drops bikes off there.",
+          "verdict": "Service-area business",
+          "why": "Hide the residential address from the public profile and list the places the mechanic actually travels to."
+        },
+        {
+          "label": "Both",
+          "evidence": "A staffed workshop accepts drop-offs during posted hours while a second mechanic handles home visits.",
+          "verdict": "A hybrid business",
+          "why": "Customers can use either route. Show the workshop address and add the service areas covered by the mobile mechanic."
+        }
+      ],
+      "article": 66
+    }
+  },
+  "shopify-seo-vs-woocommerce-seo": {
+    "deck": "Tick a colour and a size on a collection page. The URLs that appear tell you a lot about maintaining that store.",
+    "topic": "Ecommerce",
+    "insight": "Compare how each platform handles filters and who will maintain those rules.",
+    "why": "Shopify manages more of the underlying technology. WooCommerce gives developers more control over URLs, alongside responsibility for speed, plugins and duplicate pages.",
+    "rank": 62,
+    "minutes": 10,
+    "ending": "SEO",
+    "placement": "the-crawl-is-the-real-comparison",
+    "label": "Put it in order",
+    "play": {
+      "type": "sequence",
+      "heading": "Move a shop without losing its links",
+      "prompt": "Your Shopify store is moving to WooCommerce. Old product links still bring buyers from search. Put the handover in order before access to the old shop expires.",
+      "steps": [
+        {
+          "label": "Export live URLs and existing redirects",
+          "why": "Redirects held in a Shopify app can disappear with the old store, so capture them while you still have access."
+        },
+        {
+          "label": "Map each old page to its replacement",
+          "why": "Use the exported list and the final WooCommerce permalinks to pair each product or collection with its closest equivalent."
+        },
+        {
+          "label": "Launch the redirects and test old links",
+          "why": "Request the old URLs and check each reaches its destination in one hop, then monitor Search Console after the move."
+        }
+      ],
+      "article": 67
+    }
+  },
+  "site-security-issues-that-can-hurt-seo": {
+    "deck": "A browser warning can stop an enquiry before the page loads. How can you tell which security findings need immediate attention?",
+    "topic": "Technical SEO",
+    "insight": "Record the exact warning and affected URLs from Search Console’s Security Issues report.",
+    "why": "An unexpected redirect may put visitors at risk. A general recommendation in an audit needs separate evidence before you attribute a traffic drop to it.",
+    "rank": 63,
+    "minutes": 10,
+    "ending": "Can Hurt SEO",
+    "placement": "deceptive-content-can-appear-on-a-legitimate-site",
+    "label": "Put it in order",
+    "play": {
+      "type": "sequence",
+      "heading": "Respond to a deceptive page warning",
+      "prompt": "Search Console has flagged a deceptive form on a website that already uses HTTPS. Put the site owner’s response in order.",
+      "steps": [
+        {
+          "label": "Record the warning and affected examples",
+          "why": "The Security Issues report gives your team a starting point, and its examples may cover only part of the problem."
+        },
+        {
+          "label": "Remove the cause and verify the clean-up",
+          "why": "Have the responsible technical team check every affected template and confirm the deceptive content has gone across the site."
+        },
+        {
+          "label": "Request a review in Search Console",
+          "why": "Once the fix is verified, request a security review and track its outcome separately from any change in rankings."
+        }
+      ],
+      "article": 68
+    }
+  },
+  "site-speed-optimisation-for-service-businesses": {
+    "deck": "A late headline, a hesitant booking button and a form that jumps under your thumb can all feel like a slow website.",
+    "topic": "Web development",
+    "insight": "Identify whether visitors are waiting for content, waiting for a response or losing their place.",
+    "why": "Each symptom points to different work. Start on the pages that generate enquiries and test that the form still sends after the fix.",
+    "rank": 64,
+    "minutes": 10,
+    "ending": "Service Businesses",
+    "placement": "separate-loading-responsiveness-and-stability",
+    "label": "Explore the cases",
+    "play": {
+      "type": "switch",
+      "heading": "Replay a frustrating mobile visit",
+      "prompt": "Three customers report that the same booking page feels slow. Pick a complaint to see which part of the page to test.",
+      "cases": [
+        {
+          "label": "Blank screen",
+          "evidence": "The menu appears straight away. The main photo takes another five seconds to arrive.",
+          "verdict": "Check the largest element",
+          "why": "Inspect Largest Contentful Paint (LCP). If the photo is the largest element, check when the browser starts downloading it and how big the file is."
+        },
+        {
+          "label": "Frozen calendar",
+          "evidence": "I tap a date. The calendar freezes for a moment before the date lights up.",
+          "verdict": "Trace the delayed response",
+          "why": "Look at Interaction to Next Paint (INP). Record a tap and see whether a busy script delays the calendar update."
+        },
+        {
+          "label": "Moving button",
+          "evidence": "Just as I tap Book, a map loads above the button and pushes it down the page.",
+          "verdict": "Reserve room for the map",
+          "why": "Check Cumulative Layout Shift (CLS). Give the map a fixed space in the template so the button stays put as the map loads."
+        }
+      ],
+      "article": 69
+    }
+  },
+  "soft-404s-in-search-console": {
+    "deck": "Your server says the page loaded successfully. Search Console says it looks missing. Both can be right about the same URL.",
+    "topic": "Search data",
+    "insight": "Read the page Google received before deciding what its status code should be.",
+    "why": "Restore content if the page still has a purpose. Redirect a moved page to its replacement, or return 404 or 410 when it’s gone.",
+    "rank": 65,
+    "minutes": 9,
+    "ending": "Console",
+    "placement": "how-we-confirm-a-soft-404-before-we-touch-templates",
+    "label": "Explore the cases",
+    "play": {
+      "type": "switch",
+      "heading": "Decide the fate of three URLs",
+      "prompt": "Search Console flags three pages as soft 404s. Each returns 200 OK. Inspect the history of each URL to decide what the server should send.",
+      "cases": [
+        {
+          "label": "Retired course",
+          "evidence": "/courses/film/ shows “Course unavailable”. The school has permanently dropped the course and has no equivalent.",
+          "verdict": "Return 404 or 410",
+          "why": "The course is gone. Keep the helpful message and a link to the course list, then change the HTTP status to reflect the removal."
+        },
+        {
+          "label": "Renamed course",
+          "evidence": "/courses/photo/ looks empty. The same course now has a full page at /courses/photography/.",
+          "verdict": "Redirect to the new address",
+          "why": "Use a permanent 301 redirect to the photography page. A visitor following an old bookmark will land on the exact course they wanted."
+        },
+        {
+          "label": "Broken timetable",
+          "evidence": "/courses/ceramics/ still accepts bookings, but a failed timetable feed leaves the whole page blank.",
+          "verdict": "Restore the page content",
+          "why": "Keep the 200 response and repair the template. Make the course description and booking details available even when the timetable fails."
+        }
+      ],
+      "article": 70
+    }
+  },
+  "technical-seo-vs-on-page-seo-vs-content-seo": {
+    "deck": "An invisible service page, an outdated title and a missing guide can all cost enquiries. Each calls for a different kind of work.",
+    "topic": "SEO strategy",
+    "insight": "Confirm that Google can index the page before commissioning a rewrite.",
+    "why": "Once the page appears in the index, check whether it answers the search. A separate article makes sense when an important question still lacks a home.",
+    "rank": 66,
+    "minutes": 11,
+    "ending": "SEO vs Content SEO",
+    "placement": "onpage-seo-is-the-url-google-already-found",
+    "label": "Put it in order",
+    "play": {
+      "type": "sequence",
+      "heading": "Put the SEO work in order",
+      "prompt": "A live repairs page still carries a staging noindex tag. It has a vague title, and the team wants new guides about repairs. Which work should come first?",
+      "steps": [
+        {
+          "label": "Remove noindex and verify indexing",
+          "why": "The tag tells search engines to leave this page out of results, so the existing service needs a way back in."
+        },
+        {
+          "label": "Match the page to repair searches",
+          "why": "Once the page is eligible, use the title, heading and copy to explain exactly which repairs the business offers."
+        },
+        {
+          "label": "Brief guides for unanswered questions",
+          "why": "With the service page’s job clear, you can identify separate questions worth covering without duplicating that page."
+        }
+      ],
+      "article": 71
+    }
+  },
+  "the-internal-linking-strategy-nobody-teaches-beyond-link-to-related-posts": {
+    "deck": "Your most popular guide attracts readers every week. How easily can they reach the service that solves the problem they came to research?",
+    "topic": "SEO strategy",
+    "insight": "Link guides to relevant services at the point where a reader might need help.",
+    "why": "Descriptive link text tells readers what they’ll find next. A link back from the service page gives buyers a way to explore the detail.",
+    "rank": 11,
+    "minutes": 12,
+    "ending": "to Related Posts’",
+    "placement": "strategic-pyramid-hierarchy-homepage-to-service-to-supporting-content",
+    "label": "Before and after",
+    "play": {
+      "type": "rewrite",
+      "heading": "Give the reader a useful next click",
+      "prompt": "A guide explains how to spot indexing errors. Flip the closing line to see how the link to an audit service can help a reader decide what to do next.",
+      "before": {
+        "sample": "Need more help? Click here to find out more.",
+        "why": "The linked words “click here” tell the reader nothing about the destination or when they might need it."
+      },
+      "after": {
+        "sample": "Seeing the same error across hundreds of product pages? See what our technical SEO audit covers.",
+        "why": "Link “technical SEO audit” directly to the service page. The repeated error gives readers a reason to consider that service."
+      },
+      "article": 72
+    }
+  },
+  "topical-authority-clustering-building-domain-expertise-signals": {
+    "deck": "Ten articles can cover a subject and still leave a buyer stuck. Follow one decision through the pages to find the gaps.",
+    "topic": "Content",
+    "insight": "Give each page a distinct question to answer before commissioning another article.",
+    "why": "A central guide can introduce the options. Supporting pages can explain constraints, compare alternatives or show the evidence behind a recommendation.",
+    "rank": 67,
+    "minutes": 9,
+    "ending": "Expertise Signals",
+    "placement": "build-a-cluster-brief-before-commissioning-pages",
+    "label": "You decide",
+    "play": {
+      "type": "choice",
+      "heading": "Make room in a crowded topic cluster",
+      "prompt": "Three keyword research guides answer the same beginner question and appear for the same searches. One earns most of the clicks. Another has a useful worked example. What would you do?",
+      "options": [
+        {
+          "label": "Publish a fourth, broader guide",
+          "feedback": "That gives the same beginner another starting point. Check whether any distinct question actually needs a new page.",
+          "correct": false
+        },
+        {
+          "label": "Combine the strongest material",
+          "feedback": "Move the worked example into the strongest guide. Redirect equivalent retired pages to it and update links from the main strategy article.",
+          "correct": true
+        },
+        {
+          "label": "Give each guide a different title",
+          "feedback": "New titles leave the reader with three versions of the same lesson. Separate guides earn their place when each solves a distinct problem.",
+          "correct": false
+        }
+      ],
+      "article": 73
+    }
+  },
+  "user-generated-content-in-e-commerce-review-integration-and-schema-markup": {
+    "deck": "A customer photo can settle a question about fit that a studio shot leaves open. Where would a shopper need to see it?",
+    "topic": "Ecommerce",
+    "insight": "Place reviews and customer photos beside the product details they help explain.",
+    "why": "Get permission to use customer material, moderate it consistently and check that the ratings in your markup match the reviews shoppers can see.",
+    "rank": 68,
+    "minutes": 9,
+    "ending": "and Schema Markup",
+    "placement": "match-the-format-to-the-shoppers-decision",
+    "label": "You decide",
+    "play": {
+      "type": "choice",
+      "heading": "Which rating belongs on these boots?",
+      "prompt": "A pair of hiking boots has eight visible reviews averaging 4.1 stars. The shop averages 4.8 across 600 reviews. What should the product’s rating markup say?",
+      "options": [
+        {
+          "label": "4.1 from eight reviews",
+          "feedback": "The score and count describe the exact boots on this page. Keep both in sync as new product reviews appear.",
+          "correct": true
+        },
+        {
+          "label": "4.8 from 600 reviews",
+          "feedback": "The shop score could include service, delivery and other products. Buyers checking the boots would find a different rating on the page.",
+          "correct": false
+        },
+        {
+          "label": "4.1 from 600 reviews",
+          "feedback": "The average is right, but the count suggests hundreds of people reviewed these boots. Both figures need to come from the same product reviews.",
+          "correct": false
+        }
+      ],
+      "article": 75
+    }
+  },
+  "website-migration-seo-checklist": {
+    "deck": "Before a domain move, can your team show where every page earning search impressions will land on launch day?",
+    "topic": "Technical SEO",
+    "insight": "Agree the URL map before cutover and test each redirect on the live site.",
+    "why": "A single hop should take visitors to the equivalent page. A launch crawl can catch missing destinations, loops and staging rules that slipped through.",
+    "rank": 6,
+    "minutes": 11,
+    "ending": "SEO Checklist",
+    "placement": "redirects-live-in-a-sheet-not-in-someones-head",
+    "label": "Redirect simulator",
+    "play": {
+      "type": "route",
+      "heading": "Send an old URL to its new home",
+      "prompt": "A company has moved domains. Pick a redirect destination for a service page, then follow the visitor’s journey.",
+      "article": 76
+    }
+  },
+  "what-a-website-costs-in-the-philippines": {
+    "deck": "Two website quotes can sound identical over the phone. The difference often emerges when you ask who supplies the copy and tests the forms.",
+    "topic": "Web development",
+    "insight": "Compare the templates, integrations, testing and handover that each builder includes in writing.",
+    "why": "A quote covering design alone can leave you paying separately for copy, redirects and maintenance. Ask who owns the CMS after launch.",
+    "rank": 69,
+    "minutes": 12,
+    "ending": "the Philippines",
+    "placement": "what-the-quote-is-really-for",
+    "label": "Before and after",
+    "play": {
+      "type": "rewrite",
+      "heading": "Look inside a website quote",
+      "prompt": "Imagine two descriptions of the same ₱90,000 rebuild. Flip the quote and see which costs you can pin down before signing.",
+      "before": {
+        "sample": "₱90,000 for a modern, mobile-friendly ten-page website with SEO, testing and launch support.",
+        "why": "Ten pages could mean ten bespoke designs or one repeated layout. The quote leaves copywriting, redirect work and the length of support open."
+      },
+      "after": {
+        "sample": "₱90,000 covers ten pages across three templates, redirect mapping, mobile form tests and 30 days of fixes. You supply copy and pay for hosting.",
+        "why": "You can now compare template counts and launch checks across proposals, then budget separately for writing, hosting and maintenance after the first month."
+      },
+      "article": 77
+    }
+  },
+  "what-digital-marketing-costs-in-the-philippines": {
+    "deck": "How much of a monthly marketing quote buys advertising, and how much pays the people running it? Separating those costs changes the comparison.",
+    "topic": "SEO pricing",
+    "insight": "Split each quote by channel and list media spend separately from management fees.",
+    "why": "One agency may include money for Google or Meta while another quotes only for managing campaigns. Check who covers landing page changes too.",
+    "rank": 70,
+    "minutes": 12,
+    "ending": "in the Philippines",
+    "placement": "separate-fees-from-media-and-channels-from-each-other",
+    "label": "Explore the cases",
+    "play": {
+      "type": "switch",
+      "heading": "Follow the money in three ad quotes",
+      "prompt": "You have ₱50,000 each month for paid search. Each sample proposal mentions ₱50,000. Check how much actually buys ads and what you would pay in total.",
+      "cases": [
+        {
+          "label": "All included",
+          "evidence": "₱50,000 monthly, including ₱10,000 management. The balance goes to Google Ads.",
+          "verdict": "₱40,000 buys ads",
+          "why": "Subtract the fee from the total. This proposal fits the cap and puts 80% of the budget into media."
+        },
+        {
+          "label": "Media only",
+          "evidence": "₱50,000 monthly Google Ads spend plus ₱10,000 management.",
+          "verdict": "₱60,000 leaves your account",
+          "why": "The full ₱50,000 buys ads. To stay within budget at this fee, reduce media spend by ₱10,000."
+        },
+        {
+          "label": "Bundled services",
+          "evidence": "₱50,000 monthly for paid search, social posts and reporting. Media included.",
+          "verdict": "Ad spend still unknown",
+          "why": "The total fits, but the quote hides the split. Ask for separate figures for ad spend, campaign management and social content."
+        }
+      ],
+      "article": 78
+    }
+  },
+  "what-to-check-before-hiring-a-web-design-company-in-the-philippines": {
+    "deck": "A polished portfolio can hide a broken form. Ask the designer to walk you through a live website from first click to enquiry.",
+    "topic": "Web development",
+    "insight": "Ask who receives form submissions and how the team verifies delivery.",
+    "why": "A success message tells you little about what reached the inbox. The handover should also establish who controls the domain, hosting and code.",
+    "rank": 71,
+    "minutes": 9,
+    "ending": "in the Philippines",
+    "placement": "forms-endpoints-and-what-happens-on-submit",
+    "label": "Put it in order",
+    "play": {
+      "type": "sequence",
+      "heading": "Put a demo enquiry through its paces",
+      "prompt": "During a web agency demo, ask to follow one test enquiry from the mobile form to the sales inbox. Put the checks in order so you can trace that exact lead.",
+      "steps": [
+        {
+          "label": "Submit a uniquely named test enquiry",
+          "why": "A distinctive reference in the message lets you pick this submission out of a busy inbox."
+        },
+        {
+          "label": "Find that reference in the inbox",
+          "why": "A thank-you screen can appear even if delivery fails, so confirm that the actual message arrived."
+        },
+        {
+          "label": "Reconcile the inbox record with analytics",
+          "why": "Use the delivered message and its timestamp to check that analytics counted one successful enquiry for the lead the sales team actually received."
+        }
+      ],
+      "article": 79
+    }
+  },
+  "when-a-half-baked-cms-hurts-your-ai-search-visibility-lessons-from-real-client-sites": {
+    "deck": "A well-written answer can look perfect in a browser yet be absent from the HTML your CMS sends to a crawler.",
+    "topic": "AI search",
+    "insight": "Compare the initial HTML with the visible page before changing the copy.",
+    "why": "If the answer only appears after JavaScript runs, investigate rendering first. Then check whether headings, lists and structured data preserve its meaning.",
+    "rank": 72,
+    "minutes": 19,
+    "ending": "Real Client Sites",
+    "placement": "the-two-cms-failure-patterns-killing-brand-visibility",
+    "label": "Put it in order",
+    "play": {
+      "type": "sequence",
+      "heading": "Rebuild a page a crawler can read",
+      "prompt": "The CMS stores service prices in a browser-only widget. Its headings are styled paragraphs and its structured data lists last year’s rates. Put the repair plan in order.",
+      "steps": [
+        {
+          "label": "Serve current prices in the HTML",
+          "why": "Start by making the source of truth available to visitors and crawlers that never run the widget."
+        },
+        {
+          "label": "Group prices under proper service headings",
+          "why": "Once the rates are present, real headings and lists make it clear which price belongs to which service."
+        },
+        {
+          "label": "Match structured data to those groups",
+          "why": "Use the finished page to verify each service and price pair before replacing the outdated markup."
+        }
+      ],
+      "article": 80
+    }
+  },
+  "white-label-seo-for-web-design-agencies": {
+    "deck": "A partner’s name in a report footer can undo a careful handover. Who checks the work before your studio sends it to the client?",
+    "topic": "SEO strategy",
+    "insight": "Assign someone at your agency to review each report and verify the work behind it.",
+    "why": "Check filenames, footers and exports, then make sure your account lead can explain what changed, which enquiries came in and what happens next.",
+    "rank": 73,
+    "minutes": 13,
+    "ending": "Design Agencies",
+    "placement": "qa-before-a-file-leaves-under-your-letterhead",
+    "label": "Before and after",
+    "play": {
+      "type": "rewrite",
+      "heading": "Edit a partner report before it leaves",
+      "prompt": "Your SEO partner finds an indexing problem after a shop launch. Flip the draft update to see what your agency can use in the client meeting.",
+      "before": {
+        "sample": "We found 47 low-quality pages this month. We recommend a package of 47 content rewrites.",
+        "why": "The count alone cannot justify a writing budget. Check the affected URLs against the live shop template before recommending a fix."
+      },
+      "after": {
+        "sample": "The colour filter creates 47 extra URLs with identical product lists. Our developer will review the filter links on Tuesday. We’ll recrawl the shop afterwards.",
+        "why": "The revised update names the shared cause, assigns responsibility and explains how the agency will check the result."
+      },
+      "article": 81
+    }
+  },
+  "why-cheap-link-building-in-the-philippines-fails": {
+    "deck": "A spreadsheet full of new links looks productive. Open a few of the pages and ask who would ever follow them.",
+    "topic": "SEO strategy",
+    "insight": "Ask to see the actual linking page and the destination it recommends.",
+    "why": "A relevant mention gives a potential customer a reason to click. A sitewide footer placement can add rows to a report without reaching buyers.",
+    "rank": 15,
+    "minutes": 11,
+    "ending": "the Philippines Fails",
+    "placement": "what-a-link-is-for",
+    "label": "You decide",
+    "play": {
+      "type": "choice",
+      "heading": "Pick one link worth pursuing",
+      "prompt": "A trade association’s installation checklist mentions your roofing guide without linking to it. You have one afternoon for outreach. Which opportunity gives contractors the clearest reason to visit?",
+      "options": [
+        {
+          "label": "Buy 100 general directory listings",
+          "feedback": "The listing count tells you little about who reads those directories. Ask where a contractor would actually encounter the guide.",
+          "correct": false
+        },
+        {
+          "label": "Arrange a sitewide footer link",
+          "feedback": "A repeated footer gives little context for installation advice. A single relevant reference can put the guide in front of a reader mid-job.",
+          "correct": false
+        },
+        {
+          "label": "Contact the trade association’s editor",
+          "feedback": "Ask the editor to link the existing reference directly to your guide. Contractors reading that checklist already have a reason to look up the instructions.",
+          "correct": true
+        }
+      ],
+      "article": 82
+    }
+  },
+  "why-invest-in-seo-and-ai-search": {
+    "deck": "Should you pay for AI visibility when buyers still struggle to find a service page or send an enquiry?",
+    "topic": "SEO strategy",
+    "insight": "Fund the smallest change that addresses a specific obstacle for a potential buyer.",
+    "why": "Check demand, access to key pages and enquiry tracking first. A separate AI search project needs a clear question buyers still struggle to answer.",
+    "rank": 74,
+    "minutes": 9,
+    "ending": "What to Fund First",
+    "placement": "diagnose-visibility-and-conversion-separately",
+    "label": "You decide",
+    "play": {
+      "type": "choice",
+      "heading": "Choose what to fund this month",
+      "prompt": "Buyers already find your installation page. Sales calls keep opening with “Does that price include fitting?” The page lists a price without explaining what it covers. Where would you spend first?",
+      "options": [
+        {
+          "label": "Clarify the price and track enquiries",
+          "feedback": "The callers have identified a buying obstacle. Spell out labour, materials and exclusions, then compare the questions and qualified enquiries that follow.",
+          "correct": true
+        },
+        {
+          "label": "Commission more introductory articles",
+          "feedback": "Introductory guides may bring in more visitors. Buyers already on the installation page would still face the same unanswered question.",
+          "correct": false
+        },
+        {
+          "label": "Buy an AI visibility report",
+          "feedback": "A report could show which sources appear in AI answers. First give those sources and your buyers an accurate explanation of the offer.",
+          "correct": false
+        }
+      ],
+      "article": 83
+    }
+  },
+  "why-most-seo-audits-miss-the-real-problems": {
+    "deck": "An audit can flag hundreds of issues and still miss why a competitor wins the work. Which findings deserve your developer’s time?",
+    "topic": "SEO strategy",
+    "insight": "Rank audit findings by likely impact and name the person responsible for each fix.",
+    "why": "A crawler can spot duplicate descriptions. Reading the pages that outrank yours can reveal a buyer’s question your own page leaves unanswered.",
+    "rank": 1,
+    "minutes": 14,
+    "ending": "the real problems",
+    "placement": "the-automated-tool-trap",
+    "label": "Audit challenge",
+    "play": {
+      "type": "audit",
+      "heading": "You have one developer for an hour",
+      "prompt": "Three findings made it into the audit. Open each one to see what the crawler missed, then choose the first fix.",
+      "article": 84
+    }
+  },
+  "wordpress-and-ai-search-citations-what-weve-seen-working-and-not-working-across-client-sites": {
+    "deck": "Your WordPress page ranks, yet AI answers keep citing a competitor. Start by looking at what sits immediately below each heading.",
+    "topic": "AI search",
+    "insight": "Put a direct answer under its heading and track a consistent set of questions.",
+    "why": "Check whether page builders bury the answer or plugins publish conflicting details. Repeat the same prompts to see which sources appear over time.",
+    "rank": 22,
+    "minutes": 14,
+    "ending": "Across Client Sites",
+    "placement": "the-rag-pipeline-and-what-it-demands-from-content",
+    "label": "Before and after",
+    "play": {
+      "type": "rewrite",
+      "heading": "Move the answer under the heading",
+      "prompt": "A WordPress heading asks “Can I keep my domain when I change hosts?” Compare two openings and see which one still makes sense when quoted on its own.",
+      "before": {
+        "sample": "Choosing a hosting provider is an important step in your digital journey. There are several factors to consider before making a change.",
+        "why": "A reader skimming the heading has to keep searching for the answer. Quoting this paragraph alone would leave the question open."
+      },
+      "after": {
+        "sample": "Yes. You can keep your domain when you change web hosts. Keep the registration active and update the DNS records to point to the new host.",
+        "why": "The answer names the domain and host, then explains the next step. A reader can use the passage in isolation, though a citation is never guaranteed."
+      },
+      "article": 85
+    }
+  },
+  "wordpress-seo-what-developers-break-without-realizing": {
+    "deck": "The new WordPress theme looks ready. A single setting carried over from staging could still keep the site out of search.",
+    "topic": "Web development",
+    "insight": "Run the same indexing and redirect checks on staging and again after launch.",
+    "why": "Confirm the live site has dropped its staging restrictions, old permalinks lead to their replacements and the migration preserved page titles and metadata.",
+    "rank": 75,
+    "minutes": 24,
+    "ending": "Without Realising",
+    "placement": "url-structure-decisions-lock-in-permanently",
+    "label": "Explore the cases",
+    "play": {
+      "type": "switch",
+      "heading": "Trace an old WordPress link",
+      "prompt": "A customer opens an old bookmark after a permalink change. Follow each route to see what the developer should fix or leave alone.",
+      "cases": [
+        {
+          "label": "One hop",
+          "evidence": "/shop/boots/ → 301 → /footwear/boots/ → 200 OK",
+          "verdict": "Keep the direct redirect",
+          "why": "The old bookmark reaches the equivalent live page in one hop. Point internal links straight at the final address."
+        },
+        {
+          "label": "Two hops",
+          "evidence": "/shop/boots/ → 301 → /products/boots/ → 301 → /footwear/boots/ → 200 OK",
+          "verdict": "Shorten the chain",
+          "why": "Each redirect adds a request. Send both older paths directly to /footwear/boots/ so either bookmark takes just one hop."
+        },
+        {
+          "label": "Dead end",
+          "evidence": "/shop/boots/ → 404. The same range is available at /footwear/boots/.",
+          "verdict": "Add the missing redirect",
+          "why": "The content moved and has a clear replacement. Map the old path to the new category with a 301 and retest the bookmark."
+        }
+      ],
+      "article": 86
+    }
+  }
+}
