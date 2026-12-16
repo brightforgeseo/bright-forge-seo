@@ -1,107 +1,45 @@
 ---
-import '../components/bf/editorial/reading.css';
-import BlogSummary from '../components/bf/BlogSummary.astro';
 import MainLayout from '../layouts/MainLayout.astro';
 import LegacyHeader from '../components/LegacyHeader.astro';
 import Footer from '../components/Footer.astro';
+import BlogSummary from '../components/bf/BlogSummary.astro';
 import ContactBand from '../components/bf/ContactBand.astro';
-import HeroTrust from '../components/bf/HeroTrust.astro';
-import PageHero from '../components/bf/PageHero.astro';
-import Breadcrumbs from '../components/bf/Breadcrumbs.astro';
-import Button from '../components/bf/Button.astro';
-import Section from '../components/bf/Section.astro';
-import SectionHeading from '../components/bf/SectionHeading.astro';
-import BlogPostCard from '../components/bf/BlogPostCard.astro';
-import BlogFeaturedCard from '../components/bf/BlogFeaturedCard.astro';
-import BlogHeroNote from '../components/bf/BlogHeroNote.astro';
-import ProofResults from '../components/bf/ProofResults.astro';
-import { autoGrid, eyebrowDark, h2 } from '../components/bf/classes';
-import { getAllBlogPosts } from '../lib/contentful';
-import { displayAuthorName } from '../lib/authors.js';
-import { topicSections, topicSlug, topicLabel } from '../lib/blogDisplay.js';
+import '../components/bf/reader/reader.css';
+import { icon } from '../components/bf/reader/icon.js';
+import library from '../data/articleLessons.json';
+import { getAllBlogPosts } from '../lib/contentful.js';
+import { displayH1, topicSections, topicSlug, topicLabel } from '../lib/blogDisplay.js';
 
-// Fetch blog posts from Contentful
-const contentfulPosts = await getAllBlogPosts();
-
-// Format posts for display
-const blogPosts = contentfulPosts.map(post => {
-  // Calculate approximate read time (1 min per 200 words)
-  const bodyWords = post.contentHtml ? post.contentHtml.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length : 0;
-  const readTime = bodyWords ? `${Math.max(1, Math.round(bodyWords / 220))} min read` : "5 min read";
-  
+// Contentful and its local fallback determine which articles are published.
+// The lessons supply the curated order and descriptions, never additional routes.
+const posts = await getAllBlogPosts();
+const topics = topicSections(posts, 3);
+const lessons: Record<string, (typeof library)[keyof typeof library] | undefined> = library;
+const entries = posts.map(post => {
+  const lesson = lessons[post.slug];
+  const title = displayH1(post.slug, post.title);
+  const tags = (post.tags || []).map(topicSlug).filter(Boolean);
+  const topic = lesson?.topic || topicLabel(tags.find(tag => tag !== 'seo') || 'seo');
+  const words = !lesson && post.contentHtml?.replace(/<[^>]+>/g, ' ').match(/\S+/g)?.length;
   return {
-    title: post.title,
-    excerpt: post.excerpt || "Read our latest insights on this topic.",
-    // Use the Contentful image if available, otherwise fall back to a default
-    image: post.featuredImage || "/images/blog/default-featured.jpg",
-    date: post.publishDate ? new Date(post.publishDate).toLocaleDateString('en-US', {
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric'
-    }) : "Published recently",
-    author: displayAuthorName(post.author) || "Bright Forge SEO Team",
-    readTime: readTime,
-    // Convert tags to categories
-    categories: post.tags?.map(tag => tag.toLowerCase()) || ["seo"],
-    // Topic slugs from the post's real Contentful tags, used by the topic chips
-    topicSlugs: (post.tags?.length ? post.tags : ['seo']).map(topicSlug).filter(Boolean),
-    slug: post.slug
+    title,
+    topic,
+    href: `/blog/${post.slug}/`,
+    image: post.featuredImage,
+    squareCover: post.slug === 'why-invest-in-seo-and-ai-search',
+    minutes: lesson?.minutes ?? (words ? Math.max(1, Math.round(words / 220)) : null),
+    label: lesson?.label,
+    search: [title, topic, lesson?.deck, post.excerpt, ...tags].join(' ').toLowerCase(),
+    rank: lesson?.rank ?? -1,
   };
-});
+}).sort((a, b) => a.rank - b.rank);
 
-// If no posts from Contentful yet, fall back to these hardcoded examples
-if (blogPosts.length === 0) {
-  blogPosts.push(
-    {
-      title: "The Answer Engine Revolution",
-      excerpt: "Explore the fundamental shift from search engines to answer engines powered by AI.",
-      image: "/images/blog/answer-engine-revolution.webp",
-      date: "June 19, 2025",
-      author: "Bright Forge SEO Team",
-      readTime: "20 min read",
-      categories: ["ai", "seo", "strategy"],
-      slug: "answer-engine-revolution"
-    }
-  );
-}
-
-const topics = topicSections(contentfulPosts, 3);
-const topicSlugSet = new Set(topics.map((t) => t.slug));
-// Card label: the post's first tag that has a topic section, otherwise its first tag.
-const cardTopic = (post) => {
-  const slugs = post.topicSlugs || [];
-  const named = slugs.find((slug) => topicSlugSet.has(slug)) || slugs[0];
-  return named ? topicLabel(named) : 'SEO';
-};
-const featured = blogPosts[0];
-// The featured article stays in the searchable archive as well as in the hero.
-const archive = blogPosts;
-
-// Archive bands: groups of nine (the last takes the remainder), alternating white and tint around the
-// interstitial bands, as on the homepage.
-const GROUP = 9;
-const groupCount = Math.max(1, Math.floor(archive.length / GROUP));
-const groupTones = ['white', 'white', 'tint', 'white', 'tint', 'white', 'white', 'tint'];
-const groups = Array.from({ length: groupCount }, (_, g) => ({
-  tone: groupTones[g % groupTones.length],
-  posts: archive.slice(g * GROUP, g === groupCount - 1 ? archive.length : (g + 1) * GROUP),
-}));
-// Editor's picks: the three buyer guides the homepage features.
-const pickSlugs = ['how-much-does-seo-cost-in-the-philippines-in-2026', 'how-to-choose-an-seo-agency-in-the-philippines', 'seo-consultant-vs-agency-in-the-philippines'];
-const picks = pickSlugs.map((slug) => blogPosts.find((p) => p.slug === slug)).filter(Boolean);
-const darkChip = 'min-h-11 cursor-pointer rounded-full border border-white/25 bg-white/5 px-4 text-sm font-semibold text-white transition hover:border-forge aria-pressed:border-forge aria-pressed:bg-forge aria-pressed:text-ink';
-
-// Popular posts - use the first 3 or all if fewer
-const popularPosts = blogPosts.slice(0, Math.min(3, blogPosts.length));
-
-// Recent posts for sidebar - either randomize or take most recent
-const recentPosts = [...blogPosts]
-  .sort((a, b) => new Date(b.date) - new Date(a.date))
-  .slice(0, Math.min(4, blogPosts.length));
+const subjects = [...new Set(entries.map(entry => entry.topic))].sort();
+const total = `${entries.length} ${entries.length === 1 ? 'article' : 'articles'}`;
 ---
 
 <MainLayout
-  bf 
+  bf
   title="SEO Blog | Bright Forge SEO"
   description="Browse Bright Forge articles on SEO, AI search, reporting and hiring an SEO team. Choose a topic or explore the complete article archive."
   breadcrumbs={[
@@ -111,216 +49,128 @@ const recentPosts = [...blogPosts]
 >
   <LegacyHeader slot="header" />
 
-  <!-- Hero: the bundle's PageHero with the featured article as its dark panel -->
-  <PageHero eyebrow="Bright Forge blog">
-    <Breadcrumbs slot="above" items={[{ label: 'Home', href: '/' }, { label: 'Blog' }]} />
-    <Fragment slot="title">SEO <span>Blog</span></Fragment>
-    <Fragment slot="body">
-      <p>Investigating a ranking change, comparing SEO providers or planning work on your website? Browse articles on diagnosis, implementation, reporting and hiring.</p>
-      <p>Choose a topic below, or explore the full archive with article summaries and publication dates.</p>
-    </Fragment>
-    <Fragment slot="actions">
-      <Button href="#blog-posts" variant="ghost">Browse Articles</Button>
-      <Button href="/contact/">Get SEO Consultation</Button>
-    </Fragment>
-    <div slot="note" class="flex flex-col gap-2.5"><BlogHeroNote /><HeroTrust context="SEO Blog " /></div>
-    <BlogFeaturedCard
-      title={featured.title}
-      href={`/blog/${featured.slug}/`}
-      date={featured.date}
-      readTime={featured.readTime}
-      topic={cardTopic(featured)}
-      image={featured.image}
-      excerpt={featured.excerpt}
-    />
-  </PageHero>
+  <div class="bf-reader shelf" id="blog-posts">
+    <div class="wrap library" id="read">
+      <div class="shelf-head">
+        <div>
+          <nav class="kicker" aria-label="Breadcrumb">
+            <a href="/">Bright Forge</a> <i aria-hidden="true">/</i> <span aria-current="page">Blog</span>
+          </nav>
+          <h1>SEO in <em>practice</em></h1>
+          <p>Read the story, then try the idea for yourself. {entries.every(entry => entry.label) && 'Each article has its own example to explore.'}</p>
+        </div>
+        <div class="findbox">
+          <Fragment set:html={icon('search')} />
+          <input type="search" placeholder={`Search all ${total}`} aria-label="Search all articles" aria-controls="results" id="search" />
+          <button type="button" id="clear" hidden aria-label="Clear search"><Fragment set:html={icon('close')} /></button>
+        </div>
+      </div>
 
-  <!-- Answer-first intro and key guides (content recovery, December 2026) -->
+      <div class="shelf-toolbar">
+        <label>
+          <Fragment set:html={icon('list')} />
+          <select id="topic" aria-label="Filter by subject" aria-controls="results">
+            <option value="">All topics</option>
+            {subjects.map(subject => <option>{subject}</option>)}
+          </select>
+          <Fragment set:html={icon('down')} />
+        </label>
+        <button type="button" id="saved" aria-pressed="false" aria-controls="results">
+          <Fragment set:html={icon('mark')} /> Saved<span></span>
+        </button>
+        <output id="total" aria-live="polite">{total}</output>
+      </div>
+
+      <h2 class="sr-only">All articles</h2>
+      <div id="results">
+        {entries.map((entry, index) => (
+          <a class="entry" href={entry.href} data-topic={entry.topic} data-text={entry.search}>
+            <div class:list={['picture', { square: entry.squareCover }]}>
+              {entry.image ? (
+                <img
+                  src={entry.image}
+                  alt=""
+                  width="1200"
+                  height="675"
+                  fetchpriority={index < 3 ? 'high' : undefined}
+                  loading={index < 3 ? undefined : 'lazy'}
+                />
+              ) : (
+                <div class="cover-fallback" aria-hidden="true">Bright Forge</div>
+              )}
+            </div>
+            <div>
+              <div class="eyeline">{entry.topic} {entry.minutes && <span>{entry.minutes} min</span>}</div>
+              <h3>{entry.title}</h3>
+              <small>
+                {entry.label && <Fragment set:html={icon('play')} />}
+                {entry.label || 'Read article'}
+              </small>
+            </div>
+          </a>
+        ))}
+      </div>
+      <div id="nomatch" hidden>
+        <h2>No matching articles</h2>
+        <p></p>
+        <button type="button" class="primary">Show all articles</button>
+      </div>
+
+      <section class="archive-index">
+        <h2>Reading lists</h2>
+        <p>Browse the <a href="/blog/topics/">topic index</a> for reading lists based on existing tags, or <a href="/case-studies/">explore our case studies</a>.</p>
+        <nav aria-label="Article topics">
+          {topics.map(topic => <a href={`/blog/topics/#${topic.slug}`}>{topic.label}</a>)}
+        </nav>
+        <p class="newsletter-widget">Email subscriptions are currently unavailable. <a href="#blog-posts">Back to the full archive</a></p>
+      </section>
+    </div>
+  </div>
+
   <BlogSummary>
-    The Bright Forge blog covers practical SEO for businesses in the Philippines and abroad: diagnosing ranking drops, technical and local SEO, AI search, link building, reporting and what SEO should cost. Articles are written by named members of our Quezon City team, led by <a href="/authors/ben-lowe/">Ben Lowe</a>, SEO Director, and follow our <a href="/editorial-standards/">editorial standards</a>.
+    The Bright Forge blog covers practical SEO for businesses in the Philippines and abroad. Topics include diagnosing ranking drops, technical and local SEO, AI search, link building, reporting and what SEO should cost. Articles are written by named members of our Quezon City team, led by <a href="/authors/ben-lowe/">Ben Lowe</a>, SEO Director, and follow our <a href="/editorial-standards/">editorial standards</a>.
   </BlogSummary>
-
-  <!-- Archive. One <bf-topic-filter> wraps every band so the chips filter all groups; the bands follow the
-       homepage rhythm (white, tint and full-width dark). Interstitial bands and the editor's picks are marked
-       data-unfiltered and step aside while a topic is selected; groups with no matching card hide too. -->
-  <bf-topic-filter class="block [&_[hidden]]:!hidden">
-    <Section tone="dark" id="blog-posts" pad="py-16">
-      <div class="ed-archive-head">
-        <SectionHeading dark title="All <span>Articles</span>" text="The full archive, including the featured article above. Topic lists group articles by their existing tags; they may not include every related article." />
-        <div class="ed-search-panel">
-          <label class="ed-article-search" hidden>
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-            <input type="search" placeholder="Search the archive" aria-label="Search the archive" autocomplete="off"/>
-          </label>
-          <p class="m-0 text-sm font-semibold text-mist"><span data-count aria-live="polite">Showing {archive.length} of {archive.length}</span> articles</p>
-        </div>
-      </div>
-      <div class="flex flex-col gap-3">
-        <p class="sr-only">Filter by topic</p>
-        <div class="flex flex-wrap gap-2" role="group" aria-label="Article topics">
-          <button type="button" data-filter="topic" data-value="all" aria-pressed="true" class={darkChip}>All Articles</button>
-          {topics.map((topic) => (
-            <button type="button" data-filter="topic" data-value={topic.slug} aria-pressed="false" class={darkChip}>{topic.label}</button>
-          ))}
-        </div>
-        <p class="m-0 text-sm text-mist">Each topic also has its own reading list in the <a href="/blog/topics/" class="font-semibold text-white underline underline-offset-2 hover:text-glow">topic index</a>.</p>
-      </div>
-      {picks.length > 0 && (
-        <div data-unfiltered class="flex flex-col gap-4 border-t border-white/15 pt-8">
-          <p class:list={['m-0', eyebrowDark]}>Editor's picks: choosing and budgeting SEO</p>
-          <div class="ed-posts ed-picks">
-            {picks.map((post) => (
-              <BlogPostCard tone="dark" filterable={false} title={post.title} href={`/blog/${post.slug}/`} date={post.date} readTime={post.readTime} topic={cardTopic(post)} image={post.image} excerpt={post.excerpt} />
-            ))}
-          </div>
-        </div>
-      )}
-    </Section>
-
-    {groups.map((group, g) => (
-      <>
-        <Section tone={group.tone} data-group pad="py-14">
-          <div class="ed-posts ed-list">
-            {group.posts.map((post) => (
-              <BlogPostCard
-                title={post.title}
-                href={`/blog/${post.slug}/`}
-                date={post.date}
-                readTime={post.readTime}
-                topic={cardTopic(post)}
-                topics={(post.topicSlugs ?? []).join(' ')}
-                image={post.image}
-                excerpt={post.excerpt}
-              />
-            ))}
-          </div>
-        </Section>
-        {g === 0 && <div data-unfiltered><ProofResults /></div>}
-        {g === 1 && (
-          <Section tone="dark" data-unfiltered pad="py-16">
-            <div class="flex flex-wrap items-center justify-between gap-x-12 gap-y-6">
-              <div class="flex min-w-0 flex-[1_1_480px] flex-col gap-3">
-                <p class:list={['m-0', eyebrowDark]}>Done reading?</p>
-                <h2 class:list={[h2, 'text-white']}>Send us the site. <span class="text-glow">We will say what to fix first.</span></h2>
-                <p class="m-0 max-w-[620px] text-[17px] leading-[1.55] text-mist">Ask for an SEO review. If there is no fit, we will tell you that too.</p>
-              </div>
-              <div class="flex flex-wrap gap-3">
-                <Button href="/contact/">Request an SEO Review</Button>
-                <Button href="/case-studies/" variant="ghost-dark">See case studies</Button>
-              </div>
-            </div>
-          </Section>
-        )}
-        {g === 3 && (
-          <Section tone="dark" data-unfiltered pad="py-16">
-            <div class="flex flex-wrap items-start gap-x-14 gap-y-8">
-              <div class="flex min-w-0 flex-[1_1_420px] flex-col gap-3">
-                <p class:list={['m-0', eyebrowDark]}>Reading lists</p>
-                <h3 class:list={[h2, 'text-white']}>Topics</h3>
-                <p class="m-0 text-[17px] leading-[1.55] text-mist"><span class="font-semibold text-white">About Our Blog.</span> Use the topic index to find a smaller reading list, or browse all articles here. Recent Articles links to four of the latest posts by publication date.</p>
-                <div class="pt-1"><Button href="/contact/">Get SEO Consultation</Button></div>
-              </div>
-              <ul class="m-0 flex min-w-0 flex-[1_1_420px] list-none flex-wrap content-start gap-2 p-0">
-                <li><a href="/blog/" aria-current="page" class="inline-flex min-h-11 items-center rounded-full border border-forge bg-forge px-4 text-sm font-semibold text-ink no-underline">All Articles</a></li>
-                {topics.map((topic) => (
-                  <li><a href={`/blog/topics/#${topic.slug}`} class="inline-flex min-h-11 items-center rounded-full border border-white/25 bg-white/5 px-4 text-sm font-semibold text-white no-underline hover:border-forge">{topic.label}</a></li>
-                ))}
-                <li><a href="/blog/topics/" class="inline-flex min-h-11 items-center rounded-full border border-white/25 bg-white/5 px-4 text-sm font-semibold text-glow no-underline hover:border-forge">Topic index</a></li>
-              </ul>
-            </div>
-          </Section>
-        )}
-        {g === 5 && (
-          <Section tone="tint" data-unfiltered pad="py-14">
-            <div class="grid items-start gap-4" style={autoGrid(300)}>
-              <div class="flex flex-col gap-2 rounded-[14px] border border-tint-line bg-white p-[22px]">
-                <h3 class="m-0 font-display text-xl font-bold text-ink">Recent Articles</h3>
-                <div class="flex flex-col">
-                  {recentPosts.map((post) => (
-                    <div class="flex items-start gap-3 border-b border-line py-3 last:border-b-0">
-                      <img src={post.image} alt={post.title} width="64" height="48" loading="lazy" decoding="async" class="h-12 w-16 flex-none rounded-lg object-cover" />
-                      <div class="flex min-w-0 flex-col gap-1">
-                        <h4 class="m-0 text-sm font-semibold leading-snug"><a href={`/blog/${post.slug}/`} class="text-ink no-underline hover:text-ember">{post.title}</a></h4>
-                        <span class="text-[13px] text-ink-mute">{post.date}</span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-                <a href="#blog-posts" class="inline-flex min-h-11 items-center self-start text-[15px] font-semibold text-ink underline underline-offset-4 hover:text-ember">Browse the full archive</a>
-              </div>
-              <div class="flex flex-col gap-3 rounded-[14px] bg-ink p-[22px] text-white">
-                <h3 class="m-0 font-display text-xl font-bold text-white">Stay Updated</h3>
-                <p class="m-0 text-[15px] leading-[1.55] text-mist">Email subscriptions are currently unavailable. You can read the latest articles in the archive.</p>
-                <a href="#blog-posts" class="inline-flex min-h-11 items-center self-start text-[15px] font-semibold text-white underline underline-offset-4 hover:text-glow">Browse articles</a>
-              </div>
-            </div>
-          </Section>
-        )}
-        {g === 6 && (
-          <Section tone="dark" data-unfiltered pad="py-16">
-            <div class="flex flex-wrap items-center justify-between gap-x-12 gap-y-6">
-              <div class="flex min-w-0 flex-[1_1_480px] flex-col gap-3">
-                <h2 class:list={[h2, 'text-white']}>Seeing One of These <span class="text-glow">Problems on Your Site</span>?</h2>
-                <p class="m-0 max-w-[620px] text-[17px] leading-[1.55] text-mist">Send us the URL and what you have already tried. We will review the site and suggest a next step.</p>
-              </div>
-              <div class="flex flex-wrap gap-3">
-                <Button href="/contact/">Request an SEO Review</Button>
-                <Button href="/" variant="ghost-dark">Back to Home</Button>
-              </div>
-            </div>
-          </Section>
-        )}
-      </>
-    ))}
-    <Section pad="py-6" data-empty hidden>
-      <p class="text-base text-ink-soft" data-no-search hidden>No articles match this search. Try another term or clear your search.</p>
-      <p data-no-topic class="m-0 text-base text-ink-soft">No articles carry this topic yet. Choose All Articles to see the full archive.</p>
-    </Section>
-  </bf-topic-filter>
-
   <ContactBand />
   <Footer slot="footer" />
 </MainLayout>
 
 <script>
-  import '../components/bf/scripts/blogFilter';
-
-  // Combine search with the existing topic buttons, including their reset behavior.
-  const archive = document.querySelector('bf-topic-filter');
-  const query = archive?.querySelector<HTMLInputElement>('.ed-article-search input');
-  if (archive && query) {
-    const normalize = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-    const items = [...archive.querySelectorAll<HTMLElement>('[data-item]')].map(el => ({
-      el, tags: (el.dataset.topics || '').split(' '),
-      text: normalize([el.querySelector('h3')?.textContent, el.querySelector('p')?.textContent, el.dataset.topics].join(' ')),
-    }));
-    const count = archive.querySelector<HTMLElement>('[data-count]')!;
-    const empty = archive.querySelector<HTMLElement>('[data-empty]')!;
-    const filter = () => {
-      const words = normalize(query.value).split(' ').filter(Boolean);
-      const topic = archive.querySelector<HTMLButtonElement>('[data-filter][aria-pressed=true]')?.dataset.value || 'all';
-      archive.toggleAttribute('data-ed-filtered', topic !== 'all' || words.length > 0);
-      let total = 0;
-      for (const { el, tags, text } of items) {
-        el.hidden = !(topic === 'all' || tags.includes(topic)) || !words.every(word => text.includes(word));
-        if (!el.hidden) total++;
-      }
-      archive.querySelectorAll<HTMLElement>('[data-group]').forEach(g => {
-        g.hidden = !g.querySelector('[data-item]:not([hidden])');
-      });
-      archive.querySelectorAll<HTMLElement>('[data-unfiltered]').forEach(el => {
-        el.hidden = topic !== 'all' || words.length > 0;
-      });
-      count.textContent = `Showing ${total} of ${items.length}`;
-      empty.hidden = total > 0;
-      empty.querySelector<HTMLElement>('[data-no-topic]')!.hidden = words.length > 0;
-      empty.querySelector<HTMLElement>('[data-no-search]')!.hidden = !words.length;
-    };
-    archive.addEventListener('click', (event) => {
-      if ((event.target as Element).closest('[data-filter]') && query.value) filter();
-    });
-    query.addEventListener('input', filter);
-    query.parentElement!.hidden = false;
-    filter();
-  }
+  import '../components/bf/reader/client.js';
 </script>
+
+<style>
+  .cover-fallback {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 9;
+    background: #fbfaf6;
+    color: var(--rust);
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: -.05em;
+  }
+  .archive-index {
+    margin-top: clamp(3rem, 6vw, 5rem);
+    padding-top: 2rem;
+    border-top: 1px solid var(--rule);
+    display: grid;
+    gap: 1rem;
+    line-height: 1.6;
+  }
+  .archive-index h2 { font-size: 1.7rem; letter-spacing: -.04em; }
+  .archive-index p { color: var(--muted); }
+  .archive-index p a { text-decoration: underline; text-underline-offset: .2em; }
+  .archive-index nav { display: flex; gap: .5rem; flex-wrap: wrap; }
+  .archive-index nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: .45rem .9rem;
+    border: 1px solid var(--rule);
+    border-radius: .55rem;
+    font-weight: 550;
+    font-size: .95rem;
+  }
+  .archive-index a:hover { color: var(--rust); border-color: currentColor; }
+  .newsletter-widget { font-size: .91rem; }
+</style>
