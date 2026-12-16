@@ -597,3 +597,9 @@
 @media(max-width:720px){.bf-reader .tools,.bf-reader.focused .tools{top:auto}.bf-reader.focused .utilities{top:70px}.bf-reader .tools{z-index:3}}
 @media(prefers-reduced-motion:reduce){.bf-reader *{animation:none!important;transition:none!important}}
 @media print{.bf-reader .meter{display:none!important}}
+/* Native hash navigation and the progress meter need actual chapter heights.
+   The global 500px placeholder for off-screen sections shifts long jumps. */
+.bf-reader .story > section.chapter {
+  content-visibility: visible;
+  contain-intrinsic-size: none;
+}
