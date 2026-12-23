@@ -47,9 +47,8 @@ const copy = {
 const tile = 'flex flex-col gap-1.5 rounded-[14px] border border-line bg-white p-[22px]';
 ---
 
-<MainLayout bf title={data.metaTitle} description={data.description}>
+<MainLayout bf title={data.metaTitle} description={data.description} type="article" image={data.evidenceImage} pageSchema={schema}>
   <LegacyHeader slot="header" />
-  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
 
   <CaseStudyHero
     title={escapeHtml(data.title)}
@@ -74,7 +73,7 @@ const tile = 'flex flex-col gap-1.5 rounded-[14px] border border-line bg-white p
     <SectionHeading eyebrow="Redacted Search Console evidence" title={escapeHtml(data.evidenceHeading)} text={data.evidenceIntro} />
     <figure class="m-0 flex flex-col gap-3 overflow-hidden rounded-[18px] border border-tint-line bg-white p-2.5">
       <img src={data.evidenceImage} alt={data.evidenceAlt} width="1600" height="900" loading="eager" decoding="async" class="block h-auto w-full rounded-xl" />
-      <figcaption class="px-2 pb-1 text-sm text-ink-mute">A Search Console screenshot with the property, the queries and the client name blacked out.</figcaption>
+      <figcaption class="px-2 pb-1 text-sm text-ink-mute">Google Search Console data for two 90-day periods. We have withheld identifying details to protect the client.</figcaption>
     </figure>
   </Section>
 

@@ -7,8 +7,8 @@ updated: 2026-12-14
 author: Ben Lowe
 tags: [seo, technical-seo]
 image: /images/blog/accidental-noindex-after-a-redesign.webp
-metaTitle: Accidental noindex After a Redesign
-metaDescription: Find accidental noindex after a redesign: staging flags, X-Robots-Tag, plugin defaults, and the Search Console checks that prove money pages can return.
+metaTitle: How to Fix Accidental Noindex Tags After a Redesign
+metaDescription: Lost search traffic after a redesign? Check page source, HTTP headers and plugin settings for noindex, then verify the fix in Google Search Console.
 ---
 
 Traffic fell off a cliff a few days after the redesign went live? Look for a leftover noindex before you look at anything else. Fetch the live HTML and the response headers of your money pages. If there is a robots meta noindex or an X-Robots-Tag header, remove it at the source and ask Search Console to recrawl those URLs.

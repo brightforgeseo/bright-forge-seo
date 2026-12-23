@@ -4,11 +4,11 @@ import fs from 'node:fs';
 import { JSDOM } from 'jsdom';
 
 export const approved = [
-  ['/', 'SEO Agency Philippines | Bright Forge', 'SEO built around what you sell, not just keyword rankings. We improve how buyers find your website and inquire. Request an SEO review.'],
-  ['/seo-services-philippines/', 'SEO Services Philippines | Managed SEO | Bright Forge', 'Get an SEO plan built around your sales priorities, with the technical fixes and page improvements to put it into practice. See what’s included.'],
-  ['/white-label-seo-services-philippines/', 'SEO Outsourcing Philippines for Agencies | White Label SEO', 'Take on more SEO work without hiring an in-house team. We deliver under your agency brand, with senior review. You keep the client relationship.'],
+  ['/', 'SEO Agency Philippines | Bright Forge', 'Bright Forge is an SEO agency in Quezon City, Philippines. Explore 25 case studies and request an SEO plan focused on qualified leads and sales.'],
+  ['/seo-services-philippines/', 'SEO Services Philippines | SEO Packages | Bright Forge', 'Compare managed SEO packages, see what the first 90 days cover and learn how we price technical fixes, content and link building for your site.'],
+  ['/white-label-seo-services-philippines/', 'White Label SEO Outsourcing Philippines | Bright Forge', 'Expand your agency’s capacity with white label SEO audits, content and reporting. Our team works under your brand while you manage the client relationship.'],
   ['/technical-seo-services-philippines/', 'Technical SEO Services Philippines | Bright Forge', 'Pages missing from Google? Traffic down after a rebuild? We investigate indexing, speed and redirects, with fixes your developer can test.'],
-  ['/on-page-seo-services-philippines/', 'On-Page SEO Services Philippines | Bright Forge', 'Help buyers understand your offer and take the next step. We improve your key pages, with before-and-after copy for you to approve.'],
+  ['/on-page-seo-services-philippines/', 'On-Page SEO Services Philippines | Bright Forge', 'Improve the titles, headings, copy and internal links on your key pages. Compare edits side by side and approve each change before it goes live.'],
 ];
 for (const [route, title, description] of approved) {
   test(`approved exact metadata ${route}`, () => {

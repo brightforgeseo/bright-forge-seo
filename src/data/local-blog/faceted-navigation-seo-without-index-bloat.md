@@ -7,8 +7,8 @@ updated: 2026-12-14
 author: Ben Lowe
 tags: [seo, technical-seo]
 image: /images/blog/faceted-navigation-seo-without-index-bloat.webp
-metaTitle: Faceted Navigation SEO Without Index Bloat | Bright Forge
-metaDescription: How we decide which filter URLs may rank, and which must stay out of the index. Send the category tree if crawl is stuck on facets.
+metaTitle: Faceted Navigation SEO for Ecommerce | Bright Forge
+metaDescription: Decide which category filters deserve a page in Google and how to control crawling and indexing for the remaining combinations.
 ---
 
 Go through the filters one at a time and ask whether that filtered view deserves to rank. Very few do. Index the handful that match real searches and can carry their own title and copy. Keep sort orders, view toggles and multi-filter combinations out of the crawl with robots.txt or URL fragments. Return a 404 when a combination is empty, and put only the approved landing pages in the sitemap.

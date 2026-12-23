@@ -41,13 +41,7 @@ const latestPosts = featured.length === 3
   ? featured
   : allPosts.slice(0, 3);
 
-const title = "SEO Agency Philippines | Bright Forge";
-const description = "Bright Forge is an SEO agency in Quezon City led by Ben Lowe, with 15+ years in search. Named team and 25 published case studies. Request an SEO review.";
-const type = "company";
 const image = summitCard;
-const breadcrumbs = [
-  { name: 'Home', url: '/' }
-];
 
 const services = [
   {
@@ -114,19 +108,30 @@ const serviceFinder = [
   { anchor: 'Ecommerce SEO', href: '/ecommerce-seo-services/', text: 'Category architecture, product detail, faceted navigation and internal links for online stores.' },
   { anchor: 'SEO packages and pricing', href: '/seo-services-philippines/', text: 'The nine parts of a managed campaign, the four engagement shapes and how a proposal is priced.' },
 ];
+const officeAddress = { '@type': 'PostalAddress', streetAddress: 'Kathleen Place 4, Block 16, Lot 37, Armani Street, 75 S Francisco, Novaliches', addressLocality: 'Quezon City', addressRegion: 'Metro Manila', postalCode: '1116', addressCountry: 'PH' };
 const orgLd = {
   '@context': 'https://schema.org',
-  '@type': 'ProfessionalService',
+  '@type': 'Organization',
   '@id': 'https://brightforge.com.ph/#agency',
   name: 'Bright Forge SEO',
   url: 'https://brightforge.com.ph/',
+  publishingPrinciples: 'https://brightforge.com.ph/editorial-standards/',
+  correctionsPolicy: 'https://brightforge.com.ph/editorial-standards/#corrections',
   logo: 'https://brightforge.com.ph/images/logo-bright-forge.png',
   image: new URL(image, 'https://brightforge.com.ph').href,
   description: 'SEO agency in Quezon City, Metro Manila, working for businesses in the Philippines and internationally.',
   telephone: '+63-969-620-6182',
   email: 'seo@brightforgeseo.com',
-  address: { '@type': 'PostalAddress', streetAddress: 'Kathleen Place 4, Block 16, Lot 37, Armani Street, 75 S Francisco, Novaliches', addressLocality: 'Quezon City', addressRegion: 'Metro Manila', postalCode: '1116', addressCountry: 'PH' },
-  openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '18:00' }],
+  address: officeAddress,
+  location: {
+    '@type': 'LocalBusiness',
+    '@id': 'https://brightforge.com.ph/#office',
+    name: 'Bright Forge SEO',
+    url: 'https://brightforge.com.ph/contact/',
+    telephone: '+63-969-620-6182',
+    address: officeAddress,
+    openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '18:00' }]
+  },
   areaServed: [{ '@type': 'Country', name: 'Philippines' }, { '@type': 'Place', name: 'Worldwide' }],
   founder: { '@type': 'Person', '@id': 'https://brightforge.com.ph/authors/sassin-lowe/#person', name: 'Sassin Lowe', jobTitle: 'Owner & Founder', url: 'https://brightforge.com.ph/authors/sassin-lowe/' },
   employee: [{ '@type': 'Person', '@id': 'https://brightforge.com.ph/authors/ben-lowe/#person', name: 'Ben Lowe', jobTitle: 'SEO Director', url: 'https://brightforge.com.ph/authors/ben-lowe/' }],
@@ -148,17 +153,15 @@ const terms = [
 <MainLayout
   bf
   title="SEO Agency Philippines | Bright Forge"
-  description="SEO built around what you sell, not just keyword rankings. We improve how buyers find your website and inquire. Request an SEO review."
+  description="Bright Forge is an SEO agency in Quezon City, Philippines. Explore 25 case studies and request an SEO plan focused on qualified leads and sales."
   type="company"
+  pageSchema={orgLd}
   image={image}
   breadcrumbs={[
     { name: 'Home', url: '/' }
   ]}
   faqs={homepageFaqs}
 >
-  <Fragment slot="head">
-    <script type="application/ld+json" set:html={JSON.stringify(orgLd)} />
-  </Fragment>
   <LegacyHeader slot="header" />
   
   <!-- Interactive homepage climb and published Search Console results -->
@@ -189,7 +192,7 @@ const terms = [
       { label: 'How it starts', value: 'A preliminary review, then a written proposal. The diagnostic ends in a 90-day roadmap. After that, every month of work is logged in a shared SEO Management Sheet.' },
       { label: 'Price', value: 'There is no rate card. We quote for the site in front of us, and the proposal spells out scope, reporting, billing currency and term. You can buy the diagnostic on its own. <a href="/seo-services-philippines/#pricing">How SEO pricing works</a>.' },
       { label: 'How long', value: 'Technical and page fixes can show within weeks. Most campaigns need 3 to 6 months. In competitive markets, 6 to 12.' },
-      { label: 'Check us', value: '<a href="/case-studies/">25 case studies</a> with Search Console figures. Clutch Top SEO Company, Philippines and Manila 2025. 5.0 on Google.' },
+      { label: 'Check us', value: '<a href="/case-studies/">25 case studies</a> covering organic search, campaign scope and AI referrals. Check our <a href="#clutch-listings">Clutch listings</a> and <a href="#bf-reviews-title">Google reviews</a>.' },
     ]}
     related={[
       { label: 'SEO services and packages', href: '/seo-services-philippines/' },

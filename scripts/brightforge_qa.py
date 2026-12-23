@@ -9,6 +9,7 @@ CI should use --static-only after npm run build.
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import re
 import shutil
@@ -196,6 +197,7 @@ def check_sitemap() -> None:
     # Inspect the output independently of the route lists that generate both maps.
     lastmod = {loc: entry.findtext("sm:lastmod", "", ns) for loc, entry in zip(locs, entries)}
     expected = set()
+    titles, descriptions = {}, {}
     directory = route_to_dist_path("/site-index/")
     if not directory.exists():
         fail("missing HTML site index")
@@ -212,6 +214,36 @@ def check_sitemap() -> None:
         url = page_url_from_dist_file(path)
         if [tag.get("href") for tag in head.select('link[rel~="canonical"]')] != [url]:
             fail(f"expected one self-canonical link on {url}")
+        # Read only the document head. Accessible SVG graphics may have a title of their own.
+        def unique_text(selector, field, seen):
+            tags = head.select(selector)
+            if len(tags) != 1:
+                fail(f"expected one {field} on {url}, got {len(tags)}")
+            text = " ".join((tags[0].get("content") or tags[0].get_text()).split())
+            if not text or re.search(r"\bPHT\b|\bundefined\b|\[object Object\]", text):
+                fail(f"invalid {field} on {url}: {text!r}")
+            key = text.casefold()
+            if key in seen:
+                fail(f"duplicate {field} on {url} and {seen[key]}")
+            seen[key] = url
+            for attr, prefix in [("property", "og"), ("name", "twitter")]:
+                values = head.select(f'meta[{attr}="{prefix}:{field}"]')
+                if [" ".join(tag.get("content", "").split()) for tag in values] != [text]:
+                    fail(f"inconsistent {prefix}:{field} on {url}")
+
+        unique_text("title", "title", titles)
+        unique_text('meta[name="description"]', "description", descriptions)
+        graphs = [json.loads(tag.string) for tag in head.select('script[type="application/ld+json"]')]
+        types = Counter(g.get("@type") for g in graphs if isinstance(g, dict) and isinstance(g.get("@type"), str))
+        for kind in ("Article", "BlogPosting", "Service", "ProfilePage", "WebPage"):
+            if types[kind] > 1:
+                fail(f"multiple {kind} graphs on {url}")
+        if rel(path).startswith("case-studies/") and rel(path) != "case-studies/index.html":
+            articles = [g for g in graphs if g.get("@type") == "Article"]
+            if len(articles) != 1 or articles[0].get("author", {}).get("@type") != "Organization":
+                fail(f"expected one agency-authored case study on {url}")
+        if rel(path).startswith("authors/") and types["ProfilePage"] != 1:
+            fail(f"missing profile on {url}")
         expected.add(url)
         modified = head.select_one('meta[property="article:modified_time"]')
         if modified and url in lastmod:
@@ -223,6 +255,7 @@ def check_sitemap() -> None:
             if lastmod[url][:10] != edited.date().isoformat():
                 fail(f"sitemap lastmod for {url} is {lastmod[url]!r}, expected {edited.date()}")
 
+    ok(f"Checked unique page titles, descriptions, social tags and main schemas on {len(expected)} indexable pages")
     listed = set(locs)
     if listed != expected:
         fail(f"XML sitemap missing {sorted(expected - listed)[:10]}, unexpected {sorted(listed - expected)[:10]}")

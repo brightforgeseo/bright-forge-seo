@@ -7,8 +7,8 @@ updated: 2026-12-14
 author: Ben Lowe
 tags: [seo, hiring]
 image: /images/blog/seo-consultant-vs-agency-in-the-philippines.webp
-metaTitle: SEO Consultant or Freelancer vs Agency in the Philippines
-metaDescription: Hire a consultant for diagnosis, a freelancer for one bounded task, and an agency when you need delivery, review and cover across more than one skill.
+metaTitle: SEO Consultant, Freelancer or Agency in the Philippines?
+metaDescription: Compare the work a consultant, freelancer or agency can take on. Decide who should diagnose issues, make changes and check results for your site.
 ---
 
 Hire a consultant when you need a diagnosis and a bounded plan that your own people can carry out. Hire a freelancer for one defined task. Hire an agency when you need the plan carried out, checked and covered across technical, content and link work, and you do not want to build that team yourself.

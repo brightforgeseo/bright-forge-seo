@@ -8,7 +8,7 @@ author: Ben Lowe
 tags: [seo, technical-seo]
 image: /images/blog/robots-txt-mistakes-that-block-google.webp
 metaTitle: robots.txt Mistakes That Block Google
-metaDescription: Fix robots.txt mistakes that block Googlebot: leftover Disallow, blocked CSS and JS, wildcards, and using crawl rules when you needed noindex.
+metaDescription: Check for staging rules, blocked CSS and JavaScript, and wildcard errors in robots.txt. Learn when to use noindex and how to test Googlebot access.
 ---
 
 The robots.txt mistakes that actually block Google are boringly familiar. A `Disallow: /` left over from staging. A wildcard rule that catches money pages. Blocked CSS and JavaScript that Google needs to render the page. Disallow used where someone meant noindex. Fetch the live file on the public host, test your key URLs against it, and look at the "Blocked by robots.txt" report in Search Console.
