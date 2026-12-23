@@ -8,7 +8,7 @@ author: Ben Lowe
 tags: [seo, strategy]
 image: /images/blog/google-ads-vs-seo-in-the-philippines.webp
 metaTitle: Google Ads vs SEO in the Philippines | Bright Forge
-metaDescription: Google Ads vs SEO in the Philippines is a job choice, not a religion. Compare speed, cost shape, Maps, measurement and when each channel should lead.
+metaDescription: Compare Google Ads and SEO in the Philippines by cost, speed and lead quality. See when to start with each channel and how to measure them separately.
 ---
 
 Google Ads rents you visibility. You can switch it on this week, and it disappears the day the budget runs out. SEO builds pages and listings that keep earning after you stop spending, but it takes months to get there. For most Philippine service businesses the honest answer is both: Ads carry the inquiries while the SEO work is in flight, and both get judged on the same definition of a real inquiry.

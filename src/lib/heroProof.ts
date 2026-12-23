@@ -35,7 +35,7 @@ export function heroCards(path: string, context = ''): HeroCard[] {
   // Development pages use an actual interactive work sample, not an unsupported SEO attribution.
   if (p.startsWith('/development')) first = { label: 'Built to be used', value: 'Explore the builds.', detail: 'Interactive examples, platforms and delivery checks', href: '/development/#workbench' };
   if (/ai-search|ai-overview|generative/.test(topic) && !p.startsWith('/case-studies/')) first = { label: 'AI search, in practice', value: 'Evidence first.', detail: 'Published AI search cases with clear evidence boundaries', href: '/case-studies/ai-sports-saas-geo/' };
-  const second: HeroCard = p.startsWith('/authors/') ? { label: 'How we publish', value: 'People. Sources. Checks.', detail: 'Our editorial standards and review process', href: '/editorial-standards/' } : { label: 'Ben Lowe, SEO Director', value: '15+', detail: 'Years in SEO · British-led, Philippines-based', href: '/about-us/' };
+  const second: HeroCard = p.startsWith('/authors/') ? { label: 'How we publish', value: 'People. Sources. Checks.', detail: 'Our editorial standards and review process', href: '/editorial-standards/' } : { label: 'Ben Lowe, SEO Director', value: '15+', detail: 'Years in SEO · British-led, Philippines-based', href: '/authors/ben-lowe/' };
   const third: HeroCard = p.startsWith('/development')
     ? { label: 'Your next build', value: 'Define it. Build it.', detail: 'Discuss your website, platform and project scope', href: '/contact/' }
     : { label: 'Next step', value: 'Send us the site.', detail: 'We review it before we quote', href: p === '/contact' ? '#contact-form' : '/contact/' };

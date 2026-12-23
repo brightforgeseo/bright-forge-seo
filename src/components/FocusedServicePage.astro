@@ -28,8 +28,7 @@ const cycle = ['white', 'tint', 'dark', 'tint'] as const;
 const toneAt = (i: number) => cycle[i % cycle.length];
 const faqTone = toneAt(data.sections.length - 1) === 'white' ? 'tint' : 'white';
 ---
-<MainLayout bf title={data.metaTitle} description={data.description} canonical={canonical} type="service" faqs={data.faqs}>
-  <Fragment slot="head"><script type="application/ld+json" set:html={JSON.stringify(schema)} /></Fragment>
+<MainLayout bf title={data.metaTitle} description={data.description} canonical={canonical} type="service" pageSchema={schema} faqs={data.faqs}>
   <LegacyHeader slot="header" />
   <PageHero proof={panel} eyebrow={data.name}>
     <Breadcrumbs slot="above" items={[{ label: 'Home', href: '/' }, { label: data.name }]} />

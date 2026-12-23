@@ -8,7 +8,7 @@ author: Ben Lowe
 tags: [seo, reporting]
 image: /images/blog/how-to-read-a-ranking-drop-in-search-console.webp
 metaTitle: How to Read a Ranking Drop in Search Console
-metaDescription: Read a Search Console ranking drop without a panic rewrite. Separate tracking, seasonality, core updates, technical faults and page quality first.
+metaDescription: Use page, query and date comparisons in Google Search Console to separate a real ranking loss from seasonal changes, technical faults or reporting issues.
 ---
 
 Do not rewrite anything yet. First find out which metric fell, on which URLs and queries, and since when. Then work through the causes in order: tracking, seasonality, technical faults, a confirmed Google update, and only after all of those, page quality. The real cause is usually narrower than the chart makes it look, and a site-wide rewrite can wreck the pages that were still doing fine.

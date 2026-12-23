@@ -7,8 +7,8 @@ updated: 2026-12-14
 author: Ben Lowe
 tags: [seo, local]
 image: /images/blog/google-business-profile-verification-in-the-philippines.webp
-metaTitle: GBP Verification in the Philippines | Bright Forge
-metaDescription: Postcard, email, and video verification for Philippine Google Business Profiles. We work from Google Help, not invented local rules.
+metaTitle: Google Business Profile Verification in the Philippines
+metaDescription: Prepare address and video evidence for a Philippine business listing. See which verification options Google may offer and what to check if you get stuck.
 ---
 
 An unverified Google Business Profile is not a local SEO campaign. You cannot reliably edit the public details, answer reviews, or treat the listing as a commercial asset until Google accepts that you manage the business. In the Philippines that step often fails for boring reasons: the postcard never reaches the unit, the email in the prompt is an unused Gmail, or the video was filmed on the wrong kind of premises. We treat verification as operations, not as a ranking trick.

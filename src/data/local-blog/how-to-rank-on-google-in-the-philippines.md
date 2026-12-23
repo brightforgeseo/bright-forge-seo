@@ -8,7 +8,7 @@ author: Ben Lowe
 tags: [seo, strategy]
 image: /images/blog/how-to-rank-on-google-in-the-philippines.webp
 metaTitle: How to Rank on Google in the Philippines | Bright Forge
-metaDescription: How Philippine sites earn Google visibility through crawl access, useful pages and local truth. A working sequence, not ranking guarantees or dates.
+metaDescription: Start with pages Google can crawl, match them to local searches and check your business details. Follow the steps for a Philippine website.
 ---
 
 Nobody can honestly promise you a position on Google, or a date. What you can do, in roughly this order: make sure Google can crawl and index the pages that earn you money, match each page to the way people here actually search, keep your business details and Google Business Profile accurate for the area you really serve, and build trust slowly.

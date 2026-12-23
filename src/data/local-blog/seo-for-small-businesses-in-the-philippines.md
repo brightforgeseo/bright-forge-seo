@@ -8,7 +8,7 @@ author: Ben Lowe
 tags: [seo, local, strategy]
 image: /images/blog/seo-for-small-businesses-in-the-philippines.webp
 metaTitle: SEO for Small Businesses in the Philippines | Bright Forge
-metaDescription: Small Philippine businesses win search by tightening local visibility, service pages and enquiry paths before chasing national keywords they cannot convert.
+metaDescription: Choose which local listings and service pages to improve first. Learn how a small business in the Philippines can track calls, quote requests and sales.
 ---
 
 A small firm in the Philippines does not lose at search because it lacks a content calendar. It loses because the map listing is incomplete, the service pages are vague, and the homepage tries to rank for a national phrase the business cannot fulfill. SEO for that firm is a set of practical repairs, not a miniature version of an enterprise program.

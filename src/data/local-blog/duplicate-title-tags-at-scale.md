@@ -7,8 +7,8 @@ updated: 2026-12-14
 author: Ben Lowe
 tags: [seo, technical-seo]
 image: /images/blog/duplicate-title-tags-at-scale.webp
-metaTitle: Duplicate Title Tags at Scale: Fix the Template
-metaDescription: How duplicate titles appear across products, filters and pagination, and how we fix them at template level. Send a crawl if titles are colliding.
+metaTitle: How to Fix Duplicate Title Tags at Scale | Bright Forge
+metaDescription: Trace duplicate page titles to product templates, filters and pagination. Learn when to change the title pattern and check the results across a site.
 ---
 
 Duplicate title tags means the same `<title>` text sitting on URLs that are supposed to be different pages. Google does not penalize you for it. What you lose is quieter: weaker snippets and relevance split across pages. Once the count runs into the hundreds, the cause is almost always a template, a parameter or an empty field falling back to a default, which is why the fix that lasts is a title formula per template and not someone hand-editing an export.

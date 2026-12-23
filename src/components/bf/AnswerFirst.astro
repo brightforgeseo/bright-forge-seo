@@ -1,12 +1,10 @@
 ---
 // Answer-first block placed directly under a page hero (content recovery, December 2026).
 // It states in plain words what the service is, who it is for, how it works, how pricing works
-// and the usual timeline. Person structured data links to the author profile (no visible "reviewed by" claim:
-// owner did not review each page, removed 14 Dec 2026). Copy is per page; facts must already be published on the site.
+// and the usual timeline. Team roles describe responsibilities, not page-level reviews.
 import FactIcon from './FactIcon.astro';
 import SummaryLinks from './SummaryLinks.astro';
 import './summary.css';
-import { authors } from '../../lib/authors.js';
 interface Fact { label: string; value: string }
 interface Link { label: string; href: string }
 interface Props {
@@ -16,29 +14,12 @@ interface Props {
   facts: Fact[];
   related?: Link[];
   relatedLabel?: string;
-  /** Author slug of the reviewer (defaults to Ben Lowe) */
-  reviewer?: string;
-  reviewed?: string;
   id?: string;
   /** Small label above the heading; vary it per page */
   eyebrow?: string;
   tone?: 'white' | 'tint';
 }
-const { title, answer, facts, related = [], relatedLabel = 'Related services', reviewer = 'ben-lowe', id = 'short-answer', eyebrow: kicker = 'Before you read on', tone = 'white' } = Astro.props;
-const person = authors[reviewer];
-const personLd = person && {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  '@id': `https://brightforge.com.ph/authors/${person.slug}/#person`,
-  name: person.name,
-  jobTitle: person.role,
-  url: `https://brightforge.com.ph/authors/${person.slug}/`,
-  image: `https://brightforge.com.ph${encodeURI(person.avatar)}`,
-  worksFor: { '@type': 'Organization', name: 'Bright Forge SEO', url: 'https://brightforge.com.ph/' },
-  ...(person.education ? { alumniOf: { '@type': 'CollegeOrUniversity', name: 'London Metropolitan University' } } : {}),
-  ...(person.expertise?.length ? { knowsAbout: person.expertise } : {}),
-  workLocation: { '@type': 'Place', name: person.location },
-};
+const { title, answer, facts, related = [], relatedLabel = 'Related services', id = 'short-answer', eyebrow: kicker = 'Before you read on', tone = 'white' } = Astro.props;
 ---
 <section data-bf id={id} class:list={['bf-brief', { 'brief-tint': tone === 'tint' }]}>
   <div class="brief-inner mx-auto">
@@ -68,7 +49,6 @@ const personLd = person && {
     </div>
     <SummaryLinks label={relatedLabel} links={related} />
   </div>
-  {personLd && <script type="application/ld+json" set:html={JSON.stringify(personLd)} />}
 </section>
 
 <script>
