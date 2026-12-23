@@ -7,8 +7,8 @@ updated: 2026-12-14
 author: Ben Lowe
 tags: [seo, pricing]
 image: /images/blog/what-a-website-costs-in-the-philippines.webp
-metaTitle: Website Cost in the Philippines | Bright Forge
-metaDescription: Philippine website costs run from freelancer templates to agency builds. Compare scope, CMS ownership and conversion, not one price for “a website”.
+metaTitle: How Much Does a Website Cost in the Philippines?
+metaDescription: Compare freelancer and agency prices for a website in the Philippines. Check which quotes include content, CMS access, hosting and support after launch.
 ---
 
 Anything from a basic freelancer brochure site to several hundred thousand pesos for ecommerce or a custom build. The market bands are below. What moves the price is scope: how many templates, who writes the content, which integrations, how much testing, whether anyone maps the redirects, and who maintains the site after launch. Compare written scopes, not headline numbers, and budget for upkeep from day one.

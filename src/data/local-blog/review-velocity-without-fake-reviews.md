@@ -6,8 +6,8 @@ date: 2026-09-17
 author: Ben Lowe
 tags: [seo, local, trust]
 image: /images/blog/review-velocity-without-fake-reviews.webp
-metaTitle: Review Velocity Without Fake Reviews | Bright Forge
-metaDescription: Earn genuine Google review flow without fake reviews, paid stars, or gating. We follow Google’s Fake Engagement rules and still ask.
+metaTitle: How to Ask for Google Reviews | Review Velocity
+metaDescription: Plan when to ask customers for honest Google reviews. Learn why incentives, sudden bursts of reviews and filtering out unhappy customers create risks.
 ---
 
 Local businesses want new Google reviews on a regular rhythm. That rhythm is review velocity. The cheap way to fake it is bought stars, staff phones, and “5-star only” posters. That way is also how profiles get reviews unpublished, new reviews blocked, or a warning shown to customers. Google’s Fake Engagement rules are public. We follow them.

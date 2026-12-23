@@ -8,7 +8,7 @@ author: Ben Lowe
 tags: [seo, pricing]
 image: /images/blog/why-cheap-link-building-in-the-philippines-fails.webp
 metaTitle: Why Cheap Link Building in the Philippines Fails
-metaDescription: Philippine link building means relevant mentions from real sites, not bulk packages. See what to buy, refuse and brief without shopping on link count.
+metaDescription: See what bulk backlink packages buy, how to judge a potential placement and which questions to ask a link building provider in the Philippines.
 ---
 
 Cheap link building fails because it is sold by the hundred: directory, network and footer links that exist to be sold, not read. They rarely help a page rank, and some of them become a problem you pay to clean up later. The links that work are fewer, sit on sites your customers actually read, and point at pages that already deserve to rank.

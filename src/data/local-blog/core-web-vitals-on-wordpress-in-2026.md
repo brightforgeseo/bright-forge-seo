@@ -8,7 +8,7 @@ author: Ben Lowe
 tags: [seo, technical-seo]
 image: /images/blog/core-web-vitals-on-wordpress-in-2026.webp
 metaTitle: Core Web Vitals on WordPress in 2026 | Bright Forge
-metaDescription: LCP, INP and CLS on WordPress: field thresholds, theme and plugin causes, and how we measure without inventing scores. Send the URL to check field data.
+metaDescription: Find out why WordPress pages load slowly, respond late or shift on screen. Use real user data to locate theme and plugin issues affecting LCP, INP and CLS.
 ---
 
 Google scores WordPress sites on three field metrics, and only three: LCP under 2.5 seconds, INP under 200 milliseconds and CLS under 0.1, all taken from real Chrome visits. On most of the WordPress sites we open, passing them comes down to a lighter hero image, fewer plugin scripts, and space reserved for the ads, embeds and banners that shove the layout around.

@@ -7,7 +7,7 @@ author: Ben Lowe
 tags: [seo, trust]
 image: /images/blog/e-e-a-t-for-service-businesses.webp
 metaTitle: E-E-A-T for Service Businesses | Bright Forge
-metaDescription: E-E-A-T is not a ranking score. How service businesses show experience, expertise, authority and trust with proof Google quality raters can actually check.
+metaDescription: Show who provides a service, what experience they have and how customers can check your claims. See where to add credentials, examples and sources.
 ---
 
 Service businesses keep asking for an E-E-A-T score. There is not one. Google uses Experience, Expertise, Authoritativeness and Trust as a quality framework for human raters, then trains automated systems to prefer pages that look like they came from a real operator. You cannot buy a badge. You can make it obvious that a named person did the work, can be reached, and will not invent the result.

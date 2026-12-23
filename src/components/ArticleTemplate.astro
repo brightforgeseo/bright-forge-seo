@@ -22,12 +22,13 @@ export interface Props {
   metaDescription?: string;  // SEO-optimized description for meta tags
   author: {
     name: string;
-    bio: string;
+    bio?: string;
+    team?: boolean;
+    role?: string;
     avatar?: string;
-    linkedin?: string;
     slug?: string | null;
   };
-  publishDate: string;
+  publishDate?: string;
   modifiedDate?: string;
   readTime: string;
   category: string;
@@ -64,7 +65,13 @@ const pageTitle = metaTitle || title;
 const pageDescription = metaDescription || excerpt;
 const share = socialImage(featuredImage, title);
 
-// Preserve inherited templates; the engine-cleared investment article uses team authorship.
+const authorUrl = author.team ? '/about-us/' : author.slug ? `/authors/${author.slug}/` : undefined;
+const profileUrl = authorUrl && new URL(authorUrl, Astro.site).href;
+const agency = {
+  '@type': 'Organization', '@id': 'https://brightforge.com.ph/#agency',
+  name: 'Bright Forge SEO', url: 'https://brightforge.com.ph/'
+};
+// The investment guide has a square cover.
 const isSearchInvestment = Astro.url.pathname === '/blog/why-invest-in-seo-and-ai-search/';
 
 // Generate article schema
@@ -72,24 +79,22 @@ const articleSchema = {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "headline": title,
-  "description": excerpt,
+  "description": excerpt || pageDescription,
   "image": share.url,
-  "author": {
-    "@type": isSearchInvestment ? "Organization" : "Person",
+  "author": author.team ? agency : {
+    "@type": "Person",
     "name": author.name,
-    "url": author.linkedin || (author.slug ? `https://brightforge.com.ph/authors/${author.slug}/` : undefined),
-    ...(author.slug === 'ben-lowe' ? { "jobTitle": "SEO Director", "worksFor": { "@type": "Organization", "name": "Bright Forge SEO", "url": "https://brightforge.com.ph/" } } : {})
+    ...(profileUrl && { "@id": profileUrl + '#person', url: profileUrl, jobTitle: author.role, worksFor: agency })
   },
   "publisher": {
-    "@type": "Organization",
-    "name": "Bright Forge SEO",
+    ...agency,
     "logo": {
       "@type": "ImageObject",
       "url": "https://brightforge.com.ph/images/logo-bright-forge.png"
     }
   },
-  "datePublished": isSearchInvestment ? new Date(publishDate).toISOString() : publishDate,
-  "dateModified": isSearchInvestment ? new Date(modifiedDate || publishDate).toISOString() : modifiedDate || publishDate,
+  "datePublished": publishDate,
+  "dateModified": modifiedDate,
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": Astro.url.href
@@ -113,7 +118,7 @@ const breadcrumbSchema = {
       "@type": "ListItem",
       "position": 2,
       "name": "Blog",
-      "item": "https://brightforge.com.ph/blog"
+      "item": "https://brightforge.com.ph/blog/"
     },
     {
       "@type": "ListItem",
@@ -146,11 +151,10 @@ if (lesson) {
 
 const ending = lesson && title.endsWith(lesson.ending) ? lesson.ending : title.trim().split(/\s+/).slice(-2).join(' ');
 const start = title.slice(0, -ending.length).trim();
-const date = new Date(modifiedDate || publishDate);
+const date = new Date(modifiedDate || publishDate || '');
 const shortDate = !isNaN(date.getTime()) && date.toLocaleDateString('en-GB', {
   year: 'numeric',month: 'short',day: 'numeric',timeZone: 'UTC'
 });
-const authorUrl = author.slug && '/authors/' + author.slug + '/';
 const headingSize = title.length > 72 ? 'longer' : title.length > 51 ? 'long' : 'normal';
 const profileElement = authorUrl ? 'a' : 'span';
 const Byline = profileElement;
@@ -165,6 +169,7 @@ const Byline = profileElement;
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{pageTitle}</title>
   <meta name="description" content={pageDescription} />
+  <meta name="author" content={author.name} />
   <link rel="canonical" href={canonicalUrl} />
 
   <!-- Open Graph Tags -->
@@ -177,7 +182,7 @@ const Byline = profileElement;
   <meta property="og:image:alt" content={share.alt} />
   {publishDate && <meta property="article:published_time" content={publishDate} />}
   {modifiedDate && <meta property="article:modified_time" content={modifiedDate} />}
-  {author && <meta property="article:author" content={author.name} />}
+  {author && <meta property="article:author" content={profileUrl || author.name} />}
   <meta property="article:section" content={category} />
   {tags.length > 0 && tags.map(tag => <meta property="article:tag" content={tag} />)}
   
@@ -190,7 +195,7 @@ const Byline = profileElement;
   <meta name="twitter:image" content={share.url} />
   <meta name="twitter:image:alt" content={share.alt} />
   <!-- SEO Schema Markup -->
-  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)}></script>
+  <script type="application/ld+json" set:html={JSON.stringify(articleSchema).replace(/</g, '\\u003c')}></script>
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)}></script>
 
   <!-- Local fonts shared with the main site layout. Desktop only so mobile paint can use system fonts. -->
@@ -249,7 +254,7 @@ const Byline = profileElement;
             <div class="byline">
               <Byline class="author" href={authorUrl || undefined}>
                 {author.avatar && <img width="46" height="46" src={author.avatar} alt="" />}
-                <span><strong>{author.name}</strong>{author.slug === 'ben-lowe' && <small>SEO Director</small>}</span>
+                <span><strong>{author.name}</strong>{author.role && <small>{author.role}</small>}</span>
               </Byline>
               <div class="dates">
                 {shortDate && <span>{modifiedDate && modifiedDate !== publishDate ? 'Updated' : 'Published'} <time datetime={date.toISOString()}>{shortDate}</time></span>}
@@ -332,7 +337,9 @@ const Byline = profileElement;
             <div class="profile">
               {authorUrl ? <a href={authorUrl}>{author.name}</a> : <strong>{author.name}</strong>}
               <a href="/editorial-standards/">Editorial standards</a>
+              <a href="/editorial-standards/#corrections">Report an error</a>
               {author.bio && <p>{author.bio}</p>}
+              {publishDate && modifiedDate && <p>First published <time datetime={publishDate}>{new Date(publishDate).toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric', timeZone:'UTC'})}</time>. Updated <time datetime={modifiedDate}>{shortDate}</time>.</p>}
             </div>
           </div>
         </div>

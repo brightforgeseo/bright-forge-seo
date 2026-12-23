@@ -7,8 +7,8 @@ updated: 2026-12-14
 author: Ben Lowe
 tags: [seo, pricing]
 image: /images/blog/what-digital-marketing-costs-in-the-philippines.webp
-metaTitle: What Digital Marketing Costs in the Philippines
-metaDescription: Philippine digital marketing cost is SEO, PPC, social and web bands plus media spend. Compare workload, not a single monthly number sold as “full digital”.
+metaTitle: Digital Marketing Costs in the Philippines | Bright Forge
+metaDescription: Compare Philippine budgets for SEO, paid search, social media and web development. See how to separate agency fees from advertising spend in a quote.
 ---
 
 There is no single price for digital marketing in the Philippines. SEO, paid search, social and the website each have their own market band, and the ad spend you pay Google or Meta sits on top of any agency fee. Before you compare quotes, split each one into channels, hours and media. Only then can you see what you are actually buying.

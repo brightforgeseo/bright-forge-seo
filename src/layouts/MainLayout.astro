@@ -54,6 +54,8 @@ interface Props {
   geoRegion?: string;
   geoPlacename?: string;
   contentLanguage?: string;
+  // Use the page's more specific graph instead of generating a second main entity.
+  pageSchema?: Record<string, unknown>;
   includeServiceSchema?: boolean;
 }
 
@@ -78,9 +80,6 @@ const {
   contentLanguage = 'en-PH',
   includeServiceSchema = true
 } = Astro.props;
-
-// Office coordinates only make sense on Philippines-targeted pages.
-const isPhilippinesGeo = geoRegion.startsWith('PH');
 
 // With trailingSlash set to 'always', canonical can simply use current URL
 const finalCanonical = canonical;
@@ -124,6 +123,7 @@ const isHome = Astro.url.pathname === '/';
       includeGenericFAQ={false}
       faqs={faqs}
       includeReviews={false}
+      pageSchema={Astro.props.pageSchema}
       includeServiceSchema={includeServiceSchema}
       serviceArea={geoRegion === 'AU' ? ['Australia'] : geoRegion === 'US' ? ['United States'] : geoRegion === 'GB' ? ['United Kingdom'] : undefined}
     />
@@ -242,16 +242,14 @@ const isHome = Astro.url.pathname === '/';
     <meta name="format-detection" content="telephone=no">
     <meta name="geo.region" content={geoRegion}>
     <meta name="geo.placename" content={geoPlacename}>
-    {isPhilippinesGeo && <meta name="geo.position" content="14.6760;121.0437">}
-    {isPhilippinesGeo && <meta name="ICBM" content="14.6760, 121.0437">}
     <meta name="language" content={contentLanguage}>
     <meta name="distribution" content="global">
     <meta name="rating" content="general">
 
     <!-- Business Information -->
-    <meta name="business:contact_data:street_address" content="Kathleen Place 4, Block 16, Lot 37, Armani Street">
-    <meta name="business:contact_data:locality" content="Novaliches">
-    <meta name="business:contact_data:region" content="Quezon City">
+    <meta name="business:contact_data:street_address" content="Kathleen Place 4, Block 16, Lot 37, Armani Street, 75 S Francisco, Novaliches">
+    <meta name="business:contact_data:locality" content="Quezon City">
+    <meta name="business:contact_data:region" content="Metro Manila">
     <meta name="business:contact_data:postal_code" content="1116">
     <meta name="business:contact_data:country_name" content="Philippines">
     <meta name="business:contact_data:email" content="seo@brightforgeseo.com">

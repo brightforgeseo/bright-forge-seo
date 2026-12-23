@@ -52,9 +52,9 @@ export function getLocalBlogPosts() {
         title: data.title,
         slug: data.slug,
         excerpt: data.excerpt || '',
-        publishDate: data.date ? new Date(data.date) : new Date(),
+        publishDate: data.date ? new Date(data.date) : null,
         updatedDate: data.updated ? new Date(data.updated) : null,
-        author: data.author || 'Ben Lowe',
+        author: data.author || 'Bright Forge Team',
         featuredImage: versionBlogImage(data.image),
         tags: data.tags || ['seo'],
         showInfographic: false,
@@ -65,7 +65,7 @@ export function getLocalBlogPosts() {
       };
     })
     .filter(Boolean)
-    .sort((a, b) => b.publishDate - a.publishDate);
+    .sort((a, b) => (b.publishDate || 0) - (a.publishDate || 0));
 }
 
 export function getLocalBlogPostBySlug(slug) {

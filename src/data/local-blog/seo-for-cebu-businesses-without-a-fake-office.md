@@ -7,8 +7,8 @@ updated: 2026-12-14
 author: Ben Lowe
 tags: [seo, local]
 image: /images/blog/seo-for-cebu-businesses-without-a-fake-office.webp
-metaTitle: SEO for Cebu Businesses Without a Fake Office | Bright Forge
-metaDescription: No Cebu branch. Bright Forge runs Cebu local SEO from our Philippines team for real Cebu businesses: Maps, pages, citations and reviews without a fake office.
+metaTitle: Local SEO for Cebu Businesses | Bright Forge
+metaDescription: Improve local visibility in Cebu with accurate service areas, Google Maps listings and customer reviews. See how to handle locations without a branch.
 ---
 
 Your agency does not need to be in Cebu for your Cebu business to rank there. You need a real address or service area, a Google Business Profile that matches how you actually trade, location pages for the places you really cover, and genuine reviews. We are in Quezon City. We do this work remotely, and we will not invent a Cebu office to look local.

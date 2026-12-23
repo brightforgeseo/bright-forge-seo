@@ -38,14 +38,12 @@ const formatDate = (d) =>
     ? new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'long', day: 'numeric' }).format(d)
     : '';
 
-const pageTitle = `${author.name} | Bright Forge SEO`;
-const pageDescription = `${author.name} is ${author.role} at Bright Forge. Read the work, then talk to us if you want that on your site.`;
+const pageTitle = `${author.name} | ${author.role} at Bright Forge SEO`;
+const pageDescription = author.metaDescription || author.shortBio;
 
-// Person schema for richer search results. The @id matches the reviewer markup on service pages
-// (AnswerFirst), so search systems can join the profile and the pages this person reviewed.
+// Match the person identifier on the articles this author wrote.
 const profileUrl = `https://brightforge.com.ph/authors/${author.slug}/`;
 const personSchema = {
-  '@context': 'https://schema.org',
   '@type': 'Person',
   '@id': `${profileUrl}#person`,
   name: author.name,
@@ -56,6 +54,7 @@ const personSchema = {
   mainEntityOfPage: profileUrl,
   worksFor: {
     '@type': 'Organization',
+    '@id': 'https://brightforge.com.ph/#agency',
     name: 'Bright Forge SEO',
     url: 'https://brightforge.com.ph/'
   },
@@ -98,21 +97,28 @@ const services = serviceMap.filter(([re]) => author.expertise.some((e) => re.tes
   title={pageTitle}
   description={pageDescription}
   type="profile"
+  pageSchema={{
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    '@id': profileUrl,
+    url: profileUrl,
+    name: pageTitle,
+    mainEntity: personSchema
+  }}
   image={author.avatar}
   breadcrumbs={[
     { name: 'Home', url: 'https://brightforge.com.ph/' },
-    { name: 'Authors', url: 'https://brightforge.com.ph/authors/' },
+    { name: 'About us', url: 'https://brightforge.com.ph/about-us/' },
     { name: author.name, url: `https://brightforge.com.ph/authors/${author.slug}/` }
   ]}
   faqs={author.faqs}
 >
   <LegacyHeader slot="header" />
 
-  <script type="application/ld+json" slot="head" set:html={JSON.stringify(personSchema)} />
 
   <!-- Author Hero -->
   <PageHero eyebrow="Author">
-    <Breadcrumbs slot="above" items={[{ label: 'Home', href: '/' }, { label: author.name }]} />
+    <Breadcrumbs slot="above" items={[{ label: 'Home', href: '/' }, { label: 'About us', href: '/about-us/' }, { label: author.name }]} />
     <Fragment slot="title"><span>{author.name}</span></Fragment>
     <Fragment slot="body">
       <p class="author-role font-semibold text-ink">{author.role} · Bright Forge SEO Agency</p>

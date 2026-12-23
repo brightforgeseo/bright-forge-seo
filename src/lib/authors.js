@@ -4,6 +4,7 @@
 export const authors = {
   'ben-lowe': {
     slug: 'ben-lowe',
+    metaDescription: 'Ben Lowe leads SEO strategy at Bright Forge in Quezon City. His 15+ years in search span ecommerce, SaaS and local businesses in the UK and US.',
     name: 'Ben Lowe',
     role: 'SEO Director',
     shortBio:
@@ -50,6 +51,7 @@ export const authors = {
   },
   'sassin-lowe': {
     slug: 'sassin-lowe',
+    metaDescription: 'Sassin Lowe founded Bright Forge SEO in Quezon City. She runs operations, oversees campaign delivery and keeps clients informed about the work.',
     name: 'Sassin Lowe',
     role: 'Owner & Founder',
     shortBio:
@@ -72,10 +74,11 @@ export const authors = {
   },
   'jani-a-canonero': {
     slug: 'jani-a-canonero',
+    metaDescription: 'Jani A. Cañonero leads campaign delivery at Bright Forge, checking technical fixes, on-page changes and reporting against the agreed SEO brief.',
     name: 'Jani A. Cañonero',
     role: 'Head of Team',
     shortBio:
-      'Head of Team at Bright Forge SEO. Jani runs campaign execution, checks implementation against the brief and keeps work aligned with current search engine behavior.',
+      'Head of Team at Bright Forge SEO. Jani manages campaign delivery, checks changes against the brief and reviews performance in Search Console.',
     longBio: [
       'Jani manages SEO campaigns for Bright Forge from Quezon City, including tasking, quality checks and the weekly delivery loop.',
       'The work covers technical recommendations, on-page changes, content briefs and reporting that can be tied back to Search Console and ranking data.',
@@ -94,10 +97,11 @@ export const authors = {
   },
   'jewe-o-manalo': {
     slug: 'jewe-o-manalo',
+    metaDescription: 'Jewe O. Manalo works on keyword research, technical SEO and on-page improvements at Bright Forge, checking the changes on live websites.',
     name: 'Jewe O. Manalo',
     role: 'SEO Expert',
     shortBio:
-      'SEO Expert at Bright Forge SEO Agency. Jewe works on keyword research, technical SEO and content optimization that has to survive a crawl and a live-page check.',
+      'SEO Expert at Bright Forge. Jewe maps keywords to pages, checks technical issues and verifies changes on the live site.',
     longBio: [
       'Jewe handles the specialist SEO work inside Bright Forge campaigns: keyword mapping, technical checks and on-page changes.',
       'Recommendations are written so a developer or editor can implement them, then checked on the live URL rather than left in a spreadsheet.',

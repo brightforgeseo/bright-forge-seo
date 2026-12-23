@@ -7,8 +7,8 @@ updated: 2026-12-14
 author: Ben Lowe
 tags: [technical-seo, performance]
 image: /images/blog/site-speed-optimisation-for-service-businesses.webp
-metaTitle: "Site Speed Optimisation for Service Businesses"
-metaDescription: "Prioritise site speed fixes using loading, responsiveness and visual stability evidence, while preserving useful content, design and enquiry tracking."
+metaTitle: "How to Improve Site Speed for Service Businesses"
+metaDescription: "Use field data and lab tests to find slow or unstable pages. Decide which fixes to test first while keeping forms and tracking intact."
 ---
 
 Fix what your visitors are actually waiting for. Usually that is one of three things: the main content arriving late (LCP), buttons and forms that hesitate after a tap (INP), or a layout that jumps while it loads (CLS). Test the pages that lead to inquiries first. Fix the cause in the shared template. Keep the forms, the tracking and the content your customers need to decide.
