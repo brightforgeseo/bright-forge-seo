@@ -40,6 +40,8 @@ export interface Props {
   }>;
   // Review and AggregateRating schema support
   includeReviews?: boolean;
+  // Use the page's more specific graph instead of generating a second main entity.
+  pageSchema?: Record<string, unknown>;
   includeServiceSchema?: boolean;
   serviceArea?: string[];
 }
@@ -55,15 +57,11 @@ const {
   author,
   organization = {
     name: 'Bright Forge SEO',
-    url: 'https://brightforge.com.ph',
+    url: 'https://brightforge.com.ph/',
     logo: 'https://brightforge.com.ph/images/logo-bright-forge.png',
     sameAs: [
-      // Content recovery, December 2026: the LinkedIn and Facebook URLs now match the profiles linked
-      // in the header and footer. Twitter and Instagram are kept pending confirmation (bf-recovery/NEEDS-BEN.md).
       'https://www.facebook.com/profile.php?id=61572104414148',
-      'https://twitter.com/brightforgeseo',
-      'https://www.linkedin.com/company/bright-forge-seo/',
-      'https://www.instagram.com/brightforgeseo'
+      'https://www.linkedin.com/company/bright-forge-seo/'
     ]
   },
   article,
@@ -87,7 +85,7 @@ const pathname = Astro.url.pathname || '';
 let resolvedType = type;
 if ((Astro.props.type === undefined || Astro.props.type === 'website')) {
   // Infer service pages by common route patterns
-  const serviceLike = /seo-services|services|\-seo\-services/i.test(pathname);
+  const serviceLike = /services/.test(pathname);
   if (serviceLike) {
     resolvedType = 'service';
   }
@@ -101,13 +99,15 @@ const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   "name": "Bright Forge SEO",
-  "url": "https://brightforge.com.ph"
+  "url": "https://brightforge.com.ph/",
+  "publisher": { "@id": "https://brightforge.com.ph/#agency" }
 };
 
 // Organization schema
 const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": "https://brightforge.com.ph/#agency",
   "name": organization.name,
   "url": organization.url,
   "logo": organization.logo,
@@ -326,20 +326,28 @@ const reviewSchema = {
 };
 
 // Determine which schema to use based on page type
-if (resolvedType === 'article' || resolvedType === 'blog') {
+if (Astro.props.pageSchema) {
+  schema = Astro.props.pageSchema;
+} else if (resolvedType === 'article' || resolvedType === 'blog') {
   schema = {
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": title,
     "description": description,
-    "image": image.startsWith('http') ? image : `https://brightforge.com.ph${image}`,
+    "image": share.url,
     "author": author ? {
       "@type": "Person",
       "name": author.name,
       "url": author.url
-    } : undefined,
+    } : {
+      "@type": "Organization",
+      "@id": "https://brightforge.com.ph/#agency",
+      "name": organization.name,
+      "url": organization.url
+    },
     "publisher": {
       "@type": "Organization",
+      "@id": "https://brightforge.com.ph/#agency",
       "name": organization.name,
       "logo": {
         "@type": "ImageObject",
@@ -363,7 +371,10 @@ if (resolvedType === 'article' || resolvedType === 'blog') {
   if (article?.section) {
     schema.articleSection = article.section;
   }
-} else if (resolvedType === 'service' && includeServiceSchema) {
+} else if (resolvedType === 'service' && !includeServiceSchema) {
+  // This service already supplies its own graph in the head slot.
+  schema = null;
+} else if (resolvedType === 'service') {
   schema = {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -371,6 +382,7 @@ if (resolvedType === 'article' || resolvedType === 'blog') {
     "description": description,
     "provider": {
       "@type": "Organization",
+      "@id": "https://brightforge.com.ph/#agency",
       "name": organization.name,
       "url": organization.url,
       "logo": {
@@ -387,10 +399,10 @@ if (resolvedType === 'article' || resolvedType === 'blog') {
     "serviceType": title,
     "url": canonical,
     "areaServed": serviceArea.map(name => ({ "@type": name === 'Worldwide' ? "Place" : "Country", name })),
-    "category": "SEO Services",
+    "category": pathname.startsWith('/development/') ? "Web Development" : "SEO Services",
 
   };
-} else if (resolvedType === 'company' || resolvedType === 'profile') {
+} else if (resolvedType === 'company') {
   schema = organizationSchema;
 } else {
   // Default to WebPage schema
@@ -409,6 +421,7 @@ if (resolvedType === 'article' || resolvedType === 'blog') {
     },
     "publisher": {
       "@type": "Organization",
+      "@id": "https://brightforge.com.ph/#agency",
       "name": organization.name,
       "logo": {
         "@type": "ImageObject",
@@ -574,7 +587,7 @@ const faqSchema = {
 <meta name="twitter:image:alt" content={share.alt} />
 
 <!-- Main Page Schema -->
-<script type="application/ld+json" set:html={JSON.stringify(schema)} />
+{schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
 
 <!-- Optional global schemas, controlled via props to prevent duplication sitewide -->
 {includeWebsite && (

@@ -5,16 +5,16 @@ export const blogMetadata = {
     description: 'Decide whether to fund SEO and AI search, what to fix first and how to measure commercial value. Set practical investment priorities with Bright Forge.'
   },
   'getting-cited-in-google-ai-overviews-eligibility-vs-control': {
-    title: "Get Cited in Google AI Overviews | Bright Forge",
-    description: "What a page needs before it can show in AI Overviews. No citation guarantee. Send the URL if you want that checked."
+    title: "Can Google AI Overviews Cite Your Page? | Bright Forge",
+    description: "Check whether Google can index your page and show a snippet. See how clear answers and consistent facts help, and why no one can promise a citation."
   },
   'ai-seo-vs-ordinary-seo-what-actually-changes': {
     title: "AI SEO vs Ordinary SEO, What Changes | Bright Forge",
     description: "What changes when buyers ask ChatGPT instead of Google, and what still has to rank. Talk to us if that gap is costing enquiries."
   },
   'ecommerce-category-pages-that-can-rank': {
-    title: "Ecommerce Category Pages That Can Rank | Bright Forge",
-    description: "How we build category pages that can rank and still sell. Ask us to look at the catalogue if collections are thin."
+    title: "Ecommerce Category Page SEO | Bright Forge",
+    description: "Audit filters, pagination, canonical tags and internal links before rewriting category copy. See how to test changes on one collection first."
   },
   'outsourcing-seo-to-the-philippines-for-us-businesses': {
     title: "Outsource SEO to the Philippines for US Firms | Bright Forge",
@@ -37,8 +37,8 @@ export const blogMetadata = {
     description: "Reports agencies can put in front of clients without translation. Ask about fulfilment if reporting is the bottleneck."
   },
   'what-to-check-before-hiring-a-web-design-company-in-the-philippines': {
-    title: "Checks Before Hiring a PH Web Design Firm | Bright Forge",
-    description: "Checks that stop a cheap rebuild from wrecking search. Send the brief if you want a second pair of eyes on the plan."
+    title: "Hiring a Web Design Company in the Philippines",
+    description: "Before signing a web design contract, check page speed, form tracking and SEO controls. Confirm who owns the domain, hosting account and code at handover."
   },
   'seo-first-website-rebuild-without-traffic-loss': {
     title: "SEO-First Website Rebuild, No Traffic Loss | Bright Forge",
@@ -50,35 +50,35 @@ export const blogMetadata = {
   },
   'website-migration-seo-checklist': {
     title: "Website Migration SEO Checklist | Bright Forge",
-    description: "Redirects, canonicals and tracking to keep through a move. Talk to us before DNS cuts over so clicks do not vanish."
+    description: "Map old URLs to new ones, test 301 redirects and protect staging. Compare live pages with the original crawl and monitor Search Console after launch."
   },
   'how-long-seo-takes-when-the-site-has-low-authority': {
     title: "How Long SEO Takes on Low-Authority Sites | Bright Forge",
-    description: "Honest timing when the domain has little authority. Ask us what the first 90 days can actually move on this site."
+    description: "See what can change in the first 90 days on a low-authority site, from indexing and page improvements to the slower work of earning links."
   },
   'technical-seo-vs-on-page-seo-vs-content-seo': {
     title: "Technical vs On-Page vs Content SEO | Bright Forge",
-    description: "Which layer is blocking enquiries, and what we fix first. Send the URL if you want that sequenced before more content."
+    description: "Learn when to fix indexing problems, improve titles and headings or write new pages. Compare what each type of SEO covers and which to tackle first."
   },
   'google-business-profile-and-local-pack-work-in-the-philippines': {
     title: "Google Business Profile in the Philippines | Bright Forge",
-    description: "Local pack work that is more than posting photos. Talk to us if map visibility is the leak in new enquiries."
+    description: "Check your category, business details, photos and reviews. See how distance affects which Google Maps listings appear across Metro Manila."
   },
   'multi-location-local-seo-without-doorway-pages': {
     title: "Multi-Location SEO Without Doorway Pages | Bright Forge",
-    description: "One page per real location, not cloned city spam. Ask us to map the locations you actually serve and can prove."
+    description: "Build useful pages for each branch with local services, hours and reviews. Match each page to its Google Business Profile and flag duplicates to merge."
   },
   'shopify-seo-vs-woocommerce-seo': {
     title: "Shopify SEO vs WooCommerce SEO | Bright Forge",
-    description: "Where each platform fights you on collections, filters and speed. Send the store if you want a platform-honest plan."
+    description: "Compare Shopify and WooCommerce on URL structure, duplicate pages, speed and maintenance. See which SEO tasks your team will handle on each platform."
   },
   'white-label-seo-for-web-design-agencies': {
     title: "White Label SEO for Web Design Agencies | Bright Forge",
-    description: "Fulfilment you can put your name on, without a public rate card. Ask if you need extra SEO capacity this quarter."
+    description: "See how a web design agency can offer SEO under its own brand. Agree who delivers audits, checks the work, prepares reports and speaks to clients."
   },
   'how-to-choose-an-seo-agency-in-the-philippines': {
-    title: "How to Choose a Philippines SEO Agency | Bright Forge",
-    description: "Proof, process and reporting to demand before you sign. Talk to us if you want that standard, not a package pitch."
+    title: "How to Choose an SEO Agency in the Philippines",
+    description: "Ask who leads the work, how to verify case study figures, which pages the proposal covers and what you keep if you leave the agency."
   },
   'why-cheap-backlink-packages-fail': {
     title: "Why Cheap Backlink Packages Fail | Bright Forge",
@@ -101,16 +101,16 @@ export const blogMetadata = {
     description: "Country pages and hreflang without fake offices. Talk to us if one domain has to serve more than one market."
   },
   'case-study-content-that-ranked-but-did-not-generate-enquiries': {
-    title: "When Ranked Content Makes No Enquiries | Bright Forge",
-    description: "Content that ranks and still fails the form. Ask us to check the page against the search that is supposed to convert."
+    title: "Why a Page Ranks but Gets No Leads | Bright Forge",
+    description: "Your page ranks, but the phone stays quiet. Check call tracking, search intent, the search snippet and the form to find where potential leads drop out."
   },
   'measuring-seo-by-enquiries-not-traffic': {
-    title: "Measure SEO by Enquiries, Not Traffic | Bright Forge",
-    description: "Why traffic is a weak scoreboard. Send GA4 and Search Console if you want leads as the measure, not sessions."
+    title: "How to Measure SEO by Qualified Leads | Bright Forge",
+    description: "Link calls and form submissions to landing pages. Compare them with Search Console clicks and check which contacts became qualified leads."
   },
   'case-study-technical-debt-that-blocked-rankings': {
     title: "Technical Debt That Blocked Rankings | Bright Forge",
-    description: "The CMS and crawl problems that sit under a flat graph. Ask us to inspect the live templates before more content."
+    description: "Find out how indexing gaps, missing content, duplicate URLs and redirect chains can hold back rankings. See which issues to fix first and how to retest."
   },
   'schema-that-helps-understanding-not-magic-citations': {
     title: "Schema That Helps Understanding | Bright Forge",
@@ -125,20 +125,20 @@ export const blogMetadata = {
     description: "Answer-engine work that stays tied to real pages. Ask us where you are actually eligible before buying a package."
   },
   'content-gap-analysis-identifying-high-value-keyword-opportunities': {
-    title: "Content Gap Analysis That Finds Real Demand | Bright Forge",
-    description: "Gaps worth a page, not a keyword dump. Send the site if you want the next URLs decided properly."
+    title: "How to Run a Content Gap Analysis | Bright Forge",
+    description: "Map search queries to your existing pages, check what competitors cover and weigh the value and effort of updating a page or creating a new one."
   },
   'competitor-seo-analysis-tracking-methodologies-and-performance-benchmarks': {
-    title: "Competitor SEO Analysis That You Can Use | Bright Forge",
-    description: "What to track on rivals, and what to ignore. Ask us to map the domains you actually lose work to."
+    title: "How to Run a Competitor SEO Analysis | Bright Forge",
+    description: "Identify which pages keep appearing for the searches your buyers make. Compare their content and evidence over time to decide which gaps to close."
   },
   'content-performance-volatility-management-monitoring-and-response-frameworks': {
     title: "Content Performance Volatility | Bright Forge",
     description: "What to do when a page swings after a core update. Talk to us before you rewrite the whole library."
   },
   'topical-authority-clustering-building-domain-expertise-signals': {
-    title: "Topical Authority Clustering | Bright Forge",
-    description: "Clusters that match how you sell, not a topic blob. Send the sitemap if the hub pages are thin or overlapping."
+    title: "How Topic Clusters Build Topical Authority | Bright Forge",
+    description: "Plan a group of pages around a buying decision. Give each page a distinct question, link the answers and show who wrote them and what evidence they used."
   },
   'core-update-recovery-methodology-verification-based-diagnosis-and-surgical-optimisation': {
     title: "Core Update Recovery Without Panic Rewrites | Bright Forge",
@@ -146,27 +146,27 @@ export const blogMetadata = {
   },
   'user-generated-content-in-e-commerce-review-integration-and-schema-markup': {
     title: "Ecommerce Reviews, UGC and Schema | Bright Forge",
-    description: "Reviews that help the product page and the snippet. Send the PDP template if ratings are invisible to Google."
+    description: "Place customer reviews, photos and questions where they help shoppers decide. Check that review schema matches the ratings and feedback on the page."
   },
   'out-of-stock-product-management-preserving-seo-value-and-user-experience': {
-    title: "Out of Stock Product SEO | Bright Forge",
-    description: "Keep the URL useful when the SKU is gone. Ask us how the template should behave so equity does not die."
+    title: "SEO for Out-of-Stock Product Pages | Bright Forge",
+    description: "Should you keep a sold-out product page live, redirect it or return a 404 or 410? Choose based on restock plans and whether a close replacement exists."
   },
   'e-commerce-product-page-optimisation-technical-seo-and-conversion-elements': {
     title: "Ecommerce Product Page SEO | Bright Forge",
-    description: "Technical and conversion work on the PDP, not just alt text. Send a product URL if add-to-cart is the leak."
+    description: "Check product names, variants, pricing, stock and structured data on a sample of pages before you change the template across your whole store."
   },
   'canonical-tag-strategy-preventing-duplicate-content-issues': {
     title: "Canonical Tag Strategy for Duplicate URLs | Bright Forge",
-    description: "Stop filters and variants eating the canonical. Talk to us if Search Console is full of duplicate page groups."
+    description: "Decide when to redirect a duplicate URL and when to use a canonical tag. Check which URL Google chose in Search Console and trace conflicting signals."
   },
   'crawl-budget-optimisation-strategic-resource-allocation-for-large-sites': {
-    title: "Crawl Budget Optimisation for Large Sites | Bright Forge",
-    description: "Where Googlebot is wasting time, and what to close. Ask us to read the crawl stats before more URLs go live."
+    title: "How to Manage Crawl Budget on Large Sites | Bright Forge",
+    description: "Use Search Console crawl stats and server logs to spot duplicate URLs and filters that waste crawl budget. Help Googlebot find priority pages faster."
   },
   'astro-vs-wordpress-for-seo-how-to-choose-the-right-one-for-your-website': {
     title: "Astro vs WordPress for SEO | Bright Forge",
-    description: "Which stack fits the site you actually need to rank. Talk to us before the rebuild starts and the URLs move."
+    description: "Compare Astro and WordPress on page speed, crawlability and publishing. Weigh the benefits of a faster build against how often your team edits pages."
   },
   'astro-vs-wordpress-why-google-ranks-astro-sites-higher-and-faster': {
     title: "Astro vs WordPress: Speed, Crawling and SEO | Bright Forge",
@@ -177,12 +177,12 @@ export const blogMetadata = {
     description: "Theme, plugins and permalinks that quietly wreck crawl. Ask us to review the live install before more plugins."
   },
   'when-a-half-baked-cms-hurts-your-ai-search-visibility-lessons-from-real-client-sites': {
-    title: "When a Weak CMS Hurts AI Search Visibility | Bright Forge",
-    description: "Why thin templates do not get cited. Talk to us if the CMS cannot hold the content the buyer needs."
+    title: "How Your CMS Can Hurt AI Search Visibility | Bright Forge",
+    description: "Inspect the HTML your CMS sends to AI crawlers. Find missing copy, broken heading structure and inconsistent facts, then decide what to fix first."
   },
   'wordpress-and-ai-search-citations-what-weve-seen-working-and-not-working-across-client-sites': {
     title: "WordPress and AI Search Citations | Bright Forge",
-    description: "What we have seen cited, and what never is. Send the URLs if you want that checked honestly, not promised."
+    description: "Check WordPress for conflicting plugin schema, content hidden by page builders and answers buried in long pages. Track citations for the same questions."
   },
   'custom-coded-site-vs-wordpress-core-web-vitals-results-without-any-plugins': {
     title: "Custom Site vs WordPress Core Web Vitals | Bright Forge",
@@ -198,7 +198,7 @@ export const blogMetadata = {
   },
   'astro-partial-hydration-and-seo-what-googlebot-sees-and-why-it-matters': {
     title: "Astro Partial Hydration and Googlebot | Bright Forge",
-    description: "What Googlebot gets when JS stays off the first paint. Ask us if the current stack is hiding content."
+    description: "Check the HTML Googlebot receives before JavaScript runs. See when client-only components and deferred Server Islands can hide important content."
   },
   'is-astro-good-for-seo-what-zero-js-actually-does-to-your-rankings': {
     title: "Is Astro Good for SEO? What Zero JS Does | Bright Forge",
@@ -214,59 +214,59 @@ export const blogMetadata = {
   },
   'schema-markup-implementation-beyond-basic-structured-data': {
     title: "Schema Markup Beyond Basic Structured Data | Bright Forge",
-    description: "Structured data that matches the visible page. Send a URL if rich results are missing or invalid in Search Console."
+    description: "Connect business, author and product details with schema markup. Check for plugin conflicts and test that each template matches what readers see."
   },
   'long-tail-keyword-strategy-beyond-search-volume-metrics': {
-    title: "Long-Tail Keyword Strategy Beyond Volume | Bright Forge",
-    description: "Phrases that bring buyers, not vanity volume. Ask us which queries deserve a page on this site."
+    title: "How to Find Long-Tail Keywords Buyers Use | Bright Forge",
+    description: "Find specific buyer questions in Search Console, site searches and support tickets. Group them by intent and decide which ones deserve a page."
   },
   'search-intent-classification-aligning-content-strategy-with-user-behaviour': {
-    title: "Search Intent Classification for Content | Bright Forge",
-    description: "Match the page to the job the searcher has. Talk to us if rankings never become leads or form fills."
+    title: "How to Classify Search Intent | Bright Forge",
+    description: "Read the search results to see whether people want to learn, compare, buy or find a specific site. Use those clues to choose the right type of page."
   },
   'semantic-keywords-and-lsi-integration-a-surgical-approach-to-content': {
-    title: "Semantic Keywords, Not LSI Myths | Bright Forge",
-    description: "Cover the topic properly without stuffing. Send the draft if the page reads like a list of related terms."
+    title: "Semantic Keywords and the LSI Myth | Bright Forge",
+    description: "Use buyer questions and search results to plan the terms and topics a page should cover. See why adding a list of LSI keywords misses the point."
   },
   'keyword-cannibalization-diagnosis-identification-resolution-and-prevention': {
-    title: "Keyword Cannibalization Diagnosis and Fix | Bright Forge",
-    description: "Two pages fighting, one winner. Ask us to map the duplicates before you rewrite both and split the clicks."
+    title: "How to Fix Keyword Cannibalization | Bright Forge",
+    description: "Spot URLs competing for the same search intent in Search Console. Decide whether to merge the pages, change their focus or improve internal links."
   },
   'voice-search-and-conversational-queries-impact-on-keyword-strategy': {
     title: "Voice Search and Conversational Queries | Bright Forge",
     description: "How spoken questions change the page you need. Talk to us if FAQs are doing no work in search or on-site."
   },
   'content-refresh-cycles-timing-triggers-and-measurement-frameworks': {
-    title: "Content Refresh Cycles That You Can Measure | Bright Forge",
-    description: "When to update a page, and how to know it worked. Send the URL set if traffic is drifting after updates."
+    title: "When to Refresh Content and Track Results | Bright Forge",
+    description: "Falling clicks, outdated facts and new competing pages can signal that a refresh is due. Learn how to compare results before and after each update."
   },
   'building-seo-into-development-from-day-one': {
     title: "Building SEO into Development from Day One | Bright Forge",
-    description: "Stop launching with crawl debt. Talk to us before the templates ship and the first indexation round is wasted."
+    description: "Plan URLs, templates, redirects and tracking before development starts. See which SEO checks to run on staging and repeat on launch day."
   },
   'the-six-month-seo-myth-when-campaigns-actually-start-working': {
     title: "The Six-Month SEO Timeline | Bright Forge",
     description: "When campaigns actually move, and when they cannot. Ask us for a timeline tied to this site, not a slogan."
   },
   'keyword-density-in-2026-dead-metric-or-misunderstood-signal': {
-    title: "Keyword Density in 2026 | Bright Forge",
-    description: "Why density is the wrong scoreboard. Send the page if someone is still counting percents instead of intent."
+    title: "Does Keyword Density Still Matter in 2026? | Bright Forge",
+    description: "There is no ideal keyword percentage. See where to use your main phrase, which questions to answer and how to spot repetition that gets in the way."
   },
   'the-internal-linking-strategy-nobody-teaches-beyond-link-to-related-posts': {
     title: "Internal Linking Beyond Related Posts | Bright Forge",
-    description: "Links that send equity to money pages. Ask us to map the crawl from the homepage to the pages that sell."
+    description: "Plan links between your homepage, services and guides. Choose anchor text that tells readers where each link leads and helps them find the right page."
   },
   'why-most-seo-audits-miss-the-real-problems': {
     title: "Why Most SEO Audits Miss the Real Problems | Bright Forge",
-    description: "Error logs are not a strategy. Send the last audit if you want work you can actually ship this month."
+    description: "Find out what a crawl report can miss, from pages that target the wrong searches to indexing issues. Rank fixes by impact and assign each one an owner."
   },
   'wordpress-seo-what-developers-break-without-realizing': {
-    title: "WordPress SEO Developers Break | Bright Forge",
-    description: "The CMS choices that quietly drop indexation. Talk to us before the next plugin add lands on production."
+    title: "5 WordPress SEO Mistakes to Check at Launch | Bright Forge",
+    description: "Check for stray noindex tags, unwanted archive pages, slow themes, changed permalinks and missing metadata before and after a WordPress launch."
   },
   'google-apps-script-for-seo-automation-beyond-spreadsheets': {
     title: "Google Apps Script for SEO Automation | Bright Forge",
-    description: "Sheets that pull Search Console instead of sitting still. Ask us what is worth automating on this account."
+    description: "Connect Google Sheets to the Search Console API to schedule SEO reports, rank checks and content audits. Find out when a job is too big for Apps Script."
   },
   'the-parasitic-relationship-why-ai-cant-kill-seo-even-if-it-wants-to': {
     title: "Why AI Will Not Kill SEO | Bright Forge",
@@ -293,8 +293,8 @@ export const blogMetadata = {
     description: "How AI changes the work, not the need for pages. Talk to us if the brief is now ChatGPT and the site still leaks."
   },
   'answer-engine-revolution': {
-    title: "AI Overviews and Answer Engine Strategy | Bright Forge",
-    description: "AEO work tied to real service pages. Ask us where you can actually show up, without a citation promise."
+    title: "How AI Overviews and Answer Engines Work | Bright Forge",
+    description: "How do Google AI Overviews and ChatGPT build answers? See how they draw on sources, how to check for citations and what to measure beyond clicks."
   },
 };
 

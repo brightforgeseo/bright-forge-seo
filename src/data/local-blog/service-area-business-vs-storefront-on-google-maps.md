@@ -7,7 +7,7 @@ author: Ben Lowe
 tags: [seo, local]
 image: /images/blog/service-area-business-vs-storefront-on-google-maps.webp
 metaTitle: Service-Area vs Storefront on Google Maps | Bright Forge
-metaDescription: Set storefront, service-area, or hybrid on Google Maps from how you actually serve customers. Wrong type wastes verification and local SEO.
+metaDescription: Choose a storefront, service area or hybrid Google Business Profile. See when to display your address and how the choice affects verification.
 ---
 
 Google Maps does not have a single “local business” setting that fits every Philippine operator. A bakery with a door on the street, a plumber who only works in customer homes, and a dental clinic that also sends a hygienist out are three different listing types. If you pick the wrong one, verification videos fail, the address shows when it should be hidden, or the pin pretends people can walk in when they cannot.

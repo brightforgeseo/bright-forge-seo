@@ -8,7 +8,7 @@ author: Ben Lowe
 tags: [seo, local, industries]
 image: /images/blog/local-seo-for-restaurants-and-clinics-in-the-philippines.webp
 metaTitle: Local SEO for Restaurants and Clinics in the Philippines
-metaDescription: Local SEO for Philippine restaurants and clinics: Google Business Profile, Maps, reviews, NAP and pages matching how people book a table or visit.
+metaDescription: Help customers find a Philippine restaurant or clinic on Google Maps. Check hours, reviews, contact details and the steps to book a table or appointment.
 ---
 
 For a Philippine restaurant or clinic, local SEO is mostly operations, not content. Get the Google Business Profile right: categories, hours, photos. Collect real reviews and have a person answer them. Make sure the pin and the address match the website. Then make booking a table or an appointment obvious on the page. Blog posts barely matter by comparison.

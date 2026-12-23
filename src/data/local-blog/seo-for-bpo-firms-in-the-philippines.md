@@ -8,7 +8,7 @@ author: Ben Lowe
 tags: [seo, industries]
 image: /images/blog/seo-for-bpo-firms-in-the-philippines.webp
 metaTitle: SEO for BPO Firms in the Philippines | Bright Forge
-metaDescription: SEO for Philippine BPO and IT-BPM firms: buyer queries, capability pages, compliance proof, and the difference between hiring traffic and client demand.
+metaDescription: Attract companies looking for an outsourcing partner. Separate client searches from job searches and show your capabilities and compliance evidence.
 ---
 
 A BPO site has two audiences fighting over one domain: job seekers and overseas buyers. Keep the careers pages apart from the capability pages. Write service pages a procurement team can actually evaluate. Keep office and entity facts identical across sites. And measure qualified sales inquiries, not total traffic, because careers searches will outnumber buyer searches every single month.

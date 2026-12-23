@@ -7,8 +7,8 @@ updated: 2026-12-14
 author: Ben Lowe
 tags: [seo, technical-seo]
 image: /images/blog/soft-404s-in-search-console.webp
-metaTitle: Soft 404s in Search Console: What They Mean | Bright Forge
-metaDescription: Why Google flags soft 404s, how to tell empty templates from real pages, and which status code to return. Send the URL if the report is growing.
+metaTitle: How to Fix Soft 404 Errors in Google Search Console
+metaDescription: Find out why Google treats some working URLs as missing. Check empty templates and redirects, choose a status code and confirm the fix in Search Console.
 ---
 
 A soft 404 is a URL that answers "200 OK" but looks empty, missing or useless to Google, so Search Console leaves it out of the index. The fix is a decision about what that URL is supposed to be. Gone? Return a real 404 or 410. Moved? 301 it to the closest replacement. Meant to exist? Put real content back on it.
