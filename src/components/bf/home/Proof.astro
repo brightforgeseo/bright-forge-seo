@@ -3,7 +3,7 @@ const {
   badge = 'Trusted by',
   title = "Companies we have",
   titleHighlight = 'worked with',
-  description = 'ThermoPest, Phoenix Eco Spa, Matthew Jeffery, WeForest and SO ECO are among the businesses we have worked with. ThermoPest\'s six-month Search Console comparison is published as a named case study, and every review further down this page links to its public Google source.'
+  description = "We’ve worked with businesses ranging from a Sheffield bridal shop to a football app for grassroots teams. Explore the case studies below or read UK Auction List’s Google review."
 } = Astro.props;
 const clients = [
   { name: 'ThermoPest', logo: '/images/clients/Ai-1.webp' },
@@ -11,6 +11,14 @@ const clients = [
   { name: 'Matthew Jeffery', logo: '/images/clients/Logo-Matthew-Jeffery-1.svg' },
   { name: 'WeForest', logo: '/images/clients/WF_Logo-color .webp' },
   { name: 'SO ECO', logo: '/images/clients/cropped-apple-touch-icon (1).webp' }
+];
+const moreClients = [
+  ['TeamStats', '/case-studies/football-app-seo/'],
+  ['Lost Dutchman Leather', '/case-studies/leather-wallet-ecommerce-seo/'],
+  ['Emily Bridalwear', '/case-studies/bridal-dress-designer-seo/'],
+  ['Newbury Self Store', '/case-studies/ai-self-storage-geo/'],
+  ['Speediance', '/case-studies/speediance-au-fitness-seo/'],
+  ['UK Auction List', 'https://www.google.com/maps/contrib/113689117491192336436/place/ChIJE2gAZiKxlzMRs_CdsvEp-4I/@32.9703675,60.2359234,3z/data=!4m6!1m5!8m4!1e1!2s113689117491192336436!3m1!1e1?hl=en&entry=ttu']
 ];
 const awards = [
   { img: '/images/awards/top-clutch-seo-company-philippines-2025-288.webp', title: 'Top SEO Company', by: 'Clutch Philippines 2025', href: 'https://clutch.co/ph/seo-firms/international' },
@@ -34,6 +42,11 @@ const reviewSource = "https://www.google.com/maps/contrib/116331598386131030776/
         <li>
           <img src={client.logo} alt={client.name} width="160" height="64" loading="lazy" decoding="async" />
         </li>
+      ))}
+    </ul>
+    <ul class="client-work">
+      {moreClients.map(([name, href]) => (
+        <li><a href={href}>{name}<span>{href.startsWith('/') ? 'View case study' : 'Read Google review'}</span></a></li>
       ))}
     </ul>
   </div>
@@ -142,6 +155,12 @@ const reviewSource = "https://www.google.com/maps/contrib/116331598386131030776/
   .brand-row li { flex: 1; display: flex; justify-content: center; padding: 0 1rem; }
   .brand-row img { width: 100%; max-width: 168px; height: 72px; object-fit: contain; }
   .proof-rank .fh-copy { margin-top: 1.5rem; max-width: 48ch; }
+  .client-work { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 3%; list-style: none; padding: 0; margin: 0; }
+  .client-work a { display: block; padding: 1.25rem 0; color: var(--fh-ink); font-size: clamp(1.06rem, 1.6vw, 1.38rem); font-weight: 650; letter-spacing: -.025em; text-decoration: none; }
+  .client-work span { display: block; font-size: .9rem; font-weight: 500; letter-spacing: normal; text-decoration: underline; text-decoration-color: #f0622a; text-underline-offset: .24em; margin-top: .25rem; }
+  .client-work a:is(:hover, :focus-visible) span { text-decoration-thickness: 3px; }
+  .client-work li { border-bottom: 1px solid var(--fh-line); }
+  @media (max-width: 740px) { .client-work { grid-template-columns: repeat(2, minmax(0, 1fr)); } .client-work a { font-size: 1rem; height: 100%; display: flex; flex-direction: column; justify-content: space-between; } }
   .clutch-list { border-top: 1px solid var(--fh-line); }
   .award-card {
     display: grid;
