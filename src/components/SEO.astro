@@ -2,6 +2,7 @@
 import { socialImage, summitCard } from '../lib/socialImage';
 export interface Props {
   title: string;
+  documentTitle?: string;
   description: string;
   canonical?: string;
   image?: string;
@@ -548,7 +549,7 @@ const faqSchema = {
 ---
 
 <!-- SEO Meta Tags -->
-<title>{title}</title>
+<title>{Astro.props.documentTitle ?? title}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
 
