@@ -22,7 +22,6 @@ import ActionBar from '../components/ActionBar.astro'; // Shared call / review b
 
 interface Props {
   title: string;
-  documentTitle?: string;
   description?: string;
   canonical?: string;
   image?: string;
@@ -107,7 +106,6 @@ const isHome = Astro.url.pathname === '/';
     <!-- SEO Component with Schema, Canonical URLs, and Meta Tags -->
     <SEO
       title={title}
-      documentTitle={Astro.props.documentTitle}
       description={description}
       canonical={finalCanonical}
       image={image}

@@ -14,7 +14,7 @@ for (const [route, title, description] of approved) {
   test(`approved exact metadata ${route}`, () => {
     const document = new JSDOM(fs.readFileSync(`dist${route}index.html`, 'utf8')).window.document;
     assert.equal(document.querySelectorAll('title').length, 1);
-    assert.equal(document.title, route === '/' ? 'test' : title);
+    assert.equal(document.title, title);
     for (const selector of ['meta[name="description"]', 'meta[property="og:description"]', 'meta[name="twitter:description"]']) {
       assert.equal(document.querySelectorAll(selector).length, 1);
       assert.equal(document.querySelector(selector).content, description);

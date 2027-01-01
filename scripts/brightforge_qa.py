@@ -226,9 +226,6 @@ def check_sitemap() -> None:
             if key in seen:
                 fail(f"duplicate {field} on {url} and {seen[key]}")
             seen[key] = url
-            # The homepage title experiment must not replace the public share title.
-            if url == "https://brightforge.com.ph/" and field == "title" and text == "test":
-                text = "SEO Agency Philippines | Bright Forge"
             for attr, prefix in [("property", "og"), ("name", "twitter")]:
                 values = head.select(f'meta[{attr}="{prefix}:{field}"]')
                 if [" ".join(tag.get("content", "").split()) for tag in values] != [text]:
