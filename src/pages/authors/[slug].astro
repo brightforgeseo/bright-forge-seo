@@ -35,7 +35,7 @@ const authorPosts = allPosts
 
 const formatDate = (d) =>
   d
-    ? new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'long', day: 'numeric' }).format(d)
+    ? new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }).format(d)
     : '';
 
 const pageTitle = `${author.name} | ${author.role} at Bright Forge SEO`;
@@ -67,16 +67,9 @@ const personSchema = {
     : {})
 };
 
-// Answer-first summary, built only from src/lib/authors.js (content recovery, December 2026).
+
 const firstName = author.name.split(' ')[0];
-const joinList = (l) => (l.length > 1 ? `${l.slice(0, -1).join(', ')} and ${l[l.length - 1]}` : l.join(''));
-const summary = [
-  `${author.name} is ${author.role} at Bright Forge SEO, based in ${author.location}.`,
-  author.yearsExperience ? `${firstName} has more than ${author.yearsExperience.replace('+', '')} years in SEO.` : '',
-  author.education ? `Education: ${author.education}.` : '',
-  `Areas of work: ${joinList(author.expertise)}.`,
-  author.industries.length ? `Industries: ${joinList(author.industries)}.` : '',
-].filter(Boolean).join(' ');
+
 // Service pages that match this person's listed expertise (no service is added that is not in their profile).
 const serviceMap = [
   [/technical/i, 'Technical SEO', '/technical-seo-services-philippines/'],
@@ -129,11 +122,7 @@ const services = serviceMap.filter(([re]) => author.expertise.some((e) => re.tes
       <Button href="/blog/" variant="ghost">Read Articles</Button>
     </Fragment>
     <Fragment slot="note">
-      <ul class="author-meta-row m-0 mb-3 flex list-none flex-wrap gap-2 p-0">
-        {author.yearsExperience && <li class="meta-pill rounded-full border border-line bg-white px-3 py-1 text-[13px] font-semibold text-ink"><span>{author.yearsExperience} Years Experience</span></li>}
-        {author.location && <li class="meta-pill rounded-full border border-line bg-white px-3 py-1 text-[13px] font-semibold text-ink"><span>{author.location}</span></li>}
-        {author.education && <li class="meta-pill rounded-full border border-line bg-white px-3 py-1 text-[13px] font-semibold text-ink"><span>{author.education}</span></li>}
-      </ul>
+
       <HeroTrust context={`${author.name} ${author.role}`} />
       <p class="m-0 mt-2">Everyone on our team works from the Quezon City office, with clients here and overseas. <a href="/case-studies/" class="font-semibold text-ink underline hover:text-ember">Explore our work</a></p>
     </Fragment>
@@ -142,13 +131,11 @@ const services = serviceMap.filter(([re]) => author.expertise.some((e) => re.tes
     </div>
   </PageHero>
 
-  <!-- Answer-first summary -->
+
   <section id="short-answer" data-bf class="bf-brief brief-profile">
     <div class="brief-inner brief-columns mx-auto grid items-start">
       <div class="brief-intro min-w-0">
-        <p class="brief-kicker">In short</p>
-        <h2>Who is <span>{author.name}</span>?</h2>
-        <p class="author-summary brief-copy">{summary}</p>
+        <h2>Work with <span>{firstName}</span></h2>
         <p class="brief-detail">See the <a href="/about-us/">full team</a>, our <a href="/editorial-standards/">editorial standards</a> and <a href="/case-studies/">case studies</a>.</p>
       </div>
       <SummaryLinks label={`Services ${firstName} works on`} links={services.map(([label, href]) => ({ label, href }))} stacked />
