@@ -6,16 +6,13 @@ import LegacyHeader from '../components/LegacyHeader.astro';
 import Footer from '../components/Footer.astro';
 import HomeHero from '../components/bf/ClimbHero.astro';
 import ServiceFinder from '../components/bf/ServiceFinder.astro';
-import AnswerFirst from '../components/bf/AnswerFirst.astro';
 import { homeProof } from '../lib/bfProof';
 import { getAllBlogPosts } from '../lib/contentful.js';
 import '../components/bf/home/home.css';
 import '../components/bf/home/footer.css';
-import Agency from '../components/bf/home/Agency.astro';
 import Industries from '../components/bf/home/Industries.astro';
 import Proof from '../components/bf/home/Proof.astro';
 import Stories from '../components/bf/home/Stories.astro';
-import Why from '../components/bf/home/Why.astro';
 import Team from '../components/bf/home/Team.astro';
 import Process from '../components/bf/home/Process.astro';
 import Deliverables from '../components/bf/home/Deliverables.astro';
@@ -46,37 +43,37 @@ const image = summitCard;
 const services = [
   {
     "title": "SEO Audits and the 90-Day Roadmap",
-    "text": "You receive a written diagnosis and a 90-day roadmap. We crawl the site, set the crawl against your Search Console data, and review content, authority and the route to an inquiry. Each finding comes with its evidence, a priority and implementation detail, and a senior member of the team walks you through the result and the recommended next step.",
+    "text": "After a redesign, a clinic’s appointment page disappears from search. The audit shows the old address, its lost clicks and the missing redirect. That fix comes before new content.",
     "href": "/seo-audit-services/",
     "link": "SEO audit services",
   },
   {
     "title": "Keyword Research",
-    "text": "You receive a keyword map: each group of searches assigned to one existing or proposed page, with the reason and the priority. A category comparison, a repair request and a branded product search each need a different page, so the map shows which URL should answer which search and where competitors cover ground you do not.",
+    "text": "A roofer offers repairs and replacements. The map sends searches about a leaking roof to the repair page and replacement costs to the installation page.",
     "href": "/keyword-research-services/",
     "link": "Keyword research services",
   },
   {
     "title": "On-Page SEO",
-    "text": "You receive revised titles, headings, copy and internal links for the pages you most need to rank, agreed with you before they go live. We write each title and description to say what the page offers, so the searcher has a reason to choose your result, then check the published page and record the changed URLs.",
+    "text": "A visitor has to scroll past the company history to find delivery areas. The revision moves coverage and the quote button above the first photo.",
     "href": "/on-page-seo-services-philippines/",
     "link": "On-page SEO services",
   },
   {
     "title": "Technical SEO",
-    "text": "Your developer receives fix briefs they can act on: the affected URLs, the change required and the test that shows it worked. We cover indexation, redirects, canonicals, page speed and structured data, and we check that a visitor on a phone can load the page and reach your contact details.",
+    "text": "A filter creates hundreds of copies of a category. The brief gives the developer a sample URL, the expected behavior and a test for the live site.",
     "href": "/technical-seo-services-philippines/",
     "link": "Technical SEO services",
   },
   {
     "title": "Link Building",
-    "text": "You receive a list of outreach targets you approve in advance, then a record of every placement. We assess publications, directories and partner sites for whether your customers read them and for the quality of the placement on offer. Link counts on their own are never the brief.",
+    "text": "A trade publication mentions your product. The record shows where the mention appeared, which page it links to and whether the placement was paid.",
     "href": "/backlink-seo-services-philippines/",
     "link": "Link building services",
   },
   {
     "title": "Content Writing and Strategy",
-    "text": "You receive service pages, guides and refreshed articles written from an approved brief. Each one explains what you sell in plain terms, answers the questions buyers ask before they commit, and ends with a clear next step: an inquiry form, a call or a product to buy.",
+    "text": "A customer asks whether a sofa will fit through a narrow door. The brief calls for packed dimensions, removable parts and a diagram showing how to measure the doorway.",
     "href": "/content-seo-services-philippines/",
     "link": "SEO content services",
   }
@@ -87,9 +84,9 @@ const homeCases = [
   { img: '/images/case-studies/football-app-seo-case-study.webp', alt: 'Search Console comparison for TeamStats, a UK football team management app', badge: 'Sports', title: 'TeamStats: 34% Organic Click Growth, from 200k to 268k year on year', stats: [['+34%', 'Organic Clicks'], ['+29.3%', 'Impressions'], ['3 mo.', 'Year on year']], href: '/case-studies/football-app-seo/', link: 'Read the TeamStats case' },
 ];
 const team = [
-  { img: '/images/About us/sassin-lowe-owner-600.webp', name: 'Sassin Lowe', href: '/authors/sassin-lowe/', role: 'Owner &amp; Founder', bio: 'Runs operations: scope, delivery rhythm, reporting and the gap between what was recommended and what was implemented.' },
+  { img: '/images/About us/sassin-lowe-owner-600.webp', name: 'Sassin Lowe', href: '/authors/sassin-lowe/', role: 'Owner &amp; Founder', bio: 'Agrees the scope with you and oversees delivery and reporting.' },
   { img: '/images/About us/ben-lowe-owner.webp', name: 'Ben Lowe', href: '/authors/ben-lowe/', role: 'SEO Director', bio: 'More than 15 years in SEO and a marketing degree from London Metropolitan University. Ben sets the strategy for client accounts and the quality standard the team works to.' },
-  { img: '/images/About us/Janin-seo-manager-600.webp', name: 'Jani A. Cañonero', href: '/authors/jani-a-canonero/', role: 'Head of Team', bio: 'Manages campaign execution, including tasking and quality checks, and checks implementation against the brief.' },
+  { img: '/images/About us/Janin-seo-manager-600.webp', name: 'Jani A. Cañonero', href: '/authors/jani-a-canonero/', role: 'Head of Team', bio: 'Assigns the work and checks each change against the brief.' },
   { img: '/images/About us/jewe-seo-expert-600.webp', name: 'Jewe O. Manalo', href: '/authors/jewe-o-manalo/', role: 'SEO Expert', bio: 'Handles the specialist work inside campaigns: keyword mapping, technical checks and on-page changes.' },
 ];
 // Content recovery, December 2026: the home page is the agency page. Service-specific searches
@@ -100,13 +97,13 @@ const serviceFinder = [
   { anchor: 'Backlink SEO agency', href: '/backlink-seo-services-philippines/', text: 'A backlink audit first, then approved outreach and a placement report that records every link and its terms.' },
   { anchor: 'Local SEO company', href: '/local-seo-for-google-maps-and-gbp/', text: 'Google Business Profile, Maps, reviews, citations and location pages for businesses that serve nearby customers.' },
   { anchor: 'Content SEO agency', href: '/content-seo-services-philippines/', text: 'Briefs, service pages, guides and refreshes, written from approved source material and approved before publishing.' },
-  { anchor: 'On-page SEO agency', href: '/on-page-seo-services-philippines/', text: 'Titles, headings, copy and internal links on your money pages, shown before and after for your approval.' },
+  { anchor: 'On-page SEO agency', href: '/on-page-seo-services-philippines/', text: 'Titles, headings, copy and internal links on your service and product pages, shown before and after for your approval.' },
   { anchor: 'Keyword research agency', href: '/keyword-research-services/', text: 'A keyword map that assigns each group of searches to one existing or proposed page, with the reason and priority.' },
   { anchor: 'Website migration agency', href: '/website-migration-services/', text: 'Baseline, redirect map, launch tests and post-launch monitoring for redesigns, CMS changes and domain moves.' },
   { anchor: 'SEO reseller and white label services', href: '/white-label-seo-services-philippines/', text: 'Audits, technical work, content and reporting delivered under your agency brand, with senior review.' },
   { anchor: 'AI search agency', href: '/ai-search-optimization-services-philippines/', text: 'Checks on what Google AI answers, ChatGPT and similar tools say about you, and the page fixes that follow.' },
   { anchor: 'Ecommerce SEO', href: '/ecommerce-seo-services/', text: 'Category architecture, product detail, faceted navigation and internal links for online stores.' },
-  { anchor: 'SEO packages and pricing', href: '/seo-services-philippines/', text: 'The nine parts of a managed campaign, the four engagement shapes and how a proposal is priced.' },
+  { anchor: 'SEO packages and pricing', href: '/seo-services-philippines/', text: 'Compare one-off projects with monthly support and see what affects the quote.' },
 ];
 const officeAddress = { '@type': 'PostalAddress', streetAddress: 'Kathleen Place 4, Block 16, Lot 37, Armani Street, 75 S Francisco, Novaliches', addressLocality: 'Quezon City', addressRegion: 'Metro Manila', postalCode: '1116', addressCountry: 'PH' };
 const orgLd = {
@@ -168,7 +165,7 @@ const terms = [
   <HomeHero
     titleId="forge-hero-title"
     eyebrow="British-led SEO, based in the Philippines"
-    sub="Bright Forge is an SEO agency in Quezon City, Philippines, owned and founded by Sassin Lowe. Ben Lowe, our SEO Director, has been doing SEO for more than 15 years. We take on businesses here and overseas whose websites have to bring in inquiries, and we publish the Search Console figures behind the work."
+    sub="Bright Forge is an SEO agency in Quezon City. We help businesses here and overseas get found on Google and turn visits into calls, bookings and orders."
     items={homeProof}
     primary={{ label: 'Get My SEO Plan', href: '/contact/' }}
     secondary={{ label: 'See case studies', href: '/case-studies/' }}
@@ -181,41 +178,19 @@ const terms = [
     </Fragment>
   </HomeHero>
 
-  <!-- Answer first (content recovery, December 2026) -->
-  <AnswerFirst
-    eyebrow="Choosing an SEO agency"
-    title="What would we <span>check first?</span>"
-    answer="The first question we ask is which service or product you want to sell more of. Then we trace how customers find it. A clinic missing from local searches needs a different starting point from a store that still gets visitors but has stopped getting orders."
-    facts={[
-      { label: 'Fewer calls', value: 'We check whether customers can find the right location on Google Maps, reach the right branch and call from a phone. <a href="/local-seo-for-google-maps-and-gbp/">Local SEO checks</a>.' },
-      { label: 'Lost traffic', value: 'If traffic fell after a redesign, we compare the pages that lost clicks with the new URLs and test their redirects. <a href="/website-migration-services/">Migration reviews</a>.' },
-      { label: 'Online sales', value: 'We separate visits to guides from visits to categories and products. For <a href="/case-studies/leather-wallet-ecommerce-seo/">Lost Dutchman Leather</a>, organic clicks rose from 15,200 to 22,700 year on year over three months. Sales need a separate check against orders.' },
-      { label: 'Agency work', value: 'If your clients need SEO under your brand, see <a href="/white-label-seo-services-philippines/">how white label delivery works</a>.' },
-    ]}
-    related={[
-      { label: 'Compare SEO packages', href: '/seo-services-philippines/#pricing' },
-      { label: 'Meet the team', href: '#team' },
-      { label: 'Read client reviews', href: '#bf-reviews-title' },
-    ]}
-    relatedLabel="Before you decide"
-  />
-
-  <Agency />
-
-  <!-- Service finder: exact-match routes to each service page -->
+  <div id="short-answer"></div>
   <ServiceFinder items={serviceFinder} />
 
   <Industries />
   <Proof />
   <Stories homeCases={homeCases} />
-  <Why />
-  <Team team={team} />
-  <Process />
+  <div id="bf-agency"><Team team={team} /></div>
+  <div id="why-choose-us-section"><Process /></div>
   <Deliverables services={services} />
   <Measurement
     title="HOW WE MEASURE SEO"
     subtitle="From the Search Click to the Tracked Inquiry"
-    description="A rise in clicks tells you search visibility improved. It does not tell you the phone rang. Our case studies say so in plain words, and our reporting is built the same way: search visibility, tracked actions such as calls and forms, and confirmed business outcomes are kept apart, so you can see which one moved."
+    description="A phone tap, an answered call and a new customer are three different things. Here’s how we tell them apart in your reports."
   />
   <Reviews />
   <Offers />
