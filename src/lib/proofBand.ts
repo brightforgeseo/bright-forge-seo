@@ -42,7 +42,7 @@ const PAGES: Record<string, [string[], string]> = {
   '/backlink-seo-services-philippines': [['teamstats', 'pest', 'bridal'], 'tom'],
   '/website-migration-services': [['boiler', 'pest', 'au'], 'auction'],
   '/white-label-seo-services-philippines': [['conscient', 'bridal', 'teamstats'], 'auction'],
-  '/local-seo-for-google-maps-and-gbp': [['pest', 'boiler', 'conscient'], 'rj'],
+  '/local-seo-for-google-maps-and-gbp': [['pest'], 'rj'],
   '/ai-search-optimization-services-philippines': [['teamstats', 'bridal', 'leather'], 'tom'],
   '/international-seo-services': [['au', 'nz', 'bridal'], 'auction'],
   '/seo-services-australia': [['au', 'nz'], 'louise'],
@@ -57,7 +57,7 @@ const PAGES: Record<string, [string[], string]> = {
   '/home-services-seo': [['pest', 'pool', 'boiler'], 'rj'],
   '/b2b-seo-services': [['conscient', 'industrial', 'metal'], 'auction'],
   '/real-estate-seo-services': [['builder', 'pest', 'conscient'], 'rich'],
-  '/finance-crypto-seo-services': [['conscient', 'teamstats', 'leather'], 'auction'],
+  '/finance-crypto-seo-services': [['conscient', 'teamstats'], 'auction'],
   '/gaming-seo-services': [['teamstats', 'leather', 'bridal'], 'tom'],
   '/pet-seo-services': [['pest', 'leather', 'bridal'], 'rj'],
 };

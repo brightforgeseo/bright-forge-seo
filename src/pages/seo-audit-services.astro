@@ -231,7 +231,7 @@ const faqs = [
   { question: 'What happens after the audit?', answer: 'You receive a prioritized roadmap. From there, the next step may be technical fixes, page rewrites, internal linking, content planning, link building, migration support or a wider SEO campaign. Your own team can carry it out, or we can scope the work.' },
   { question: 'What belongs in an SEO audit checklist?', answer: 'A useful SEO audit checklist covers crawlability, indexation, templates, performance, structured data, metadata, search intent, content quality, internal links, backlinks, competitor gaps, analytics and conversion paths. We adapt the checks to the site, because the same warning can be urgent on one site and irrelevant on another.' },
   { question: 'Which tools do you use for an SEO audit?', answer: 'We work from Google Search Console for queries, pages, coverage and crawl issues, GA4 or your analytics for traffic and inquiry actions, a crawl of the site for indexation, canonicals, status codes and internal links, and ranking software for tracked terms with the engine and location stated. The tools supply evidence. The findings, priorities and recommendations are written by a person.' },
-  { question: 'How do we request an SEO audit and what happens next?', answer: 'Send the domain, the decision the audit has to inform and any relevant release dates through the contact form. We usually reply within one business day. We then agree which markets, templates and page groups are in scope, quote for that scope, and ask for read-only Search Console and analytics access before the audit begins.' },
+  { question: 'How do we request an SEO audit and what happens next?', answer: 'Send the domain, the decision the audit has to inform and any relevant release dates through the contact form. We usually reply within one business day. We then agree which markets, templates and page groups are in scope, quote for that scope, and request read-only Search Console and analytics access. If access is unavailable, we agree the limits of a crawl-led audit before starting.' },
   { question: "Do you offer technical SEO audits in the Philippines?", answer: "Yes. A technical SEO audit is one of the three audits we quote. It sets a crawl of the site against Search Console's indexing and performance data and ends with fix briefs your developer can test. See <a href=\"/technical-seo-services-philippines/\">technical SEO services</a> for how the fixes are then delivered." },
   { question: "How much does an SEO audit cost in the Philippines?", answer: "Each audit is a fixed quote after a preliminary review. The price depends on the size of the site, the number of templates and markets, and how deep the content and link review needs to go. The <a href=\"#pricing\">pricing guide</a> shows the three kinds of audit and what moves the price." },
   { question: "Can you audit a site that lost traffic after a Google update?", answer: "Yes. We line the decline up against Google's published update dates and your own change log, then separate sitewide losses from page-level ones before recommending anything. Our guide to <a href=\"/blog/how-to-read-a-ranking-drop-in-search-console/\">reading a ranking drop in Search Console</a> shows the first checks we run." }
@@ -315,7 +315,7 @@ const faqs = [
     eyebrow="The audit at a glance"
     title="Why an <span>SEO audit</span> comes before the next spend"
     answer="Our audit answers two questions: why the site underperforms in search, and what to fix first. We crawl it, read your Search Console and analytics data, and look at content, links and the route to an inquiry. You get a findings register and a 90-day roadmap, usually within one to two weeks. Each site gets its own fixed quote."
-    facts={[{"label": "What you receive", "value": "A summary for decision makers, a findings register with evidence for each item, a prioritized 90-day roadmap and a handover for the people doing the work."}, {"label": "When to buy one", "value": "Before a redesign or migration, after a traffic drop, or before buying ongoing SEO."}, {"label": "Process", "value": "Five stages from baseline to roadmap, then a senior walkthrough of the findings and the recommended next step."}, {"label": "Fee", "value": "A fixed quote per site after a preliminary review. Implementation is scoped separately. <a href=\"#pricing\">See the pricing guide</a>."}, {"label": "Turnaround", "value": "One to two weeks for most small and mid-sized sites. Larger ecommerce and marketplace sites take longer."}, {"label": "Access needed", "value": "Search Console and analytics access before the audit begins."}]}
+    facts={[{"label": "What you receive", "value": "A summary for decision makers, a findings register with evidence for each item, a prioritized 90-day roadmap and a handover for the people doing the work."}, {"label": "When to buy one", "value": "Before a redesign or migration, after a traffic drop, or before buying ongoing SEO."}, {"label": "Process", "value": "Five stages from baseline to roadmap, then a senior walkthrough of the findings and the recommended next step."}, {"label": "Fee", "value": "A fixed quote per site after a preliminary review. Implementation is scoped separately. <a href=\"#pricing\">See the pricing guide</a>."}, {"label": "Turnaround", "value": "One to two weeks for most small and mid-sized sites. Larger ecommerce and marketplace sites take longer."}, {"label": "Access needed", "value": "Read-only Search Console and analytics access is strongly recommended. A crawl-led audit can proceed without it, with the evidence gaps stated."}]}
     related={[{"label": "Technical SEO", "href": "/technical-seo-services-philippines/"}, {"label": "Website migration SEO", "href": "/website-migration-services/"}, {"label": "Keyword research", "href": "/keyword-research-services/"}, {"label": "SEO services and packages", "href": "/seo-services-philippines/"}]}
   />
   <Section tone="tint">
@@ -375,6 +375,7 @@ const faqs = [
     <SectionHeading eyebrow="What tools miss" title="What an <span>automated scan</span> reports, and what we add to it" wide>
       <p>We use SEO tools every day. But a tool export is evidence, not a decision. What you are paying for is someone working out which warnings matter for this site and this market, and which are noise.</p>
     </SectionHeading>
+    <p><strong>Illustrative audit decision:</strong> If a service page disappears after a redesign, check the live template for a stray noindex directive before paying for a rewrite. Once the developer removes it, check that the public page can be indexed and that private pages still stay out of search.</p>
     <div class="grid gap-4" style={autoGrid(280)}>
       {toolLimits.map((item, i) => <Tile title={item.title} text={item.copy} />)}
     </div>
@@ -426,14 +427,6 @@ const faqs = [
       <p class="pf-note">Source: the first and third rows are from our published <a href="/samples/technical-review-handoff.csv">technical review handoff sample</a> of 13 October 2026, which also carries the reason for each action; the second row is from our review of 3 December 2026. It is published to show the handoff format; our case studies cover ranking and traffic results.</p>
     </div>
   </Section>
-  <Section tone="dark">
-    <SectionHeading eyebrow="Illustrative audit decision" title="Should we rewrite this page or <span>repair its template</span>?" dark wide>
-      <p>This is an illustrative example rather than a client result. Suppose a service page lost impressions after a template release. Rewriting the page straight away could spend the budget and leave the fault in place, so we would investigate the release and the indexing evidence first. The four cards show how one finding moves from evidence to a tested fix.</p>
-    </SectionHeading>
-    <div class="grid gap-4" style={autoGrid(260)}>
-      {avoidItems.map((item) => <Tile tone="dark" title={item.title} text={item.copy} />)}
-    </div>
-  </Section>
   <Section id="request-an-audit" tone="tint">
     <SectionHeading eyebrow="How to start" title="What happens after you <span>request an SEO audit</span>">
       <p>Use the <a href="/contact/">contact form</a> to send the domain and the decision the audit has to inform. We usually reply within one business day.</p>
@@ -442,7 +435,7 @@ const faqs = [
       <ol class="pf-steps">
         <li><strong>You send the brief</strong><span>The domain, the decision you need to make and any relevant release dates, such as a redesign or a template change.</span></li>
         <li><strong>We agree the scope</strong><span>Which markets, templates and page groups the audit covers. The quote follows once those are settled.</span></li>
-        <li><strong>You grant read-only access</strong><span>Search Console and analytics, so findings can be tied to impressions, clicks and conversions.</span></li>
+        <li><strong>We agree available evidence</strong><span>Read-only Search Console and analytics access connects findings to impressions, clicks and conversions. Without it, we can perform a crawl-led audit and state what cannot be assessed.</span></li>
         <li><strong>We run the audit</strong><span>The five stages run from baseline to roadmap, usually within one to two weeks for a small or mid-sized business.</span></li>
         <li><strong>Handover</strong><span>The summary, findings register and roadmap go to the people who will act on them, with the first fixes identified.</span></li>
       </ol>
@@ -474,10 +467,9 @@ const faqs = [
     ctaHref="/contact/?service=seo-audit#contactForm"
   />
 
-  <ProofResults title="Results from roadmaps <span>that were put to work</span>" intro="An audit is the starting point, so we judge it by what happens after the roadmap is implemented. ThermoPest and the boiler spares retailer below both show site-wide Search Console comparisons, and each case study states what the data can and cannot attribute." note='An audit on its own moves nothing, so none of these figures is credited to one. They are Search Console clicks over the dates each case states. <a href="/case-studies/">All 25 case studies</a>.' />
+  <ProofResults title="Published <span>campaign comparisons</span>" intro="ThermoPest and the boiler spares retailer below show site-wide Search Console comparisons. They illustrate search measurement, not evidence that a particular audit roadmap caused the change. Each case states its available comparison period and limits." note='An audit on its own moves nothing, so none of these figures is credited to one. They are Search Console clicks over the dates each case states. <a href="/case-studies/">All 25 case studies</a>.' />
 
   <CtaBand eyebrow="Start with diagnosis" title="Send us the site and <span>the decision you need to make</span>" text="We will look at the site, confirm the likely audit scope and tell you which kind of SEO diagnosis would be most useful, before any implementation work begins. The quote follows once the markets, templates and page groups are agreed." primary={{ label: 'Request an SEO Audit Review', href: '/contact/' }} secondary={{ label: 'See Our SEO Services', href: '/seo-services-philippines/' }} />
 
-  <ContactBand title="Deciding what to fix first?" highlight="Start with the audit." text="Send the site and the decision you need to make. We will tell you whether a full, technical or migration audit fits." />
   <Footer slot="footer" />
 </MainLayout>

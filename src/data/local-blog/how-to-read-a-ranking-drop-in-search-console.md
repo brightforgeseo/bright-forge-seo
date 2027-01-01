@@ -46,17 +46,17 @@ A misplaced noindex can also produce a delayed decline because Google needs to c
 
 ## When Clicks, Impressions And Position Disagree
 
-The three numbers often pull in different directions. Three of our own published Search Console comparisons show how.
+The three numbers can move in different directions. The following published comparisons illustrate that distinction. They are historical reported figures, not current rolling results or proof of a particular query-mix change.
 
-- A regional scaffolding contractor earned 1,216 clicks in the latest 90 days against 1,016 in the previous 90, while impressions fell 10.6% and average position improved from 18.1 to 14.7. Fewer appearances, better placed, produced more clicks. A chart of impressions alone would have looked like a loss. ([Case study](/case-studies/regional-scaffolding-growth/))
-- An industrial parts-washing manufacturer went from 704 to 1,054 clicks while impressions grew 68.9%. Average position moved from 13.6 to 15.6 and click-through rate slipped from 1.57% to 1.40%, because the site was being shown for more, broader searches. ([Case study](/case-studies/industrial-parts-washing-search-growth/))
+- A regional scaffolding contractor earned 1,216 clicks in the later 90-day period shown against 1,016 in the preceding period, while impressions fell 10.6% and average position improved from 18.1 to 14.7. The reported totals combine fewer impressions with more clicks and a better average position; they do not isolate what caused the clicks to increase. A chart of impressions alone would have looked like a loss. ([Case study](/case-studies/regional-scaffolding-growth/))
+- An industrial parts-washing manufacturer went from 704 to 1,054 clicks while impressions grew 68.9%. Average position moved from 13.6 to 15.6 and click-through rate slipped from 1.57% to 1.40%. An expanded mix of lower-position queries could explain that combination, but it needs query-level evidence rather than an inference from totals. ([Case study](/case-studies/industrial-parts-washing-search-growth/))
 - ThermoPest, a UK pest control firm, went from 10.3k to 23.5k clicks between two six-month windows, while average position only moved from 19.1 to 17.2 and rounded CTR stayed at 0.8%. ([Case study](/case-studies/pest-control-core-update-seo/))
 
 The lesson for a drop is the same in reverse: a worse average position can come with more clicks, and fewer impressions can come with better rankings. Read the three numbers together, per URL and query group, before calling anything a ranking loss.
 
 ## Separate Tracking From Rankings
 
-A lot of "ranking drops" are measurement drops. Search Console and analytics are not the same system. Search Console counts search impressions and clicks Google recorded. Analytics counts sessions on your site, after consent banners, after tag managers, after filters. If analytics fell and Search Console did not, you do not have a ranking problem. You have a tracking problem.
+A lot of "ranking drops" are measurement drops. Search Console and analytics are not the same system. Search Console counts search impressions and clicks Google recorded. Analytics counts sessions on your site, after consent banners, after tag managers, after filters. If analytics fell while Search Console held, first match Google organic landing pages, dates and devices rather than comparing all-channel sessions with search clicks. Check tagging and consent, other traffic channels, session definitions, conversion lag and landing-page availability. The disagreement calls for investigation; it does not by itself prove a tracking fault or rule out losses within particular query groups.
 
 We check the obvious faults first. A new consent mode setup that stops tags until the visitor accepts. A GA4 property change with no annotation. A filter that excludes a country you still serve. A site-wide tag that fires on thank-you URLs only. Cross-domain measurement that broke after a booking-tool change. A CDN that started stripping query parameters your reports relied on.
 
@@ -78,7 +78,7 @@ We still record the seasonal call, because a real quality issue can sit on top o
 
 Core updates are named, dated, and messy. They also get blamed for everything that happens in the same quarter. We only treat a drop as update-related when the timing lines up with a confirmed window, the loss is spread across a query class or template, and competing pages in the same SERP moved at the same time. One URL falling on a Tuesday in a quiet week is not a core update.
 
-The pattern that usually is an update looks like this. A set of informational URLs lose impressions together. Commercial URLs wobble but do not vanish. Average position drifts rather than collapsing to the 80s overnight. Competitors with thinner copy or scraped content also move. Helpful-content style losses often show as fewer impressions on blog URLs that never deserved to rank, while the money URLs stay put. That is Google cleaning the index, not an emergency.
+A group of informational URLs losing impressions while commercial URLs hold is an observation to investigate, not an update fingerprint or a judgement that the articles deserved to lose visibility. Compare page and query groups, demand and technical state, and use [confirmed Google update dates](https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history) as context. Timing and a chart shape alone cannot establish that an update caused the loss.
 
 The pattern that is not an update is a single canonical change, a robots.txt edit, a noindex on a folder, or a pagination bug. Those leave fingerprints in the Page indexing report, in crawl stats, and in the URL inspection tool. If we cannot find a technical fingerprint and the date sits inside an update window, we still do not rewrite the library. We pick the URLs that lost commercial queries and we improve those, one template at a time.
 

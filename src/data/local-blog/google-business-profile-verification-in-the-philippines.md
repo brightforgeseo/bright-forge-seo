@@ -13,13 +13,13 @@ metaDescription: Prepare address and video evidence for a Philippine business li
 
 An unverified Google Business Profile is not a local SEO campaign. You cannot reliably edit the public details, answer reviews, or treat the listing as a commercial asset until Google accepts that you manage the business. In the Philippines that step often fails for boring reasons: the postcard never reaches the unit, the email in the prompt is an unused Gmail, or the video was filmed on the wrong kind of premises. We treat verification as operations, not as a ranking trick.
 
-You do not get to choose how your Philippine profile is verified. Google picks the options: phone or SMS, email, a recorded video, a live video call or a postcard. Use whichever ones appear on screen. Then leave the business name, address and category alone until verification finishes, check that mail really reaches the address, and shoot one unedited video that shows the location, the business existing and you managing it.
+You do not get to choose how your Philippine profile is verified. Google picks the options: phone or SMS, email, a recorded video, a live video call or a postcard. Use whichever ones appear on screen. If mail is offered, check that it reaches the listed address and leave the business name, address and category alone while the code is in transit. If recorded video is offered, plan one unedited recording showing the location, the business and proof that you manage it.
 
 Google, not an agency, decides which method you see. The official [Google Business Profile Help](https://support.google.com/business/answer/7107242) page is the source for the current options. We do not invent a Philippines-only policy, and we do not tell you to force a method that the profile does not offer.
 
 ## Why Verification Comes Before Map Work
 
-A claimed listing that still shows Get verified is unfinished. Categories, hours, services, photos, and tracking links only matter once you can save them and keep them. If two people have been fighting over the same pin, or an old tenant left a listing in place, verification is also how ownership becomes usable.
+A claimed listing that still shows Get verified needs that step completed. You can prepare categories, hours, services, photos and tracking links beforehand, but reliable control of the public listing depends on verification. If two people have been fighting over the same pin, or an old tenant left a listing in place, verification is also how ownership becomes usable.
 
 We see businesses spend weeks on posts and photo dumps while the profile is still in a half-claimed state. That work does not stick if Google later asks you to verify again after a name or address edit. Get the proof done first, then treat Google Business Profile and local pack work as the commercial layer on top of a listing you actually control.
 
@@ -57,7 +57,7 @@ If email is not offered, that is not a bug you can argue away in a comment threa
 
 ## Video Recording For Storefront And Service-Area Listings
 
-Video verification is now the method many Philippine profiles see first. Google’s Help article on verifying with a video recording is the official shot list. The video must be an unedited, unique, complete recording with no breaks, at least 30 seconds long, and recorded and uploaded from a mobile device through the Business Profile. Pre-recorded files and offline uploads are not allowed. Do not include bank, tax, or ID numbers, private information, or other people’s faces.
+If your profile offers recorded video verification, use [Google's video recording instructions](https://support.google.com/business/answer/14271705) to plan the shot list. The video must be an unedited, unique, complete recording with no breaks, at least 30 seconds long, and recorded and uploaded from a mobile device through the Business Profile. Pre-recorded files and offline uploads are not allowed. Do not include bank, tax, or ID numbers, private information, or other people’s faces.
 
 For a storefront or hybrid business, Google wants three proofs. Location: street signs, building numbers, nearby businesses, or familiar places that show you are at the Maps pin. Existence: the storefront, showroom, or permanent signage, with the business name clearly printed on a fixture, matching the name on the profile. Management: access only an employee would have, such as a cash register, kitchen, storage room, or point-of-sale system.
 
@@ -87,9 +87,9 @@ Do not let an agency, a freelancer, or a staff member keep the only login. After
 
 ## GBP Verification Questions
 
-### What do Google Business Profile services in the Philippines usually include?
+### What does verification support for a Philippine business include?
 
-A useful GBP service covers verification support, the correct primary and secondary categories, services and hours, a consistent name, address and phone across the website and directories, photos that show the real premises, a review request routine that follows Google's rules, and monthly posts or updates. It should also connect the profile to a landing page that answers the searcher. Our [local SEO for Google Maps and GBP](/local-seo-for-google-maps-and-gbp/) page sets out what we include.
+For verification, we check eligibility, the business details and the methods offered, then help prepare the location and management evidence that method requires. The business supplies genuine proof and keeps ownership of the profile. Categories, reviews, photos and ongoing local visibility are separate work after that control is established.
 
 ### Can an agency verify our Google Business Profile for us?
 
@@ -103,6 +103,6 @@ Google says most postcards arrive within 14 days and codes expire after 30 days.
 
 We start with the live profile, the methods on screen, and the official Help articles, not with a script. If postcard is offered, we check whether a letter can be received. If video is offered, we match the shot list to storefront, hybrid, or service-area. If the address on the website disagrees with Maps, we fix that before another attempt. Then we line the listing up with [local SEO services](/local-seo-for-google-maps-and-gbp/) so categories, NAP, and landing pages are not fighting the pin you just proved.
 
-If the listing is already verified and still invisible, the problem is no longer the PIN. That is pack relevance, proximity, reviews, and the site. If it is not verified, none of those conversations are honest yet.
+If the listing is already verified and still invisible, the problem is no longer the PIN. That is pack relevance, proximity, reviews, and the site. Before verification, you can still check eligibility, prepare categories and improve the website. Verification is the prerequisite for reliable profile control, not a reason to postpone that preparation.
 
 When you want us to go through the current prompt with you, [send the business name and the Maps URL](/contact/). We will tell you which official method you are looking at, what the Help page requires for that method, and which Philippine address or mail issue is likely to block it. We will not invent a Google rule that is not on Help, and we will not ask you to film a shop you do not have.

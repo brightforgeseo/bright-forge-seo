@@ -6,7 +6,6 @@ import Footer from '../components/Footer.astro';
 import Section from '../components/bf/Section.astro';
 import SectionHeading from '../components/bf/SectionHeading.astro';
 import Faq from '../components/bf/Faq.astro';
-import CtaBand from '../components/bf/CtaBand.astro';
 import PageHero from '../components/bf/PageHero.astro';
 import Breadcrumbs from '../components/bf/Breadcrumbs.astro';
 import ProofPanel from '../components/bf/ProofPanel.astro';
@@ -218,7 +217,7 @@ const connectedServices = [
 ];
 
 const faqs = [
-  { question: 'What is website migration SEO?', answer: 'Website migration SEO is the planning, testing and monitoring that protects organic traffic during a redesign, CMS move, domain change, URL restructure or site consolidation. It covers redirects, indexation controls, metadata, internal links, tracking, sitemaps, templates and the checks that follow launch.' },
+  { question: 'What is website migration SEO?', answer: 'Website migration SEO is the planning, testing and monitoring that reduces the risk of losing organic traffic during a redesign, CMS move, domain change, URL restructure or site consolidation. It covers redirects, indexation controls, metadata, internal links, tracking, sitemaps, templates and the checks that follow launch.' },
   { question: 'Will a website migration affect rankings?', answer: 'Probably, for a while. Some movement is normal when URLs, templates, content or platform signals change, even on a well-run move, and anyone who promises none is guessing. What we can do is cut out the avoidable losses: map the important URLs, carry the content and signals across, check the redirects and watch the site after launch.' },
   { question: 'When should SEO be involved in a migration?', answer: 'Before the new structure and templates are final. The best time is during planning, before developers lock in URLs, navigation, content templates, redirect logic and tracking setup. We can still help after launch, but recovering lost visibility costs more than protecting it before launch.' },
   { question: 'Do you create redirect maps?', answer: 'Yes. We create or review redirect maps using crawl data, ranking pages, traffic pages, backlinked URLs and the planned new structure. Each old URL is matched to the most relevant live destination. Redirecting everything to the homepage is the mistake the map exists to prevent.' },
@@ -320,8 +319,8 @@ const faqs = [
 
   <AnswerFirst
     eyebrow="If you are about to launch"
-    title="How we keep a <span>migration</span> from costing you traffic"
-    answer="Changing domain, CMS, design or URL structure is when sites lose rankings they spent years earning. We take a baseline, map every old URL to its best new home, test redirects and templates on staging and again after launch, then watch Search Console until traffic settles. Call us before the templates are final. The quote depends on the size of the move."
+    title="How we reduce the risk of traffic loss during a <span>migration</span>"
+    answer="Before launch, we record which pages bring in visitors, map old URLs to new destinations and test redirects and templates on staging. After launch, we repeat those checks on the live site and track changes in Search Console for the agreed monitoring period."
     facts={[{"label": "What we do", "value": "Baseline crawl, priority-page inventory, redirect map, staging checks, launch tests and post-launch monitoring."}, {"label": "Typical clients", "value": "Businesses in the Philippines and overseas changing domain, CMS, templates or site architecture, and agencies running the build."}, {"label": "Stages", "value": "Six, from baseline to recovery, with every redirect matched page by page and tested after release."}, {"label": "What it costs", "value": "Quoted by URL count, templates, markets and the length of monitoring. <a href=\"#pricing\">See the pricing guide</a>."}, {"label": "When to start", "value": "During planning, before URLs, navigation, templates and redirect logic are locked."}, {"label": "Already launched?", "value": "We also diagnose migrations that have gone wrong and set recovery priorities from the evidence."}]}
     related={[{"label": "Technical SEO", "href": "/technical-seo-services-philippines/"}, {"label": "SEO audit", "href": "/seo-audit-services/"}, {"label": "Ecommerce SEO", "href": "/ecommerce-seo-services/"}, {"label": "Web development", "href": "/development/"}]}
   />
@@ -459,7 +458,7 @@ const faqs = [
     eyebrow="Migration pricing"
     title="How <span>migration SEO</span> is priced"
     intro="A migration is priced by the size and risk of the move, not by a flat fee. The three stages below can be bought together or separately, and each quote states who implements the redirects and when monitoring ends."
-    tiers={[{"name": "Pre-launch migration plan", "bestFor": "Redesigns, CMS changes and domain moves that have not launched yet.", "includes": ["Baseline crawl and priority-page inventory", "Redirect map from every old URL to its new destination", "Template, canonical, robots and tracking checks on staging", "Launch checklist with owners"], "drivers": "Number of URLs, templates, languages or markets, and how much of the structure changes.", "price": "Quoted on the size of the move"}, {"name": "Launch and post-launch monitoring", "bestFor": "Teams that want the live site tested on release and watched until traffic settles.", "includes": ["Live redirect tests against the agreed map", "Search Console coverage, sitemap and crawl error checks", "Ranking and landing-page monitoring", "Fix briefs for anything that breaks"], "drivers": "Size of the site and the agreed monitoring period."}, {"name": "Migration recovery audit", "bestFor": "Sites that have already launched and lost traffic.", "includes": ["Comparison of old and new URLs and their traffic", "Missing, chained or wrong redirects", "Indexation and canonical faults", "Recovery priorities tied to evidence"], "drivers": "Size of the old site, how long ago the launch happened and the data still available.", "price": "Quoted after we see the before-and-after data"}]}
+    tiers={[{"name": "Pre-launch migration plan", "bestFor": "Redesigns, CMS changes and domain moves that have not launched yet.", "includes": ["Baseline crawl and priority-page inventory", "Redirect map from every old URL to its new destination", "Template, canonical, robots and tracking checks on staging", "Launch checklist with owners"], "drivers": "Number of URLs, templates, languages or markets, and how much of the structure changes.", "price": "Quoted on the size of the move"}, {"name": "Launch and post-launch monitoring", "bestFor": "Teams that need launch-day testing and monitoring for an agreed period after release.", "includes": ["Live redirect tests against the agreed map", "Search Console coverage, sitemap and crawl error checks", "Ranking and landing-page monitoring", "Fix briefs for anything that breaks"], "drivers": "Size of the site and the agreed monitoring period."}, {"name": "Migration recovery audit", "bestFor": "Sites that have already launched and lost traffic.", "includes": ["Comparison of old and new URLs and their traffic", "Missing, chained or wrong redirects", "Indexation and canonical faults", "Recovery priorities tied to evidence"], "drivers": "Size of the old site, how long ago the launch happened and the data still available.", "price": "Quoted after we see the before-and-after data"}]}
     notes={["Redirecting everything to the homepage is the mistake a redirect map exists to prevent.", "Building the new site as well? Our <a href=\"/development/\">development team</a> works on Astro, WordPress and JavaScript frameworks."]}
     ctaHref="/contact/?service=website-migration#contactForm"
   />
@@ -471,13 +470,6 @@ const faqs = [
     <Faq items={faqs.map((faq) => ({ q: faq.question, a: `<p>${escapeHtml(faq.answer)}</p>` }))} />
   </Section>
 
-  <CtaBand
-    eyebrow="Planning a move?"
-    title="<span>Get SEO involved</span> before launch day"
-    text="If your site is being redesigned, replatformed, moved to a new domain or restructured, we can review the migration risk before developers lock in the launch plan. Send the domain, the launch date and staging access if you have it. Each migration is scoped and quoted in a written proposal."
-    primary={{ label: 'Request a Migration SEO Review', href: '/contact/' }}
-    secondary={{ label: 'Explore Technical SEO', href: '/technical-seo-services-philippines/' }}
-  />
 
   <ContactBand title="Launching a new site?" highlight="Talk to us before launch day." text="Send the current site, the planned launch date and the platform you are moving to. We will tell you what needs checking first." />
   <Footer slot="footer" />

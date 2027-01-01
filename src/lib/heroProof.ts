@@ -26,6 +26,7 @@ export function heroCards(path: string, context = ''): HeroCard[] {
   else if (/construction|real-estate|home-builder/.test(topic)) first = builder;
   else if (/football|saas|sports/.test(topic)) first = sports;
   else if (/home-services|local-seo|recovery|core-update/.test(topic)) first = pest;
+  else if (p === '/b2b-seo-services') first = caseCard('consulting-firm-seo', 'Conscient, UK consultancy', '13.2K to 15.7K', 'Organic clicks · six months compared with the previous six');
   else if (/industrial|manufactur|b2b/.test(topic)) first = industrial;
   else if (/seo-services-australia/.test(p)) first = au;
   else if (/seo-services-new-zealand/.test(p)) first = nz;

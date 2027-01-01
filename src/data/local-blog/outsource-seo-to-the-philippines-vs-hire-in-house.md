@@ -17,8 +17,6 @@ Outsource SEO to the Philippines when you need several skills at once (technical
 
 We work from Quezon City with clients at home and overseas, so we see both models up close: businesses that should have hired, and businesses that hired too early and now have one overloaded generalist plus a tool stack nobody else can log into.
 
-The figures below are market commentary from public salary and outsourcing guides in 2025 and 2026. They are not Bright Forge prices, and they are not a quote.
-
 ## What You Are Actually Buying
 
 An in-house SEO hire is a person. On a good day they can audit, brief, report, and argue with developers. They cannot also be a full-time writer, a link prospector, a digital PR lead, and a data analyst unless you accept that most of those jobs will be thin. SEO is a bundle of crafts. One salary buys one center of gravity, not a department.
@@ -27,17 +25,13 @@ An outsourced Philippine team is usually a bundle: account management, technical
 
 A hybrid is common and often healthier. Keep strategy, product knowledge, and developer access inside the company. Buy production and specialist execution. That hybrid is what most overseas firms are circling when they search for Philippine SEO, even if the RFP still says "full-service."
 
-## Market Cost Ranges, Not A Rate Card
+## Compare The Full Cost Of The Same Work
 
-Public Philippine SEO retainers in 2026 are often quoted from roughly $90 a month at the freelancer floor to $2,700 and up for heavier mid-market or enterprise-shaped scopes. Local-currency write-ups in the Philippines commonly show something like ₱5,000 to ₱150,000+ a month across that same spread, with many SMB conversations clustering in the middle of the range rather than at either extreme.
+Build a comparison from current quotes and employment costs for the work you need. Record the billing currency, quote date, seniority, expected capacity and included deliverables before comparing totals. A salary, an agency retainer and a BPO or employer-of-record fee buy different things.
 
-US in-house cost is a different shape. A single SEO specialist salary in the United States frequently lands in a band that, fully loaded with payroll tax, healthcare, tools, and recruiting, is several times a Philippine specialist cost. Public outsourcing comparisons in this period often put US SEO or digital specialist fully loaded cost in the multiple-thousands of dollars per month per person, before you add Ahrefs or Semrush, crawling tools, and the designer or developer time SEO still needs.
+For an in-house role, list salary, employer costs, benefits, recruitment, tools, management time and any writing or development support separately. For an outsourced team, list the fee, included capacity, tools, senior review, your own review time and separately charged work. Include any currency-conversion costs when proposals use different currencies.
 
-Philippine specialist and content roles hired through BPO or employer-of-record setups are commonly discussed in the hundreds to low thousands of dollars per month per person depending on seniority. Senior strategy leads cost more. A cheap line on a spreadsheet that assumes a junior generalist will replace a three-person agency pod is not a comparison. It is a hope.
-
-UK in-house bands sit between those two worlds and still come with oncosts, notice periods, and the same tool bills.
-
-Read those ranges as order-of-magnitude context. Scope, seniority, English writing quality, and whether technical SEO is included will move a number more than the country label will.
+Use the same responsibility list for each option: strategy, writing, technical diagnosis, implementation and reporting. Mark the gaps you would still need to hire or buy. A lower total is only useful if the required work is covered; the country label does not establish that.
 
 ## Where In-House Wins
 
@@ -159,4 +153,4 @@ We will not tell a company with no internal owner that outsourcing will replace 
 
 We will not tell a company that one junior in-house hire is equivalent to a specialist team because the salary line is domestic.
 
-If you want help choosing the model against a real site and a real access map, [contact us](/contact/) with how you currently cover strategy, writing, technical tickets, and reporting. We will say whether you need a hire, a team, or both, and we will not pretend the market ranges above are a quote.
+If you want help choosing the model against a real site and a real access map, [share your current split of strategy, writing, technical tickets and reporting](/contact/). We will say whether you need a hire, a team, or both, with the responsibilities and costs set out separately.

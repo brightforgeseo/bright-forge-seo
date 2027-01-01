@@ -59,9 +59,9 @@ The practical lesson is to retain the filters and record the view you used. A sc
 
 ## Why Average Position Can Fall While Results Improve
 
-Search Console's average position is weighted by impressions, so it shifts whenever the mix of queries changes. Our published case studies show this clearly. For Conscient, a UK consultancy, clicks rose from 13.2K to 15.7K and impressions from 398K to 742K across two six-month windows, while click-through rate fell from 3.3% to 2.1% ([case study](/case-studies/consulting-firm-seo/)). For an industrial parts-washing manufacturer, clicks rose from 704 to 1,054 while average position moved from 13.6 to 15.6 ([case study](/case-studies/industrial-parts-washing-search-growth/)). In both, the site was appearing for more searches, many of them at lower positions.
+Search Console's average position is weighted by impressions and can shift when the query mix changes. Our historical reported comparisons illustrate why we read the metrics together. For Conscient, a UK consultancy, clicks rose from 13.2K to 15.7K and impressions from 398K to 742K across two six-month windows, while click-through rate fell from 3.3% to 2.1% ([Conscient search comparison](/case-studies/consulting-firm-seo/)). For an industrial parts-washing manufacturer, clicks rose from 704 to 1,054 while average position moved from 13.6 to 15.6 ([industrial parts-washing search comparison](/case-studies/industrial-parts-washing-search-growth/)). Those reported totals show that the metrics can move in different directions. Expansion into lower-position queries is one possible explanation, but confirming it needs query-level comparisons; the aggregate totals alone do not establish the cause.
 
-A rank tracker watching a fixed list of keywords would not see that wider set of queries at all. That is why we read a tracker row against the query-filtered Search Console view for the same phrase, never against the site-wide average.
+A rank tracker watching a fixed list would miss any additional queries outside that list. That is why we read a tracker row against the query-filtered Search Console view for the same phrase, never against the site-wide average.
 
 ## Use Repeated Observations to Separate Movement From Noise
 
@@ -118,7 +118,7 @@ Use a conclusion that matches the evidence:
 
 An unresolved result is still useful if it identifies the next check. It is better than reporting a recovery or decline that disappears when someone changes the filters.
 
-Our [SEO Command Centre](https://brightforge.com.ph/seo-command-centre/) watches Search Console, rankings, pages and queries for movement. Half its job is saying "not yet": plenty of signals need another week of data before they justify any work.
+Our [SEO Command Centre](https://brightforge.com.ph/seo-command-centre/) watches Search Console, rankings, pages and queries for movement. We investigate when repeated matched-query checks show persistent movement, and keep sparse or isolated observations under review rather than imposing a universal waiting period.
 
 Compare Search Console with a rank tracker by matching their scope, then testing whether the pattern persists. Use Search Console to establish recorded visibility and traffic, and use consistent tracker snapshots to examine your chosen search conditions. When the evidence agrees, investigate the movement. When it does not, resolve the measurement difference before changing the site.
 

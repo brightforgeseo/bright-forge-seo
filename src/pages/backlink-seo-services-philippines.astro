@@ -51,7 +51,7 @@ const linkTypes = [
   },
   {
     title: 'Lost link and mention reclamation',
-    copy: 'This is the cheapest link you will ever get, so we look here first. Broken backlinks, links lost in a redesign, assets that now redirect, and brand mentions that never had a link in the first place can often be won back with one email.'
+    copy: 'We assess reclamation first: broken backlinks, links lost in a redesign, moved assets and unlinked brand mentions. We check whether the reference still makes sense and identify the correct destination before asking the publisher to update it. The publisher decides whether to make the change.'
   },
   {
     title: 'Content-led link assets',
@@ -272,18 +272,13 @@ const faqs = [
     <SectionHeading eyebrow="What we build" title="Which <span>backlink services</span> does your site need?" wide>
       <p>Hardly any campaign needs all six equally. One site needs new editorial links. Another gets more from winning back lost links or claiming brand mentions it already has. The audit decides the mix.</p><p>What decides it is the domain, the competitors and the pages you need to rank.</p>
     </SectionHeading>
-    <div class="grid gap-4" style={autoGrid(300)}>
-      {linkTypes.map((item, i) => <Tile kicker={String(i + 1).padStart(2, '0')} title={item.title} text={item.copy} />)}
-    </div>
+    <p class="bf-prose">We assess lost links and unlinked mentions before new outreach. The tactics table below sets out when we use editorial outreach, relevant listings or a content asset, and which placements we refuse.</p>
   </Section>
   <Section tone="dark">
     <SectionHeading eyebrow="Placement terms and what we refuse" title="Paid, sponsored or earned: agree the <span>placement terms</span> before outreach" dark wide>
       <p>Payment for advertising is different from an earned editorial reference. Paid or sponsored links need rel="sponsored" or rel="nofollow" qualification, and we report them as paid. We do not count an unqualified paid link as an editorial win. Our article on <a href="/blog/why-cheap-link-building-in-the-philippines-fails/">why cheap link building in the Philippines fails</a> sets out what the shortcuts cost later.</p>
       <p>Illustrative prospect decision: a manufacturer could pursue a genuine trade-association listing if it meets the membership requirements and the listing helps specifiers find it. An unrelated blog offering keyword anchors for a fee would be rejected as an editorial prospect, whatever its metrics.</p>
     </SectionHeading>
-    <div class="grid gap-4" style={autoGrid(260)}>
-      {avoidItems.map((item) => <Tile tone="dark" title={item.title} text={item.copy} />)}
-    </div>
   </Section>
   <Section id="tactics" tone="tint">
     <SectionHeading eyebrow="Tactics, by name" title="The <span>link building tactics</span> we use and the ones we refuse">
@@ -351,10 +346,9 @@ const faqs = [
         <h2 class:list={[h2, 'text-white [&_span]:text-glow [&_em]:text-glow']}>The <span>placement report</span>: eight fields for every link</h2>
         <div class="bf-prose bf-prose-dark">
           <p>"Twelve links this month" tells you nothing. You need the publication, the page the link points to and the terms it was placed on. Without those you cannot judge a single one. Every link we report can be opened and checked.</p>
-          <p>So every link is reported in context, with the fields listed here. We then connect the work to the target pages, ranking movement, Search Console visibility and the wider SEO roadmap.</p>
+          <p>The sample row below shows the fields we record for each placement. We then connect the work to the target pages, ranking movement, Search Console visibility and the wider SEO roadmap.</p>
         </div>
       </div>
-      <ul class="m-0 grid min-w-0 flex-[1_1_440px] list-none gap-3 p-0 sm:grid-cols-2">{reportFields.map((item) => <li class="flex gap-3 rounded-[14px] border border-white/15 bg-white/5 p-4 text-[15px] leading-[1.55] text-white"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" class="mt-0.5 flex-none"><rect width="20" height="20" rx="6" fill="#F26522"/><path d="M5.5 10.5l3 3 6-7" stroke="#1A1F2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{item}</span></li>)}</ul>
     </div>
   </Section>
   <Section tone="white" id="report-layout">
@@ -406,6 +400,5 @@ const faqs = [
 
   <CtaBand eyebrow="Start with the audit" title="Find out what your <span>backlink profile</span> is doing for you" text="Send us the domain. We review your current links, anchor text, linked pages, the authority gap to your competitors and any obvious risk patterns, then show where link building fits in the wider SEO plan and which pages should be supported first." primary={{ label: 'Get a Backlink Audit', href: '/contact/' }} secondary={{ label: 'View Case Studies', href: '/case-studies/' }} />
 
-  <ContactBand title="Not sure your links are helping?" highlight="Send us the domain." text="We review the profile you already have before recommending a single new link." />
   <Footer slot="footer" />
 </MainLayout>

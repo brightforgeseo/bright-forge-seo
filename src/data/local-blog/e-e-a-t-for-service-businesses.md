@@ -10,7 +10,7 @@ metaTitle: E-E-A-T for Service Businesses | Bright Forge
 metaDescription: Show who provides a service, what experience they have and how customers can check your claims. See where to add credentials, examples and sources.
 ---
 
-Service businesses keep asking for an E-E-A-T score. There is not one. Google uses Experience, Expertise, Authoritativeness and Trust as a quality framework for human raters, then trains automated systems to prefer pages that look like they came from a real operator. You cannot buy a badge. You can make it obvious that a named person did the work, can be reached, and will not invent the result.
+Service businesses keep asking for an E-E-A-T score. There is not one. Google uses Experience, Expertise, Authoritativeness and Trust as a framework for quality raters to evaluate search results. As [Google's people-first content guidance](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) explains, those ratings help assess its systems; raters do not directly set a page's ranking. You cannot buy a badge. You can make it obvious that a named person did the work, can be reached, and will not invent the result.
 
 That is the whole job for a plumber, a law firm, an HVAC company, a clinic, or an SEO agency. The searcher is buying a job they cannot inspect before they hire. The site either looks like a firm that has done the job, or it looks like a brochure that could sit on any domain.
 
@@ -189,10 +189,8 @@ Then maintain it. A trust record that goes stale is worse than a short, current 
 
 We run a Philippines SEO agency, so we are a service business making the same claims we ask clients to make. Ben Lowe, our SEO Director, sets strategy; he has been in SEO for more than 15 years. The in-house team in Quezon City does the delivery. Public pages carry named authors. Recommendations go through senior review before they are treated as ready to implement. Reporting uses Search Console, crawls, ranking tools with the engine and location stated, and inquiry events the business already tracks.
 
-Our [published case studies](/case-studies/) follow the same rule: each states its comparison period, its data source and what it cannot show. The [Emily Bridalwear case](/case-studies/bridal-dress-designer-seo/), for example, reports organic clicks rising from 7.41k to 17.6k across three months against the same three months a year earlier, and says plainly that it measures search clicks, not appointments or sales.
+When reading our [examples of documented SEO work](/case-studies/), check the comparison period, the data source and the limits of the measurement. Search clicks measure visits from results, not appointments or sales.
 
 We will not fill a tracking gap with made-up conversions. We will not mint thin city pages for offices we do not have. We will not publish a separate thin URL for GEO or ChatGPT SEO when the work belongs on the existing AI search service.
-
-That is not a philosophy poster. It is the minimum a service firm should be able to show if it wants search systems and buyers to treat it as real.
 
 If your site still reads like a brochure, fix identity, proof and contact before you commission another round of blog posts. Advice from an unnamed expert on a firm nobody can reach does not become trustworthy because the word count went up.

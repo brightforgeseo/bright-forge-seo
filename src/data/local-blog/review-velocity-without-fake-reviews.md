@@ -7,20 +7,20 @@ author: Ben Lowe
 tags: [seo, local, trust]
 image: /images/blog/review-velocity-without-fake-reviews.webp
 metaTitle: How to Ask for Google Reviews | Review Velocity
-metaDescription: Plan when to ask customers for honest Google reviews. Learn why incentives, sudden bursts of reviews and filtering out unhappy customers create risks.
+metaDescription: Plan when to ask customers for honest Google reviews. Learn why incentives and filtering out unhappy customers break policy, and how to assess unusual review patterns.
 ---
 
 Local businesses want new Google reviews on a regular rhythm. That rhythm is review velocity. The cheap way to fake it is bought stars, staff phones, and “5-star only” posters. That way is also how profiles get reviews unpublished, new reviews blocked, or a warning shown to customers. Google’s Fake Engagement rules are public. We follow them.
 
 We help clients build a request habit after real jobs. We do not write reviews, we do not pay for them, we do not filter by star rating, and we do not run devices or emulators to look like many customers. If a vendor offers a package of Google reviews, the answer is no.
 
-Review velocity is just the steady pace at which new, genuine Google reviews arrive. You build it by asking every customer after a finished job. Send a direct review link. Offer no reward, say nothing about stars, and do not pick only the happy ones. Reply to every review. Report only the ones that break policy. Never buy, script or gate reviews.
+Review velocity is just the steady pace at which new, genuine Google reviews arrive. You build it by asking every customer after a finished job. Send a direct review link. Offer no reward, say nothing about stars, and do not pick only the happy ones. Our preference is to reply to every review, not a Google requirement. Report only the ones that break policy. Never buy, script or gate reviews.
 
-## Why A Steady Flow Beats A One-Off Dump
+## Assess Unusual Patterns Without Suppressing Genuine Reviews
 
-A profile that jumps from 4 reviews to 80 in a week, all written in similar English, all five stars, all from accounts with no photos, does not look like a busy shop. It looks like a project. Unusual volumes and patterns are exactly the kind of thing Google lists under rating manipulation.
+A sudden increase in reviews can prompt a check, but it does not by itself prove they are fake. A launch or busy event can bring genuine reviews together. Similar wording, five-star ratings or accounts without photos are not conclusive on their own. Investigate evidence of manipulation rather than asking genuine customers to delay reviews to fit a preferred rhythm.
 
-A profile that gains a few genuine reviews each month, in the mix of languages your customers actually speak, with specific details about the job, looks like a business that is open. Velocity in that sense is a byproduct of completed work plus a simple ask. It is not a quota we assign to staff as “get 10 fives this week.” Google’s current prohibited content language even flags merchants requesting that staff solicit a certain number of reviews, and requesting that reviews include specific content.
+A profile that gains a few genuine reviews each month, in the mix of languages your customers actually speak, with specific details about the job, looks like a business that is open. Velocity in that sense is a byproduct of completed work plus a simple ask. It is not a quota we assign to staff as “get 10 fives this week.” [Google’s fake-engagement and rating-manipulation policy](https://support.google.com/contributionpolicy/answer/7400114?hl=en) also prohibits staff review quotas and requests for specified review content.
 
 Old reviews still help social proof, but recency matters to readers. A 4.8 from 2019 with nothing this year reads abandoned. Asking today’s customers is how the date on the most recent review stays current. That is the only velocity we care about.
 
@@ -48,7 +48,7 @@ You may respond to every review, including the bad ones. You may not offer a dis
 
 ## Build The Ask Into The Job, Not Into A Campaign
 
-Velocity comes from volume of finished work times the percentage of people who are asked times the percentage who follow through. Most Philippine SMEs skip the ask entirely, then panic and buy reviews. We fix the ask.
+The number of reviews depends on completed work, how many customers receive an invitation and how many choose to respond. Build a neutral invitation into job completion rather than buying reviews or setting a star quota.
 
 The owner or the person who closed the job should send the invitation, because it feels like part of the service. A receptionist reading a script at the door, while the customer is still in the chair, is the pressure Google does not want. For a clinic, the follow-up SMS after the appointment works better than a laminated 5-star standee. For a trade, the message after the technician leaves, with the Google review link, is enough.
 

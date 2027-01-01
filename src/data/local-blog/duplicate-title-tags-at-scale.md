@@ -25,7 +25,7 @@ The CMS default is the usual first offender. Every page inherits "Home" or the s
 
 Ecommerce adds a second generator. Category, subcategory, and filtered views often share a parent title because the filter does not write into the title template. Color, size, and sort parameters produce new URLs with the same `<title>` as the clean category. Product variants (same name, different SKU) inherit one product title. Out-of-stock or unpublished products may still render a generic "Product" title if the record is half-deleted.
 
-Pagination is the third. "Page 2" never makes it into the title, so `/category/` and `/category/page/2/` look identical in the SERP snippet even when the items differ. Search engines can handle paginated series. They cannot tell the series apart if you refuse to name the page.
+Pagination is the third. "Page 2" never makes it into the title, so `/category/` and `/category/page/2/` look identical in the SERP snippet even when the items differ. Search engines can handle paginated series. Page numbers can help readers distinguish the results, but they are not a prerequisite for search engines to recognise separate documents.
 
 Multilingual and multi-location templates collide when the language or city token is missing from the title but present in the URL. Twenty city pages titled "Accountant | Firm" are duplicates for title-reporting purposes even if the H1 changes.
 
@@ -69,9 +69,9 @@ Fallbacks should be loud in staging. If the SEO field is empty, the title should
 
 ## Tokens That Look Unique And Still Collide
 
-Pipes, brackets, and repeated brand names create visual noise without creating distinction. "Product | Category | Brand" on every product is a duplicate pattern even when Product and Category change, because the structure trains Google (and users) to ignore the middle. Vary the structure between templates. Keep it stable inside a template.
+Pipes and brackets do not make identical wording distinctive. A stable "Product | Category | Brand" formula can produce distinct titles when the product and category values meaningfully identify each page. Group identical rendered strings separately from repetitive but distinct titles. Keep the formula stable within a template and remove boilerplate that obscures the distinguishing words.
 
-Character limits still matter as a writing constraint, not as a Google rule. Google does not count a fixed pixel width you can game. Long titles get truncated. Short titles get ignored. We write the distinctive part first so truncation does not leave " | Brand" as the visible snippet.
+Character limits still matter as a writing constraint, not as a Google rule. Google does not count a fixed pixel width you can game. Long titles get truncated. A short title can work when it describes the page clearly; do not pad it to reach an invented minimum. We write the distinctive part first so truncation does not leave " | Brand" as the visible snippet.
 
 Boilerplate modifiers ("official", "best", "2026", "buy online") duplicate faster than product names do, because every page gets the same modifier. Add a year only when the document is genuinely dated. Add "buy online" only when that is the differentiator, which on an ecommerce site it is not.
 

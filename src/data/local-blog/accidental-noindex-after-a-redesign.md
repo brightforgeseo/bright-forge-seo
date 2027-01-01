@@ -11,9 +11,9 @@ metaTitle: How to Fix Accidental Noindex Tags After a Redesign
 metaDescription: Lost search traffic after a redesign? Check page source, HTTP headers and plugin settings for noindex, then verify the fix in Google Search Console.
 ---
 
-Traffic fell off a cliff a few days after the redesign went live? Look for a leftover noindex before you look at anything else. Fetch the live HTML and the response headers of your money pages. If there is a robots meta noindex or an X-Robots-Tag header, remove it at the source and ask Search Console to recrawl those URLs.
+Did organic traffic drop a few days after the redesign went live? Look for a leftover noindex before you look at anything else. Fetch the live HTML and the response headers of your money pages. If there is a robots meta noindex or an X-Robots-Tag header, remove it at the source and ask Search Console to recrawl those URLs.
 
-The most common ranking outage we see after a redesign is not a mysterious algorithm. It is a noindex that someone left on. Staging sites need noindex. Production sites that still carry the staging robots meta, the HTTP X-Robots-Tag, or a CMS "discourage search engines" tick do not. Google then does what you asked: it drops or refuses the pages. Traffic falls. The new theme gets the blame.
+An accidental noindex is one concrete cause to check after a redesign. Staging sites need noindex. Production sites that still carry the staging robots meta, the HTTP X-Robots-Tag, or a CMS "discourage search engines" tick do not. Google then does what you asked: it drops or refuses the pages. Traffic falls. The new theme gets the blame.
 
 We treat this as a go-live defect, not as a content problem. If Search Console says Excluded by noindex on URLs that used to earn, stop writing blog consolation and fetch the live HTML and response headers. The instruction is either in the page, in the header, in a plugin default, or in a CDN rule that the new host inherited.
 
@@ -93,7 +93,7 @@ We take the date of the deploy, the Search Console coverage split, and a header/
 
 We do not promise a date for the previous rank positions to return. We can promise that we will not leave the instruction that caused the exclusion in place, and that we will keep the money URLs crawlable, indexable, and in the sitemap while Google recrawls.
 
-If you launched in the last fortnight and organic fell off a cliff, do not wait for a monthly report. [Send the live URLs and the deploy date](/contact/). Include Search Console access if you can. The first question is whether you asked Google not to index the new site. It is a yes or no you can answer with a fetch, and it should be answered before anyone debates content quality.
+If you launched in the last fortnight and organic traffic dropped, do not wait for a monthly report. [Send the live URLs and the deploy date](/contact/). Include Search Console access if you can. The first question is whether you asked Google not to index the new site. It is a yes or no you can answer with a fetch, and it should be answered before anyone debates content quality.
 
 ## Staging, Disallow And Recovery Questions
 

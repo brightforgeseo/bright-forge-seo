@@ -122,9 +122,7 @@ Use delivery reviews to catch missing entries and unverified changes. Use perfor
 
 Do not turn the log into a diary of every conversation. Keep discussion in the relevant task and retain the decision, evidence and reference in the log. The practical test is whether another person could understand what happened and repeat the review without an oral briefing.
 
-Our [SEO Command Centre](https://brightforge.com.ph/seo-command-centre/) reads the same log. When a page or query moves, the first thing it looks for is what shipped on that URL. A performance report with no change history beside it is just a chart.
-
-Sometimes the history runs out and the question is still open. That is when we run an [SEO audit](https://brightforge.com.ph/seo-audit-services/) on crawling, indexing, on-page content and internal links. Bring the affected URLs, the deploy history and any comparisons you saved, so we start from what actually happened.
+When a page or query moves, compare the observation with the changes logged against that URL. If the history does not explain it, investigate crawling, indexing, content and internal links without assuming that an undocumented release caused the movement.
 
 The practical answer is to keep one shared record that survives both deployment and review. Begin with the next planned change: preserve its before state, record when it becomes live, verify the result and schedule a performance check with defined comparisons. Add observations and reversals without rewriting the past. That gives you a basis for deciding what to investigate or retain, instead of reacting to a ranking chart from memory.
 

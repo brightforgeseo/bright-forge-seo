@@ -34,7 +34,7 @@ User-agent: *
 Disallow: /
 ```
 
-That group tells crawlers matching * not to crawl the site. Google's own examples use it when you intend to disallow crawling of the entire site, and they note that URLs can still appear in results without a snippet if they are known from other places. For a shop or a lead-gen site, this is an outage. It usually arrives via a staging clone, a security plugin that "locks" the site, or a well-meaning developer who wanted to hide a pre-launch theme.
+That group tells crawlers matching `*` not to crawl the site. Google's own examples use it when you intend to disallow crawling of the entire site, and they note that URLs can still appear in results without a snippet if they are known from other places. For a shop or a lead-gen site, this is an outage. It usually arrives via a staging clone, a security plugin that "locks" the site, or a well-meaning developer who wanted to hide a pre-launch theme.
 
 The recovery is not mysterious. Put the intended production rules live. Request recrawl of money URLs in Search Console. Watch the page indexing report for "Blocked by robots.txt". Rankings do not always snap back the same day, because crawl and recrawl take time, and because the file itself may be cached. The operational fix is a go-live check that fetches /robots.txt on the public host from outside the office network.
 
@@ -54,17 +54,17 @@ This is the conceptual error. You have thin search-result pages, cart URLs, than
 
 Google may stop crawling those URLs. It may still list a URL it already knows, with little or no snippet. It will not see a noindex tag on a URL it is not allowed to crawl. Google's robots refresher on page-level controls makes the split explicit: robots.txt is for crawling; meta robots and X-Robots-Tag are for indexing and snippet behavior, and those page-level rules only work if the crawler is allowed to request the URL.
 
-The usual pattern we recommend: allow Googlebot to crawl the thin URL if you need it gone from the index, put noindex on it (meta or header), and keep it out of sitemaps and internal links. Use robots.txt Disallow for infinite spaces that waste crawl and do not need to be indexed because they should not be discovered in volume: faceted hell, infinite calendars, staging parameters you cannot noindex fast enough. Those are crawl-management problems. Money pages never belong on that list.
+The usual pattern we recommend: allow Googlebot to crawl the thin URL if you need it gone from the index, put noindex on it (meta or header), and keep it out of sitemaps and internal links. Use robots.txt Disallow for infinite spaces that waste crawl and do not need to be indexed because they should not be discovered in volume: combinatorial filtered URLs, infinite calendars, staging parameters you cannot noindex fast enough. Those are crawl-management problems. Money pages never belong on that list.
 
 If you both Disallow and noindex, you have asked Google not to read the noindex. That combination is how "Excluded by noindex" never appears and "Blocked by robots.txt" sits for months while the URL still shows up as a naked link.
 
 ## Wildcards, Trailing Slashes, And Rules That Match Too Much
 
-Google supports * and $ in ways teams forget. Disallow: /*.pdf$ is a file-type rule. Disallow: /*? is a blunt instrument that can catch every URL with a query string, including pagination, tracking, and sometimes the only URL a CMS can serve. Disallow: /en catches /inquiry and /energy if you are sloppy about path prefixes. Disallow: /http and Disallow: /https do nothing useful unless those path segments exist on the site; they do not block the protocol.
+[Google’s robots.txt specification](https://developers.google.com/crawling/docs/robots-txt/robots-txt-spec) defines `*` as a wildcard and `$` as the end of the URL. `Disallow: /*.pdf$` matches URLs ending in `.pdf`, not a PDF URL followed by a query string. `Disallow: /*?` can catch URLs with query strings, including pagination and tracking parameters. `Disallow: /en` matches `/enquiry` and `/energy`; `/inquiry` does not match that prefix. `Disallow: /http` and `Disallow: /https` match paths, not protocols.
 
-Directory rules should end with a slash when you mean the directory and everything under it. A missing slash can fail to match what you intended, or match a prefix you did not intend, depending on the path. Test the rules against Google's documented matching behavior and, more importantly, with a crawl of the live file plus a list of money URLs. Do not test only on staging if CDN rules differ.
+Directory rules should end with a slash when you mean the directory and everything under it. For example, `Disallow: /en/` matches `/en/services` but not `/energy` or the bare `/en` path. Test the rules against Google's documented matching behavior and, more importantly, with a crawl of the live file plus a list of money URLs. Do not test only on staging if CDN rules differ.
 
-User-agent groups are matched by longest bot name, not by stacking every mythic bot you found on a forum. A group for Googlebot and a group for * are different. AdsBot is not covered by * in Google's documentation the way other crawlers are; if you must address ads crawlers, name them. Copy-pasting a 200-line "block AI bots" file onto a marketing site has started to block more than the author could explain. If you block a crawler, know which one and why.
+User-agent groups are matched by longest bot name, not by stacking every mythic bot you found on a forum. A group for `Googlebot` and a group for `*` are different. AdsBot is not covered by `*` in Google's documentation the way other crawlers are; if you must address ads crawlers, name them. Copy-pasting a 200-line "block AI bots" file onto a marketing site has started to block more than the author could explain. If you block a crawler, know which one and why.
 
 ## Sitemap Lines That Point At The Wrong World
 
@@ -80,9 +80,9 @@ Different robots.txt by user-agent at the CDN, or blocking Googlebot by IP becau
 
 ## A Go-Live Check That Would Have Caught Most Incidents
 
-Before a production deploy, fetch the public /robots.txt. Confirm there is no Disallow: / for *. Confirm money URL paths are not matched by a wildcard. Confirm CSS and JS paths used in the HTML are allowed. Confirm sitemap lines are production URLs. Confirm staging hosts remain blocked and production is not using the staging file. Then inspect three money URLs in Search Console.
+Before a production deploy, fetch the public /robots.txt. Confirm there is no unintended `Disallow: /` for `*`. Confirm money URL paths are not matched by a wildcard. Confirm CSS and JS paths used in the HTML are allowed. Confirm sitemap lines are production URLs. Confirm staging hosts remain blocked and production is not using the staging file. Then inspect three money URLs in Search Console.
 
-After deploy, watch "Blocked by robots.txt" and "Crawled - currently not indexed" as different buckets. They are not the same bug. One is permission. The other is quality or discovery.
+After deploy, watch "Blocked by robots.txt" and "Crawled - currently not indexed" as different buckets. They are not the same bug. The first indicates a crawl restriction. The second means Google crawled the page but has not currently indexed it; the label alone does not identify the cause. Inspect the page, rendering, canonical signals and indexing history before deciding what to change.
 
 If you are in a redesign or host move, put this file on the same checklist as redirects and canonicals. Our [website migration SEO checklist](/blog/website-migration-seo-checklist/) is the companion for that sequence. robots.txt is the first fetch. It should not be the last thing anyone opens.
 

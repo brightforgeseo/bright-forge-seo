@@ -13,11 +13,9 @@ metaDescription: "Use field data and lab tests to find slow or unstable pages. D
 
 Fix what your visitors are actually waiting for. Usually that is one of three things: the main content arriving late (LCP), buttons and forms that hesitate after a tap (INP), or a layout that jumps while it loads (CLS). Test the pages that lead to inquiries first. Fix the cause in the shared template. Keep the forms, the tracking and the content your customers need to decide.
 
-Fast is not the goal on its own. Someone landing on your service page needs to read what you offer, decide whether it fits, and fill in the form without fighting a dead button or a link that jumps away from their thumb. Good speed work makes that easier. Bad speed work deletes the content that would have won the job.
-
 We start with the part of the experience that is failing: loading, interaction or visual stability. Each points toward different work. A slow first view does not necessarily need the same fix as a booking form that hesitates after a tap.
 
-For a service business, the practical question is where to spend development effort first. The answer should come from performance evidence, the pages customers use and the functions those pages must preserve. Improving delivery mechanics before cutting useful design or content gives that work a clear direction.
+For a service business, the practical question is where to spend development effort first. The answer should come from performance evidence, the pages customers use and the functions those pages must preserve.
 
 ## Separate Loading, Responsiveness And Stability
 
@@ -83,7 +81,7 @@ Check images, embedded content and other elements that load into an existing lay
 
 Observe the page through loading and use, not just after it settles. A finished screenshot will not show that the inquiry button moved while someone was trying to tap it. Test narrow screens especially. Text wraps differently there, and the whole layout can move with it.
 
-The objective is to keep reading and interaction predictable. Removing a useful photograph or replacing a considered layout with an empty page is not the only route to stability. Correct the behavior responsible for the movement, then check that the design still communicates clearly.
+Repeat the observation after the fix to confirm that the moving element stays in place during loading and interaction.
 
 ## Approve A Fix List With Clear Acceptance Checks
 
@@ -91,7 +89,7 @@ A useful speed proposal should identify the affected pages, the observed issue, 
 
 Prioritize according to customer impact and how widely the cause is shared. A rendering fault in the template behind every service page beats a small gain on one secondary page. Where implementation is complex, separate a contained correction from changes that require broader development testing.
 
-After implementation, repeat the relevant performance tests under comparable conditions. Then use the live site the way a customer would: open the navigation, follow the inquiry call to action, complete a test inquiry and check the confirmation behavior. Where tracking was affected, check that the intended measurement still works.
+After implementation, repeat the relevant performance tests under comparable conditions. Then open the navigation and follow the inquiry call to action. With the owner’s authorisation, complete an authorised, clearly labelled test inquiry and confirm receipt as well as the browser confirmation. Where tracking was affected, check the accepted test event in the intended measurement system. Keep test records separate from genuine leads.
 
 Our technical process includes implementation, testing across devices and browsers, and continued monitoring. [Live verification](https://brightforge.com.ph/blog/how-to-verify-an-seo-fix-on-a-live-website/) matters because deployment is not the finish line. The intended change must be present on the published page, and that page must still do its job.
 
@@ -101,7 +99,7 @@ Field performance should also be reviewed as updated evidence becomes available.
 
 Site speed optimization and site security are often requested together, and the work does overlap in the same themes, plugins and hosting settings. They answer different questions, though. A security warning, a hacked page or a broken HTTPS setup needs its own investigation before any performance work. Our guide to [site security issues that can hurt SEO](/blog/site-security-issues-that-can-hurt-seo/) covers how to tell an active threat from a routine recommendation. For a WordPress site specifically, [Core Web Vitals on WordPress in 2026](/blog/core-web-vitals-on-wordpress-in-2026/) goes through the theme and plugin causes in detail.
 
-Both sit inside our [technical SEO services](/technical-seo-services-philippines/). Your developer gets each fix as a brief that names the slow element or script and the test that will prove it is fixed. After release we go back and submit the form ourselves.
+Both sit inside our [technical SEO services](/technical-seo-services-philippines/). Your developer gets each fix as a brief that names the slow element or script and the test that will prove it is fixed. Agree the test recipient and any live submission in advance; without authorisation, verify the non-submission steps and record the remaining end-to-end check.
 
 ## Choose Diagnosis Before A Redesign
 
