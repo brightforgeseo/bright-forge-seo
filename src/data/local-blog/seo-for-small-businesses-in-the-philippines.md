@@ -71,17 +71,17 @@ You can also keep a simple log: which queries people mention on the phone, which
 
 What is harder to keep in house is the crawl diagnosis, the template-level technical work, and the judgment about which pages are cannibalizing each other. Those benefit from a specialist who has seen the same CMS tricks on other sites. Hire for that gap, not for a blog you could write after closing time.
 
-If you already have a nephew who “does SEO”, give them a bounded list: update these titles, add these internal links, fix these broken buttons. Do not give them a mandate to build link networks or to clone city pages. Informal help becomes expensive when it creates a clean-up.
+Give anyone helping with the site a bounded list: update these titles, add these internal links, fix these broken buttons. Do not give them a mandate to build link networks or to clone city pages. Keep changes within the helper’s skills and agree how each one will be checked.
 
 ## When Outside Help Becomes Useful
 
 Bring in help when you cannot see why a page with impressions does not get clicks, when a redesign dropped traffic, when you have several locations, or when a previous vendor left a mess. Bring in help when you are expanding to a second city and the first site is still a brochure.
 
-Stay in house when the listing is incomplete, the phone number is wrong, and nobody has written a real service page. Paying a retainer to skip those basics is how small firms become cynical about SEO.
+Handle incomplete listings, wrong phone numbers and missing service descriptions yourself if you have the access and time to do them safely. If you do not, hire help for those specific repairs. The first worklist should still cover those basics rather than bypassing them for a larger content programme.
 
-[Twenty-five published case studies](/case-studies/) show the same pattern at different scales: pages and measurement first, everything else later. Small businesses do not need to copy the scale. They need to copy the order.
+[Our case studies](/case-studies/) cover businesses at different scales. Use them to examine how search metrics are reported, then set your own worklist from the condition of your pages, listings and measurement.
 
-One of the smaller ones is a [regional scaffolding contractor](/case-studies/regional-scaffolding-growth/): a local trade business, not a national brand. Across two 90-day periods its organic clicks rose from 1,016 to 1,216 while average position improved from 18.1 to 14.7, even though impressions fell by 10.6%. Fewer appearances, better placed, produced more clicks. That is the kind of gain a small firm can expect when the right pages get stronger, and the case study is clear that it does not prove the quality of the extra traffic.
+The [regional scaffolding contractor case study](/case-studies/regional-scaffolding-growth/) is a local-trade example, not a forecast for your firm. Search clicks do not establish inquiry quality, sales or the effect of any single page change. Judge your own progress by the services and locations attracting suitable inquiries, not by copying another company’s percentage gain.
 
 When a small business asks us for help, we start with a preliminary review of the site and the listing and tell you plainly if SEO is not the right next step yet. If it is, the first deliverable is usually a short, prioritized list a small team can approve, not a long retainer.
 

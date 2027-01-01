@@ -5,7 +5,7 @@ import { proofBand } from '../../lib/proofBand';
 import Section from './Section.astro';
 import SectionHeading from './SectionHeading.astro';
 interface Props { /** Which page's evidence to show (defaults to this page) */ path?: string; tone?: 'white' | 'tint'; /** Page-specific heading (may contain a <span>) */ title?: string; /** Page-specific lead paragraph (HTML), shown before the standard note */ intro?: string; /** Replaces the standard data note (HTML) */ note?: string }
-const { path, tone = 'tint', title = 'Results you can <span>check for yourself</span>', intro, note = 'The numbers are organic clicks from Google Search Console. Each case study gives its date range and says what the data cannot tell you. <a href="/case-studies/">All 25 case studies</a>.' } = Astro.props;
+const { path, tone = 'tint', title = 'Results you can <span>check for yourself</span>', intro, note = 'These Google Search Console figures measure organic clicks. They do not tell us how many visitors became customers. <a href="/case-studies/">Browse all 25 case studies</a>.' } = Astro.props;
 const band = proofBand(path ?? Astro.url.pathname);
 const awards = [
   { img: '/images/awards/top-clutch-seo-company-philippines-2025-288.webp', label: 'Top SEO Company, Clutch Philippines 2025', href: 'https://clutch.co/ph/seo-firms/international' },

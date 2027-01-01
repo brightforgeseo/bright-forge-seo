@@ -12,7 +12,7 @@ metaDescription: Check that your business name, address and phone number match a
 
 NAP is name, address, and phone. It is the dullest part of local SEO and the one Philippine businesses break most often. The Google profile says one string, the website footer says another, Facebook has a third, and the Facebook ads use a mobile number that is not on any of them. Customers still find you. Google has a harder time deciding which record is the business.
 
-NAP consistency just means your business name, address and phone number are written exactly the same way everywhere that matters: your Google Business Profile, your website, your Facebook page and the directories people actually use. Pick one version and get it signed off. Update the places you control first, then fix or close the duplicates. Adding more directories is the last step, not the first.
+NAP consistency means the business name, address and phone details identify the same real business everywhere that matters: your Google Business Profile, your website, your Facebook page and the directories people actually use. Pick one version and get it signed off. Update the places you control first, then fix or close the duplicates. Adding more directories is the last step, not the first.
 
 We do not treat NAP as a superstition that “citations rank you.” We treat it as identity. If the public facts disagree, every later local task is noisier: [Google Business Profile verification](/blog/google-business-profile-verification-in-the-philippines/), local pack work, directory cleanup, and even call tracking. One canonical version has to win, then everything else copies it.
 
@@ -22,7 +22,7 @@ The name should be how the business is known on the sign, the website, and to cu
 
 The address should be the place customers visit, or the hidden base for a service-area business, written in a stable order. The phone should be a number a human can answer, in one published format.
 
-What does not need to be identical is every marketing line. Taglines, service lists, and Facebook about text can vary. The identity fields should not. When a designer shortens “Avenue” on the site and a directory expands it, that is already two addresses. When ads run a Globe number and the profile shows a landline that rings out, that is two businesses as far as a caller is concerned.
+What does not need to be identical is every marketing line. Taglines, service lists, and Facebook about text can vary. The identity fields need to agree on the business and how to reach it. Equivalent abbreviations such as “Ave” and “Avenue”, or valid local and international formats of the same phone number, are not different premises or numbers. Prioritise wrong units, old addresses and dead numbers over harmless formatting differences.
 
 Legal entity names and trading names need an explicit choice. If the SEC papers say “Santos Dental Inc.” and the sign says “Santos Dental Clinic,” pick the public trading name for NAP and keep the legal name on the documents. Do not bounce between them on different platforms because each vendor asked for a “registered name.”
 
@@ -54,7 +54,7 @@ Mall tenants should include the mall and the unit the mall itself uses. If the m
 
 Philippine numbers appear as 0917, 917, +63 917, and (02) landlines with or without the trunk zero. Directories abroad will rewrite them. Your job is to publish one primary number in one format everywhere you control, then let aggregators copy it.
 
-We prefer a single primary that a person answers during stated hours. If you use a landline and a mobile, decide which is primary on Google. Secondary numbers can exist in other fields or on the site, but the NAP phone is one value. Call tracking numbers belong in tracking tools, not as a second public identity on Facebook and yellow pages.
+We prefer a single primary that a person answers during stated hours. If you use a landline and a mobile, decide which is primary on Google. Keep the primary and any additional numbers recorded against the business. A public tracking number is not automatically a different identity: check that it reaches the correct location and remains under the business’s direct control, as [Google’s phone guidelines](https://support.google.com/business/answer/3038177?hl=en#phone) require. Dynamic number insertion on a website is a separate setup to test: record the underlying number, verify the displayed number and telephone link, and confirm where each call lands.
 
 Viber-only numbers and numbers that change when the SIM expires are toxic for NAP. If the sales manager’s personal Globe line is the “business number,” you will rebuild NAP every time that person leaves. Put the business on a number the business owns.
 
@@ -74,7 +74,7 @@ Moved offices are a special case. The old address will outlive you on blogs and 
 
 ## How We Audit Without Guessing
 
-We pull the live Google profile, the live website header and footer, and the main social profiles on the same day. We write down the three fields exactly, including punctuation and phone format. Anything that is not identical is a finding, not a style comment.
+We pull the live Google profile, the live website header and footer, and the main social profiles on the same day. We write down the three fields exactly, including punctuation and phone format. We record formatting differences separately from substantive identity or routing faults, then verify which differences could send a customer to the wrong place or number.
 
 We then search the exact name and the exact phone. Extra listings, old villages, and staff names used as business names show up there. We do not bulk-submit to hundreds of directories as a first move. Submission on top of a dirty identity multiplies the dirt.
 
@@ -86,7 +86,7 @@ For groups with several branches, each location gets its own NAP row. Shared num
 
 Once the business signs off on one name, one visit or hidden base address, and one primary phone, we update Google, the website, and the owned social profiles. Only then do we touch the directories worth touching. Review responses, posts, and print materials should start using the same block so we do not reintroduce drift.
 
-NAP work does not replace categories, photos, or reviews. It stops those things from sitting on a confused entity. A clean identity with a weak site will still lose pack visibility. A strong site with three phone numbers will still leak calls and confuse local data.
+NAP work does not replace categories, photos, or reviews. It stops those things from sitting on a confused entity. A clean identity with a weak site will still lose pack visibility. A strong site can still lose calls if its published numbers are stale or route to the wrong place.
 
 On client work, that record lives in the shared SEO Management Sheet next to every change we make, so anyone on either side can see which version is approved and when each platform was last updated. NAP checks are also part of every [SEO audit](/seo-audit-services/) we run for a local business. We keep a short internal record of the canonical string so later designers and media buyers cannot “improve” it. If the business moves, we change the record once and roll it out again. That is the whole system.
 

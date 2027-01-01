@@ -109,7 +109,7 @@ No agency controls Google's results, so a ranking guarantee is really a payment 
 
 ### What should we do if we cannot measure leads reliably yet?
 
-Fix measurement first. Agree call and form tracking, a lead definition and a review routine, run it for a full period, and only then discuss any results-linked fee. A [preliminary review](/contact/) of the site will show whether the tracking is ready.
+Fix measurement first. Agree call and form tracking, a lead definition and a review routine, run it for a full period, and only then discuss any results-linked fee. A [preliminary review](/contact/) can identify website measurement gaps. Assessing the agreed payment measure also needs authorised access to analytics, call tracking and the CRM where relevant, plus labelled end-to-end tests that confirm receipt, attribution and lead acceptance against the agreed rules. A website check alone cannot establish that reconciliation.
 
 ## Decide Whether The Agreement Is Ready To Sign
 

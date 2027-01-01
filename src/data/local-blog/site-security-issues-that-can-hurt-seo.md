@@ -83,7 +83,7 @@ Active deception should take priority over routine optimization. If visitors are
 
 Next, distinguish access problems from recommendations that improve the setup without resolving an observed failure. A key service description that cannot be reached needs a different response from a report suggesting a configuration improvement on a working page. Both can enter the work plan, but they should not receive identical urgency just because both carry a security label.
 
-In our [SEO audit](https://brightforge.com.ph/seo-audit-services/), security checks sit next to the crawl, index and technical checks, so they get ranked against everything else instead of shouting louder. Each finding names the URLs, what we saw happen and how we will confirm the fix.
+In our [SEO audit](https://brightforge.com.ph/seo-audit-services/), security findings sit alongside crawl, index and technical findings and are prioritised by the observed risk. Active visitor harm needs immediate escalation. Each finding names the URLs, what we saw happen and how we will confirm the fix.
 
 An actionable handover should make responsibility clear. The person investigating a compromise needs the suspicious content and access findings. The person handling an HTTPS change needs the affected addresses and expected destinations. The SEO review needs to establish whether important pages remain accessible and indexable. Assigning these tasks precisely prevents a broad instruction to “fix security” from leaving essential checks unowned.
 
@@ -93,7 +93,7 @@ When comparing providers for this work, ask how findings will be demonstrated an
 
 Businesses in the Philippines often search for "site security optimization" in the same breath as site speed. Be clear about where an SEO provider's job stops. On the SEO side we cover HTTPS setup and migrations, redirect and canonical checks after a security change, security headers where they are needed, Search Console's Security Issues report and the review request, and verification that your service pages are reachable and indexable again. Removing malware, hardening the server and investigating a breach belong to whoever hosts and secures the site; we work alongside them and say so in the brief rather than implying an SEO audit covers incident response.
 
-Speed and security often get bundled together because both live in the same templates and plugins. For the performance side, see [site speed optimization for service businesses](/blog/site-speed-optimisation-for-service-businesses/), and for the scope of the technical work, our [technical SEO services](/technical-seo-services-philippines/).
+Speed and security often get bundled together because both live in the same templates and plugins. For the performance side, see [site speed optimization for service businesses](/blog/site-speed-optimisation-for-service-businesses/).
 
 ## Choose The Next Step From The Evidence
 

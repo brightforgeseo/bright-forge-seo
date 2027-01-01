@@ -46,7 +46,7 @@ Service area is not a radius you drag around the pin. Google says you cannot set
 
 “We serve all of Luzon” is not a service area. It is a wish. A Quezon City team that occasionally takes a Laguna job should not list every CALABARZON city. Inflated areas make the profile look present in places you cannot cover, and they fight the two-hour note Google already published.
 
-Virtual offices that are not staffed during business hours are not a substitute for a real base. Google’s representation guidelines say service-area businesses cannot list a virtual office unless that office is staffed during hours. Renting a prestigious Makati address for mail, then hiding it, does not create a Metro Manila storefront.
+Virtual offices that are not staffed during business hours are not a substitute for a real base. [Google’s representation guidelines](https://support.google.com/business/answer/3038177?hl=en) say service-area businesses cannot list a virtual office unless that office is staffed during hours. Renting a prestigious Makati address for mail, then hiding it, does not create a Metro Manila storefront.
 
 ## Hybrid Is Both, Not A Compromise Setting
 
@@ -60,7 +60,7 @@ When we change a listing from storefront to service-area or hybrid, we follow Go
 
 ## Philippine Setups That Get The Type Wrong
 
-Home-based consultants who meet clients in cafes are not storefronts. The cafe is not your location. A coworking membership is not a storefront unless that space is your staffed, signed place of business during the hours you publish. A stall you occupy three days a week in a weekend market is closer to a seasonal or limited-hours location than to a 24/7 pin, and Google’s eligibility notes for seasonal businesses still expect permanent signage if you claim a location.
+Home-based consultants who meet clients in cafes are not storefronts. The cafe is not your location. A coworking office must have clear signage, receive customers during business hours and be staffed during those hours by your own business staff, not just the building’s receptionist. A stall you occupy three days a week in a weekend market is closer to a seasonal or limited-hours location than to a 24/7 pin, and Google’s eligibility notes for seasonal businesses still expect permanent signage if you claim a location.
 
 Condo-based bakeries that do pickup from a unit are a gray area people like to stretch. If buyers come to the unit, you are asking Google to treat a residence as a storefront. That has privacy costs and often fails video because there is no permanent business sign. Many of those operators are better as service-area or delivery businesses if they truly go to the customer, or they need a real pickup counter they can sign.
 
@@ -74,7 +74,7 @@ Google allows more than one profile when you have different locations, with sepa
 
 We keep that line when we plan [multi-location local SEO without doorway pages](/blog/multi-location-local-seo-without-doorway-pages/). Doorway pages clone city names onto URLs the business cannot serve. Extra Maps pins for cities with no office are the Maps version of the same cheat. Both waste the real location you could have strengthened.
 
-If you are opening a second branch, verify and type that branch on its own facts. Do not copy the first listing and change the city. Categories, hours, photos, and reviews have to belong to that site. Shared phone numbers across branches are a later NAP problem; shared fake addresses are a suspension risk.
+If you are opening a second branch, verify and type that branch on its own facts. Do not copy the first listing and change the city. Categories, hours, photos, and reviews have to belong to that site. A shared phone number is a routing choice to confirm, not automatically a NAP fault: check that callers reach the correct branch and use a local number where possible. A shared fake address does not establish an eligible branch.
 
 Service-area operators who later open a shop should change type when the shop is real: permanent signage, staffed hours, customers on site. Until then, keep the address hidden. Switching too early produces a storefront video request you will fail.
 

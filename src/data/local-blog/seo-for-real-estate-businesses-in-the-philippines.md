@@ -13,7 +13,7 @@ metaDescription: "Plan useful development, listing, location and agent pages for
 
 A buyer looking for a condominium in a particular city needs somewhere to compare properties. A buyer searching for a named development needs details about that development. A seller looking for an agent needs to understand who can represent the property and what happens after an inquiry. Sending all three to the same general property page leaves each person with work still to do.
 
-That is the whole problem in one paragraph. Real estate SEO works when each kind of property search lands on a page built for it: location collections for browsing, development pages for named projects, listing pages for single units, agent pages for picking a person, and seller pages for owners. Every one of those pages needs verified details and somebody whose job is keeping availability current.
+Real estate SEO works when each kind of property search lands on a page built for it: location collections for browsing, development pages for named projects, listing pages for single units, agent pages for picking a person, and seller pages for owners. Every one of those pages needs verified details and somebody whose job is keeping availability current.
 
 SEO for real estate businesses in the Philippines starts with those differences. The aim is not to publish a page for every combination of property type, location and transaction. It is to give each meaningful search a useful destination, supported by properties you handle, areas you serve and knowledge your team can contribute.
 
@@ -113,7 +113,7 @@ The practical answer is to build pages around distinct property decisions, not e
 
 We never start a property site review with a keyword list. We crawl the site and set the crawl against Search Console, then sort every URL into one of the roles above. The findings usually fall into three groups: browsing pages that show no listings, retired listings that still invite an inquiry, and city pages that differ only by the place name. Each finding goes into a prioritized roadmap with the URL, the change and the check that shows it worked, so the agency or developer team knows who acts on it.
 
-The closest published example of this kind of work is our [custom home builder case study](/case-studies/custom-home-builder-search-growth/), where organic clicks rose from 7,201 to 9,634 across two 90-day periods while average position weakened from 18.0 to 24.0. We publish both numbers because a blended position can fall while the pages that matter earn more clicks. It is a search result, not a count of sales, and it is the kind of evidence we report back for property clients. Our [real estate SEO services](/real-estate-seo-services/) page sets out the full scope.
+Our [custom home builder case study](/case-studies/custom-home-builder-search-growth/) concerns an adjacent sector, not a Philippine brokerage or developer. It is not evidence of property-sector results or sales. For a property campaign, report the relevant listing and development queries separately from browsing traffic, then reconcile inquiries with the properties and services actually offered. Our [real estate SEO services](/real-estate-seo-services/) cover keyword mapping, page structure and local search for those buying decisions.
 
 ## Real Estate SEO Questions
 
@@ -127,6 +127,6 @@ No. Create a page only where you have listings, local knowledge or verified info
 
 ### How long does real estate SEO take?
 
-Fixes to page roles, listing status and internal links can show in search data within weeks. Growth across competitive city and development searches usually takes 3 to 6 months, and longer where well-known portals and developers hold the first page.
+First confirm the revised page roles, listing status and links are live, then check whether the affected pages have been recrawled and indexed. Set performance reviews around comparable reporting periods and the volume of relevant inquiries. Competition, starting visibility and current inventory affect that assessment; a fixed month range is not a forecast for competitive city or development searches.
 
 If your site already has overlapping pages or you are planning a new structure, bring your current website, priority areas, property types and services to a keyword-mapping discussion with us. We can use those inputs to identify which pages to improve, which to create and where local search information needs to match the business more accurately.

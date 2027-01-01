@@ -11,11 +11,11 @@ metaTitle: Core Web Vitals on WordPress in 2026 | Bright Forge
 metaDescription: Find out why WordPress pages load slowly, respond late or shift on screen. Use real user data to locate theme and plugin issues affecting LCP, INP and CLS.
 ---
 
-Google scores WordPress sites on three field metrics, and only three: LCP under 2.5 seconds, INP under 200 milliseconds and CLS under 0.1, all taken from real Chrome visits. On most of the WordPress sites we open, passing them comes down to a lighter hero image, fewer plugin scripts, and space reserved for the ads, embeds and banners that shove the layout around.
+Core Web Vitals measure loading, responsiveness and visual stability on WordPress just as on other platforms: LCP, INP and CLS. They are not Google's entire assessment of a site. On most of the WordPress sites we open, passing them comes down to a lighter hero image, fewer plugin scripts, and space reserved for the ads, embeds and banners that shove the layout around.
 
 Core Web Vitals in 2026 are still three field metrics: Largest Contentful Paint, Interaction to Next Paint, and Cumulative Layout Shift. Google Search uses the Chrome User Experience Report, at the 75th percentile of real visits over a roughly 28-day window. A lab Lighthouse run is a debugger. It is not the ranking dataset.
 
-The good thresholds have not moved into a new secret band. LCP should occur within 2.5 seconds of navigation start. INP should be under 200 milliseconds. CLS should be under 0.1. One metric in the poor band fails the URL group. Google does not average the three into a consolation score.
+[Google's Core Web Vitals guidance](https://developers.google.com/search/docs/appearance/core-web-vitals) sets out the targets: LCP within 2.5 seconds, INP below 200 milliseconds and CLS below 0.1. One metric in the poor band fails the URL group. Google does not average the three into a consolation score.
 
 WordPress fails these in predictable ways. The theme ships a hero image the size of a billboard. The page builder and the marketing plugins add main-thread work that INP then records on every tap. Ads, embeds, and fonts shift the layout because nobody reserved space. Caching plugins can hide a slow origin from a lab test and leave field LCP untouched. We start from field data, then use the lab to find the element.
 
@@ -69,7 +69,7 @@ Lazy-loaded images below the fold still need dimensions. Without them, they caus
 
 Installing three cache plugins. Combining CSS until the page is impossible to debug. A "performance" plugin that concatenates everything and breaks HTTP/2. Minifying already-minified third-party scripts. Chasing a 100 lab score by removing the features the business actually uses, then wondering why the field report barely moved.
 
-A CDN helps TTFB and image delivery when it is configured. It does not fix a 2 MB hero, a builder runtime, or a banner that shifts the H1. Object cache (Redis or equivalent) helps origin TTFB on dynamic WordPress. Full-page cache helps anonymous templates. Logged-in or carted WooCommerce pages will still be dynamic; measure those templates separately.
+A caching-only CDN can improve delivery time without reducing a 2 MB hero. A CDN configured for image optimisation can also resize and compress it. Check the actual LCP resource delivered to the device; neither setup removes a heavy builder runtime or reserves space for a shifting banner. Object cache (Redis or equivalent) helps origin TTFB on dynamic WordPress. Full-page cache helps anonymous templates. Logged-in or carted WooCommerce pages will still be dynamic; measure those templates separately.
 
 Hosting matters, and it is not the whole story. Moving hosts without changing the theme can improve TTFB and still leave LCP on a huge image. We look at TTFB, then the LCP resource, then main-thread time. In that order.
 
@@ -99,7 +99,7 @@ If the origin has no CrUX data yet, we still fix the same causes, and we say pla
 
 ## Where This Fits In A Wider Speed Review
 
-Vitals are one part of how a service site performs. For everything around them (which pages to test first, which features to keep, how to protect the inquiry form while scripts are delayed) read our guide to [site speed optimization for service businesses](/blog/site-speed-optimisation-for-service-businesses/). If the slow template is also showing security warnings, treat that separately: [site security issues that can hurt SEO](/blog/site-security-issues-that-can-hurt-seo/) explains how to tell the two apart.
+Vitals are one part of how a service site performs. For everything around them (which pages to test first, which features to keep, how to protect the inquiry form while scripts are delayed) read our guide to [site speed optimisation for service businesses](/blog/site-speed-optimisation-for-service-businesses/). If the slow template is also showing security warnings, treat that separately: [site security issues that can hurt SEO](/blog/site-security-issues-that-can-hurt-seo/) explains how to tell the two apart.
 
 When we take on a WordPress performance problem, each finding goes to the developer as a fix brief: the URL group, the element or script responsible, the change required and the test that will show it worked. We check the live page after release rather than accepting a lab screenshot, and a [technical SEO audit](/seo-audit-services/) is the usual starting point when the cause is not yet clear.
 

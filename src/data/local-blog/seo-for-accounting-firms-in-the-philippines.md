@@ -104,11 +104,11 @@ The pattern should influence the next improvement. Lots of impressions and few v
 
 Our [SEO services in the Philippines](https://brightforge.com.ph/seo-services-philippines/) cover the technical side, page structure, content, local listings, tracking and the inquiry form. For an accounting firm we start with whatever is stopping a suitable client from getting in touch. We do not sell a fixed number of articles or edits a month.
 
-## What Our Reviews of Professional-Service Sites Usually Find
+## Three Checks For A Professional-Service Site
 
-Accounting firms share most of their search problems with other professional-service businesses we work with, such as consultancies and law firms. When we run an [SEO audit](/seo-audit-services/) on a site like this, we find the same three things nearly every time: one "services" page trying to rank for five different engagements, qualifications described for "the team" with no named person, and a contact form that cannot tell a payroll client from a job applicant. Each finding goes into a 90-day roadmap with its evidence and priority, and each change is logged in a shared SEO Management Sheet with the person responsible.
+In an [SEO audit](/seo-audit-services/) for an accounting practice, three useful checks are whether one service description is trying to cover several different engagements, whether qualifications identify the people who hold them, and whether the contact form distinguishes a payroll inquiry from a job application. Each finding goes into a 90-day roadmap with its evidence and priority, and each change is logged in a shared SEO Management Sheet with the person responsible.
 
-Two of our published case studies come from this kind of market. For [Conscient, a UK B2B consultancy](/case-studies/consulting-firm-seo/), organic clicks rose from 13.2K to 15.7K across two six-month periods while click-through rate fell from 3.3% to 2.1%. For an [anonymized personal-injury law firm](/case-studies/injury-law-organic-growth/), organic clicks rose from 1,000 to 2,065 across two 90-day periods. Both are reported as search clicks, not signed clients, and both show why we review which queries grew, not just the total. Our [B2B SEO services](/b2b-seo-services/) page describes how we approach firms that sell to other businesses.
+Two of our published case studies come from this kind of market. For [Conscient, a UK B2B consultancy](/case-studies/consulting-firm-seo/), organic clicks rose from 13.2K to 15.7K across two six-month periods while click-through rate fell from 3.3% to 2.1%. For an [anonymized personal-injury law firm](/case-studies/injury-law-organic-growth/), organic clicks rose from 1,000 to 2,065 across two 90-day periods. Both are reported as search clicks, not signed clients, and both show why we review which queries grew, not just the total.
 
 ## What Accounting Firms Ask Us
 
@@ -122,7 +122,7 @@ Start with the service you most want to grow, then a page for each other substan
 
 ### How long before an accounting firm sees results from SEO?
 
-Corrections to page titles, service pages and Google Business Profile details can show in Search Console within weeks. Steady growth in relevant inquiries usually takes 3 to 6 months, depending on competition in your area and how quickly changes are approved and published.
+Track implementation first, then check whether the changed pages have been recrawled and indexed. Review search performance over comparable periods and allow enough relevant inquiries to assess fit. The timing depends on competition, existing visibility, approvals and demand; a fixed month range cannot predict when suitable inquiries will grow.
 
 ## Start With The Pages That Make The Engagement Clear
 

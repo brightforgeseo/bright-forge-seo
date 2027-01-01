@@ -14,7 +14,7 @@ Digital marketing is the wider set of ways a business gets attention and turns i
 
 The useful comparison is not which channel is better. It is which job you need done now, which job the site is even capable of doing, and how the channels should support the same commercial offer instead of competing for credit.
 
-Put simply: digital marketing covers every channel that brings attention and inquiries, and SEO is the slice that earns the click when someone is already searching for what you sell. Need inquiries this month? Run paid ads. Do buyers pick from Maps? Fix your local listing. Want to keep winning a search without paying for every click? That is what organic SEO is for.
+Put simply: digital marketing covers every channel that brings attention and inquiries, and SEO is the slice that earns the click when someone is already searching for what you sell. Need enquiries this month? Paid ads can test near-term demand if the offer, landing page and tracking are ready, but they do not guarantee enquiries. Do buyers pick from Maps? Fix your local listing. Want to keep winning a search without paying for every click? That is what organic SEO is for.
 
 ## Separate The Jobs
 
@@ -54,7 +54,7 @@ Short, local, high-intent services often need Maps and a clean service page befo
 
 Longer B2B cycles need pages that survive comparison. Specs, proof, delivery capability, and the difference between offers. Buyers will search, leave, ask a colleague, and come back. SEO supports that path. Ads can support it too, but the page still has to do the explaining. If the sales cycle is months, judging SEO on week-two traffic is the wrong clock.
 
-Inquiry quality should decide the spend. If paid search brings serious briefs and social brings tire-kickers, do not equalize the budgets because a report wants a “balanced mix”. If organic brand search converts and non-brand does not, the pages are wrong or the queries are wrong. Channel loyalty is not a virtue.
+Inquiry quality should decide the spend. If paid search brings serious briefs and social brings tire-kickers, do not equalize the budgets because a report wants a “balanced mix”. If organic brand search converts and non-brand does not, first check tracking, sample size, conversion lag and the buyers' sales stage. Then investigate whether the non-brand queries and landing pages match the offer. Channel loyalty is not a virtue.
 
 Capacity should decide it as well. A team that cannot answer more than a handful of serious inquiries a week does not need a traffic spike. It needs better-fit demand. SEO that targets the right service and geography can be more useful than a cheap social campaign that fills the inbox with noise.
 
@@ -90,4 +90,4 @@ Lead with sales and partnerships when the market is small and relationship-drive
 
 Most SMEs should not pick a single winner. They should pick a sequence. Fix the page and the inquiry path. Use the channel that can produce a fair test this month. Invest in organic search for the demand you intend to keep.
 
-If you want help placing SEO inside that mix rather than treating it as a rival to the rest of marketing, bring the live site, the current spend, and the inquiries you actually want. [Talk to us](/contact/) with that picture and we can say whether search should lead, follow, or wait until the site can convert.
+If you want help placing SEO inside that mix rather than treating it as a rival to the rest of marketing, bring the live site, the current spend, and the inquiries you actually want. [Send the site, current spend and target enquiries](/contact/) and we can say whether search should lead, follow, or wait until the site can convert.

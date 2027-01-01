@@ -13,7 +13,7 @@ metaDescription: Audit the first page of Google for your business name. Check yo
 
 A brand search is rarely idle curiosity. A buyer types your company name after a referral, a sales call, a LinkedIn message, or an ad. A journalist checks you before quoting you. A hire googles you after an offer. What they see is not "position one for your own name." It is a trust page assembled from your site, other people's sites, reviews, news, maps, social profiles, and whatever Google decides belongs in the knowledge panel.
 
-We treat that result as a commercial surface. Rankings for non-brand terms still matter. The brand SERP decides whether the rest of the work is allowed to convert.
+We check that result alongside non-brand rankings because buyers can use it to check the company before making an enquiry.
 
 Type your company name into Google. Everything on that page is your brand SERP: your site and its sitelinks, a knowledge panel, reviews, a map, social profiles, news and People Also Ask. You do not control it. You can influence it, though. Make your own site the obvious official result, keep your identity details the same everywhere, claim the profiles that rank, and answer the questions already sitting next to your name.
 
@@ -35,7 +35,7 @@ A knowledge panel can sit on the right on desktop, or above the list on mobile. 
 
 Reviews can appear as stars under the listing, as a map pack, or as third-party review sites ranking in their own right. For local firms, the map pack often dominates the phone screen. For agencies and B2B firms, Trustpilot, Google reviews, Clutch, or industry directories can occupy the slots a prospect actually reads.
 
-News, videos, images, and discussion results show up when the query has enough demand and Google has those formats. A Reddit thread about a billing dispute can outrank your Careers page. A stale YouTube demo from 2018 can sit above the current product page. That is not Google being rude. It is Google matching what other searchers clicked.
+News, videos, images, and discussion results show up when the query has enough demand and Google has those formats. A Reddit thread about a billing dispute can outrank your Careers page. A stale YouTube demo from 2018 can sit above the current product page. The order reflects multiple relevance signals; the result alone does not tell us why one URL outranked another.
 
 People Also Ask and related searches expose the questions already attached to your name: pricing, scam claims, leadership changes, office locations. Those questions are a research brief. If "is [brand] legit" is a related query, the SERP is already telling you the trust problem.
 
@@ -65,7 +65,7 @@ We check Search Console for the brand query family: exact name, name plus locati
 
 We look at the knowledge panel sources. If Google is pulling a description from a stale Crunchbase row or a directory that still lists a previous trading name, that is a data problem, not a "we need more blog posts" problem.
 
-We look at reviews as a corpus, not a score. Three recent 1-star reviews about missed reporting will beat fifty old 5-star reviews nobody reads. The SERP often surfaces the fresh complaint.
+We read the reviews as well as the score. For example, a buyer might notice several recent complaints about missed reporting despite a larger set of older positive reviews. That is a reason to investigate the complaint and the response, not a formula for how buyers or Google weigh reviews.
 
 ## The Commercial Cost Of A Messy Brand Result
 
@@ -73,7 +73,7 @@ Sales teams feel this before SEO dashboards do. A proposal goes out. The prospec
 
 Hiring has the same leak. Strong operators google the employer. If the Careers sitelink is missing and the first result is a spammy job board using your name, you lose people you never meet.
 
-Partnerships and due diligence are slower versions of the same search. A white label conversation, a supplier onboarding, or a bank check will all hit the brand SERP. Inconsistent NAP, missing VAT or company numbers where they should be on the site, and no named people on [the about page](/about-us/) make you look like a landing-page shop.
+Partnerships and due diligence are slower versions of the same search. A white label conversation, a supplier onboarding, or a bank check will all hit the brand SERP. Inconsistent NAP, missing VAT or company numbers where they should be on the site, and no clear account of [who runs the business](/about-us/) leave basic due-diligence questions unanswered.
 
 We would rather fix that surface early than pour budget into non-brand keywords while the brand query itself is a liability.
 

@@ -45,7 +45,7 @@ For each URL we record status code, cache headers, canonical, robots meta, word 
 
 Patterns matter more than single URLs. If every hit is `/search?q=`, the internal search template is the bug. If every hit is a deleted WooCommerce product, the product status mapping is the bug. If every hit is a JavaScript route, the app is serving an empty shell as 200. If the list is random old blog slugs, someone unpublished posts instead of deleting them or redirecting them.
 
-We also compare against [what a proper SEO audit should include](/blog/why-most-seo-audits-miss-the-real-problems/): log-file evidence that Googlebot is still requesting the URLs, sitemap membership that should have been removed, and internal links that still advertise the empty address. Fixing the template without removing those advertisements just recreates the report.
+We also compare against [what a proper SEO audit should include](/blog/why-most-seo-audits-miss-the-real-problems/): log-file evidence that Googlebot is still requesting the URLs, whether sitemap membership and internal links fit the chosen outcome. Remove references to permanently gone URLs, retarget links to moved content, and keep useful links to pages restored as real indexable documents.
 
 ## One Brief Per Template, Not Per URL
 
@@ -55,7 +55,7 @@ We write one fix brief for each template behind the report: the URL pattern, the
 
 Google's troubleshooting guidance is outcome-led. Decide what should happen for a person who requests the URL, then emit the code that matches.
 
-If the content is gone and there is no close replacement, return 404 or 410. 404 says not found. 410 says gone on purpose. Either one tells the indexing pipeline to drop the URL. 410 can be slightly clearer when you have retired a large set of URLs and you do not want Google to keep checking whether they came back. For most CMS stacks, a correct 404 is the available, sufficient fix.
+If the content is gone and there is no close replacement, return 404 or 410. 404 says not found. 410 says gone on purpose. Either one tells the indexing pipeline to drop the URL. Neither code guarantees that Google will stop revisiting the URL; [Google’s HTTP status guidance](https://developers.google.com/crawling/docs/troubleshooting/http-status-codes) treats both as missing content for indexing. For most CMS stacks, a correct 404 is the available, sufficient fix.
 
 If the content moved, return a 301 to the URL that now carries the same job: the replacement article, the product that superseded the SKU, the category that absorbed the old collection. Do not 301 everything to the homepage. That turns a missing-page problem into a soft-404-plus-redirect-to-irrelevant-document problem, and it pollutes the homepage's query mix.
 
@@ -89,9 +89,9 @@ A related anti-pattern belongs here because it shows up in the same report. Goog
 
 ## A Working Order For A Growing Report
 
-Export the example URLs. Group them by template. Fix the template's status code or content, not one URL at a time unless the set is tiny. Remove the same URLs from sitemaps. Redirect or drop internal links that still point at them. Recrawl a sample, then use URL Inspection to confirm Googlebot received the new status.
+Export the example URLs. Group them by template. Fix the template's status code or content, not one URL at a time unless the set is tiny. Remove gone and redirected source URLs from sitemaps, and remove or retarget their internal links. Keep the final indexable destination listed where appropriate, and retain restored indexable 200 URLs in the sitemap and useful internal links. Recrawl a sample, then use URL Inspection to check the status and rendered content for each outcome.
 
-Only then request reindexing on representative URLs. The Page Indexing report lags. A clean fetch today will not empty the bucket tomorrow. What you want is a declining example list and log files that show 404 or 301 instead of 200 on the old paths.
+After those checks, request indexing only for restored pages or replacement destinations you want indexed, where appropriate. Do not request indexing for a gone URL. The Page Indexing report lags, so compare later crawls with each intended result: 404 or 410 for gone content, 301 for moved content, and useful 200 content for restored pages.
 
 [Technical SEO](/technical-seo-services-philippines/) work on this issue is mostly classification: missing versus moved versus empty-but-supposed-to-exist. Once that is decided, the codes are simple. If the report is still growing after a theme change or a catalog import, [send us a sample of the flagged URLs](/contact/). We will tell you which template is lying about being a page.
 
@@ -103,7 +103,7 @@ It means Google fetched a URL that answered "200 OK" but decided the content loo
 
 ### How do I fix a soft 404 in Google Search Console?
 
-Export the example URLs from the Page Indexing report, group them by template, and decide per group: return a 404 or 410 if the content is gone, 301 to the closest replacement if it moved, or add real content if the page should exist. Remove the URLs from sitemaps and internal links, then use URL Inspection to confirm Google sees the new status.
+Export the example URLs from the Page Indexing report, group them by template, and decide per group: return a 404 or 410 if the content is gone, 301 to the closest replacement if it moved, or add real content if the page should exist. Remove gone or redirected source URLs from sitemaps and remove or retarget their links. Retain restored indexable pages and useful links to them, and list the final destination where appropriate. Use URL Inspection to check the relevant status and content before requesting indexing for a restored page or replacement destination.
 
 ### Is a soft 404 bad for SEO?
 
