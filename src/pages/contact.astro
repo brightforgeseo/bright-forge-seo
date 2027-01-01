@@ -9,7 +9,7 @@ import Breadcrumbs from '../components/bf/Breadcrumbs.astro';
 import Button from '../components/bf/Button.astro';
 import Section from '../components/bf/Section.astro';
 import SectionHeading from '../components/bf/SectionHeading.astro';
-import AnswerFirst from '../components/bf/AnswerFirst.astro';
+
 import Faq from '../components/bf/Faq.astro';
 
 const title = "Request an SEO Review | Contact Bright Forge";
@@ -27,7 +27,7 @@ const heroTitle = 'Request an SEO Review That <span>Gets to the Point</span>';
 const faqs = [
   { question: 'How do I contact Bright Forge SEO?', answer: 'Use the form on this page, email seo@brightforgeseo.com or call (+63) 969 620 6182, Monday to Friday, 9:00 AM to 6:00 PM Asia/Manila time. Our office is in Novaliches, Quezon City, Metro Manila.' },
   { question: 'What should I include in my inquiry?', answer: 'Your website address, the market you sell in, what you want search to fix and what a good inquiry or sale looks like. If a page has lost traffic or a release went wrong, include the URL and the date. If one of our case studies matches your situation, mention it.' },
-  { question: 'What happens after I send the form?', answer: 'We look at the main search and conversion signals on your site first, separate real blockers from clean-up, and then recommend a sensible next step: an audit, monthly SEO, technical fixes, content work, migration support or AI search work. If more SEO is not the answer yet, we say so. We usually reply within one business day.' },
+  { question: 'Should I send login details?', answer: 'No. Send a public website address. If we need access to analytics or Search Console, we’ll explain how to grant it separately.' },
   { question: 'Do you work with businesses outside the Philippines?', answer: 'Yes. We work with Philippine and international businesses, and with agencies under their own brand. Delivery is from our Philippines-based team, and proposals state the billing currency.' },
 ];
 ---
@@ -40,8 +40,7 @@ const faqs = [
     <Breadcrumbs slot="above" items={[{ label: 'Home', href: '/' }, { label: 'Contact' }]} />
     <Fragment slot="headline" set:html={heroTitle} />
     <Fragment slot="body">
-      <p class="m-0">Tell us what you want SEO to fix: rankings, inquiries, technical issues, AI search visibility, weak service pages, a messy migration or traffic that is not turning into enough leads.</p>
-      <p class="m-0">Before we reply, we look at your site's main search and conversion signals, then recommend the most sensible next step. If more SEO work is not the answer yet, we will say so.</p>
+      <p class="m-0">Send your website and the problem you’re seeing. If inquiries dropped after a redesign, include the launch date and a page that used to bring in customers.</p>
     </Fragment>
     <Fragment slot="actions">
       <Button href="#contactForm">Request an SEO Review</Button>
@@ -53,9 +52,9 @@ const faqs = [
     <div class="review-split">
       <div class="review-info">
         <div class="review-steps">
-          <p class="contact-tag">No mystery funnel</p>
+          <p class="contact-tag">Initial review</p>
           <h2>What <span>happens after you</span> inquire</h2>
-          <p class="lede">We check the site, the search market and the obvious conversion path before recommending work. That keeps the conversation practical from the start.</p>
+          <p class="lede">If the problem is a broken form rather than a drop in traffic, we’ll tell you before you spend money on SEO.</p>
           <ol>
             {nextSteps.map(([title, text], i) => (
               <li>
@@ -175,7 +174,7 @@ const faqs = [
 
           <p class="form-footnote">Read our <a href="/privacy-policy/">privacy policy</a> before sending your inquiry.</p>
 
-          <p class="form-footnote">We usually reply within one business day. If your inquiry calls for a quick site check, we run it before replying, so our first answer is specific to your site.</p>
+          <p class="form-footnote">We usually reply within one business day.</p>
         </form>
       </div>
     </div>
@@ -219,27 +218,9 @@ const faqs = [
     </div>
   </Section>
 
-  <AnswerFirst
-    eyebrow="How contact works"
-    title="What happens <span>after you write to us</span>"
-    answer="Send us your website, your market and what you want search to fix, using the form, email or phone. We review your site's main search and conversion signals before replying, then recommend one next step, or tell you if SEO is not the right one. We usually reply within one business day. Any work is quoted in a written proposal."
-    facts={[
-      { label: 'Email', value: '<a href="mailto:seo@brightforgeseo.com">seo@brightforgeseo.com</a>' },
-      { label: 'Phone', value: '<a href="tel:+639696206182">(+63) 969 620 6182</a>' },
-      { label: 'Office', value: 'Kathleen Place 4, Block 16, Lot 37, Armani Street, 75 S Francisco, Novaliches, Quezon City, 1116 Metro Manila' },
-      { label: 'Hours', value: 'Monday to Friday, 9:00 AM to 6:00 PM, Asia/Manila (UTC+08:00)' },
-      { label: 'Who replies', value: 'Our team in Quezon City; strategy is led by Ben Lowe, SEO Director.' },
-      { label: 'Next step', value: 'A recommended next step for your site. Any work is set out in a written proposal before it starts.' },
-    ]}
-    related={[
-      { label: 'SEO services and packages', href: '/seo-services-philippines/' },
-      { label: 'SEO audits', href: '/seo-audit-services/' },
-      { label: 'About the team', href: '/about-us/' },
-      { label: 'Case studies', href: '/case-studies/' },
-    ]}
-    relatedLabel="Before you write"
-    tone="tint"
-  />
+  <Section tone="tint" pad="py-10">
+    <p id="short-answer">Not sure what to request? Compare <a class="underline" href="/seo-audit-services/">a one-off audit</a> with <a class="underline" href="/seo-services-philippines/">ongoing SEO services</a> or <a class="underline" href="/about-us/">meet the team</a>. We’ll send a written proposal before any paid work starts.</p>
+  </Section>
 
   <Section pad="py-14">
     <SectionHeading eyebrow="Before you inquire" title="Questions people ask <span>before contacting us</span>" />
@@ -253,7 +234,7 @@ const faqs = [
         <h2>Read the <span>case studies</span></h2>
       </div>
       <div>
-        <p>Browse the case studies for context before you inquire. If one relates to your situation, include it in your message alongside your website and target market.</p>
+        <p>Seen a project similar to yours? Include it in your message so we can explain which parts apply to your business.</p>
         <a href="/case-studies/">View case studies
           <svg aria-hidden="true" fill="none" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>
         </a>
@@ -266,7 +247,7 @@ const faqs = [
       <div>
         <p class="contact-tag">Quezon City based</p>
         <h2>Philippines <span>SEO support</span> with international search experience</h2>
-        <p>We are based in Quezon City and work with Philippine and international businesses that need SEO handled properly, from technical clean-up to content, authority, migrations and AI search readiness.</p>
+        <p>Our office is in Novaliches, Quezon City. If you’re overseas, include your time zone and a convenient time to call.</p>
       </div>
       <div class="map">
         <iframe
